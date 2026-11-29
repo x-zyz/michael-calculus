@@ -2721,7 +2721,100 @@
       "约去公因子 x+√(x²+4)，恰好得到被积函数 1/√(x²+4)。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用链式法则对 ln(x + √(x²+4)) 求导",
+        "text": "先把括号里的 x + √(x²+4) 当作内层 u，求导结果是 u′/u；别忘掉内层 √(x²+4) 自己也是个复合函数。",
+        "formula": "\\frac{d}{dx}\\ln(u)=\\frac{u'}{u}"
+      },
+      {
+        "change": "算出内层导数并通分分子",
+        "text": "内层求导得 1 + x/√(x²+4)，把 1 写成 √(x²+4)/√(x²+4) 放进同一分数线下面。",
+        "formula": "1+\\frac{x}{\\sqrt{x^2+4}}=\\frac{\\sqrt{x^2+4}+x}{\\sqrt{x^2+4}}"
+      },
+      {
+        "change": "约去上下相同的 x + √(x²+4)",
+        "text": "由于 √(x²+4) > |x| 保证 x + √(x²+4) 恒大于 0，放心把上下相同的括号约掉。",
+        "formula": "\\frac{1}{\\sqrt{x^2+4}}"
+      }
+    ],
+    "teaching": {
+      "target": "用链式法则配通分约分，亲手验证为什么对数根式 ln(x + √(x²+4)) 求导后会退回干净的 1/√(x²+4)。",
+      "prerequisites": [
+        "会用复合求导法则算 (√u)′ = u′/(2√u) 与 (ln u)′ = u′/u",
+        "会给带分数的复合分子通分后再与外层分母约去公因式"
+      ],
+      "strategy": "verify-log-sqrt-sum",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\Bigl[\\ln\\bigl(x+\\sqrt{x^2+4}\\bigr)+C\\Bigr]\\\\[4pt]=\\frac{1+\\frac{x}{\\sqrt{x^2+4}}}{x+\\sqrt{x^2+4}}\\\\[4pt]=\\frac{\\sqrt{x^2+4}+x}{\\sqrt{x^2+4}\\bigl(x+\\sqrt{x^2+4}\\bigr)}\\\\[4pt]=\\frac{1}{\\sqrt{x^2+4}}\\end{gathered}",
+      "solutionExplanation": "外层对 ln u 求导得 u′/u，分子算得 1 + x/√(x²+4) 后通分恰好露出 x + √(x²+4)，上下约掉即得 1/√(x²+4)。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-1-1",
+          "goal": "第一步：算出真数 u = x + √(x²+4) 对 x 的导数",
+          "plain": "题目要我们把等式右边求导，看是不是真能回到 1/√(x²+4)。真数内部有根号，先单独把里面的 x + √(x²+4) 对 x 求一遍导，注意常数 2 被根式里的 2x 约掉了。",
+          "formula": "\\bigl(x+\\sqrt{x^2+4}\\bigr)'=1+\\frac{x}{\\sqrt{x^2+4}}",
+          "detail": "[√(x²+4)]′ = 2x/[2√(x²+4)] = x/√(x²+4)，加上 x′ = 1。",
+          "check": {
+            "prompt": "用链式法则对 u = x + √(x²+4) 求导，结果 u′ 等于哪一项？",
+            "choices": [
+              "1 + x/√(x²+4)",
+              "1 + 2x/√(x²+4)",
+              "1 + 1/[2√(x²+4)]"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，根式求导产生的 1/2 和 (x²)′ = 2x 里的 2 恰好约掉，只留 x/√(x²+4)。",
+              "求 √(x²+4) 的导数别忘了公式自带的分母 2，2x 除以 2 应是 x。",
+              "别漏乘内层 (x²+4)′ = 2x，不然分子会少一个 x。"
+            ],
+            "prerequisite": "记住 (√g(x))′ = g′(x)/(2√g(x))。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-1-2",
+          "goal": "第二步：把分子 1 + x/√(x²+4) 通分，跟分母约分",
+          "plain": "把刚刚算出来的 u′ 摆到分母 u = x + √(x²+4) 上面。分子里 1 和分数混在一起看不清怎么约分，先把 1 改成同分母通分试试。",
+          "formula": "\\begin{gathered}\\frac{\\frac{\\sqrt{x^2+4}+x}{\\sqrt{x^2+4}}}{x+\\sqrt{x^2+4}}\\\\[4pt]=\\frac{1}{\\sqrt{x^2+4}}\\end{gathered}",
+          "detail": "通分后分子也出现 x + √(x²+4)，与大分母直接整块约去。",
+          "check": {
+            "prompt": "将分子 1 + x/√(x²+4) 通分成单分式，新的分子变成什么？",
+            "choices": [
+              "x/√(x²+4)",
+              "√(x²+4) + x",
+              "1 + x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "要把 1 改写成 √(x²+4)/√(x²+4) 再把两项分子相加，不能把 1 吞掉。",
+              "对，通分出 [√(x²+4) + x] / √(x²+4)，括号恰好跟底下的 x + √(x²+4) 抵消成 1/√(x²+4)。",
+              "只有同分母才能直接相加分子，1 要先变成 √(x²+4)/√(x²+4)。"
+            ],
+            "prerequisite": "通分口诀：1 + b/a = (a + b)/a。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-1-3",
+          "goal": "第三步：确认真数恒正使结论在全体实数成立，并做数值验算",
+          "plain": "因为对任何实数都有 √(x²+4) > |x| ≥ −x，所以 x + √(x²+4) 处处为正，绝对值也不用加。换成 9 再代入具体点检验一次导数值吧。",
+          "formula": "\\begin{gathered}\\frac{d}{dx}\\Bigl[\\ln\\bigl(x+\\sqrt{x^2+4}\\bigr)+C\\Bigr]\\\\[4pt]=\\frac{1}{\\sqrt{x^2+4}}\\end{gathered}",
+          "detail": "原函数求导确实严格还原出被积函数，等式在 ℝ 上成立。",
+          "transfer": {
+            "prompt": "迁移练习：设 F(x) = ln(x + √(x²+9))，求导后代入 x = 4 计算 F′(4) 的值。（可填小数或分数）",
+            "answer": 0.2,
+            "signFeedback": "按刚才相同的结论，F′(x) = 1/√(x²+9)，把 x = 4 代入即可。",
+            "remediation": "类似求导与约分得 F′(x) = 1/√(x²+9)，代入 x = 4 得 F′(4) = 1/√25 = 1/5 = 0.2。",
+            "solution": "\\begin{gathered}F'(x)=\\frac{1}{\\sqrt{x^2+9}}\\\\[4pt]\\implies F'(4)=\\frac{1}{\\sqrt{16+9}}=\\frac15=0.2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-sqrt-sum-reciprocal",
+      "integral-family",
+      "diff-log",
+      "chain"
+    ]
   },
   {
     "id": "jc935-4-1-1-2",
@@ -2747,7 +2840,100 @@
       "分子化简为 4，与分母中的 4 约去，即得 1/(x²√(x²−4))。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "提取常数 1/4，再用商法则对 √(x²−4)/x 求导",
+        "text": "先把 1/4 放一边，把 √(x²−4) 看作分子、x 看作分母，套用 (u/v)′ = (u′v − uv′)/v²。",
+        "formula": "\\begin{gathered}\\frac14\\cdot\\frac{\\frac{x^2}{\\sqrt{x^2-4}}-\\sqrt{x^2-4}}{x^2}\\end{gathered}"
+      },
+      {
+        "change": "把分子里的分式通分合成一整个分母",
+        "text": "上层括号里第一项是 x²/√(x²−4)，把第二项 √(x²−4) 也乘除 √(x²−4) 写成 (x²−4)/√(x²−4)。",
+        "formula": "\\frac{x^2-(x^2-4)}{4x^2\\sqrt{x^2-4}}"
+      },
+      {
+        "change": "化简分子中的括号并约去常数 4",
+        "text": "x² − (x² − 4) 相减得正 4，刚好和分母上的 4 约成 1。",
+        "formula": "\\frac{4}{4x^2\\sqrt{x^2-4}}=\\frac{1}{x^2\\sqrt{x^2-4}}"
+      }
+    ],
+    "teaching": {
+      "target": "在 x > 2 区间用商的求导法则检验 √(x²−4)/(4x)，重点把双层分式通分约成 x² 与常数的抵消。",
+      "prerequisites": [
+        "熟记商法则 (u/v)′ = (u′v − uv′)/v²",
+        "知道 (√(x²−4))′ = x/√(x²−4)（x > 2）"
+      ],
+      "strategy": "verify-quotient-sqrt-diff",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\left(\\frac{\\sqrt{x^2-4}}{4x}+C\\right)\\\\[4pt]=\\frac14\\cdot\\frac{\\frac{x^2}{\\sqrt{x^2-4}}-\\sqrt{x^2-4}}{x^2}\\\\[4pt]=\\frac{x^2-(x^2-4)}{4x^2\\sqrt{x^2-4}}\\\\[4pt]=\\frac{1}{x^2\\sqrt{x^2-4}}\\end{gathered}",
+      "solutionExplanation": "先提取 1/4 按商法则求导，将分子通分成 [x² − (x² − 4)]/√(x²−4)，两个 x² 消掉后剩 4，正好约去分母的 4。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-2-1",
+          "goal": "第一步：提出 1/4 后对 √(x²−4)/x 用商法则写导数",
+          "plain": "把分母上的 4 留在外面当常系数 1/4，专注用商法则算 [√(x²−4)/x]′。算出分子第一项 u′v，看里面是几次幂。",
+          "formula": "\\frac14\\cdot\\frac{\\frac{x^2}{\\sqrt{x^2-4}}-\\sqrt{x^2-4}}{x^2}",
+          "detail": "u′ = x/√(x²−4)，乘上 v = x 得到 x²/√(x²−4)；第二项 uv′ = √(x²−4)·1。",
+          "check": {
+            "prompt": "套商法则 (u/v)′ = (u′v − uv′)/v² 计算 [√(x²−4)/x]′ 时，分子应写成？",
+            "choices": [
+              "x/√(x²−4) − √(x²−4)",
+              "x²/√(x²−4) − √(x²−4)",
+              "x²/√(x²−4) + √(x²−4)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "u′ = x/√(x²−4) 别忘了乘上商法则分子里的 v = x，合起来是 x²。",
+              "对，u′v = x²/√(x²−4)，减去 uv′ = √(x²−4)，之后通分正好消去 x²。",
+              "商法则分子中间永远是减号不是加号；加起来会把 x² 变成 2x² 消不掉。"
+            ],
+            "prerequisite": "u = √(x²−4) ⇒ u′ = x/√(x²−4)，v = x ⇒ v′ = 1，对照 u′v − uv′。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-2-2",
+          "goal": "第二步：分子通分化简，消去平方项",
+          "plain": "把 √(x²−4) 改写成 (x²−4)/√(x²−4) 就能合并分数线上面两项。小心拆开括号前的减号！",
+          "formula": "\\frac{x^2-(x^2-4)}{4x^2\\sqrt{x^2-4}}=\\frac{4}{4x^2\\sqrt{x^2-4}}",
+          "detail": "x² − (x² − 4) = 4，跟分母上的 4 约分剩下 1/(x²√(x²−4))。",
+          "check": {
+            "prompt": "把上层分子 x²/√(x²−4) − √(x²−4) 通分合并后，新分子算出来等于多少？",
+            "choices": [
+              "2x² − 4",
+              "−4",
+              "4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "中间是减号，x² − x² 互相抵消，不会留下 2x²。",
+              "注意减掉括号 (x²−4) 时，−(−4) 负负得正变成 +4。",
+              "对，x² − (x² − 4) = +4，然后 4 跟外面留着的 1/4 一约就只剩 1。"
+            ],
+            "prerequisite": "√(x²−4)·√(x²−4) = x²−4，记得用括号包住它再相减。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-2-3",
+          "goal": "第三步：完成验证并看清分母系数 4 的由来，做换常数迁移",
+          "plain": "现在明白右边为啥是 4x 了——正好用来约掉分子抵消后剩的 4！如果是 x² − 9 呢？分母该配几？",
+          "formula": "\\frac{4}{4x^2\\sqrt{x^2-4}}=\\frac{1}{x^2\\sqrt{x^2-4}}",
+          "detail": "在 x > 2 上等式两边导数完全相等，原等式成立。",
+          "transfer": {
+            "prompt": "迁移练习：若在 x > 3 上有 ∫dx/[x²√(x²−9)] = √(x²−9)/(kx) + C，对着右边求导使它恰好等于左边，常数 k 等于多少？",
+            "answer": 9,
+            "signFeedback": "套同样步骤对 √(x²−9)/x 求导，分子通分出 x² − (x² − 9) = 9。",
+            "remediation": "[√(x²−9)/(kx)]′ = [x² − (x²−9)]/[kx²√(x²−9)] = 9/[kx²√(x²−9)]，要约去 9 就得取 k = 9。",
+            "solution": "\\begin{gathered}\\left(\\frac{\\sqrt{x^2-9}}{kx}\\right)'=\\frac{9}{kx^2\\sqrt{x^2-9}}\\\\[4pt]\\implies k=9\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "quotient",
+      "chain",
+      "diff-power"
+    ]
   },
   {
     "id": "jc935-4-1-1-3",
@@ -2773,7 +2959,101 @@
       "两项通分得 [(x²+4x+4)−(x²+4)]/[(x²+4)(x+2)²]=4x/[(x²+4)(x+2)²]。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分别求出右边两项的导数",
+        "text": "第一项 (1/2)arctan(x/2) 按链式法则乘 1/2 再化简；第二项 (x+2)⁻¹ 按幂求导带出一个负号。",
+        "formula": "\\begin{gathered}\\left(\\frac12\\arctan\\frac{x}{2}\\right)'=\\frac{1}{x^2+4}\\\\[4pt]\\left(\\frac{1}{x+2}\\right)'=-\\frac{1}{(x+2)^2}\\end{gathered}"
+      },
+      {
+        "change": "把两个导数结果通分相减",
+        "text": "公分母就是原题被积函数的分母 (x²+4)(x+2)²，写出交叉相乘后的分子。",
+        "formula": "\\frac{(x+2)^2-(x^2+4)}{(x^2+4)(x+2)^2}"
+      },
+      {
+        "change": "展开 (x+2)² 消去平方项和常数",
+        "text": "(x+2)² = x² + 4x + 4，减掉 (x² + 4) 后正巧只留着一次项 4x。",
+        "formula": "\\frac{4x}{(x^2+4)(x+2)^2}"
+      }
+    ],
+    "teaching": {
+      "target": "将拆开的 arctan 项与分式项分别求导，通过通分合并亲自还原出看似复杂的分子 4x。",
+      "prerequisites": [
+        "会用复合求导算 [arctan(x/a)]′ = a/(x²+a²)",
+        "会对分式 1/(x+a) 求导得 −1/(x+a)²"
+      ],
+      "strategy": "verify-arctan-rational-sum",
+      "solution": "\\begin{gathered}\\left(\\frac12\\arctan\\frac{x}{2}+\\frac{1}{x+2}+C\\right)'\\\\[4pt]=\\frac{1}{x^2+4}-\\frac{1}{(x+2)^2}\\\\[4pt]=\\frac{(x+2)^2-(x^2+4)}{(x^2+4)(x+2)^2}\\\\[4pt]=\\frac{4x}{(x^2+4)(x+2)^2}\\end{gathered}",
+      "solutionExplanation": "求导分别得到 1/(x²+4) 与 −1/(x+2)²，通分时 (x+2)² − (x²+4) 中的 x² 与 4 双双抵消，正好留下 4x。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-3-1",
+          "goal": "第一步：把 (1/2)arctan(x/2) + 1/(x+2) + C 逐项求导",
+          "plain": "右边的两块导数并不难，关键在于前一块 (1/2)arctan(x/2) 要用链式法则乘上内层系数 1/2，再把分母里的 4 展开配齐。",
+          "formula": "\\begin{gathered}\\frac12\\cdot\\frac{1/2}{1+(x/2)^2}-\\frac{1}{(x+2)^2}\\\\[4pt]=\\frac{1}{x^2+4}-\\frac{1}{(x+2)^2}\\end{gathered}",
+          "detail": "(1/2)·(1/2) = 1/4，分子分母同乘 4 得 1/(x²+4)；[1/(x+2)]′ = −1/(x+2)²。",
+          "check": {
+            "prompt": "把右边两项各自求导并化简后，等于哪两个分式相减（或相加）？",
+            "choices": [
+              "1/(x²+4) + 1/(x+2)²",
+              "2/(x²+4) − 1/(x+2)²",
+              "1/(x²+4) − 1/(x+2)²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "给 1/(x+2) = (x+2)⁻¹ 求导，指数 −1 掉下来要变成减号。",
+              "arctan(x/2) 的导数还要再乘外头的 1/2，分子上的 2 应与它约成 1。",
+              "对，[arctan(x/2)/2]′ = 1/(x²+4)，[1/(x+2)]′ = −1/(x+2)²，接下来通分即可。"
+            ],
+            "prerequisite": "算清 [1/(x+2)]′ = −1/(x+2)² 的负号，以及 (1/2)[arctan(x/2)]′ 中两个 1/2 相乘。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-3-2",
+          "goal": "第二步：交叉通分并展开括号，看平方与常数如何消光",
+          "plain": "现在手头是两个分母不同的小分式，通成统一分母 (x²+4)(x+2)² 后，在分子上面展开平方再相减。",
+          "formula": "\\frac{(x+2)^2-(x^2+4)}{(x^2+4)(x+2)^2}=\\frac{4x}{(x^2+4)(x+2)^2}",
+          "detail": "(x² + 4x + 4) − (x² + 4) = 4x。",
+          "check": {
+            "prompt": "通分写成 [(x+2)² − (x²+4)] / [(x²+4)(x+2)²] 后，展开并化简分子的结果是？",
+            "choices": [
+              "4x",
+              "4x + 8",
+              "2x² + 4x + 8"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，x² 和 4 刚好一正一负全抵消，仅剩 4x，跟原被积函数分毫不差。",
+              "后面的 +4 要减去括号里的 4，常数项会消成 0，不会变成 8。",
+              "注意两项之间是减号不是加号，x² 和 4 都会被减掉。"
+            ],
+            "prerequisite": "先展开 (x+2)² = x² + 4x + 4，再去减 (x² + 4)。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-3-3",
+          "goal": "第三步：记住这一“导数拆通分”结构，换个常数 3 试一次",
+          "plain": "这种验证反向训练也让我们顺便见识了复杂有理式能靠 arctan 加负一次方拆开。换个参数 3 算算看分子变几 x！",
+          "formula": "\\frac{1}{x^2+4}-\\frac{1}{(x+2)^2}=\\frac{4x}{(x^2+4)(x+2)^2}",
+          "detail": "当 x ≠ −2 时两边导数相等，故积分等式成立。",
+          "transfer": {
+            "prompt": "迁移练习：把 (1/3)arctan(x/3) + 1/(x+3) 求导并通分成 kx / [(x²+9)(x+3)²]，那么分子系数 k 等于多少？",
+            "answer": 6,
+            "signFeedback": "求导得 1/(x²+9) − 1/(x+3)²，通分分子是 (x+3)² − (x²+9)。",
+            "remediation": "求导得 1/(x²+9) − 1/(x+3)² = [(x+3)² − (x²+9)] / [(x²+9)(x+3)²] = 6x / [(x²+9)(x+3)²]，故 k = 6。",
+            "solution": "\\begin{gathered}\\frac{1}{x^2+9}-\\frac{1}{(x+3)^2}\\\\[4pt]=\\frac{(x^2+6x+9)-(x^2+9)}{(x^2+9)(x+3)^2}\\\\[4pt]\\implies k=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "integral-arctan",
+      "diff-arctan",
+      "diff-power",
+      "chain"
+    ]
   },
   {
     "id": "jc935-4-1-1-4",
@@ -2799,7 +3079,101 @@
       "约去非零因子 csc x−cot x，得到 csc x。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "套绝对值对数求导公式 (ln|u|)′ = u′/u",
+        "text": "在真数非零处，对 ln|u| 求导不需要分情况讨论绝对值正负号，导数依然直接是 u′/u。",
+        "formula": "\\begin{gathered}\\bigl(\\ln\\lvert\\csc x-\\cot x\\rvert\\bigr)'\\\\[4pt]=\\frac{(\\csc x-\\cot x)'}{\\csc x-\\cot x}\\end{gathered}"
+      },
+      {
+        "change": "套用 (csc x)′ 与 (cot x)′ 算出分子并留心两个负号",
+        "text": "(csc x)′ = −csc x cot x，而 (cot x)′ = −csc²x，前面再带个减号变成 +csc²x。",
+        "formula": "(\\csc x-\\cot x)'=-\\csc x\\cot x+\\csc^2 x"
+      },
+      {
+        "change": "从分子提出公因子 csc x 与分母约分",
+        "text": "提出 csc x 后括号里恰是 (csc x − cot x)，跟分母完美约成 1。",
+        "formula": "\\frac{\\csc x(\\csc x-\\cot x)}{\\csc x-\\cot x}=\\csc x"
+      }
+    ],
+    "teaching": {
+      "target": "用三角导数与提取公因式技巧验证余割积分公式，并搞清对 ln|u| 求导不必拆绝对值的便利性。",
+      "prerequisites": [
+        "记住 (csc x)′ = −csc x cot x 和 (cot x)′ = −csc²x",
+        "知道 (ln|u|)′ = u′/u（u ≠ 0）"
+      ],
+      "strategy": "verify-csc-integral-via-diff",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\bigl(\\ln\\lvert\\csc x-\\cot x\\rvert+C\\bigr)\\\\[4pt]=\\frac{-\\csc x\\cot x+\\csc^2 x}{\\csc x-\\cot x}\\\\[4pt]=\\frac{\\csc x(\\csc x-\\cot x)}{\\csc x-\\cot x}\\\\[4pt]=\\csc x\\end{gathered}",
+      "solutionExplanation": "由 (ln|u|)′ = u′/u，分子算出 −csc x cot x + csc²x = csc x(csc x − cot x)，把公因式 csc x − cot x 约去直接剩 csc x。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-4-1",
+          "goal": "第一步：算出分子 u′ = (csc x − cot x)′，小心双负号",
+          "plain": "在 sin x ≠ 0 上 csc x − cot x = (1 − cos x)/sin x ≠ 0。按照 (ln|u|)′ = u′/u 直接求分子的导数，特别盯着 −cot x 求导时出现的负负得正。",
+          "formula": "(\\csc x-\\cot x)'=-\\csc x\\cot x+\\csc^2 x",
+          "detail": "−cot x 求导为 −(−csc²x) = +csc²x。",
+          "check": {
+            "prompt": "计算分子 (csc x − cot x)′，正确结果是哪一项？",
+            "choices": [
+              "−csc x cot x + csc²x",
+              "−csc x cot x − csc²x",
+              "csc x cot x − csc²x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，(csc x)′ = −csc x cot x，而 −(cot x)′ = −(−csc²x) = +csc²x。",
+              "漏了减号碰撞：cot x 的导数是 −csc²x，前面再减它应该变成加 csc²x。",
+              "正负号全反了：csc′ 带负，−(cot′) 带正。"
+            ],
+            "prerequisite": "先写出 (csc x)′ = −csc x cot x 和 (cot x)′ = −csc²x，再相减。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-4-2",
+          "goal": "第二步：从分子提出 csc x，与分母 csc x − cot x 约分",
+          "plain": "看刚算好的分子 −csc x cot x + csc²x，两项都带着一个 csc x！把它提出来放到前面。",
+          "formula": "\\frac{\\csc x(\\csc x-\\cot x)}{\\csc x-\\cot x}=\\csc x",
+          "detail": "提取 csc x 后括号为 (−cot x + csc x)，与分母一模一样。",
+          "check": {
+            "prompt": "把 −csc x cot x + csc²x 提出公因子 csc x 放回分式后，括号里正好剩下哪项与分母约掉？",
+            "choices": [
+              "csc x + cot x",
+              "csc x − cot x",
+              "cot x − csc x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "第一项 −csc x cot x 提出 csc x 后剩的是 −cot x，不是 +cot x。",
+              "对，csc x(csc x − cot x) 除以 (csc x − cot x) 直接约出被积函数 csc x。",
+              "注意 csc²x 前面是正号、−csc x cot x 前面是负号，所以括号是 +csc x − cot x。"
+            ],
+            "prerequisite": "分别把 csc²x 和 −csc x cot x 除以公因子 csc x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-4-3",
+          "goal": "第三步：对照记下对偶的 sec x 积分公式，并求一点导数值",
+          "plain": "跟 ∫csc x dx = ln|csc x − cot x| + C 对称，还有孪生兄弟 ∫sec x dx = ln|sec x + tan x| + C。代入一个特殊角算它的导数试试。",
+          "formula": "\\frac{d}{dx}\\bigl(\\ln\\lvert\\csc x-\\cot x\\rvert+C\\bigr)=\\csc x",
+          "detail": "当 sin x ≠ 0 时，等式严格成立；这是常用积分表之外极实用的推论公式。",
+          "transfer": {
+            "prompt": "迁移练习：类似地，函数 F(x) = ln|sec x + tan x| 在区间 (−π/2, π/2) 上的导数就是 sec x。求 F′(π/3) 等于多少？",
+            "answer": 2,
+            "signFeedback": "由相同约分原理得 F′(x) = sec x = 1/cos x，且 cos(π/3) = 1/2。",
+            "remediation": "类似求导与约分得 F′(x) = (sec x tan x + sec²x)/(sec x + tan x) = sec x，故 F′(π/3) = 1/cos(π/3) = 2。",
+            "solution": "\\begin{gathered}F'(x)=\\frac{\\sec x(\\tan x+\\sec x)}{\\sec x+\\tan x}=\\sec x\\\\[4pt]\\implies F'\\!\\left(\\frac{\\pi}{3}\\right)=\\frac{1}{\\cos(\\pi/3)}=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "diff-log",
+      "diff-csc",
+      "diff-cot",
+      "chain"
+    ]
   },
   {
     "id": "jc935-4-1-1-5",
@@ -2825,7 +3199,101 @@
       "两式相加，余弦项抵消，得 x sin 2x。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "第一项 −(1/2)x cos 2x 是两个函数相乘，套乘积法则求导",
+        "text": "拆成 [−(1/2)x]′·cos 2x + [−(1/2)x]·(cos 2x)′，别忘掉 (cos 2x)′ 要乘内层 2。",
+        "formula": "\\left(-\\frac12 x\\cos 2x\\right)'=-\\frac12\\cos 2x+x\\sin 2x"
+      },
+      {
+        "change": "再对第二项 (1/4)sin 2x 求导并加回 C′=0",
+        "text": "(sin 2x)′ = 2cos 2x，跟前面的 1/4 相乘给出 +(1/2)cos 2x。",
+        "formula": "\\left(\\frac14\\sin 2x+C\\right)'=\\frac12\\cos 2x"
+      },
+      {
+        "change": "合并两步求导结果，看余弦项如何正好抵消",
+        "text": "−(1/2)cos 2x 与 +(1/2)cos 2x 相加为零，只留下 x sin 2x。",
+        "formula": "\\begin{gathered}-\\frac12\\cos 2x+x\\sin 2x\\\\[4pt]+\\frac12\\cos 2x=x\\sin 2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "动手用乘积法则配链式求导，亲眼看见分部积分结果里“多出的第二项”刚好负责抵消乘积求导产生的多余余弦。",
+      "prerequisites": [
+        "会结合乘积法则和链式法则对 x cos(2x) 求导",
+        "记住 (cos 2x)′ = −2sin 2x 和 (sin 2x)′ = 2cos 2x"
+      ],
+      "strategy": "verify-product-x-sin2x",
+      "solution": "\\begin{gathered}\\left(-\\frac12 x\\cos 2x+\\frac14\\sin 2x+C\\right)'\\\\[4pt]=-\\frac12\\cos 2x+x\\sin 2x+\\frac12\\cos 2x\\\\[4pt]=x\\sin 2x\\end{gathered}",
+      "solutionExplanation": "对 −(1/2)x cos 2x 套乘积法则得 −(1/2)cos 2x + x sin 2x；对 (1/4)sin 2x 求导恰得 +(1/2)cos 2x，与前面余弦项完全抵消只剩 x sin 2x。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-5-1",
+          "goal": "第一步：用乘积和链式法则算出第一项 −(1/2)x cos 2x 的导数",
+          "plain": "−(1/2)x cos 2x 是 −x/2 和 cos 2x 相乘。按“前导后不导 ＋ 前不导后导”展开，注意对 cos 2x 求导时会跳出 −2。",
+          "formula": "\\left(-\\frac12 x\\cos 2x\\right)'=-\\frac12\\cos 2x+x\\sin 2x",
+          "detail": "−(1/2)x·(−2sin 2x) = +x sin 2x；前导部分为 −(1/2)cos 2x。",
+          "check": {
+            "prompt": "对第一项 −(1/2)x cos 2x 求导，完整的导函数是？",
+            "choices": [
+              "−(1/2)cos 2x − x sin 2x",
+              "−(1/2)cos 2x + x sin 2x",
+              "−(1/2)cos 2x + (1/2)x sin 2x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(cos 2x)′ 带一个负号，跟前面的 −(1/2) 相乘应该翻成 +x sin 2x。",
+              "对，−(1/2) 乘上 −2 刚好变成 +1，得出 −(1/2)cos 2x + x sin 2x。",
+              "求 cos(2x) 的导数别忘掉内层导数 2，所以 1/2·2 = 1。"
+            ],
+            "prerequisite": "(uv)′ = u′v + uv′，其中 u = −x/2、v = cos 2x ⇒ v′ = −2sin 2x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-5-2",
+          "goal": "第二步：对后半段 (1/4)sin 2x 求导，消掉多出来的 −(1/2)cos 2x",
+          "plain": "刚多出一个尾巴 −(1/2)cos 2x，原式并没有它。把右边第二项 (1/4)sin 2x 也求一遍导，看是否刚好凑成反向项。",
+          "formula": "\\left(\\frac14\\sin 2x\\right)'=\\frac14\\cdot 2\\cos 2x=\\frac12\\cos 2x",
+          "detail": "(1/4)·2 = 1/2，和第一部分里的 −(1/2)cos 2x 相互抵消成 0。",
+          "check": {
+            "prompt": "求右边后半项 [(1/4)sin 2x]′，结果是多少？",
+            "choices": [
+              "(1/4)cos 2x",
+              "−(1/2)cos 2x",
+              "(1/2)cos 2x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "求 sin(2x) 的导数必须乘内层系数 (2x)′ = 2，所以 (1/4)·2 = 1/2。",
+              "sin 求导是 +cos 没有负号，正正好把前面的 −(1/2)cos 2x 消掉。",
+              "对，+(1/2)cos 2x 跟前面 −(1/2)cos 2x 抵消干净，只留 x sin 2x。"
+            ],
+            "prerequisite": "[sin(2x)]′ = 2cos 2x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-5-3",
+          "goal": "第三步：合拢验算通过，自己配一次 4x sin 2x 的后半项系数",
+          "plain": "现在能体会右边为什么会有 +(1/4)sin 2x——就是专门派去清扫 −(1/2)cos 2x 这个余项的。如果前面放大 4 倍，后面系数得放几倍？",
+          "formula": "\\begin{gathered}-\\frac12\\cos 2x+x\\sin 2x\\\\[4pt]+\\frac12\\cos 2x=x\\sin 2x\\end{gathered}",
+          "detail": "原等式对所有实数 x 成立。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫4x sin 2x dx = −2x cos 2x + k sin 2x + C，让右边求导能刚好抵消掉余弦项，常数 k 等于多少？",
+            "answer": 1,
+            "signFeedback": "(−2x cos 2x)′ = −2cos 2x + 4x sin 2x，需要 (k sin 2x)′ = 2k cos 2x 等于 +2cos 2x。",
+            "remediation": "(−2x cos 2x + k sin 2x)′ = (−2 + 2k)cos 2x + 4x sin 2x，令 −2 + 2k = 0 得 k = 1。",
+            "solution": "\\begin{gathered}(-2x\\cos 2x+k\\sin 2x)'\\\\[4pt]=(-2+2k)\\cos 2x+4x\\sin 2x\\\\[4pt]\\implies 2k=2\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "product",
+      "diff-sin",
+      "diff-cos",
+      "chain"
+    ]
   },
   {
     "id": "jc935-4-1-1-6",
@@ -2851,7 +3319,102 @@
       "约去系数 5，得到被积函数 e²ˣcos x。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "提取 (1/5)，对乘积 e²ˣ(2cos x + sin x) 套乘积法则",
+        "text": "把 e²ˣ 当作第一项（求导得 2e²ˣ），把括号 (2cos x + sin x) 当作第二项一起求导。",
+        "formula": "\\begin{gathered}\\frac15\\Bigl[2e^{2x}(2\\cos x+\\sin x)\\\\[4pt]+e^{2x}(-2\\sin x+\\cos x)\\Bigr]\\end{gathered}"
+      },
+      {
+        "change": "提取公因式 (1/5)e²ˣ 后合并同类三角项",
+        "text": "把所有 cos x 的系数加在一起、所有 sin x 的系数加在一起，看哪一类恰好抵消。",
+        "formula": "\\frac15 e^{2x}\\bigl[(4+1)\\cos x+(2-2)\\sin x\\bigr]"
+      },
+      {
+        "change": "约掉常数 5，核对恰好剩下 e²ˣ cos x",
+        "text": "括号整理出 5cos x，跟前面的 1/5 相约就是 e²ˣ cos x。",
+        "formula": "\\frac15 e^{2x}(5\\cos x)=e^{2x}\\cos x"
+      }
+    ],
+    "teaching": {
+      "target": "在“指数 × 三角”求导验算中体验“提取 e²ˣ 看括号线性合并”，快速看懂为什么前面必须除以 2²+1²=5。",
+      "prerequisites": [
+        "记住公式 [eᵃˣ g(x)]′ = eᵃˣ[a g(x) + g′(x)]",
+        "会准确计算 (2cos x + sin x)′ = −2sin x + cos x"
+      ],
+      "strategy": "verify-exp-trig-derivative",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\left[\\frac15 e^{2x}(2\\cos x+\\sin x)+C\\right]\\\\[4pt]=\\frac15 e^{2x}\\bigl[2(2\\cos x+\\sin x)\\\\[4pt]\\quad+(-2\\sin x+\\cos x)\\bigr]\\\\[4pt]=\\frac15 e^{2x}(5\\cos x)=e^{2x}\\cos x\\end{gathered}",
+      "solutionExplanation": "先套乘积法则写出 e²ˣ[2·括号 + 括号′]，整理括号内变成 5cos x + 0·sin x，乘前方的 1/5 刚好得到 e²ˣcos x。",
+      "steps": [
+        {
+          "id": "jc935-4-1-1-6-1",
+          "goal": "第一步：算出括号 g(x) = 2cos x + sin x 的导数，再加 2g(x)",
+          "plain": "对 e²ˣ·g(x) 求导时，提个 e²ˣ 出来特别爽快：里面一定是 2·g(x) + g′(x)（因为 (e²ˣ)′ = 2e²ˣ）。先把 g′(x) 算准。",
+          "formula": "(2\\cos x+\\sin x)'=-2\\sin x+\\cos x",
+          "detail": "cos 求导带负号变成 −2sin x，sin 求导保持 +cos x。",
+          "check": {
+            "prompt": "对括号里的 g(x) = 2cos x + sin x 求导，得到 g′(x) 是？",
+            "choices": [
+              "2sin x + cos x",
+              "−2sin x − cos x",
+              "−2sin x + cos x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "余弦求导必须带负号，2cos x 的导数是 −2sin x。",
+              "sin x 的导数是正的 +cos x，不需要变负。",
+              "对，加上前面的 2g(x) = 4cos x + 2sin x 后，±2sin x 就相互消掉了。"
+            ],
+            "prerequisite": "逐项套三角导数：(cos x)′ = −sin x、(sin x)′ = cos x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-6-2",
+          "goal": "第二步：合并 2g(x) + g′(x) 里的 cos x 和 sin x 系数",
+          "plain": "2g(x) 给了 4cos x + 2sin x，而刚算完的 g′(x) 给了 −2sin x + cos x。把两者加一起看看括号变成几倍 cos x。",
+          "formula": "(4\\cos x+2\\sin x)+(-2\\sin x+\\cos x)=5\\cos x",
+          "detail": "sin x 系数 2 − 2 = 0；cos x 系数 4 + 1 = 5。",
+          "check": {
+            "prompt": "计算 2(2cos x + sin x) + (−2sin x + cos x) 并合并同类项，括号结果等于？",
+            "choices": [
+              "5cos x",
+              "3cos x + 4sin x",
+              "5cos x − 4sin x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，5cos x 乘外边的 (1/5)e²ˣ 正好约成 e²ˣcos x。",
+              "cos 的系数是 2×2 + 1 = 5，而且 +2sin x 与 −2sin x 刚好抵消。",
+              "+2sin x 和 −2sin x 一正一负归零了，不会剩 −4sin x。"
+            ],
+            "prerequisite": "先展开 2(2cos x + sin x) = 4cos x + 2sin x，再与 −2sin x + cos x 相加。"
+          }
+        },
+        {
+          "id": "jc935-4-1-1-6-3",
+          "goal": "第三步：认出分母规律 a²+b²，再试一题 e³ˣ cos x 的分母",
+          "plain": "发现没有？前面的 5 其实来自 2² + 1² = 5！以后见到 eᵃˣ cos(bx)，直接先心算 (a² + b²) 就猜得到分母是几。算一算 a = 3, b = 1 时的分母。",
+          "formula": "\\frac15 e^{2x}(5\\cos x)=e^{2x}\\cos x",
+          "detail": "eᵃˣ cos(bx) 求导后永远给出 (a² + b²) 倍的因子，因此积分分母是 a² + b²。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫e³ˣ cos x dx = (1/k)e³ˣ(3cos x + sin x) + C，求导验算后应取分母 k 等于多少？",
+            "answer": 10,
+            "signFeedback": "计算 3(3cos x + sin x) + (−3sin x + cos x)，cos x 前的系数就是 k。",
+            "remediation": "[e³ˣ(3cos x + sin x)]′ = e³ˣ[3(3cos x + sin x) + (−3sin x + cos x)] = 10e³ˣcos x，故分母 k = 10。",
+            "solution": "\\begin{gathered}\\bigl[e^{3x}(3\\cos x+\\sin x)\\bigr]'\\\\[4pt]=e^{3x}(9\\cos x+3\\sin x\\\\[4pt]\\quad-3\\sin x+\\cos x)\\\\[4pt]=10e^{3x}\\cos x\\implies k=10\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "product",
+      "diff-exp",
+      "diff-sin",
+      "diff-cos",
+      "chain"
+    ]
   },
   {
     "id": "jc935-4-1-2-1",
@@ -2877,7 +3440,98 @@
       "写成 −1/(3x³)+C，求导验证恰好为 1/x⁴。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把分母上的 x⁴ 改写为负指数 x⁻⁴",
+        "text": "先别冲动直接写成 ln(x⁴) 或 −1/(5x⁵)！只有 1/x 才会积出对数，1/x⁴ 照样属于幂函数 xⁿ。",
+        "formula": "\\int\\frac{dx}{x^4}=\\int x^{-4}\\,dx"
+      },
+      {
+        "change": "在 x⁻⁴ 上执行“指数加 1，再除以新指数”",
+        "text": "格外留神负数加法：−4 + 1 等于 −3，不是 −5！连带分母也要除以 −3。",
+        "formula": "\\frac{x^{-4+1}}{-4+1}+C=\\frac{x^{-3}}{-3}+C"
+      },
+      {
+        "change": "把负指数写回分母并带上 +C",
+        "text": "x⁻³ = 1/x³，所以写成干净分式 −1/(3x³) + C。",
+        "formula": "-\\frac{1}{3x^3}+C"
+      }
+    ],
+    "teaching": {
+      "target": "分清负指数积分（−4+1=−3，指数往 0 靠近）与求导（−4−1=−5），不再被“减一还是加一”绕晕。",
+      "prerequisites": [
+        "记住 1/xⁿ = x⁻ⁿ",
+        "分清积分是指数 +1，只有 1/x（n = −1）才走对数 ln|x|"
+      ],
+      "strategy": "negative-power-x-minus-4",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{x^4}=\\int x^{-4}\\,dx\\\\[4pt]=\\frac{x^{-3}}{-3}+C=-\\frac{1}{3x^3}+C\\end{gathered}",
+      "solutionExplanation": "将 1/x⁴ 写成 x⁻⁴，幂积分使指数加 1 变成 −3 并除以 −3，改回正指数分式即得 −1/(3x³) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-1-1",
+          "goal": "第一步：把 1/x⁴ 改写为 x⁻⁴，算出加 1 后的新指数",
+          "plain": "见到 x⁴ 在分母，千万别用对数（只有 1/x 一次方才出 ln）。把它搬到分子改成 x⁻⁴ 后给指数加 1，注意负数越加 1 越靠近零！",
+          "formula": "\\int x^{-4}\\,dx,\\quad -4+1=-3",
+          "detail": "−4 + 1 = −3 ≠ −1，符合幂函数积分公式。",
+          "check": {
+            "prompt": "把 1/x⁴ = x⁻⁴ 套用积分公式“指数加 1”，得到的分子是 x 的多少次方？",
+            "choices": [
+              "x⁻³",
+              "x⁻⁵",
+              "ln|x⁴|"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，−4 + 1 = −3，接着把 x⁻³ 除以新指数 −3 即可。",
+              "指数变 −5 是求导（减 1）才发生的事，积分要往正方向加 1。",
+              "1/x 才积分出对数；次数为 4 的倒数仍然走幂函数积分。"
+            ],
+            "prerequisite": "负整数加 1 往数轴右边走一格：−4 → −3。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-1-2",
+          "goal": "第二步：除以新指数 −3，整理回分母形式",
+          "plain": "得出新指数 −3 后，一定要除以 −3（把符号留前面），再把负指数放回分母让它顺眼一些。",
+          "formula": "\\frac{x^{-3}}{-3}+C=-\\frac{1}{3x^3}+C",
+          "detail": "x⁻³ = 1/x³，故结果为 −1/(3x³) + C。",
+          "check": {
+            "prompt": "把 x⁻³/(−3) + C 写成不含负指数的正规分式，结果是？",
+            "choices": [
+              "1/(3x³) + C",
+              "−1/(3x³) + C",
+              "−3/x³ + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "除以 −3 时那个负号必须带出来放到分数前面。",
+              "对，且在 x ≠ 0 上 (−1/(3x³))′ = −(−3)/(3x⁴) = 1/x⁴，一查就对。",
+              "−3 是分母不是分子，别把除法写成乘 −3。"
+            ],
+            "prerequisite": "把 1/(−3) 提到分式前写成 −1/3，x⁻³ 降到分母变 x³。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-1-3",
+          "goal": "第三步：用求导秒验正负号，再做一题 1/x⁵ 练手",
+          "plain": "考场上怕负指数加减弄错时，只要把结果顺手求一次导就能立刻查出负号和分母对不对。用 1/x⁵ 试一下。",
+          "formula": "\\begin{gathered}\\left(-\\frac{1}{3x^3}\\right)'=\\left(-\\frac13 x^{-3}\\right)'\\\\[4pt]=x^{-4}=\\frac{1}{x^4}\\end{gathered}",
+          "detail": "分母次方减 1（从 x⁴ 变回 x³），前面多一个负号并除以 3，规律很固定。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0 区间上若 ∫(1/x⁵) dx = k/x⁴ + C，系数 k 等于多少？（可填小数或分数）",
+            "answer": -0.25,
+            "signFeedback": "1/x⁵ = x⁻⁵，指数加 1 变成 −4，需要除以 −4。",
+            "remediation": "∫x⁻⁵ dx = x⁻⁴/(−4) + C = −1/(4x⁴) + C，所以 k = −1/4 = −0.25。",
+            "solution": "\\begin{gathered}\\int x^{-5}\\,dx=\\frac{x^{-4}}{-4}+C\\\\[4pt]=-\\frac{1}{4x^4}+C,\\quad k=-0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-2",
@@ -2903,7 +3557,98 @@
       "化简系数，得到 (2/7)x^(7/2)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先利用同底数幂相乘，合并成一个分数指数",
+        "text": "乘积不能各自积分再相乘，在 x > 0 下先把 √x 写成 x¹/²，让 x² 和它合并指数。",
+        "formula": "x^2\\sqrt{x}=x^{2+1/2}=x^{5/2}"
+      },
+      {
+        "change": "套用幂积分：新指数 5/2 + 1 = 7/2，并除以 7/2",
+        "text": "除以分数 7/2 相当于把它的倒数 2/7 乘到前面去。",
+        "formula": "\\frac{x^{5/2+1}}{5/2+1}+C=\\frac27 x^{7/2}+C"
+      },
+      {
+        "change": "核对系数 2/7 并补全常数 +C",
+        "text": "可求导检查：(2/7)·(7/2)x⁵/² = x⁵/² = x²√x。",
+        "formula": "\\frac27 x^{\\frac72}+C"
+      }
+    ],
+    "teaching": {
+      "target": "把根式与整数幂先合并成分数次幂再积分，掌握分数新指数取倒数翻到前面的技巧。",
+      "prerequisites": [
+        "记住 √x = x¹/²，且 xᵃ·xᵇ = xᵃ⁺ᵇ",
+        "知道 1 ÷ (p/q) = q/p"
+      ],
+      "strategy": "single-power-x2-sqrtx",
+      "solution": "\\begin{gathered}\\int x^2\\sqrt{x}\\,dx=\\int x^{\\frac52}\\,dx\\\\[4pt]=\\frac{x^{\\frac72}}{\\frac72}+C=\\frac27 x^{\\frac72}+C\\end{gathered}",
+      "solutionExplanation": "先将 x²√x 写成 x⁵/²，积分后指数加 1 变成 7/2，除以 7/2 即乘倒数 2/7，得 (2/7)x⁷/² + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-2-1",
+          "goal": "第一步：把 x²·√x 并成同一个分数指数 xⁿ",
+          "plain": "只要看见乘积里全都是 x 的不同形式（整次幂配根式），二话不说先把它们全都改写成 x 的几次方，把指数相加合并成一项。",
+          "formula": "x^2\\sqrt{x}=x^2\\cdot x^{\\frac12}=x^{\\frac52}",
+          "detail": "2 + 1/2 = 5/2。",
+          "check": {
+            "prompt": "在 x > 0 上把 x²√x 合并成一个幂函数 xⁿ，它的指数 n 等于多少？",
+            "choices": [
+              "3/2",
+              "5/2",
+              "1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x² 与 √x 相乘时指数是 2 + 1/2，不是 2 − 1/2。",
+              "对，2 + 1/2 = 5/2，接下来只要在 5/2 基础上再加 1 就好。",
+              "同底幂相乘要把指数加起来，不是乘起来 2×(1/2) = 1。"
+            ],
+            "prerequisite": "√x = x¹/²，指数加法 2 + 1/2 = 5/2。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-2-2",
+          "goal": "第二步：给 5/2 加 1 变 7/2，再把新指数倒数放前面",
+          "plain": "指数从 5/2 加 1 升到 7/2。除以 7/2 不用列繁分数，直接翻个倒数变成 2/7 乘在前面。",
+          "formula": "\\int x^{\\frac52}\\,dx=\\frac27 x^{\\frac72}+C",
+          "detail": "5/2 + 1 = 7/2，1 ÷ (7/2) = 2/7。",
+          "check": {
+            "prompt": "计算 ∫x⁵/² dx（不写常数），化简后的表达式是哪一个？",
+            "choices": [
+              "(7/2)x⁷/²",
+              "(5/2)x³/²",
+              "(2/7)x⁷/²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "这是直接乘了 7/2，幂积分公式是要除以新指数 7/2（乘倒数 2/7）。",
+              "求导才把旧指数放前并减 1，这里积分要加 1 再除新指数。",
+              "对，(2/7)x⁷/² + C，倒数关系算得又快又准。"
+            ],
+            "prerequisite": "n = 5/2 ⇒ n + 1 = 7/2，系数的 1/(n+1) 就是 2/7。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-2-3",
+          "goal": "第三步：用求导验算再加 +C，并试算 x·√x 的系数",
+          "plain": "口算一下 (2/7·7/2)x⁵/² = x⁵/²，系数全约掉还原。再算一遍不带平方、只是一次 x 乘 √x 的系数。",
+          "formula": "\\frac27 x^{\\frac72}+C",
+          "detail": "记住分数幂积分口诀：新指数加 1，系数倒一倒放前头。",
+          "transfer": {
+            "prompt": "迁移练习：若对 x > 0 有 ∫x√x dx = k x⁵/² + C，系数 k 等于多少？（可填小数或分数）",
+            "answer": 0.4,
+            "signFeedback": "先把 x√x 并成 x³/²，升次到 x⁵/² 后乘上 5/2 的倒数。",
+            "remediation": "x√x = x³/²，积分得 (2/5)x⁵/² + C，所以 k = 2/5 = 0.4。",
+            "solution": "\\begin{gathered}\\int x^{\\frac32}\\,dx=\\frac25 x^{\\frac52}+C\\\\[4pt]\\implies k=\\frac25=0.4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-3",
@@ -2929,7 +3674,98 @@
       "整理得到 (3/2)x^(2/3)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把分母中的立方根改写成负分数指数",
+        "text": "三次根式就是 1/3 次方，放到分母上再翻上来就带负号，变成 x⁻¹/³。",
+        "formula": "\\int\\frac{dx}{\\sqrt[3]{x}}=\\int x^{-1/3}\\,dx"
+      },
+      {
+        "change": "给负分数指数加 1，别丢正负号计算",
+        "text": "−1/3 + 1 = +2/3，变成正指数，然后前面乘上 2/3 的倒数 3/2。",
+        "formula": "\\frac{x^{-1/3+1}}{-1/3+1}+C=\\frac{x^{2/3}}{2/3}+C"
+      },
+      {
+        "change": "翻转分母 2/3 成系数 3/2 并写上 +C",
+        "text": "结果写作 (3/2)x²/³ + C。",
+        "formula": "\\frac32 x^{\\frac23}+C"
+      }
+    ],
+    "teaching": {
+      "target": "熟练将分母根式化作负分数指数，精准算对 −1/3 + 1 = 2/3 并翻出系数 3/2。",
+      "prerequisites": [
+        "能把 1/ⁿ√x 写成 x⁻¹/ⁿ",
+        "能准确口算 −p/q + 1"
+      ],
+      "strategy": "negative-cuberoot-power",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{\\sqrt[3]{x}}=\\int x^{-\\frac13}\\,dx\\\\[4pt]=\\frac{x^{\\frac23}}{\\frac23}+C=\\frac32 x^{\\frac23}+C\\end{gathered}",
+      "solutionExplanation": "将 1/∛x 写成 x⁻¹/³，指数加 1 得 2/3，除以 2/3 即乘 3/2，故结果为 (3/2)x²/³ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-3-1",
+          "goal": "第一步：把 1/∛x 翻成带负号的分数次幂",
+          "plain": "根式加在分母上看起来吓人，其实两步就翻译好了：立方根是 1/3 次方，因为它在分母下面，搬到上面加个负号就行。",
+          "formula": "\\frac{1}{\\sqrt[3]{x}}=x^{-\\frac13}",
+          "detail": "x > 0 时分数指数始终有良好定义，且符合 −1/3 ≠ −1。",
+          "check": {
+            "prompt": "把被积函数 1/∛x 改写成标准幂函数形式 xⁿ，应该选哪一个？",
+            "choices": [
+              "x¹/³",
+              "x⁻³",
+              "x⁻¹/³"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x¹/³ 是分子上的 ∛x，原式是在分母上的倒数，别漏掉负号。",
+              "x⁻³ 对应的是 1/x³，不是开三次方根 1/∛x。",
+              "对，立方根对应 1/3，位于分母还要再添负号写成 x⁻¹/³。"
+            ],
+            "prerequisite": "记住 ⁿ√x = x¹/ⁿ，放到分母就是 x⁻¹/ⁿ。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-3-2",
+          "goal": "第二步：计算新指数 −1/3 + 1 并把新指数倒数移到前面",
+          "plain": "很多同学在加 1 时算快了会写成 4/3 或 −4/3。拿 1 减 1/3 是正的 2/3！再拿它的倒数放到最前边。",
+          "formula": "\\frac{x^{-\\frac13+1}}{-\\frac13+1}+C=\\frac32 x^{\\frac23}+C",
+          "detail": "−1/3 + 1 = 2/3；除以 2/3 等于乘 3/2。",
+          "check": {
+            "prompt": "对 x⁻¹/³ 进行积分，得到的最终结果（加常数 C）是？",
+            "choices": [
+              "(3/2)x²/³ + C",
+              "−(3/4)x⁻⁴/³ + C",
+              "(2/3)x²/³ + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，−1/3 + 1 = 2/3，倒过来乘 3/2，求导检验恰好变回 x⁻¹/³。",
+              "那是把 −1/3 减了 1 变成 −4/3，方向反啦，积分是指数加 1。",
+              "别直接把新指数 2/3 抄到前面，要除以它，也就是乘倒数 3/2。"
+            ],
+            "prerequisite": "算准 −1/3 + 1 = +2/3，并且前面的倍数是新指数 2/3 的倒数。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-3-3",
+          "goal": "第三步：掌握常用“平方根倒数”积分，拿 1/√x 试算",
+          "plain": "顺便记住最常见的好朋友：1/√x 积分是 2√x + C（因为 (√x)′ = 1/(2√x)，把 2 移过去就行）。拿系数算一题巩固吧。",
+          "formula": "\\frac32 x^{\\frac23}+C",
+          "detail": "在 x > 0 上 [(3/2)x²/³]′ = (3/2)(2/3)x⁻¹/³ = x⁻¹/³ = 1/∛x。",
+          "transfer": {
+            "prompt": "迁移练习：若在 x > 0 上有 ∫dx/√x = k√x + C，常数 k 等于多少？",
+            "answer": 2,
+            "signFeedback": "把 1/√x 写成 x⁻¹/²，指数加 1 变成 +1/2，再除以 1/2。",
+            "remediation": "∫x⁻¹/² dx = x¹/²/(1/2) + C = 2√x + C，所以 k = 2。",
+            "solution": "\\begin{gathered}\\int x^{-\\frac12}\\,dx=\\frac{x^{\\frac12}}{\\frac12}+C\\\\[4pt]=2\\sqrt{x}+C,\\quad k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-4",
@@ -2955,7 +3791,98 @@
       "化简分母 9/4 得 (4/9)x^(9/4)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把四次根式写成 1/4 次方并与前面的 x 相乘合并",
+        "text": "x 是 x¹，⁴√x 是 x¹/⁴，相加得 1 + 1/4 = 5/4 次方。",
+        "formula": "x\\sqrt[4]{x}=x^{1+\\frac14}=x^{\\frac54}"
+      },
+      {
+        "change": "对新指数 5/4 执行“加 1 并除以新指数”",
+        "text": "5/4 + 1 = 9/4，除以 9/4 也就是在前面乘上倒数 4/9。",
+        "formula": "\\frac{x^{\\frac54+1}}{\\frac54+1}+C=\\frac49 x^{\\frac94}+C"
+      },
+      {
+        "change": "确认结果系数 4/9 与 +C",
+        "text": "求导验证 (4/9)·(9/4)x⁵/⁴ = x·x¹/⁴。",
+        "formula": "\\frac49 x^{\\frac94}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在“一次幂 × 四次根式”里训练快速通分合并 1 + 1/4 = 5/4，再一次倒出新指数 9/4 的倒数系数。",
+      "prerequisites": [
+        "记住 ⁴√x = x¹/⁴",
+        "熟练计算分数加 1：5/4 + 1 = 9/4"
+      ],
+      "strategy": "single-power-x-fourthroot",
+      "solution": "\\begin{gathered}\\int x\\sqrt[4]{x}\\,dx=\\int x^{\\frac54}\\,dx\\\\[4pt]=\\frac49 x^{\\frac94}+C\\end{gathered}",
+      "solutionExplanation": "将 x·⁴√x 合并为 x¹⁺¹/⁴ = x⁵/⁴，套幂积分后指数变成 9/4，乘倒数 4/9 得 (4/9)x⁹/⁴ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-4-1",
+          "goal": "第一步：把 x·⁴√x 合并成单一分数指数",
+          "plain": "先把外面的 x 看作 x¹，里面的四次根式看作 x¹/⁴。乘在一起时指数相加，看看 1 + 1/4 等于几。",
+          "formula": "x\\sqrt[4]{x}=x^1\\cdot x^{\\frac14}=x^{\\frac54}",
+          "detail": "4/4 + 1/4 = 5/4，化成纯净的 x⁵/⁴。",
+          "check": {
+            "prompt": "当 x > 0 时，乘积 x·⁴√x 写成单个幂函数 xⁿ 等于？",
+            "choices": [
+              "x⁵/⁴",
+              "x³/⁴",
+              "x¹/⁴"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，1 + 1/4 = 5/4，下一步直接积 x⁵/⁴ 就行。",
+              "指数是相加 1 + 1/4 = 5/4，不是相减 1 − 1/4。",
+              "别漏掉乘在根号外面的那个 x¹。"
+            ],
+            "prerequisite": "x·⁴√x = x¹·x¹/⁴ = x¹⁺¹/⁴。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-4-2",
+          "goal": "第二步：给 5/4 加 1 得 9/4，再乘上 9/4 的倒数",
+          "plain": "5/4 加 1 就是加 4/4 得到 9/4。现在把 9/4 倒个个儿放最前面，写出原函数。",
+          "formula": "\\begin{gathered}\\int x^{\\frac54}\\,dx=\\frac{x^{\\frac94}}{\\frac94}+C\\\\[4pt]=\\frac49 x^{\\frac94}+C\\end{gathered}",
+          "detail": "1 ÷ (9/4) = 4/9。",
+          "check": {
+            "prompt": "对 x⁵/⁴ 积分后（先不看常数 C），写出来应该是哪一项？",
+            "choices": [
+              "(9/4)x⁹/⁴",
+              "(4/9)x⁹/⁴",
+              "(5/4)x¹/⁴"
+            ],
+            "correct": 1,
+            "feedback": [
+              "9/4 是分母不是直接相乘的系数，除以 9/4 要写成 4/9。",
+              "对，(4/9)x⁹/⁴ + C，加完常数即成。",
+              "那是把 x⁵/⁴ 求导了，积分要升次加 1 不是降次减 1。"
+            ],
+            "prerequisite": "分数加法 5/4 + 1 = 9/4，系数取新指数的倒数 4/9。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-4-3",
+          "goal": "第三步：看清分数抵消技巧，做一道带系数 9 刚好约掉分母的迁移题",
+          "plain": "如果题目在前面故意放个倍数 9，积完的 4/9 还能刚好把 9 约成整洁的整数 4！算一下试试。",
+          "formula": "\\frac49 x^{\\frac94}+C",
+          "detail": "原式在 x > 0 上连续可积，导数验证无误。",
+          "transfer": {
+            "prompt": "迁移练习：对 x > 0，若 ∫9x·⁴√x dx = k x⁹/⁴ + C，系数 k 等于多少？",
+            "answer": 4,
+            "signFeedback": "前面乘 9 后，用 9 乘上刚才算出的 4/9 就能约掉 9。",
+            "remediation": "9∫x⁵/⁴ dx = 9·(4/9)x⁹/⁴ + C = 4x⁹/⁴ + C，故 k = 4。",
+            "solution": "\\begin{gathered}\\int 9x^{\\frac54}\\,dx=9\\cdot\\frac49 x^{\\frac94}+C\\\\[4pt]=4x^{\\frac94}+C,\\quad k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-5",
@@ -2981,7 +3908,98 @@
       "化简得到 −(2/5)x^(−5/2)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先把分母里的 x³√x 合成一个指数，再加负号翻到分子",
+        "text": "分母是 x³·x¹/² = x⁷/²，移到分数线上方就变成负指数 x⁻⁷/²。",
+        "formula": "\\frac{1}{x^3\\sqrt{x}}=\\frac{1}{x^{7/2}}=x^{-7/2}"
+      },
+      {
+        "change": "小心做负分数加法：−7/2 + 1 = −5/2",
+        "text": "加 1 等于加 2/2，−7/2 + 2/2 = −5/2（绝对值变小一档），然后除以 −5/2。",
+        "formula": "\\frac{x^{-\\frac72+1}}{-\\frac72+1}+C=\\frac{x^{-\\frac52}}{-\\frac52}+C"
+      },
+      {
+        "change": "将除以 −5/2 写成乘 −2/5，并保留 +C",
+        "text": "倒数带负号放最前头，结果写成 −(2/5)x⁻⁵/² + C。",
+        "formula": "-\\frac25 x^{-\\frac52}+C"
+      }
+    ],
+    "teaching": {
+      "target": "把“分母高次幂 × 根式”双步化为负分数幂 x⁻⁷/²，在负分数加 1 中守住 −5/2 与负号倒数。",
+      "prerequisites": [
+        "会先把分母合并后再一起翻负号",
+        "能在负分数加 1 时区分 −7/2 + 1 = −5/2 和求导的 −9/2"
+      ],
+      "strategy": "negative-power-x3-sqrtx",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{x^3\\sqrt{x}}=\\int x^{-\\frac72}\\,dx\\\\[4pt]=\\frac{x^{-\\frac52}}{-\\frac52}+C=-\\frac25 x^{-\\frac52}+C\\end{gathered}",
+      "solutionExplanation": "分母 x³√x = x⁷/² 写成负指数 x⁻⁷/²；指数加 1 得 −5/2 并乘倒数 −2/5，得 −(2/5)x⁻⁵/² + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-5-1",
+          "goal": "第一步：先把分母并成单一幂次，再整块翻上分子",
+          "plain": "分母里有 x³ 和 √x 两个因子，先稳稳算出它俩合起来是 x 的多少次方（3 + 1/2），再整体套一个负号搬成 xⁿ。",
+          "formula": "\\frac{1}{x^3\\sqrt{x}}=\\frac{1}{x^{3+\\frac12}}=x^{-\\frac72}",
+          "detail": "分母总共 7/2 次，搬到分子即 x⁻⁷/²。",
+          "check": {
+            "prompt": "在 x > 0 上，把 1/(x³√x) 写成单一的负分数指数幂，等于？",
+            "choices": [
+              "x⁻⁵/²",
+              "x⁻⁷/²",
+              "x⁻³/²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分母上是 3 + 1/2 = 7/2 次方，不是 3 − 1/2 = 5/2。",
+              "对，先算 3 + 1/2 = 7/2，放到分子带上负号就是 x⁻⁷/²。",
+              "同底数相乘是指数相加 3 + 1/2，不能乘起来得到 3/2。"
+            ],
+            "prerequisite": "x³·√x = x³⁺¹/² = x⁷/²，翻到分子添负号得 x⁻⁷/²。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-5-2",
+          "goal": "第二步：算 −7/2 + 1 = −5/2 并除以新指数 −5/2",
+          "plain": "给 −7/2 加上 1（也就是加 2/2），注意新指数还是负数 −5/2，前面除以它不仅要翻倒数，负号也得留着。",
+          "formula": "\\frac{x^{-\\frac52}}{-\\frac52}+C=-\\frac25 x^{-\\frac52}+C",
+          "detail": "除以 −5/2 等价于乘以 −2/5。",
+          "check": {
+            "prompt": "对 x⁻⁷/² 积分并整理系数与负号后，正确的答案是（含常数 C）？",
+            "choices": [
+              "−(2/9)x⁻⁹/² + C",
+              "(2/5)x⁻⁵/² + C",
+              "−(2/5)x⁻⁵/² + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "−7/2 减 1 才会变成 −9/2（那是求导的方向），积分要加 1 成 −5/2。",
+              "新指数 −5/2 自带负号，除以 −5/2 后最前面必须保留负号。",
+              "对，−(2/5)x⁻⁵/² + C，也可写作 −2/(5x²√x) + C。"
+            ],
+            "prerequisite": "算清楚 −7/2 + 1 = −5/2，且 1/(−5/2) = −2/5。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-5-3",
+          "goal": "第三步：用少一次幂的 3/(x²√x) 验证负分数倒数乘法",
+          "plain": "如果分子上还乘了一个 3、分母只留 x²√x，试着用同样两步心算出最终系数！",
+          "formula": "-\\frac25 x^{-\\frac52}+C",
+          "detail": "再顺手求导检验：[−(2/5)x⁻⁵/²]′ = (−2/5)(−5/2)x⁻⁷/² = x⁻⁷/²。",
+          "transfer": {
+            "prompt": "迁移练习：若在 x > 0 上有 ∫3 dx / (x²√x) = k x⁻³/² + C，系数 k 等于多少？",
+            "answer": -2,
+            "signFeedback": "x²√x = x⁵/² ⇒ x⁻⁵/²，指数加 1 得 −3/2，用 3 除以 −3/2。",
+            "remediation": "3∫x⁻⁵/² dx = 3·(−2/3)x⁻³/² + C = −2x⁻³/² + C，所以 k = −2。",
+            "solution": "\\begin{gathered}\\int 3x^{-\\frac52}\\,dx=3\\cdot\\left(-\\frac23\\right)x^{-\\frac32}+C\\\\[4pt]=-2x^{-\\frac32}+C,\\quad k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-6",
@@ -3007,7 +4025,98 @@
       "除以 (p−q)/p 得 [p/(p−q)]x^((p−q)/p)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 p 次根号下的 q 次方翻写为负分数指数",
+        "text": "先看内层 ᵖ√(x^q) = x^(q/p)，因为落在分母上，写上负号变成 x^(−q/p)。",
+        "formula": "\\frac{1}{\\sqrt[p]{x^q}}=x^{-\\frac{q}{p}}"
+      },
+      {
+        "change": "利用条件 p ≠ q，放心给 −q/p 加 1 化为同一分母",
+        "text": "题目给了 p ≠ q 恰恰保证 −q/p ≠ −1！算通分 −q/p + 1 = (p − q)/p。",
+        "formula": "-\\frac{q}{p}+1=\\frac{p-q}{p}\\neq 0"
+      },
+      {
+        "change": "除以新指数 (p − q)/p，翻转放到前面作系数",
+        "text": "1 ÷ [(p − q)/p] = p/(p − q)，别忘记加 +C。",
+        "formula": "\\frac{p}{p-q}x^{\\frac{p-q}{p}}+C"
+      }
+    ],
+    "teaching": {
+      "target": "把具体数字根式规律抽象到字母参数 p, q，理解条件 p ≠ q 正是为避开 n = −1 这个禁区。",
+      "prerequisites": [
+        "知道 ᵖ√(x^q) = x^(q/p)",
+        "会对含字母的分数加 1 通分"
+      ],
+      "strategy": "parametric-rational-root-integral",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{\\sqrt[p]{x^q}}=\\int x^{-\\frac{q}{p}}\\,dx\\\\[4pt]=\\frac{x^{\\frac{p-q}{p}}}{\\frac{p-q}{p}}+C\\\\[4pt]=\\frac{p}{p-q}x^{\\frac{p-q}{p}}+C\\end{gathered}",
+      "solutionExplanation": "改写为 x^(−q/p)，由于 p ≠ q，指数不等于 −1；加 1 通分为 (p−q)/p，取倒数乘到前面即得 [p/(p−q)]x^((p−q)/p) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-6-1",
+          "goal": "第一步：把分母的 ᵖ√(x^q) 改写为字母负指数，并看清 p ≠ q 的意义",
+          "plain": "根次 p 当分母、里面次幂 q 当分子；又因为整个根式在分数线底下，还要加负号。另外想一想，题目为什么要特地说 p ≠ q？",
+          "formula": "\\begin{gathered}\\frac{1}{\\sqrt[p]{x^q}}=x^{-\\frac{q}{p}}\\\\[4pt]\\left(p\\neq q\\Rightarrow -\\frac{q}{p}\\neq -1\\right)\\end{gathered}",
+          "detail": "一旦 p = q 就变成 1/x = x⁻¹，原函数会跳成 ln x 而不再是幂函数。",
+          "check": {
+            "prompt": "把 1/ᵖ√(x^q) 写成幂函数形式 xⁿ，指数 n 应该是？",
+            "choices": [
+              "−p/q",
+              "q/p",
+              "−q/p"
+            ],
+            "correct": 2,
+            "feedback": [
+              "写反分子分母啦，开 p 次根对应的指数分母是 p，不是 q。",
+              "q/p 在分子上才对，这是 1 除以它，别遗漏负号。",
+              "对，根次 p 作分母、被开方数指数 q 作分子，放到分母就带负号成 −q/p。"
+            ],
+            "prerequisite": "口诀：根次数 p 当分母，乘方数 q 当分子，倒数前面加负号。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-6-2",
+          "goal": "第二步：给 −q/p 加 1 通分，并把它翻成前面的系数",
+          "plain": "把 1 写成 p/p 就能和 −q/p 合成单一分式，算好新指数后再翻倒数移到最前面。",
+          "formula": "\\begin{gathered}-\\frac{q}{p}+1=\\frac{p-q}{p}\\\\[4pt]\\implies\\frac{p}{p-q}x^{\\frac{p-q}{p}}+C\\end{gathered}",
+          "detail": "1 ÷ [(p−q)/p] = p/(p−q)。",
+          "check": {
+            "prompt": "对 x^(−q/p) 套用幂函数积分公式并通分整理，结果为（含 +C）？",
+            "choices": [
+              "[p/(p−q)]x^((p−q)/p) + C",
+              "[(p−q)/p]x^((p−q)/p) + C",
+              "[p/(p+q)]x^((p+q)/p) + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，新指数 (p−q)/p 落在分母处要翻成倒数 p/(p−q) 放到前面。",
+              "要除以新指数 (p−q)/p，所以前缀是它的倒数 p/(p−q)。",
+              "−q/p + 1 通分分子是 p − q，不是 p + q。"
+            ],
+            "prerequisite": "先算 −q/p + 1 = (p−q)/p，再倒数。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-6-3",
+          "goal": "第三步：带入具体数值 p = 5, q = 1，检查含参通用公式",
+          "plain": "含参数公式的好处就是积完一次包治百病！试着代 p = 5, q = 1 到结果里算一下系数。",
+          "formula": "\\frac{p}{p-q}x^{\\frac{p-q}{p}}+C",
+          "detail": "求导验算：[p/(p−q)]·[(p−q)/p]x^(−q/p) = x^(−q/p)，正因 p ≠ q，因子 p−q 非零可以相约。",
+          "transfer": {
+            "prompt": "迁移练习：把通式 ∫dx/ᵖ√(x^q) = [p/(p−q)]x^((p−q)/p) + C 套到 ∫dx/⁵√x（即 p = 5, q = 1）上，前面的系数是多少？（可填小数或分数）",
+            "answer": 1.25,
+            "signFeedback": "代入 p = 5, q = 1 计算 p/(p−q) = 5/(5−1)。",
+            "remediation": "x⁻¹/⁵ 积分得 (5/4)x⁴/⁵ + C，系数 p/(p−q) = 5/4 = 1.25。",
+            "solution": "\\begin{gathered}p=5,\\;q=1\\implies \\frac{p}{p-q}=\\frac{5}{5-1}=\\frac54=1.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-7",
@@ -3033,7 +4142,98 @@
       "合并常数项，得到 (7/5)x⁵+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把非零常数因子 7 移出积分号外",
+        "text": "按不定积分线性性质 ∫k f(x) dx = k∫f(x) dx，先把 7 留在外边专心积 x⁴。",
+        "formula": "\\int 7x^4\\,dx=7\\int x^4\\,dx"
+      },
+      {
+        "change": "对幂函数 x⁴ 用积分公式升次到 x⁵/5",
+        "text": "x⁴ 升一次变成 x⁵ 并除以 5。",
+        "formula": "7\\cdot\\frac{x^5}{5}+C"
+      },
+      {
+        "change": "合并系数和任意常数 C（不写成 7C₁ 也可以）",
+        "text": "7 乘任意常数依然是任意常数，统一只写一个 +C。",
+        "formula": "\\frac75 x^5+C"
+      }
+    ],
+    "teaching": {
+      "target": "用线性性质把常数倍请到积分号外面，明白为什么 7 乘以任意常数 C₁ 最后依然合并成一个 +C。",
+      "prerequisites": [
+        "知道 ∫k f(x) dx = k∫f(x) dx（k ≠ 0）",
+        "会用幂积分公式积 x⁴"
+      ],
+      "strategy": "constant-multiple-power-7x4",
+      "solution": "\\begin{gathered}\\int 7x^4\\,dx=7\\int x^4\\,dx\\\\[4pt]=\\frac75 x^5+C\\end{gathered}",
+      "solutionExplanation": "把常数 7 提到积分号外，对 x⁴ 积分出 x⁵/5 并合并常数项，得到 (7/5)x⁵ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-7-1",
+          "goal": "第一步：用积分线性性质把 7 提到积分号外并积 x⁴",
+          "plain": "常系数乘法可以直接从积分号里面拉出来（但注意含 x 的变量绝对不能拉出来）。先算 x⁴ 的原函数再乘 7。",
+          "formula": "7\\int x^4\\,dx=7\\left(\\frac{x^5}{5}+C_1\\right)",
+          "detail": "x⁴ 指数加 1 得 5，除以新指数 5。",
+          "check": {
+            "prompt": "把常数 7 提到积分号外并对 x⁴ 积分，带常数前的幂项部分是？",
+            "choices": [
+              "(7/5)x⁵",
+              "(7/4)x⁵",
+              "28x³"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，7 乘上 x⁵/5 刚好就是 (7/5)x⁵。",
+              "x⁴ 积分升到 x⁵ 时要除以新指数 5，不是除旧指数 4。",
+              "28x³ 是 7x⁴ 的导数，方向恰好求反了。"
+            ],
+            "prerequisite": "x⁴ 积分得 x⁵/5，再把常数 7 乘上去。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-7-2",
+          "goal": "第二步：合并常数 7C₁ 成统一的 +C",
+          "plain": "细心的人会问：7 乘在括号 (x⁵/5 + C₁) 外边，不是应该写成 + 7C₁ 吗？想一想，C₁ 既然可以是任何实数，那 7C₁ 和 C 有什么区别？",
+          "formula": "7\\left(\\frac{x^5}{5}+C_1\\right)=\\frac75 x^5+C",
+          "detail": "任意常数乘以非零常数 7 依然遍历全部实数，记作一个 C 最简洁。",
+          "check": {
+            "prompt": "写最终答案时，括号展开后的常数项 7C₁ 通常如何处理？",
+            "choices": [
+              "必须留着写成 + 7C₁，不能改",
+              "直接统一简记为一个任意常数 + C",
+              "如果题目有 +C，7 可以把 +C 抵消成 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "7C₁ 能取遍所有实数，单独保留 +7C₁ 只会让式子臃肿。",
+              "对，所有线性运算里的任意常数合并成一个 +C 即可（求特解前都只需一个 +C）。",
+              "7·C₁ 仍可以是任何数，并没有变成 0；必须保留 +C。"
+            ],
+            "prerequisite": "当 k ≠ 0 且 C₁ 取遍 ℝ 时，kC₁ 与单一任意常数 C 表示同一个集合。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-7-3",
+          "goal": "第三步：对比 7x⁴，试试 9x⁴ 积分的新系数",
+          "plain": "常系数乘法积完顺手求导检验一下：(7/5·5)x⁴ = 7x⁴。换个常数 9 试试吧。",
+          "formula": "\\frac75 x^5+C",
+          "detail": "注意如果题干要求“把 0 提出来”之类情形不行，因 ∫0·dx = C 而非 0·∫dx。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫9x⁴ dx = k x⁵ + C，系数 k 等于多少？（可填小数或分数）",
+            "answer": 1.8,
+            "signFeedback": "先把 9 提到外边，再乘 x⁴ 积分出来的 x⁵/5，即 9/5。",
+            "remediation": "9∫x⁴ dx = (9/5)x⁵ + C，所以 k = 9/5 = 1.8。",
+            "solution": "\\begin{gathered}\\int 9x^4\\,dx=\\frac95 x^5+C\\\\[4pt]\\implies k=\\frac95=1.8\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-8",
@@ -3059,7 +4259,98 @@
       "补上任意常数，得 x⁴−(5/2)x²+6x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "按加减法拆成三个独立的积分",
+        "text": "多项式积分可以直接拆成 4∫x³ dx − 5∫x dx + 6∫1 dx 逐项计算。",
+        "formula": "4\\int x^3\\,dx-5\\int x\\,dx+6\\int 1\\,dx"
+      },
+      {
+        "change": "写出三项各自的原函数并检查中间系数 5/2",
+        "text": "4x³ 积得 x⁴，−5x 积得 −(5/2)x²，常数 6 积得 6x（别漏写这个 x！）。",
+        "formula": "x^4-\\frac52 x^2+6x"
+      },
+      {
+        "change": "末尾只保留一个合并常数 +C",
+        "text": "三个不定积分各自带的常数相加，合并写作一个 +C。",
+        "formula": "x^4-\\frac52 x^2+6x+C"
+      }
+    ],
+    "teaching": {
+      "target": "将多项式拆项逐项积分，盯稳一次项变二次时带分母 2、常数 6 积分要补 x 且全体只加一个 +C。",
+      "prerequisites": [
+        "会使用积分加减拆分性质 ∫(f ± g) dx = ∫f dx ± ∫g dx",
+        "记住常数 a 的原函数是 ax（不只是 0）"
+      ],
+      "strategy": "termwise-polynomial-integral",
+      "solution": "\\begin{gathered}\\int(4x^3-5x+6)\\,dx\\\\[4pt]=4\\cdot\\frac{x^4}{4}-5\\cdot\\frac{x^2}{2}+6x+C\\\\[4pt]=x^4-\\frac52 x^2+6x+C\\end{gathered}",
+      "solutionExplanation": "三项分别积分得 x⁴、−(5/2)x² 与 6x，把三处任意常数并成唯一一个 +C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-8-1",
+          "goal": "第一步：分别积前两项 4x³ 与 −5x",
+          "plain": "多项式是最友好的被积函数，不用换元不用分部，按加减号拆开各项单独积。留神 −5x 升到二次方时，5 没法被 2 整除，要用分数保留。",
+          "formula": "4\\int x^3\\,dx-5\\int x\\,dx=x^4-\\frac52 x^2",
+          "detail": "4·(x⁴/4) = x⁴ 刚好约掉 4；−5·(x²/2) = −(5/2)x²。",
+          "check": {
+            "prompt": "把 −5x 积分并保留原有负号，得到的单项式是？",
+            "choices": [
+              "−5x²",
+              "−(5/2)x²",
+              "−5"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x¹ 积分变成 x² 时前面要除以新指数 2，不要写成 −5x²。",
+              "对，−(5/2)x² 求导得 (−5/2)·2x = −5x，一点不差。",
+              "−5 是 −5x 的导数，不是积分原函数。"
+            ],
+            "prerequisite": "x¹ 的原函数是 x²/2，乘上前系数 −5 得 −(5/2)x²。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-8-2",
+          "goal": "第二步：积常数项 +6，并合并成一个 +C",
+          "plain": "最后这个 +6 最容易在手忙脚乱中被算丢——求导时常数变成 0，反过来积分时常数 6 会长出一个 x！然后再整体添 +C。",
+          "formula": "x^4-\\frac52 x^2+6x+C",
+          "detail": "∫6 dx = 6x + C₃，和前面常数一起并成唯一的 +C。",
+          "check": {
+            "prompt": "合上最后一项 +6 的积分以及常数 C，整个答案结尾两项应该是？",
+            "choices": [
+              "+ 6x + 3C",
+              "+ C",
+              "+ 6x + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "三项分出三个任意常数相加后仍是单一任意常数 +C，不用写 3C。",
+              "别拿求导规则套积分，常数 6 积分变成 6x，不会直接消失。",
+              "对，6 积成 6x，末尾添一个 +C 就全部完成了。"
+            ],
+            "prerequisite": "(6x)′ = 6，且 C₁ + C₂ + C₃ 简记为一个任意常数 C。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-8-3",
+          "goal": "第三步：整式积分练手，求一道从 F(0)=0 出发的 F(1)",
+          "plain": "做完直接用 F′ 检查是百试百灵的好习惯。再自己从头积分一个二次多项式并在 x = 1 求值试试。",
+          "formula": "x^4-\\frac52 x^2+6x+C",
+          "detail": "检查导数：4x³ − 5x + 6，三项全都精确吻合。",
+          "transfer": {
+            "prompt": "迁移练习：若 F(x) = ∫(6x² − 4x + 5) dx 且已知 F(0) = 0，算一算 F(1) 等于多少？",
+            "answer": 5,
+            "signFeedback": "逐项积得 F(x) = 2x³ − 2x² + 5x + C；F(0)=0 给出 C = 0，再代 x = 1。",
+            "remediation": "F(x) = 2x³ − 2x² + 5x + C，由 F(0) = 0 得 C = 0，于是 F(1) = 2 − 2 + 5 = 5。",
+            "solution": "\\begin{gathered}F(x)=2x^3-2x^2+5x\\quad(C=0)\\\\[4pt]\\implies F(1)=2-2+5=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-9",
@@ -3085,7 +4376,98 @@
       "乘回常数因子，化简为 2√(s/(3a))+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "盯住微分符号 ds，把字母 a 和 3 当作常数拆分出来",
+        "text": "物理和工程里经常拿 s 或 t 作变量、拿 a 作常量；√(3as) = √(3a)·√s，先拆出常数 1/√(3a)。",
+        "formula": "\\frac{1}{\\sqrt{3as}}=\\frac{1}{\\sqrt{3a}}\\cdot\\frac{1}{\\sqrt{s}}"
+      },
+      {
+        "change": "对关于 s 的幂函数 s⁻¹/² 求积分",
+        "text": "常数 1/√(3a) 放外边不动，里面只剩 ∫s⁻¹/² ds = 2√s + C₁。",
+        "formula": "\\begin{gathered}\\frac{1}{\\sqrt{3a}}\\int s^{-\\frac12}\\,ds\\\\[4pt]=\\frac{1}{\\sqrt{3a}}\\cdot 2\\sqrt{s}+C\\end{gathered}"
+      },
+      {
+        "change": "把两个根式合写成一个大根号并补 +C",
+        "text": "2·√s/√(3a) 也可以合写成干净的 2√[s/(3a)] + C。",
+        "formula": "2\\sqrt{\\frac{s}{3a}}+C"
+      }
+    ],
+    "teaching": {
+      "target": "习惯用非 x 的字母 s 当积分变量，在带物理常数的根式里把常系数和变元分离干净后再积分。",
+      "prerequisites": [
+        "看懂积分号结尾的 ds 才决定谁是积分变量（其余正字母都是常数）",
+        "会用根式乘法把 √(3as) 拆成 √(3a)·√s（因 a > 0, s > 0）"
+      ],
+      "strategy": "integral-variable-s-with-param",
+      "solution": "\\begin{gathered}\\int\\frac{ds}{\\sqrt{3as}}=\\frac{1}{\\sqrt{3a}}\\int s^{-\\frac12}\\,ds\\\\[4pt]=\\frac{2\\sqrt{s}}{\\sqrt{3a}}+C=2\\sqrt{\\frac{s}{3a}}+C\\end{gathered}",
+      "solutionExplanation": "由 ds 认出变量是 s、a 是常数；拆成 (1/√(3a))·s⁻¹/²，积出 2√s 后合并根号即得 2√[s/(3a)] + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-9-1",
+          "goal": "第一步：看清结尾 ds，把 √(3as) 里的常数拆出去",
+          "plain": "不要一看到 a 和 s 就当双变量发懵！先扫一眼微分符号 ds——它告诉我们这题只认 s 当自变量，a > 0 纯粹是个固定常数。把分母根号里的 3a 请出去。",
+          "formula": "\\int\\frac{ds}{\\sqrt{3as}}=\\frac{1}{\\sqrt{3a}}\\int\\frac{ds}{\\sqrt{s}}",
+          "detail": "因 a > 0 且 s > 0，√(3as) = √(3a)·√s 直接拆开。",
+          "check": {
+            "prompt": "识别出积分变量是 s 后，把非变量常数因子移到积分号外，原式改写为？",
+            "choices": [
+              "[1/(3a)]∫ds/√s",
+              "[1/√(3s)]∫ds/√a",
+              "[1/√(3a)]∫ds/√s"
+            ],
+            "correct": 2,
+            "feedback": [
+              "3a 还在根号里面，搬出分母时要保留 √(3a)，不能丢掉根号写成 3a。",
+              "结尾是 ds，积分变量是 s 不是 a，不能把 s 搬到外面当常数。",
+              "对，3a 也住在根号下面，拆出来的时候要带着根号成为 1/√(3a)。"
+            ],
+            "prerequisite": "√(A·B) = √A·√B（A, B > 0），且变量只看 d 后面写的字母 s。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-9-2",
+          "goal": "第二步：完成 ∫ds/√s 积分，乘回常系数整理",
+          "plain": "外面的常数稳稳放着，里面只剩最基本的 ∫s⁻¹/² ds。加 1 变成 +1/2 次方，倒出系数 2 再和外边合体。",
+          "formula": "\\frac{1}{\\sqrt{3a}}\\cdot 2\\sqrt{s}+C=2\\sqrt{\\frac{s}{3a}}+C",
+          "detail": "∫s⁻¹/² ds = 2s¹/² = 2√s。",
+          "check": {
+            "prompt": "计算 ∫s⁻¹/² ds 并乘回前面的 1/√(3a)（含常数 C），化简为？",
+            "choices": [
+              "2√[s/(3a)] + C",
+              "2√(3as) + C",
+              "(1/2)√[s/(3a)] + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，2√s 除以 √(3a) 合成 2√[s/(3a)] + C。",
+              "3a 原先就在分母上，合并后仍然保留在 √ 下的分母位置。",
+              "除以新指数 1/2 时，倒数变成乘以 2，不是乘以 1/2。"
+            ],
+            "prerequisite": "∫s⁻¹/² ds = 2√s，再合并两个根式成 √(s/(3a))。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-9-3",
+          "goal": "第三步：做一题具体参数代入，检验常数提取和系数 2 抵消",
+          "plain": "如果题目把常数定为 4（即 1/√(4s)），外头提出来的 1/√4 = 1/2 刚好跟 2 约掉！用 s 算一算吧。",
+          "formula": "2\\sqrt{\\frac{s}{3a}}+C",
+          "detail": "以后碰见物理公式 ∫dt/√(2gt) 也一样，先分清变量是谁就行。",
+          "transfer": {
+            "prompt": "迁移练习：若在 s > 0 上有 ∫ds/√(4s) = k√s + C，系数 k 等于多少？",
+            "answer": 1,
+            "signFeedback": "先把常数 1/√4 = 1/2 提出去，再乘上 ∫ds/√s = 2√s。",
+            "remediation": "∫ds/√(4s) = (1/2)∫s⁻¹/² ds = (1/2)(2√s) + C = √s + C，故 k = 1。",
+            "solution": "\\begin{gathered}\\int\\frac{ds}{\\sqrt{4s}}=\\frac12\\int s^{-\\frac12}\\,ds\\\\[4pt]=\\frac12(2\\sqrt{s})+C=\\sqrt{s}+C,\\;k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-10",
@@ -3111,7 +4493,98 @@
       "补上积分常数，得 (4/5)x⁵−(4/3)x³+x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "使用完全平方公式展开 (2x² − 1)²",
+        "text": "括号里是二次式，外面没有 x，必须老实展开后再拆项积分；切记展开有减号交叉项 −4x²。",
+        "formula": "(2x^2-1)^2=4x^4-4x^2+1"
+      },
+      {
+        "change": "逐项对 4x⁴ − 4x² + 1 套幂积分公式",
+        "text": "留心常数 +1 积出来是 +x，而不是 0 或 1。",
+        "formula": "\\frac45 x^5-\\frac43 x^3+x+C"
+      },
+      {
+        "change": "核对各项符号和分数分母，加上 +C",
+        "text": "求导回查：(4/5·5)x⁴ − (4/3·3)x² + 1 = 4x⁴ − 4x² + 1。",
+        "formula": "\\frac45 x^5-\\frac43 x^3+x+C"
+      }
+    ],
+    "teaching": {
+      "target": "抵制“直接套公式写成 (2x²−1)³/3”的错误冲动，老实按完全平方展开后再逐项幂积分。",
+      "prerequisites": [
+        "记住 (a − b)² = a² − 2ab + b²，中间减号和两倍都要齐",
+        "知道 ∫(f(x))ⁿ dx 不能在 f′ 不是常数倍时随便当整体幂积分"
+      ],
+      "strategy": "expand-square-2x2-minus-1",
+      "solution": "\\begin{gathered}\\int(2x^2-1)^2\\,dx\\\\[4pt]=\\int(4x^4-4x^2+1)\\,dx\\\\[4pt]=\\frac45 x^5-\\frac43 x^3+x+C\\end{gathered}",
+      "solutionExplanation": "先展开 (2x²−1)² = 4x⁴ − 4x² + 1，再逐项积分得到 (4/5)x⁵ − (4/3)x³ + x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-10-1",
+          "goal": "第一步：展开完全平方 (2x² − 1)²，避免强行套整体幂",
+          "plain": "括号里是 2x² − 1，它的导数是 4x；外面没挂着 x，因此不能套整体幂积成三分之一立方。用完全平方公式拆开是最快的路。",
+          "formula": "(2x^2-1)^2=4x^4-4x^2+1",
+          "detail": "(2x²)² = 4x⁴，交叉项 −2·2x²·1 = −4x²，末项 (−1)² = +1。",
+          "check": {
+            "prompt": "正确展开 (2x² − 1)² 后，被积函数变成了哪个三项多项式？",
+            "choices": [
+              "4x⁴ − 4x² + 1",
+              "4x⁴ − 1",
+              "4x⁴ + 4x² + 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，4x⁴ − 4x² + 1，每一项都只含单次 x 的幂，非常好积。",
+              "不能平方完扔掉中间交叉项 −4x²，末项 (−1)² 也要变正 +1。",
+              "原本是 (2x² − 1) 减号，所以中间交叉项必须是减号 −4x²。"
+            ],
+            "prerequisite": "对照 (a − b)² = a² − 2ab + b²，取 a = 2x², b = 1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-10-2",
+          "goal": "第二步：对 4x⁴ − 4x² + 1 逐项套幂函数积分",
+          "plain": "三项依次按指数加 1 再除以新指数，尤其注意末项 +1 积出来是个实打实的 x！",
+          "formula": "\\frac45 x^5-\\frac43 x^3+x+C",
+          "detail": "4∫x⁴ dx = (4/5)x⁵，−4∫x² dx = −(4/3)x³，∫1 dx = x。",
+          "check": {
+            "prompt": "把展开后的 4x⁴ − 4x² + 1 逐项积分完毕并补上 +C，正确结果是？",
+            "choices": [
+              "(4/5)x⁵ − 4x³ + 1 + C",
+              "(4/5)x⁵ − (4/3)x³ + x + C",
+              "(1/3)(2x² − 1)³ + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−4x² 积分升到 x³ 时要除以 3 得 −(4/3)x³；常数 +1 积分是 x 不是 1。",
+              "对，(4/5)x⁵ − (4/3)x³ + x + C，求导立即还原。",
+              "拿 (1/3)(2x²−1)³ 求导会多冒出内层 4x，跟原被积函数不相等。"
+            ],
+            "prerequisite": "逐项对 x⁴、x² 和 1 积分，记得 1 积出 x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-10-3",
+          "goal": "第三步：用换系数平方展开再核对一次中间负号项",
+          "plain": "记住只有当括号内部是一次式 ax + b（导数为常数）时才能直接套整体幂；只要碰到 x² 或更高次，外面没导数陪衬就要先展开。练一下 (3x² − 1)² 的 x³ 项系数。",
+          "formula": "\\frac45 x^5-\\frac43 x^3+x+C",
+          "detail": "中间交叉项带减号，积分后对应的 x³ 项系数也是负数。",
+          "transfer": {
+            "prompt": "迁移练习：将 ∫(3x² − 1)² dx 展开积分写作 ax⁵ + bx³ + cx + C，其中 x³ 项的系数 b 等于多少？",
+            "answer": -2,
+            "signFeedback": "(3x² − 1)² 的中间项是 −6x²，积分升到 x³ 后要除以 3。",
+            "remediation": "(3x² − 1)² = 9x⁴ − 6x² + 1，积分得 (9/5)x⁵ − 2x³ + x + C，因此 b = −2。",
+            "solution": "\\begin{gathered}(3x^2-1)^2=9x^4-6x^2+1\\\\[4pt]\\int(-6x^2)\\,dx=-2x^3\\implies b=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-11",
@@ -3137,7 +4610,98 @@
       "化简系数并加常数，得 (1/3)x³−(4/5)x^(5/2)+(2/3)x^(3/2)−2x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把两个含根式的括号逐项乘开",
+        "text": "用分配律把 (√x − 2) 乘到 (x√x + 1) 里，共四项：x²、√x、−2x√x 和 −2。",
+        "formula": "(\\sqrt{x}-2)(x\\sqrt{x}+1)=x^2-2x^{\\frac32}+x^{\\frac12}-2"
+      },
+      {
+        "change": "把四项改写为干净幂次并降序排列",
+        "text": "√x·x√x = x·x = x²，其余每项分别是 x^(3/2)、x^(1/2) 与常数 −2。",
+        "formula": "\\int\\left(x^2-2x^{\\frac32}+x^{\\frac12}-2\\right)dx"
+      },
+      {
+        "change": "四项分别升次加 1 并除以新分数指数",
+        "text": "x^(3/2) 变 (2/5)x^(5/2) 再乘 −2 得 −4/5；x^(1/2) 变 (2/3)x^(3/2)；常数 −2 变 −2x。",
+        "formula": "\\frac13 x^3-\\frac45 x^{\\frac52}+\\frac23 x^{\\frac32}-2x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在根式双括号乘法中先用分配律展开并整理好每项分数指数，再用清晰排位逐项幂积分防算漏。",
+      "prerequisites": [
+        "记住 √x·√x = x（x > 0），以及 x√x = x³/²",
+        "会细心做四项幂函数积分的分数倒数相乘"
+      ],
+      "strategy": "expand-product-radicals",
+      "solution": "\\begin{gathered}\\int(\\sqrt{x}-2)(x\\sqrt{x}+1)\\,dx\\\\[4pt]=\\int\\left(x^2-2x^{\\frac32}+x^{\\frac12}-2\\right)dx\\\\[4pt]=\\frac13 x^3-\\frac45 x^{\\frac52}\\\\[4pt]\\quad+\\frac23 x^{\\frac32}-2x+C\\end{gathered}",
+      "solutionExplanation": "逐项乘开合并得 x² − 2x³/² + x¹/² − 2，四项按幂次积分并化简倒数系数得 (1/3)x³ − (4/5)x⁵/² + (2/3)x³/² − 2x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-11-1",
+          "goal": "第一步：把 (√x − 2)(x√x + 1) 乘开成四项幂函数",
+          "plain": "面对两个括号相乘、里面混着根号的情况，先一项不漏地乘开（2 项乘 2 项总共 4 项），把 √x·x√x 算清，所有根号全翻成分数指数。",
+          "formula": "\\begin{gathered}\\sqrt{x}\\cdot x\\sqrt{x}=x^2\\\\[4pt](\\sqrt{x}-2)(x\\sqrt{x}+1)\\\\[4pt]=x^2-2x^{\\frac32}+x^{\\frac12}-2\\end{gathered}",
+          "detail": "四项依次是 √x·x√x=x²、√x·1=x¹/²、−2·x√x=−2x³/²、−2·1=−2。",
+          "check": {
+            "prompt": "在 x > 0 下乘开 (√x − 2)(x√x + 1)，首项 √x·(x√x) 加上外内项分别得到哪四项？",
+            "choices": [
+              "x² + 2x³/² + x¹/² − 2",
+              "x² − 2x³/² + x¹/² − 2",
+              "x³/² − 2x¹/² + √x − 2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−2 乘进 x√x 时负号要留着，中间应是 −2x³/²。",
+              "对，√x·√x = x 再乘 x 就是 x²，另外三项分别是 +x¹/²、−2x³/² 和 −2。",
+              "首项 √x·x√x = x·(√x)² = x·x = x²，次数算低了。"
+            ],
+            "prerequisite": "逐项相乘四组：前×前、前×后、后×前、后×后，用 √x·√x = x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-11-2",
+          "goal": "第二步：对中间两项小数次幂 −2x³/² 和 +x¹/² 积分算准系数",
+          "plain": "x² 积成 x³/3、−2 积成 −2x 都很直观，最容易卡顿的是中间两个分数指数：−2∫x³/² dx 翻出的倒数是 2/5，还要再乘前面的 −2！",
+          "formula": "\\begin{gathered}-2\\int x^{\\frac32}\\,dx=-\\frac45 x^{\\frac52}\\\\[4pt]\\int x^{\\frac12}\\,dx=\\frac23 x^{\\frac32}\\end{gathered}",
+          "detail": "−2·(2/5) = −4/5。",
+          "check": {
+            "prompt": "逐项积分时，含分数指数的两项 −2∫x³/² dx + ∫x¹/² dx 算完后等于？",
+            "choices": [
+              "−(2/5)x⁵/² + (2/3)x³/²",
+              "−(4/5)x⁵/² + (1/3)x³/²",
+              "−(4/5)x⁵/² + (2/3)x³/²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "别漏乘 −2x³/² 本身带着的系数 2，2 乘 2/5 得 4/5。",
+              "后一项 x¹/² 升到 x³/² 后前面系数是倒数 2/3，不是 1/3。",
+              "对，最后拼上首项 x³/3 与尾项 −2x + C 就是全解。"
+            ],
+            "prerequisite": "算分数系数时先把前面原有的常数因子与倒数相乘。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-11-3",
+          "goal": "第三步：按降幂写齐结果，换一道略改常数的展开题自测",
+          "plain": "四项较多时按指数从高到低排好队（3 → 5/2 → 3/2 → 1 → C）最不容易漏项。算一道小改数字的同型题检查 x⁵/² 的系数吧。",
+          "formula": "\\frac13 x^3-\\frac45 x^{\\frac52}+\\frac23 x^{\\frac32}-2x+C",
+          "detail": "求导逐项对一遍：x² − 2x³/² + x¹/² − 2，四项精准无误。",
+          "transfer": {
+            "prompt": "迁移练习：把 ∫(√x − 1)(x√x + 2) dx 乘开后逐项积分（x > 0），请问所得结果中 x⁵/² 项的系数是多少？（可填小数或分数）",
+            "answer": -0.4,
+            "signFeedback": "展开后唯一给出 x⁵/² 的是 −1·x√x = −x³/²，积分乘 2/5。",
+            "remediation": "展开为 x² − x³/² + 2x¹/² − 2，其中 −∫x³/² dx = −(2/5)x⁵/²，故系数为 −2/5 = −0.4。",
+            "solution": "\\begin{gathered}(\\sqrt{x}-1)(x\\sqrt{x}+2)=x^2-x^{\\frac32}+2x^{\\frac12}-2\\\\[4pt]\\int(-x^{\\frac32})\\,dx=-\\frac25 x^{\\frac52}\\implies -0.4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-12",
@@ -3163,7 +4727,98 @@
       "整理系数得 (2/5)x^(5/2)+(8/3)x^(3/2)+8√x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先展开分子 (2+x)²，再对单一分母 √x 拆分成三项",
+        "text": "记住分母只有一个单项式 √x 时，可以“多项分子除以单项分母”拆成加减的幂次。",
+        "formula": "\\frac{(2+x)^2}{\\sqrt{x}}=\\frac{4+4x+x^2}{x^{1/2}}"
+      },
+      {
+        "change": "各分子指数分别减去分母的 1/2 次方",
+        "text": "4/x¹/² = 4x⁻¹/²、4x/x¹/² = 4x¹/²、x²/x¹/² = x³/²，化成三项幂函数求和。",
+        "formula": "x^{\\frac32}+4x^{\\frac12}+4x^{-\\frac12}"
+      },
+      {
+        "change": "逐项套用幂函数积分公式化简分母系数",
+        "text": "注意最后一项 ∫4x⁻¹/² dx = 4·(2x¹/²) = 8√x，别把乘 2 算成除 2。",
+        "formula": "\\frac25 x^{\\frac52}+\\frac83 x^{\\frac32}+8\\sqrt{x}+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“分子多项式 ÷ 单项分母根式”的先展开后劈项手法，一次清理分母里的 √x。",
+      "prerequisites": [
+        "知道 (a + b + c)/d = a/d + b/d + c/d（但反过来分母相加绝对不能拆！）",
+        "会用同底幂相除指数相减法则 xᵃ/xᵇ = xᵃ⁻ᵇ"
+      ],
+      "strategy": "split-numerator-over-sqrtx",
+      "solution": "\\begin{gathered}\\int\\frac{(2+x)^2}{\\sqrt{x}}\\,dx\\\\[4pt]=\\int\\left(x^{\\frac32}+4x^{\\frac12}+4x^{-\\frac12}\\right)dx\\\\[4pt]=\\frac25 x^{\\frac52}+\\frac83 x^{\\frac32}+8\\sqrt{x}+C\\end{gathered}",
+      "solutionExplanation": "先展开分子为 4 + 4x + x² 并各自除以 √x，化简为 x³/² + 4x¹/² + 4x⁻¹/²，逐项幂积分即得 (2/5)x⁵/² + (8/3)x³/² + 8√x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-12-1",
+          "goal": "第一步：把分子 (2+x)² 展开并各自除以 x¹/²",
+          "plain": "分子上加起来的项可以用同一把“除以 √x”劈开成独立的三项（但分母加起来时不能这么拆）。展开 4 + 4x + x² 后逐项减去指数 1/2。",
+          "formula": "\\begin{gathered}\\frac{x^2+4x+4}{x^{\\frac12}}\\\\[4pt]=x^{\\frac32}+4x^{\\frac12}+4x^{-\\frac12}\\end{gathered}",
+          "detail": "x²/x¹/² = x³/²，4x/x¹/² = 4x¹/²，4/x¹/² = 4x⁻¹/²。",
+          "check": {
+            "prompt": "展开分子后把 (4 + 4x + x²)/√x 拆成三个单项幂函数之和，应该等于？",
+            "choices": [
+              "x⁵/² + 4x³/² + 4x¹/²",
+              "x³/² + 4x⁻¹/²",
+              "x³/² + 4x¹/² + 4x⁻¹/²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "除以 √x 是指数减 1/2 而不是加 1/2，指数变大了就把除法搞反了。",
+              "(2+x)² 展开还有交叉项 +4x，它除以 √x 给出中间的 +4x¹/²，不可遗漏。",
+              "对，分子指数各自减去分母上的 1/2，立刻转化成三项基本幂积分。"
+            ],
+            "prerequisite": "同底数相除规则 xᵃ / x¹/² = xᵃ⁻¹/²。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-12-2",
+          "goal": "第二步：分别对 x³/²、4x¹/² 和 4x⁻¹/² 积分化简",
+          "plain": "尤其留神后面那两项带系数 4 的分数指数积分：4x¹/² 积分要乘 2/3，而 4x⁻¹/² 积分是乘 2。",
+          "formula": "\\frac25 x^{\\frac52}+\\frac83 x^{\\frac32}+8\\sqrt{x}+C",
+          "detail": "4·(2/3) = 8/3；4·2 = 8，且 x¹/² 习惯回写为 √x。",
+          "check": {
+            "prompt": "计算拆项后的后两项积分 ∫(4x¹/² + 4x⁻¹/²) dx（不写常数 C），系数整理后是？",
+            "choices": [
+              "(8/3)x³/² + 8√x",
+              "(4/3)x³/² + 8√x",
+              "(8/3)x³/² + 2√x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，加上首项 (2/5)x⁵/² 和 +C，就是完整的三项结果。",
+              "别忘了乘上前面原有系数 4：4 × (2/3) = 8/3。",
+              "4x⁻¹/² 积分时新指数 1/2 的倒数是 2，4 × 2 = 8，不是 4 ÷ 2 = 2。"
+            ],
+            "prerequisite": "每项升次后再拿原本前缀乘以新指数的倒数。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-12-3",
+          "goal": "第三步：顺手验算一遍系数，试做把 2 换成 3 的同型拆分题",
+          "plain": "看到分母只有一个根号单项时永远先拆分子——要是把 2 改成 3，中间的 6x¹/² 积分后反而能约成整系数呢！算一下。",
+          "formula": "\\frac25 x^{\\frac52}+\\frac83 x^{\\frac32}+8\\sqrt{x}+C",
+          "detail": "求导验算：(2/5·5/2)x³/² + (8/3·3/2)x¹/² + 8/(2√x) = (x² + 4x + 4)/√x。",
+          "transfer": {
+            "prompt": "迁移练习：对 x > 0 求 ∫[(3+x)²/√x] dx，积分化简后其中 x³/² 项的系数是多少？",
+            "answer": 4,
+            "signFeedback": "(3+x)² = 9 + 6x + x²，中间项除以 √x 得 6x¹/²，积完乘 2/3。",
+            "remediation": "中间项为 ∫6x¹/² dx = 6·(2/3)x³/² = 4x³/²，所以 x³/² 项系数是 4。",
+            "solution": "\\begin{gathered}\\frac{(3+x)^2}{\\sqrt{x}}=x^{\\frac32}+6x^{\\frac12}+9x^{-\\frac12}\\\\[4pt]\\int 6x^{\\frac12}\\,dx=4x^{\\frac32}\\implies 4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-13",
@@ -3189,7 +4844,99 @@
       "合并任意常数，得到 4eˣ−5ln|x|+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "按线性性质拆为自然指数与倒数积分",
+        "text": "分别提取常数因子 4 与 −5，得到两项可直接查表的最基础积分。",
+        "formula": "4\\int e^x\\,dx-5\\int\\frac{dx}{x}"
+      },
+      {
+        "change": "在 x ≠ 0 上求 1/x 的原函数时务必保留绝对值",
+        "text": "题目只限定了 x ≠ 0（允许在负半轴），所以 ∫dx/x 必须写成 ln|x| 而不能省成 ln x。",
+        "formula": "4e^x-5\\ln\\lvert x\\rvert+C"
+      },
+      {
+        "change": "合并积分常数写作 +C",
+        "text": "求导检验 4eˣ − 5/x 完全对应。",
+        "formula": "4e^x-5\\ln\\lvert x\\rvert+C"
+      }
+    ],
+    "teaching": {
+      "target": "快速组合自然指数与倒数基本积分，牢记当定义域只写 x ≠ 0 而非 x > 0 时对数必须带绝对值 |x|。",
+      "prerequisites": [
+        "记住 ∫eˣ dx = eˣ + C",
+        "记住 ∫(1/x) dx = ln|x| + C（含负区间必须加绝对值）"
+      ],
+      "strategy": "linear-exp-and-reciprocal",
+      "solution": "\\begin{gathered}\\int\\left(4e^x-\\frac{5}{x}\\right)dx\\\\[4pt]=4\\int e^x\\,dx-5\\int\\frac{dx}{x}\\\\[4pt]=4e^x-5\\ln\\lvert x\\rvert+C\\end{gathered}",
+      "solutionExplanation": "逐项查基本积分表并提取系数，注意因区间包含负数（只说 x ≠ 0），倒数积分务必写成 ln|x|，总结果为 4eˣ − 5ln|x| + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-13-1",
+          "goal": "第一步：拆项并分别查清 eˣ 与 1/x 的原函数",
+          "plain": "这两项连换元都不用，直接看积分表就能写出。唯一需要你停下来确认半秒的是：题目条件写的是 x ≠ 0，对数里面要不要加绝对值符号？",
+          "formula": "4\\int e^x\\,dx-5\\int\\frac{dx}{x}=4e^x-5\\ln\\lvert x\\rvert+C",
+          "detail": "当 x < 0 时 ln x 没定义，但 (ln(−x))′ = (−1)/(−x) = 1/x，所以用 |x| 能同时管 x > 0 和 x < 0 两侧。",
+          "check": {
+            "prompt": "在 x ≠ 0 的区间上求 ∫(4eˣ − 5/x) dx，第二项的正确写法是？",
+            "choices": [
+              "−5ln|x|",
+              "−5ln x",
+              "+5/x²"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，加上绝对值后不论在正半轴还是负半轴区间，求导都是 1/x。",
+              "题干允许 x < 0（只限定 x ≠ 0），如果漏掉绝对值，在负半轴就没意义了。",
+              "+5/x² 是 −5/x 的导数，不是它的原函数。"
+            ],
+            "prerequisite": "记住通用写法是 ∫dx/x = ln|x| + C，除非明确说了 x > 0 才能略去绝对值。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-13-2",
+          "goal": "第二步：检查 4eˣ 是否需要额外变指数并写全结果",
+          "plain": "有人在幂函数积习惯后，见到 eˣ 会顺手也给它升成 eˣ⁺¹ 或除以什么——千万收住手！eˣ 积分和求导一样，永远稳如泰山就是 eˣ。",
+          "formula": "4e^x-5\\ln\\lvert x\\rvert+C",
+          "detail": "常系数 4 原封不动乘在 eˣ 前面，末项添单个 +C。",
+          "check": {
+            "prompt": "把两项拼在一起加上常数后，完整的积分结果是？",
+            "choices": [
+              "4eˣ⁺¹ − 5ln|x| + C",
+              "4eˣ − 5ln|x| + C",
+              "4eˣ − ln|5x| + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "自然指数底数 e 是常数不是底变元 x，eˣ 不能套幂函数的指数加 1 公式。",
+              "对，4eˣ − 5ln|x| + C。",
+              "系数 −5 是乘在 ln|x| 外面的，不能缩进真数变成 5x（进真数会变成 |x|⁵）。"
+            ],
+            "prerequisite": "指数函数 eˣ 原函数是 eˣ（指数保持 x 不变），外部倍数 4 照留。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-13-3",
+          "goal": "第三步：做一题系数组合计算，巩固基本表精准记忆",
+          "plain": "这两个基本积分表成员以后每章都会撞见，算一道换了正负系数的代数和检验一下。",
+          "formula": "4e^x-5\\ln\\lvert x\\rvert+C",
+          "detail": "注意在每个不含 0 的连通区间上各自写一个任意常数 +C。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0 区间上若 ∫(3eˣ − 4/x) dx = a eˣ + b ln|x| + C，求 a + b 的值。",
+            "answer": -1,
+            "signFeedback": "由直接积分表得 a = 3, b = −4，相加时注意 b 的负号。",
+            "remediation": "积分得 3eˣ − 4ln|x| + C，故 a = 3、b = −4，a + b = −1。",
+            "solution": "\\begin{gathered}\\int\\left(3e^x-\\frac{4}{x}\\right)dx=3e^x-4\\ln\\lvert x\\rvert+C\\\\[4pt]\\implies a+b=3+(-4)=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-exp",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-14",
@@ -3215,7 +4962,99 @@
       "得到 5arctan x+4arcsin x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "提取常数 5 和 4，把两项各自对齐反三角积分公式",
+        "text": "看见 1/(1+x²) 对应 arctan x，看见 1/√(1−x²)（且 |x| < 1）对应 arcsin x。",
+        "formula": "5\\int\\frac{dx}{1+x^2}+4\\int\\frac{dx}{\\sqrt{1-x^2}}"
+      },
+      {
+        "change": "分别套公式写出 5arctan x 与 4arcsin x",
+        "text": "这里都是 a = 1 的最基础形式，不牵扯额外 1/a 倍率，留神区分哪个带根号、哪个没根号。",
+        "formula": "5\\arctan x+4\\arcsin x"
+      },
+      {
+        "change": "确认定义域 |x| < 1 并加上积分常数 +C",
+        "text": "arcsin x 的导数在 |x| < 1 内处处有定义，合并任意常数为 +C。",
+        "formula": "5\\arctan x+4\\arcsin x+C"
+      }
+    ],
+    "teaching": {
+      "target": "快速识别两个长得很像但截然不同的基本积分模板：没根号的 1/(1+x²) 积出 arctan x，带根号且减号的 1/√(1−x²) 积出 arcsin x。",
+      "prerequisites": [
+        "区分 ∫dx/(1+x²) = arctan x + C（分母正加、无根号）",
+        "与 ∫dx/√(1−x²) = arcsin x + C（分母 1 减 x²、带根号、|x| < 1）"
+      ],
+      "strategy": "basic-arctan-and-arcsin",
+      "solution": "\\begin{gathered}\\int\\left(\\frac{5}{1+x^2}+\\frac{4}{\\sqrt{1-x^2}}\\right)dx\\\\[4pt]=5\\int\\frac{dx}{1+x^2}+4\\int\\frac{dx}{\\sqrt{1-x^2}}\\\\[4pt]=5\\arctan x+4\\arcsin x+C\\end{gathered}",
+      "solutionExplanation": "拆成两项后按基本积分表分别积出 5arctan x 与 4arcsin x，注意两者分母符号和是否有根号的区别，再补 +C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-14-1",
+          "goal": "第一步：辨认不带根号的 5/(1+x²) 与带根号的 4/√(1−x²)",
+          "plain": "这两个分式经常同时出现当迷惑选项：同样分母里都有 1 和 x²，一个用加号且光秃秃没根号，一个用减号且顶着根号。先对号入座！",
+          "formula": "\\begin{gathered}\\int\\frac{dx}{1+x^2}=\\arctan x+C\\\\[4pt]\\int\\frac{dx}{\\sqrt{1-x^2}}=\\arcsin x+C\\end{gathered}",
+          "detail": "记忆小窍门：arcsin 定义域被卡在 |x| < 1，恰对应根号底下 1 − x² > 0。",
+          "check": {
+            "prompt": "在区间 |x| < 1 上对 5/(1+x²) + 4/√(1−x²) 逐项积分，反三角函数的顺序对应哪一项？",
+            "choices": [
+              "5arcsin x + 4arctan x + C",
+              "5arctan x + 4arcsin x + C",
+              "5ln(1+x²) + 4arcsin x + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把两个反三角搞反了：1+x² 没根号对应 arctan x，√(1−x²) 才对应 arcsin x。",
+              "对，5arctan x + 4arcsin x + C。",
+              "只有分子带 2x 时 x/(1+x²) 才积分成 ln(1+x²)；分子是常数时出 arctan。"
+            ],
+            "prerequisite": "记牢定义域提示：1 − x² 必须 > 0（|x|<1）正是 √(1−x²) 对应的 arcsin x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-14-2",
+          "goal": "第二步：检查前缀系数 5 与 4 是否会受根号影响",
+          "plain": "两项里面的常数都只是 a = 1（1² = 1），前面要乘的 1/a 就是 1/1 = 1，因此直接把分子的 5 和 4 提出来留在原地就行。",
+          "formula": "5\\arctan x+4\\arcsin x+C",
+          "detail": "若出现 a² ≠ 1（如 1/(a²+x²) 或 1/√(a²−x²)），仅 arctan 前会多 1/a，arcsin 前始终是 1！",
+          "check": {
+            "prompt": "顺便对照通用积分公式比较：∫dx/√(a²−x²)（a > 0）和 ∫dx/(a²+x²) 的前面哪个有因子 1/a？",
+            "choices": [
+              "两个前面都必须乘 1/a",
+              "两个前面都没有 1/a",
+              "只有 arctan 那条有 1/a，arcsin 前面没有 1/a"
+            ],
+            "correct": 2,
+            "feedback": [
+              "arcsin 分子分母上下同除以 a 后刚好消掉 1/a，所以 arcsin 前面不乘 1/a。",
+              "arctan 的分子 dx/a² 在配 d(x/a) 时还多余出一个 1/a。",
+              "对！∫dx/(a²+x²) = (1/a)arctan(x/a) + C，而 ∫dx/√(a²−x²) = arcsin(x/a) + C，极其容易记混！"
+            ],
+            "prerequisite": "可令 t = x/a 验证：d(x)/√(a²−x²) = a dt / (a√(1−t²)) = dt/√(1−t²)，刚好约掉 a。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-14-3",
+          "goal": "第三步：做一题正负号相减的反三角系数组合",
+          "plain": "确认完公式全套写法后，快速把一道带减号的反三角组合系数加起来吧。",
+          "formula": "5\\arctan x+4\\arcsin x+C",
+          "detail": "求导检验：5/(1+x²) + 4/√(1−x²)，完全正确。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| < 1 上，若 ∫[6/(1+x²) − 2/√(1−x²)] dx = a arctan x + b arcsin x + C，求 a + b 的值。",
+            "answer": 4,
+            "signFeedback": "由直接查表得 a = 6、b = −2，相加得 4。",
+            "remediation": "积分得 6arctan x − 2arcsin x + C，故 a = 6, b = −2，a + b = 4。",
+            "solution": "\\begin{gathered}\\int\\left(\\frac{6}{1+x^2}-\\frac{2}{\\sqrt{1-x^2}}\\right)dx\\\\[4pt]=6\\arctan x-2\\arcsin x+C\\\\[4pt]\\implies a+b=6-2=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-arctan",
+      "integral-arcsin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-15",
@@ -3241,7 +5080,99 @@
       "化简系数，得到 2eˣ+(9/2)x^(2/3)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把外层的 eˣ 乘进括号，看与 e⁻ˣ 如何约成 1",
+        "text": "乘积结构先拆括号！eˣ·e⁻ˣ = e⁰ = 1，后面那项烦人的指数就自动消失，只留下立方根倒数。",
+        "formula": "e^x\\left(2+\\frac{3e^{-x}}{\\sqrt[3]{x}}\\right)=2e^x+3x^{-\\frac13}"
+      },
+      {
+        "change": "分别对 2eˣ 和 3x⁻¹/³ 积分",
+        "text": "2eˣ 的原函数还是 2eˣ；3x⁻¹/³ 升次成 x²/³ 并除以 2/3（也就是乘以 3/2）。",
+        "formula": "2e^x+3\\cdot\\frac32 x^{\\frac23}+C"
+      },
+      {
+        "change": "化简前分数系数并保留 +C",
+        "text": "3 × 3/2 = 9/2，确认定义域 x > 0 下幂次成立。",
+        "formula": "2e^x+\\frac92 x^{\\frac23}+C"
+      }
+    ],
+    "teaching": {
+      "target": "利用 eˣ·e⁻ˣ = 1 先把看似耦合的指数与根式乘积展开化简，变成互不干扰的两项直接积分。",
+      "prerequisites": [
+        "记住互为倒数的指数相乘规律 eˣ·e⁻ˣ = 1",
+        "能把 3/∛x 写成 3x⁻¹/³ 再升次积出 (9/2)x²/³"
+      ],
+      "strategy": "distribute-exp-cancel-inverse",
+      "solution": "\\begin{gathered}\\int e^x\\left(2+\\frac{3e^{-x}}{\\sqrt[3]{x}}\\right)dx\\\\[4pt]=\\int\\left(2e^x+3x^{-\\frac13}\\right)dx\\\\[4pt]=2e^x+3\\cdot\\frac32 x^{\\frac23}+C\\\\[4pt]=2e^x+\\frac92 x^{\\frac23}+C\\end{gathered}",
+      "solutionExplanation": "先将 eˣ 乘入括号，使 eˣ·e⁻ˣ = 1 消去第二项里的指数因子，化成 2eˣ + 3x⁻¹/³ 后逐项积分即得 2eˣ + (9/2)x²/³ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-15-1",
+          "goal": "第一步：把括号外的 eˣ 乘进去，利用 eˣ·e⁻ˣ = 1 化简",
+          "plain": "外面乘着 eˣ，里面又藏着 e⁻ˣ——别去尝试分部积分！把 eˣ 分配进括号，看看 eˣ 和 e⁻ˣ 碰头后会发生什么。",
+          "formula": "e^x\\left(2+\\frac{3e^{-x}}{\\sqrt[3]{x}}\\right)=2e^x+3x^{-\\frac13}",
+          "detail": "eˣ·(3e⁻ˣ/∛x) = 3/∛x = 3x⁻¹/³，直接摆脱指数乘法。",
+          "check": {
+            "prompt": "把外层的 eˣ 乘进括号 2 + 3e⁻ˣ/∛x 后，被积函数化简为哪两项之和？",
+            "choices": [
+              "2eˣ + 3e⁻ˣ/∛x",
+              "2eˣ + 3x¹/³",
+              "2eˣ + 3x⁻¹/³"
+            ],
+            "correct": 2,
+            "feedback": [
+              "乘法分配律要把 eˣ 同时乘到第二项，与 e⁻ˣ 抵消成 1。",
+              "∛x 在分母上，翻到分子写为幂函数应是负指数 x⁻¹/³。",
+              "对，eˣ 与 e⁻ˣ 抵消后化成 2eˣ + 3x⁻¹/³，下面拆项直接积分就行。"
+            ],
+            "prerequisite": "同底指数相乘 eˣ·e⁻ˣ = e⁰ = 1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-15-2",
+          "goal": "第二步：完成第二项 3∫x⁻¹/³ dx 的升次计算",
+          "plain": "2eˣ 积出来依然是 2eˣ。留神第二项 3x⁻¹/³，指数 −1/3 加 1 变成 2/3，前面原本的 3 要除以 2/3。",
+          "formula": "3\\int x^{-\\frac13}\\,dx=3\\cdot\\frac32 x^{\\frac23}=\\frac92 x^{\\frac23}",
+          "detail": "3 ÷ (2/3) = 3 × (3/2) = 9/2。",
+          "check": {
+            "prompt": "对化简出来的第二项 3x⁻¹/³ 求不定积分（不写常数 C），系数和幂次合起来是？",
+            "choices": [
+              "(9/2)x²/³",
+              "2x²/³",
+              "−(9/4)x⁻⁴/³"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，−1/3 + 1 = 2/3，3 乘以倒数 3/2 正好得 (9/2)x²/³。",
+              "除以 2/3 是乘 3/2 而不是乘 2/3；3·(3/2) = 9/2，不是 3·(2/3) = 2。",
+              "−4/3 是把指数减了 1，积分要加 1 升到 +2/3。"
+            ],
+            "prerequisite": "n = −1/3 ⇒ n+1 = 2/3，系数 3·[1/(2/3)] = 9/2。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-15-3",
+          "goal": "第三步：拼齐 +C，再算一道调换系数的同类展开积分",
+          "plain": "记住“看见 eˣ 配 e⁻ˣ 在乘积里，第一反应是乘开消掉它”。试算一题系数组合对调的版本检验系数。",
+          "formula": "2e^x+\\frac92 x^{\\frac23}+C",
+          "detail": "在 x > 0 上求导检查：2eˣ + (9/2)(2/3)x⁻¹/³ = 2eˣ + 3x⁻¹/³。",
+          "transfer": {
+            "prompt": "迁移练习：若在 x > 0 上有 ∫eˣ(3 + 2e⁻ˣ/∛x) dx = 3eˣ + k x²/³ + C，系数 k 等于多少？",
+            "answer": 3,
+            "signFeedback": "乘开后第二项是 2x⁻¹/³，积分得 2·(3/2)x²/³ = 3x²/³。",
+            "remediation": "eˣ·(2e⁻ˣ/∛x) = 2x⁻¹/³，积分得 2·(3/2)x²/³ = 3x²/³，因此 k = 3。",
+            "solution": "\\begin{gathered}\\int 2x^{-\\frac13}\\,dx=2\\cdot\\frac32 x^{\\frac23}=3x^{\\frac23}\\\\[4pt]\\implies k=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-exp",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-16",
@@ -3267,7 +5198,98 @@
       "由 ln(5e)=1+ln 5，写成 5ˣeˣ/(1+ln 5)+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把同指数相乘的 5ˣ·eˣ 合并为单一底数指数 (5e)ˣ",
+        "text": "不要企图对着 5ˣ eˣ 做分部积分（越做越循环）！两者指数都是 x，直接把底数相乘合成 (5e)ˣ。",
+        "formula": "5^x e^x=(5e)^x"
+      },
+      {
+        "change": "套用一般指数函数积分公式 ∫aˣ dx = aˣ/ln a + C",
+        "text": "把常数 a = 5e 代入公式，分母上出现 ln(5e)。",
+        "formula": "\\int(5e)^x\\,dx=\\frac{(5e)^x}{\\ln(5e)}+C"
+      },
+      {
+        "change": "用对数性质拆开 ln(5e) = ln 5 + ln e = 1 + ln 5",
+        "text": "ln e = 1，把分子也写成 5ˣ eˣ，式子立刻变得很干净。",
+        "formula": "\\frac{5^x e^x}{1+\\ln 5}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在指数相乘时先并用同指数法则 (ab)ˣ 再查一般指数积分表，避免误走分部积分绕远路。",
+      "prerequisites": [
+        "记住指数律 aˣ·bˣ = (ab)ˣ",
+        "记住 ∫aˣ dx = aˣ/ln a + C（a > 0, a ≠ 1）与 ln(5e) = 1 + ln 5"
+      ],
+      "strategy": "merge-same-exponent-base",
+      "solution": "\\begin{gathered}\\int 5^x e^x\\,dx=\\int(5e)^x\\,dx\\\\[4pt]=\\frac{(5e)^x}{\\ln(5e)}+C\\\\[4pt]=\\frac{5^x e^x}{1+\\ln 5}+C\\end{gathered}",
+      "solutionExplanation": "先把同指数幂 5ˣ eˣ 合并为底数 5e 的指数函数 (5e)ˣ，直接套用 ∫aˣ dx = aˣ/ln a + C，并利用 ln(5e) = 1 + ln 5 化简。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-16-1",
+          "goal": "第一步：用指数运算法则把 5ˣ eˣ 合成单一底数的 aˣ",
+          "plain": "遇到 5ˣ 乘以 eˣ，第一眼以为是两个指数相乘得用分部——其实指数根本都是相同的 x！直接把底数并成一个 (5e)ˣ。",
+          "formula": "5^x e^x=(5e)^x",
+          "detail": "5e ≈ 13.59 > 0 且不等于 1，正好能直接查一般指数积分公式。",
+          "check": {
+            "prompt": "套用一般指数积分公式 ∫aˣ dx = aˣ/ln a + C 处理 ∫5ˣ eˣ dx 时，这里的常数底数 a 等于？",
+            "choices": [
+              "5e",
+              "5 + e",
+              "5ˣ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，aˣ bˣ = (ab)ˣ，所以合并后的新底数是 5e，只需按底数 a = 5e 查一次公式。",
+              "同指数相乘时是底数相乘 5·e，而不是底数相加。",
+              "公式里的底数 a 必须是常数，不能带着变量 x。"
+            ],
+            "prerequisite": "同指数不同底数相乘，底数相乘、指数不变：aˣ bˣ = (ab)ˣ。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-16-2",
+          "goal": "第二步：代入 a = 5e 写结果，并用对数性质化简分母 ln(5e)",
+          "plain": "写出 (5e)ˣ/ln(5e) 后就差不多积完了，通常还要利用 ln(AB) = ln A + ln B 和 ln e = 1 把分母拆开化简。",
+          "formula": "\\begin{gathered}\\frac{(5e)^x}{\\ln(5e)}+C\\\\[4pt]=\\frac{5^x e^x}{1+\\ln 5}+C\\end{gathered}",
+          "detail": "ln(5e) = ln 5 + ln e = 1 + ln 5。",
+          "check": {
+            "prompt": "使用 ∫aˣ dx = aˣ/ln a + C 并把分母 ln(5e) 拆开化简后，整个积分结果是？",
+            "choices": [
+              "5ˣ eˣ · (1 + ln 5) + C",
+              "5ˣ eˣ / (1 + ln 5) + C",
+              "5ˣ eˣ / (e + ln 5) + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "给指数函数求导才把 ln a 乘在分子，积分要把 ln a 放到分母除以它。",
+              "对，ln(5e) = ln e + ln 5 = 1 + ln 5 放在分母。",
+              "ln e = 1 而不是 e，所以分母是 1 + ln 5。"
+            ],
+            "prerequisite": "求导多乘 ln a，积分相反多除 ln a；且 ln e = 1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-16-3",
+          "goal": "第三步：练一题两个纯数字底数合并的指数积分",
+          "plain": "不管是 5ˣ eˣ 还是 2ˣ 3ˣ，套路全一模一样：先合成单个常数底数再除以 ln(底数)。来写一下 2ˣ·3ˣ 合并后的底数吧！",
+          "formula": "\\frac{5^x e^x}{1+\\ln 5}+C",
+          "detail": "顺手求导检验：[5ˣeˣ/(1+ln 5)]′ = (5e)ˣ·ln(5e)/(1+ln 5) = 5ˣeˣ。",
+          "transfer": {
+            "prompt": "迁移练习：如果把 ∫2ˣ·3ˣ dx 合并写成 aˣ/ln a + C 的标准形式，其中合并后的底数 a 等于多少？",
+            "answer": 6,
+            "signFeedback": "由同指数法则，2ˣ·3ˣ = (2×3)ˣ = 6ˣ。",
+            "remediation": "2ˣ·3ˣ = 6ˣ，套一般指数公式得 6ˣ/ln 6 + C，故合并底数 a = 6。",
+            "solution": "\\begin{gathered}\\int 2^x\\cdot 3^x\\,dx=\\int 6^x\\,dx\\\\[4pt]=\\frac{6^x}{\\ln 6}+C\\implies a=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-exponential-base",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-17",
@@ -3293,7 +5315,99 @@
       "改写分母 ln(2/5)=ln 2−ln 5，得最终结果。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把分子两项分别除以分母 5ˣ，拆成常数加单个指数",
+        "text": "分子加法、分母单项时直接劈开：3·5ˣ/5ˣ = 3，4·2ˣ/5ˣ = 4·(2/5)ˣ。",
+        "formula": "\\frac{3\\cdot 5^x+4\\cdot 2^x}{5^x}=3+4\\left(\\frac25\\right)^x"
+      },
+      {
+        "change": "分别对常数 3 与指数 (2/5)ˣ 积分",
+        "text": "常数 3 积分得 3x；指数 (2/5)ˣ 积分还要除以 ln(2/5)。",
+        "formula": "3x+\\frac{4}{\\ln(2/5)}\\left(\\frac25\\right)^x+C"
+      },
+      {
+        "change": "用对数商法则把分母 ln(2/5) 写成 ln 2 − ln 5",
+        "text": "ln(2/5) = ln 2 − ln 5（也可改写负号为 −4/(ln 5−ln 2)），别忘了加上 +C。",
+        "formula": "3x+\\frac{4}{\\ln 2-\\ln 5}\\left(\\frac25\\right)^x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在指数分式里用劈项约去同底幂 5ˣ，再对剩下的分式指数 (2/5)ˣ 用底数换算与对数除法法则。",
+      "prerequisites": [
+        "记住商的对数法则 ln(a/b) = ln a − ln b",
+        "知道 2ˣ/5ˣ = (2/5)ˣ"
+      ],
+      "strategy": "split-exponential-fraction",
+      "solution": "\\begin{gathered}\\int\\frac{3\\cdot 5^x+4\\cdot 2^x}{5^x}\\,dx\\\\[4pt]=\\int\\left[3+4\\left(\\frac25\\right)^x\\right]dx\\\\[4pt]=3x+\\frac{4}{\\ln 2-\\ln 5}\\left(\\frac25\\right)^x+C\\end{gathered}",
+      "solutionExplanation": "将分子各项同除以 5ˣ 化简成 3 + 4(2/5)ˣ，逐项积分得 3x + [4/ln(2/5)](2/5)ˣ + C，改写 ln(2/5) = ln 2 − ln 5 即成。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-17-1",
+          "goal": "第一步：把分子两项逐个除以分母 5ˣ，拆开化简",
+          "plain": "5ˣ 孤零零在分母下面，拿它分别除上面的两项：前一项 5ˣ 直接约光只留常数 3；后一项指数相同，把 2ˣ/5ˣ 合成 (2/5)ˣ。",
+          "formula": "\\frac{3\\cdot 5^x+4\\cdot 2^x}{5^x}=3+4\\left(\\frac25\\right)^x",
+          "detail": "指数除法同指可合：(aˣ)/(bˣ) = (a/b)ˣ。",
+          "check": {
+            "prompt": "将 (3·5ˣ + 4·2ˣ)/5ˣ 逐项相除化简，结果等于？",
+            "choices": [
+              "3·5ˣ + 4(2/5)ˣ",
+              "3 + 4(2/5)ˣ",
+              "3 + (8/5)ˣ"
+            ],
+            "correct": 1,
+            "feedback": [
+              "第一项除以 5ˣ 时分子分母的 5ˣ 已经约掉了，不该再留着。",
+              "对，5ˣ/5ˣ = 1 只留常数 3，后项化为 4·(2/5)ˣ。",
+              "4 没有指数 x，不能乘进括号里面变成 8 的 x 次方。"
+            ],
+            "prerequisite": "分别计算 (3·5ˣ)/5ˣ = 3 与 (4·2ˣ)/5ˣ = 4·(2/5)ˣ。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-17-2",
+          "goal": "第二步：把 3 积成 3x，再对 (2/5)ˣ 套指数积分并化简 ln(2/5)",
+          "plain": "前项 3 积成 3x；后项底数是 a = 2/5，按一般指数公式除以 ln(2/5)，注意 ln(2/5) 也可以展开写成 ln 2 − ln 5（它本身是负数，留着符号放分母即可）。",
+          "formula": "\\begin{gathered}3x+\\frac{4}{\\ln(2/5)}\\left(\\frac25\\right)^x+C\\\\[4pt]=3x+\\frac{4}{\\ln 2-\\ln 5}\\left(\\frac25\\right)^x+C\\end{gathered}",
+          "detail": "∫(2/5)ˣ dx = (2/5)ˣ / ln(2/5) + C。",
+          "check": {
+            "prompt": "对拆出来的 4·(2/5)ˣ 进行积分并把分母对数拆成差，这一项是？",
+            "choices": [
+              "[4/(ln 2 + ln 5)]·(2/5)ˣ",
+              "4(ln 2 − ln 5)·(2/5)ˣ",
+              "[4/(ln 2 − ln 5)]·(2/5)ˣ"
+            ],
+            "correct": 2,
+            "feedback": [
+              "除法变对数减法：ln(2/5) = ln 2 − ln 5，不是加号。",
+              "积分是要把底数的自然对数放在分母除以它，不是乘上去。",
+              "对，ln(2/5) = ln 2 − ln 5 放在分母位置。"
+            ],
+            "prerequisite": "先写除以 ln(2/5)，再展开 ln(2/5) = ln 2 − ln 5。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-17-3",
+          "goal": "第三步：补上 +C，再算一道换数字劈项后的线性一次系数",
+          "plain": "指数和幂混在分式里，只要分母是单一项，往往劈一刀直接变简单。练一下换底数 3ˣ 与 7ˣ 时一次项的系数。",
+          "formula": "3x+\\frac{4}{\\ln 2-\\ln 5}\\left(\\frac25\\right)^x+C",
+          "detail": "因为 (ln 2 − ln 5) < 0，也等价于 3x − [4/(ln 5 − ln 2)](2/5)ˣ + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫[(5·3ˣ + 2·7ˣ)/3ˣ] dx = kx + [2/ln(7/3)](7/3)ˣ + C，常数 k 等于多少？",
+            "answer": 5,
+            "signFeedback": "把分子拆开：5·3ˣ/3ˣ = 5，常量 5 积分即得 5x。",
+            "remediation": "(5·3ˣ + 2·7ˣ)/3ˣ = 5 + 2(7/3)ˣ，所以常数项 5 积出来是 5x，故 k = 5。",
+            "solution": "\\begin{gathered}\\frac{5\\cdot 3^x+2\\cdot 7^x}{3^x}=5+2\\left(\\frac73\\right)^x\\\\[4pt]\\int 5\\,dx=5x\\implies k=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-exponential-base",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-18",
@@ -3319,7 +5433,99 @@
       "套用基本积分公式得 −cot x−csc x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先用乘法分配律把 csc x 乘进括号里面",
+        "text": "不要对着乘法结构乱用替换！把括号乘开就会露出 csc²x 和 csc x cot x 两张老面孔。",
+        "formula": "\\csc x(\\csc x+\\cot x)=\\csc^2 x+\\csc x\\cot x"
+      },
+      {
+        "change": "回顾哪两个函数的导数刚好是这两项（注意都有负号！）",
+        "text": "(cot x)′ = −csc²x，(csc x)′ = −csc x cot x，两个反过来积分前边都带负号！",
+        "formula": "(\\cot x)'=-\\csc^2 x,\\quad (\\csc x)'=-\\csc x\\cot x"
+      },
+      {
+        "change": "写出两项积分结果并带上 +C",
+        "text": "两者都是“c 开头的余三角”，积分出来全带负号：−cot x − csc x + C。",
+        "formula": "-\\cot x-\\csc x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在三角乘法中学会先乘开凑出基本导数公式的原像，并记牢余切、余割相关积分双双带负号的规律。",
+      "prerequisites": [
+        "记住 ∫csc²x dx = −cot x + C",
+        "记住 (csc x)′ = −csc x cot x ⇒ ∫csc x cot x dx = −csc x + C"
+      ],
+      "strategy": "expand-csc-bracket",
+      "solution": "\\begin{gathered}\\int\\csc x(\\csc x+\\cot x)\\,dx\\\\[4pt]=\\int(\\csc^2 x+\\csc x\\cot x)\\,dx\\\\[4pt]=-\\cot x-\\csc x+C\\end{gathered}",
+      "solutionExplanation": "先展开成 csc²x + csc x cot x；由 (cot x)′ = −csc²x 与 (csc x)′ = −csc x cot x，立即看出原函数为 −cot x − csc x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-18-1",
+          "goal": "第一步：把 csc x 分配乘进括号，认清两个基本求导逆元",
+          "plain": "先把 csc x 乘进去变成加号两项，你马上会认出来这俩全都是基本求导表里的标准成果（只差个负号）。先对好第一项 csc²x 的原函数。",
+          "formula": "\\csc x(\\csc x+\\cot x)=\\csc^2 x+\\csc x\\cot x",
+          "detail": "c 开头的三角函数（cos, cot, csc）求导全部带负号，倒推积分时反过来把负号送到等号右边！",
+          "check": {
+            "prompt": "展开后得到 ∫csc²x dx + ∫csc x cot x dx，请问第一项 ∫csc²x dx 等于（不写常数）？",
+            "choices": [
+              "tan x",
+              "cot x",
+              "−cot x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "tan x 的导数是 +sec²x；csc²x 对应余切并且要带负号。",
+              "(cot x)′ = −csc²x，少了个负号求导就会多出负号。",
+              "对，(−cot x)′ = −(−csc²x) = +csc²x，符号精准吻合。"
+            ],
+            "prerequisite": "记住 (cot x)′ = −csc²x，把负号移过去得 ∫csc²x dx = −cot x + C。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-18-2",
+          "goal": "第二步：定准第二项 ∫csc x cot x dx 的原函数与负号",
+          "plain": "第一项是 −cot x。第二项 csc x cot x 同理回想哪个函数求导会出现自己乘 cot x？一样别漏了负号。",
+          "formula": "\\int\\csc x\\cot x\\,dx=-\\csc x+C",
+          "detail": "(csc x)′ = −csc x cot x ⇒ ∫csc x cot x dx = −csc x + C。",
+          "check": {
+            "prompt": "两项全部积分完成并补上常数后，整道题的答案是？",
+            "choices": [
+              "−cot x − csc x + C",
+              "−cot x + csc x + C",
+              "cot x − csc x + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，两项都因逆向对应余函数的导数而带着负号，合为 −cot x − csc x + C。",
+              "第二项的 (csc x)′ 是 −csc x cot x，所以积分也必须是负号 −csc x。",
+              "两项前面都有负号，第一项同样不能少了减号。"
+            ],
+            "prerequisite": "把 (−cot x − csc x)′ 求一次导验证：−(−csc²x) − (−csc x cot x) = csc²x + csc x cot x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-18-3",
+          "goal": "第三步：做一题放大 2 倍的系数组合，验证两个负号不出错",
+          "plain": "注意正负别被口诀反套进去，养成习惯做完顺手对结果求一遍导检验符号，100% 不掉坑。试试前面乘 2 的系数和。",
+          "formula": "-\\cot x-\\csc x+C",
+          "detail": "类似题目：∫sec x(sec x + tan x) dx = tan x + sec x + C，全是正号。",
+          "transfer": {
+            "prompt": "迁移练习：在 sin x ≠ 0 上，若 ∫2 csc x(csc x + cot x) dx = a cot x + b csc x + C，求 a + b 的值。",
+            "answer": -4,
+            "signFeedback": "整体乘 2 得到 −2 cot x − 2 csc x + C，所以 a = −2、b = −2。",
+            "remediation": "2(−cot x − csc x) + C = −2 cot x − 2 csc x + C，故 a + b = (−2) + (−2) = −4。",
+            "solution": "\\begin{gathered}\\int 2\\csc x(\\csc x+\\cot x)\\,dx\\\\[4pt]=-2\\cot x-2\\csc x+C\\\\[4pt]\\implies a+b=-2+(-2)=-4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-csc-squared",
+      "integral-family",
+      "diff-csc"
+    ]
   },
   {
     "id": "jc935-4-1-2-19",
@@ -3345,7 +5551,99 @@
       "逐项积分得到 (x−sin x)/2+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用半角降幂公式消除正弦的平方",
+        "text": "三角函数带平方一般不能直接按幂函数积，先利用 sin²(x/2) = (1 − cos x)/2 降成一次余弦。",
+        "formula": "\\sin^2\\frac{x}{2}=\\frac{1-\\cos x}{2}"
+      },
+      {
+        "change": "把常数 1/2 提到外边并逐项积分",
+        "text": "化成 (1/2)∫(1 − cos x) dx，1 积分成 x，cos x 积分成 +sin x（负号来自原来的减号）。",
+        "formula": "\\frac12\\int(1-\\cos x)\\,dx=\\frac12(x-\\sin x)+C"
+      },
+      {
+        "change": "整理写法，检查负号与常数 +C",
+        "text": "也可写成 (x − sin x)/2 + C。",
+        "formula": "\\frac{x-\\sin x}{2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握三角偶次幂积分的核心工具——降幂公式，把无法直接积分的 sin²(x/2) 降为一次的 (1 − cos x)/2。",
+      "prerequisites": [
+        "熟记二倍角降幂公式 sin²θ = (1 − cos 2θ)/2（这里 θ = x/2 ⇒ 2θ = x）",
+        "知道 ∫cos x dx = sin x + C"
+      ],
+      "strategy": "half-angle-power-reduction-sin2",
+      "solution": "\\begin{gathered}\\int\\sin^2\\frac{x}{2}\\,dx=\\frac12\\int(1-\\cos x)\\,dx\\\\[4pt]=\\frac{x-\\sin x}{2}+C\\end{gathered}",
+      "solutionExplanation": "套降幂公式 sin²(x/2) = (1 − cos x)/2，提 1/2 后分别积分 1 与 −cos x 得 (x − sin x)/2 + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-19-1",
+          "goal": "第一步：套半角降幂公式把 sin²(x/2) 变成一次余弦",
+          "plain": "三角函数只要平方，基本积分表就查不着。千万别错写成 sin³(x/2)/3！先拿倍角降幂公式 sin²θ = (1 − cos 2θ)/2 把角度翻倍、平方去掉。",
+          "formula": "\\sin^2\\frac{x}{2}=\\frac{1-\\cos x}{2}",
+          "detail": "原角 θ = x/2，降幂翻倍后角度正好变成 x，连系数都特别整洁。",
+          "check": {
+            "prompt": "用半角降幂公式改写被积函数 sin²(x/2)，结果等于？",
+            "choices": [
+              "(1 − cos x)/2",
+              "(1 + cos x)/2",
+              "1 − cos²(x/2)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，正弦平方降幂带减号，而余弦平方 cos²(x/2) 才带加号；接着可以直接积分。",
+              "(1 + cos x)/2 是 cos²(x/2) 降幂的结果，sin² 要记住是减号。",
+              "变成 cos²(x/2) 依然是平方项，并没有把次数降成一次。"
+            ],
+            "prerequisite": "口诀：正弦平方减余弦，余弦平方加余弦（都有除以 2，角度翻倍）。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-19-2",
+          "goal": "第二步：对 (1 − cos x)/2 逐项积分，看紧减号",
+          "plain": "提取 1/2 后对 1 − cos x 逐项积分：∫1 dx = x，∫cos x dx = +sin x，留住原本在表达式里的那个减号就行。",
+          "formula": "\\frac12\\int(1-\\cos x)\\,dx=\\frac{x-\\sin x}{2}+C",
+          "detail": "由于 (sin x)′ = cos x，所以 −cos x 的原函数就是 −sin x。",
+          "check": {
+            "prompt": "计算 (1/2)∫(1 − cos x) dx 并加上常数 C，正确的答案是？",
+            "choices": [
+              "(x + sin x)/2 + C",
+              "(x − sin x)/2 + C",
+              "1/2 − (sin x)/2 + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(−cos x) 的原函数保持减号是 −sin x，不像 ∫sin x dx 那样多出负号。",
+              "对，(x − sin x)/2 + C，也可写 (1/2)x − (1/2)sin x + C。",
+              "前一项的 1 积分必须变成 x 而不是常数 1（否则求导变 0）。"
+            ],
+            "prerequisite": "确认 ∫(−cos x) dx = −sin x + C，以及 ∫1 dx = x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-19-3",
+          "goal": "第三步：对称对比 cos²(x/2) 的积法，算一题带 4 倍的迁移题",
+          "plain": "换作 cos²(x/2) 就是把中间的减号变加号：(1 + cos x)/2。自己做一道前面乘 4 的余弦平方降幂题。",
+          "formula": "\\frac{x-\\sin x}{2}+C",
+          "detail": "顺手求导验证：[(x − sin x)/2]′ = (1 − cos x)/2 = sin²(x/2)。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫4 cos²(x/2) dx = a x + b sin x + C，其中 sin x 的系数 b 等于多少？",
+            "answer": 2,
+            "signFeedback": "降幂公式 cos²(x/2) = (1 + cos x)/2，乘 4 后变成 2 + 2cos x。",
+            "remediation": "4 cos²(x/2) = 4·(1 + cos x)/2 = 2 + 2cos x，积分得 2x + 2sin x + C，故 b = 2。",
+            "solution": "\\begin{gathered}4\\cos^2\\frac{x}{2}=2(1+\\cos x)\\\\[4pt]\\int(2+2\\cos x)\\,dx=2x+2\\sin x+C\\\\[4pt]\\implies b=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-cos",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-20",
@@ -3371,7 +5669,98 @@
       "积分得 −(1/2)cot x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用半角/倍角公式将分母 1 − cos 2x 合并为单个三角平方",
+        "text": "分母是减法 1 − cos 2x 时千万别拆项！利用 cos 2x = 1 − 2sin²x 把它直接缩成 2sin²x。",
+        "formula": "1-\\cos 2x=2\\sin^2 x"
+      },
+      {
+        "change": "把 1/sin²x 写成基本积分对象 csc²x",
+        "text": "原积分立即变成 (1/2)∫csc²x dx，这就在基本积分表里面了！",
+        "formula": "\\int\\frac{dx}{2\\sin^2 x}=\\frac12\\int\\csc^2 x\\,dx"
+      },
+      {
+        "change": "积出 −cot x 别忘了负号和前缀 1/2",
+        "text": "结果写作 −(1/2)cot x + C。",
+        "formula": "-\\frac12\\cot x+C"
+      }
+    ],
+    "teaching": {
+      "target": "学会用二倍角逆公式 1 − cos 2x = 2sin²x 把二项分母变成单项，再一眼认出 1/sin²x = csc²x。",
+      "prerequisites": [
+        "记住半角化简双雄：1 − cos 2x = 2sin²x 与 1 + cos 2x = 2cos²x",
+        "记住 1/sin²x = csc²x 且 ∫csc²x dx = −cot x + C"
+      ],
+      "strategy": "double-angle-1-minus-cos2x",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{1-\\cos 2x}=\\int\\frac{dx}{2\\sin^2 x}\\\\[4pt]=\\frac12\\int\\csc^2 x\\,dx\\\\[4pt]=-\\frac12\\cot x+C\\end{gathered}",
+      "solutionExplanation": "由 1 − cos 2x = 2sin²x 化简分母为单项，利用 1/sin²x = csc²x 得到 (1/2)∫csc²x dx = −(1/2)cot x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-20-1",
+          "goal": "第一步：把分母 1 − cos 2x 合并成一项三角函数的平方",
+          "plain": "加减法待在分母里是最讨厌的，拆不开。好在 1 − cos 2x 跟半角降幂公式正好是反过来的同一件事！直接把它收成单一平方项。",
+          "formula": "1-\\cos 2x=2\\sin^2 x\\implies \\frac{1}{1-\\cos 2x}=\\frac12\\csc^2 x",
+          "detail": "由 cos 2x = 1 − 2sin²x 移项立即得到 1 − cos 2x = 2sin²x。",
+          "check": {
+            "prompt": "化简分母 1 − cos 2x 后，被积函数 1/(1 − cos 2x) 变成哪一项？",
+            "choices": [
+              "2csc²x",
+              "(1/2)csc²x",
+              "(1/2)sec²x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "2 在分母里（2sin²x），翻成倒数时是 1/2 而不是 2。",
+              "对，(1/2)·(1/sin²x) = (1/2)csc²x，一步回到基本公式表。",
+              "1 − cos 2x = 2sin²x 倒数是 csc²x；只有 1 + cos 2x = 2cos²x 倒数才是 sec²x。"
+            ],
+            "prerequisite": "套用 1 − cos 2x = 2sin²x，并记住 1/sin x = csc x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-20-2",
+          "goal": "第二步：对 (1/2)∫csc²x dx 完成积分并加 +C",
+          "plain": "留神前面的 1/2 以及 csc²x 积出来变成 −cot x 自带的负号，两者一块写齐别丢掉谁。",
+          "formula": "\\frac12\\int\\csc^2 x\\,dx=-\\frac12\\cot x+C",
+          "detail": "注意原式分母 1 − cos 2x ≠ 0 即 sin x ≠ 0，条件完全吻合。",
+          "check": {
+            "prompt": "计算 (1/2)∫csc²x dx（加 +C），最终结果等于？",
+            "choices": [
+              "(1/2)tan x + C",
+              "(1/2)cot x + C",
+              "−(1/2)cot x + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "∫sec²x dx 才是 tan x；这题是 csc²x，积成 −cot x。",
+              "别漏掉负号，(cot x)′ = −csc²x，反过来要带 −号。",
+              "对，−(1/2)cot x + C。"
+            ],
+            "prerequisite": "记住 ∫csc²x dx = −cot x + C，然后乘上外面的 1/2。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-20-3",
+          "goal": "第三步：做一题分母改成加号 1 + cos 2x 的对比题",
+          "plain": "把分母中间的减号换成加号（1 + cos 2x）时，公式翻成 2cos²x，倒数就变成正割平方了！练一下这个对比版本。",
+          "formula": "-\\frac12\\cot x+C",
+          "detail": "对比记：1/(1−cos 2x) 对应余切（带负号），1/(1+cos 2x) 对应正切（正号）。",
+          "transfer": {
+            "prompt": "迁移练习：若在 cos x ≠ 0 区间上有 ∫[4/(1 + cos 2x)] dx = k tan x + C，系数 k 等于多少？",
+            "answer": 2,
+            "signFeedback": "1 + cos 2x = 2cos²x，故被积函数是 4/(2cos²x) = 2sec²x。",
+            "remediation": "4/(1 + cos 2x) = 4/(2cos²x) = 2sec²x，积分得 2tan x + C，所以 k = 2。",
+            "solution": "\\begin{gathered}\\frac{4}{1+\\cos 2x}=\\frac{4}{2\\cos^2 x}=2\\sec^2 x\\\\[4pt]\\implies\\int 2\\sec^2 x\\,dx=2\\tan x+C,\\;k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-csc-squared",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-21",
@@ -3397,7 +5786,99 @@
       "逐项积分得 sin x+cos x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用 cos 2x = cos²x − sin²x 做平方差分解",
+        "text": "分子正好是 cos²x − sin²x，跟分母 cos x + sin x 一对比就能看出能整整约掉！",
+        "formula": "\\cos 2x=\\cos^2 x-\\sin^2 x=(\\cos x-\\sin x)(\\cos x+\\sin x)"
+      },
+      {
+        "change": "在 cos x + sin x ≠ 0 上约去分母",
+        "text": "约分后只留下极简单的 cos x − sin x。",
+        "formula": "\\frac{\\cos 2x}{\\cos x+\\sin x}=\\cos x-\\sin x"
+      },
+      {
+        "change": "逐项积分 cos x − sin x，留意负负得正变成 +cos x",
+        "text": "∫cos x dx = sin x，而 −∫sin x dx = −(−cos x) = +cos x！千万别把第二项写成 −cos x。",
+        "formula": "\\int(\\cos x-\\sin x)\\,dx=\\sin x+\\cos x+C"
+      }
+    ],
+    "teaching": {
+      "target": "用余弦倍角的平方差形式约掉三角分母，并在最后的 −∫sin x dx 上守住“双负号变正”的细节。",
+      "prerequisites": [
+        "记住二倍角公式的平方差展开：cos 2x = cos²x − sin²x",
+        "牢记 ∫sin x dx = −cos x + C（减去它就会变成 +cos x）"
+      ],
+      "strategy": "cos2x-difference-of-squares",
+      "solution": "\\begin{gathered}\\int\\frac{\\cos 2x}{\\cos x+\\sin x}\\,dx\\\\[4pt]=\\int\\frac{(\\cos x-\\sin x)(\\cos x+\\sin x)}{\\cos x+\\sin x}\\,dx\\\\[4pt]=\\int(\\cos x-\\sin x)\\,dx\\\\[4pt]=\\sin x+\\cos x+C\\end{gathered}",
+      "solutionExplanation": "将 cos 2x 写成 (cos x − sin x)(cos x + sin x) 约去分母，得 ∫(cos x − sin x)dx；由于 −∫sin x dx = +cos x，最后结果两项全是正号。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-21-1",
+          "goal": "第一步：选对 cos 2x 的倍角形式，约去整个分母",
+          "plain": "cos 2x 有三种常见展开式，因为底下分母同时含着 cos x 和 sin x，自然挑出含两者的 cos²x − sin²x 并用平方差因式分解，一下子把分母约没！",
+          "formula": "\\frac{\\cos^2 x-\\sin^2 x}{\\cos x+\\sin x}=\\cos x-\\sin x",
+          "detail": "当 cos x + sin x ≠ 0 时，分式严格化简为 cos x − sin x。",
+          "check": {
+            "prompt": "将 cos 2x = cos²x − sin²x 分解并约去分母 cos x + sin x 后，被积函数变成？",
+            "choices": [
+              "cos x + sin x",
+              "sin x − cos x",
+              "cos x − sin x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "被约去的是相加项 cos x + sin x，剩下来的是相减项 cos x − sin x。",
+              "cos² − sin² 顺次分解是 (cos − sin)(cos + sin)，减号在 sin x 前面。",
+              "对，只留最基础的 cos x − sin x，接着直接积分即可。"
+            ],
+            "prerequisite": "a² − b² = (a − b)(a + b)，取 a = cos x、b = sin x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-21-2",
+          "goal": "第二步：积分 cos x − sin x，格外留神第二项的正负号",
+          "plain": "这道题约分后极简，80% 的失分全在“把 ∫(−sin x) dx 随手写成 −cos x”上！算之前默念一遍：cos x 求导才是 −sin x，所以 (−sin x) 的原函数是正的 +cos x！",
+          "formula": "\\int(\\cos x-\\sin x)\\,dx=\\sin x+\\cos x+C",
+          "detail": "检验导数：(sin x + cos x)′ = cos x − sin x，严丝合缝。",
+          "check": {
+            "prompt": "积分 ∫(cos x − sin x) dx 的正确结果是（含 +C）？",
+            "choices": [
+              "sin x + cos x + C",
+              "sin x − cos x + C",
+              "−sin x + cos x + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，(cos x) 积成 +sin x，(−sin x) 积成 +cos x，两项全是加号。",
+              "注意 −∫sin x dx = −(−cos x) = +cos x；若写 −cos x，求导后会变成 cos x + sin x。",
+              "cos x 的原函数就是正的 +sin x，没有负号。"
+            ],
+            "prerequisite": "分别把结果的各项求一次导验证是否回到 cos x − sin x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-21-3",
+          "goal": "第三步：把分母换成相减，再对比练一次正负号",
+          "plain": "如果分母给的是 cos x − sin x，约掉后留下的变成 cos x + sin x，结果里谁反而带负号？算一算看！",
+          "formula": "\\sin x+\\cos x+C",
+          "detail": "遇上 cos 2x 与 cos x ± sin x 相伴的分式，首选平方差分解。",
+          "transfer": {
+            "prompt": "迁移练习：在 cos x − sin x ≠ 0 上，若 ∫[cos 2x / (cos x − sin x)] dx = sin x + k cos x + C，系数 k 等于多少？",
+            "answer": -1,
+            "signFeedback": "约分后留下 cos x + sin x，而 ∫(+sin x) dx = −cos x。",
+            "remediation": "被积函数化为 cos x + sin x，积分得 sin x − cos x + C，因此 k = −1。",
+            "solution": "\\begin{gathered}\\frac{\\cos 2x}{\\cos x-\\sin x}=\\cos x+\\sin x\\\\[4pt]\\implies\\int(\\cos x+\\sin x)\\,dx\\\\[4pt]=\\sin x-\\cos x+C,\\;k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-cos",
+      "integral-sin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-22",
@@ -3423,7 +5904,99 @@
       "分别积分得到 tan x−cot x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用三角基本恒等式 1 = sin²x + cos²x 替换分子的 1",
+        "text": "分母是 sin²x cos²x 相乘，把孤立的 1 改写成 sin²x + cos²x 就能拆成两项约分！",
+        "formula": "\\begin{gathered}\\frac{1}{\\sin^2 x\\cos^2 x}\\\\[4pt]=\\frac{\\sin^2 x+\\cos^2 x}{\\sin^2 x\\cos^2 x}\\end{gathered}"
+      },
+      {
+        "change": "分子各项分别与分母相约，写出 sec²x + csc²x",
+        "text": "第一项约掉 sin²x 留 1/cos²x = sec²x；第二项约掉 cos²x 留 1/sin²x = csc²x。",
+        "formula": "\\frac{1}{\\cos^2 x}+\\frac{1}{\\sin^2 x}=\\sec^2 x+\\csc^2 x"
+      },
+      {
+        "change": "分别套基本积分公式，盯紧 −cot x 的负号",
+        "text": "∫sec²x dx = tan x，∫csc²x dx = −cot x，合并常数写法为 tan x − cot x + C。",
+        "formula": "\\tan x-\\cot x+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握经典技巧“把 1 拆成 sin²x + cos²x 裂项”，瞬间拆散分母里的 sin²x cos²x，化出基本积分组合。",
+      "prerequisites": [
+        "记住常驻恒等式 1 = sin²x + cos²x",
+        "区分 ∫sec²x dx = tan x + C 与 ∫csc²x dx = −cot x + C"
+      ],
+      "strategy": "pythagorean-1-split-sec2-csc2",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{\\sin^2 x\\cos^2 x}\\\\[4pt]=\\int\\frac{\\sin^2 x+\\cos^2 x}{\\sin^2 x\\cos^2 x}\\,dx\\\\[4pt]=\\int(\\sec^2 x+\\csc^2 x)\\,dx\\\\[4pt]=\\tan x-\\cot x+C\\end{gathered}",
+      "solutionExplanation": "把分子 1 写成 sin²x + cos²x 裂成 1/cos²x + 1/sin²x = sec²x + csc²x，套表分别积分即得 tan x − cot x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-22-1",
+          "goal": "第一步：把分子 1 写成 sin²x + cos²x 并劈成两项约分",
+          "plain": "分母里正弦平方和余弦平方乘在一起卡住了。绝妙的一招是反向运用 sin²x + cos²x = 1，把分子 1 撑开劈成两块各自约分！",
+          "formula": "\\begin{gathered}\\frac{\\sin^2 x+\\cos^2 x}{\\sin^2 x\\cos^2 x}\\\\[4pt]=\\frac{1}{\\cos^2 x}+\\frac{1}{\\sin^2 x}\\\\[4pt]=\\sec^2 x+\\csc^2 x\\end{gathered}",
+          "detail": "也可利用 sin 2x = 2sin x cos x 化为 4∫csc²(2x)dx = −2cot 2x + C（两者由三角恒等式仅差常数 0）。",
+          "check": {
+            "prompt": "用 1 = sin²x + cos²x 替换分子并拆项约分后，被积函数变成了？",
+            "choices": [
+              "sec²x + csc²x",
+              "sec²x − csc²x",
+              "tan²x + cot²x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，1/cos²x = sec²x 且 1/sin²x = csc²x，两项直接在基本积分表里。",
+              "分子拆出的是 sin²x + cos²x 相加，两项之间应为加号。",
+              "约掉以后分子成了 1，分别是 1/cos²x = sec²x 与 1/sin²x = csc²x。"
+            ],
+            "prerequisite": "sin²x/(sin²x cos²x) = 1/cos²x；cos²x/(sin²x cos²x) = 1/sin²x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-22-2",
+          "goal": "第二步：逐项积出 sec²x 与 csc²x，守好减号",
+          "plain": "虽然两项之间原本是加号，但 csc²x 积出来自带负号变成了 −cot x，合并之后反而出现了一正一负。",
+          "formula": "\\int(\\sec^2 x+\\csc^2 x)\\,dx=\\tan x-\\cot x+C",
+          "detail": "因 (tan x)′ = sec²x，(−cot x)′ = csc²x。",
+          "check": {
+            "prompt": "计算 ∫(sec²x + csc²x) dx 并带上常数 C，结果是？",
+            "choices": [
+              "tan x + cot x + C",
+              "tan x − cot x + C",
+              "−tan x − cot x + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "csc²x 积分必须带负号，所以第二项是 −cot x。",
+              "对，tan x − cot x + C，求导验证刚好还原。",
+              "sec²x 的原函数是正的 tan x，没有负号。"
+            ],
+            "prerequisite": "记住“余切求导负余割方”，故 ∫csc²x dx = −cot x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-22-3",
+          "goal": "第三步：做一题放大 3 倍的拆分题检验符号记忆",
+          "plain": "这道题展示的“1 = sin² + cos² 造裂项”是三角积分里极常用的手艺。算一道带系数 3 的题检查 b 的正负号。",
+          "formula": "\\tan x-\\cot x+C",
+          "detail": "另外 2/(sin x cos x) 也可用同样拆法或倍角化成 4/sin 2x。",
+          "transfer": {
+            "prompt": "迁移练习：在 sin x cos x ≠ 0 上，若 ∫[3/(sin²x cos²x)] dx = a tan x + b cot x + C，求 cot x 前系数 b 的值。",
+            "answer": -3,
+            "signFeedback": "整体乘 3 得到 3tan x − 3cot x + C，注意题干写的是 + b cot x。",
+            "remediation": "3∫(sec²x + csc²x)dx = 3tan x − 3cot x + C，对照 +b cot x 得 b = −3。",
+            "solution": "\\begin{gathered}\\int\\frac{3\\,dx}{\\sin^2 x\\cos^2 x}=3\\int(\\sec^2 x+\\csc^2 x)\\,dx\\\\[4pt]=3\\tan x-3\\cot x+C\\implies b=-3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-sec-squared",
+      "integral-csc-squared",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-23",
@@ -3449,7 +6022,99 @@
       "积分得 tan x−x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用恒等式 sec²x − tan²x = 1 把 tan²x 换成 sec²x − 1",
+        "text": "tan²x 没法直接查表积分，也没法按幂函数积成 tan³x/3；先换成我们认识的 sec²x − 1。",
+        "formula": "\\tan^2 x=\\sec^2 x-1"
+      },
+      {
+        "change": "拆成 ∫sec²x dx − ∫1 dx 分别计算",
+        "text": "第一项 sec²x 积分得 tan x，第二项 −1 积分得 −x。",
+        "formula": "\\int\\sec^2 x\\,dx-\\int 1\\,dx=\\tan x-x+C"
+      },
+      {
+        "change": "验证导数还原（tan x − x）′ = sec²x − 1 = tan²x",
+        "text": "顺手记住兄弟式 cot²x = csc²x − 1 也能如法炮制。",
+        "formula": "\\tan x-x+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握正切、余切平方的“平方勾股恒等式替换法”，立刻把 tan²x 变成直接可查表的 sec²x − 1。",
+      "prerequisites": [
+        "熟记 1 + tan²x = sec²x 与 1 + cot²x = csc²x",
+        "知道 ∫sec²x dx = tan x + C"
+      ],
+      "strategy": "trig-identity-tan2-to-sec2",
+      "solution": "\\begin{gathered}\\int\\tan^2 x\\,dx=\\int(\\sec^2 x-1)\\,dx\\\\[4pt]=\\int\\sec^2 x\\,dx-\\int 1\\,dx\\\\[4pt]=\\tan x-x+C\\end{gathered}",
+      "solutionExplanation": "由 1 + tan²x = sec²x 将 tan²x 改写成 sec²x − 1，拆开分别积分即得 tan x − x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-23-1",
+          "goal": "第一步：把无法直接积的 tan²x 改写成含 sec²x 的形式",
+          "plain": "不要把 ∫tan²x dx 乱想成 (1/3)tan³x（那少乘着 sec²x 呢）。记住基本积分表里有 sec²x，马上用 1 + tan²x = sec²x 倒换一下。",
+          "formula": "\\tan^2 x=\\sec^2 x-1",
+          "detail": "sec²x − 1 拆开每一项都能一步积分。",
+          "check": {
+            "prompt": "为了套用基本积分公式，先把 tan²x 用哪个三角恒等式替换掉？",
+            "choices": [
+              "1 − sec²x",
+              "sec²x − 1",
+              "csc²x − 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "由 1 + tan²x = sec²x 移项，把 1 移到右边应该是 sec²x − 1，符号别反。",
+              "对，sec²x − 1 积分立刻就出 tan x − x + C。",
+              "csc²x − 1 等于 cot²x，跟 tan²x 不是同一个函数。"
+            ],
+            "prerequisite": "把 1 + tan²x = sec²x 两边同减 1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-23-2",
+          "goal": "第二步：完成 ∫(sec²x − 1) dx 的两项积分",
+          "plain": "拆成 ∫sec²x dx − ∫1 dx 算出来，尤其别顺手漏掉 −1 的积分结果 −x！",
+          "formula": "\\int\\sec^2 x\\,dx-\\int 1\\,dx=\\tan x-x+C",
+          "detail": "(tan x − x)′ = sec²x − 1 = tan²x，导数检查秒过。",
+          "check": {
+            "prompt": "积分 ∫(sec²x − 1) dx 算出的完整答案是？",
+            "choices": [
+              "tan x − 1 + C",
+              "sec²x − x + C",
+              "tan x − x + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "常数 −1 积分要乘 x 变成 −x，而不是仍旧留成 −1。",
+              "sec²x 本身还没有积分呢，sec²x 的原函数才是 tan x。",
+              "对，tan x − x + C。"
+            ],
+            "prerequisite": "∫sec²x dx = tan x，且 ∫(−1) dx = −x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-23-3",
+          "goal": "第三步：用孪生公式 cot²x = csc²x − 1 对照算一题余切平方",
+          "plain": "tan²x 靠 sec²x − 1 解决；那它的搭档 ∫cot²x dx 靠 csc²x − 1 又会出什么？留神符号算算看！",
+          "formula": "\\tan x-x+C",
+          "detail": "由 1 + cot²x = csc²x 可立即转成 ∫(csc²x − 1) dx。",
+          "transfer": {
+            "prompt": "迁移练习：在 sin x ≠ 0 上，若 ∫cot²x dx = a cot x + b x + C，则 cot x 前的系数 a 等于多少？",
+            "answer": -1,
+            "signFeedback": "由 cot²x = csc²x − 1 拆积分得 −cot x − x + C。",
+            "remediation": "∫cot²x dx = ∫(csc²x − 1) dx = −cot x − x + C，所以 a = −1。",
+            "solution": "\\begin{gathered}\\int\\cot^2 x\\,dx=\\int(\\csc^2 x-1)\\,dx\\\\[4pt]=-\\cot x-x+C\\implies a=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-sec-squared",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-24",
@@ -3475,7 +6140,99 @@
       "积分得到 sin θ+2θ+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "换回角度与名称一致的比值定义：cot θ = cos θ/sin θ，csc θ = 1/sin θ",
+        "text": "括号外的 sin θ 乘进每一项后，会把余切和余割分母里的 sin θ 全都约干净！",
+        "formula": "\\begin{gathered}\\sin\\theta\\cdot\\frac{\\cos\\theta}{\\sin\\theta}\\\\[4pt]\\quad+2\\sin\\theta\\cdot\\frac{1}{\\sin\\theta}\\end{gathered}"
+      },
+      {
+        "change": "化简出极其简单的 cos θ + 2",
+        "text": "别忘了积分变量是 θ（看结尾 dθ），常数 2 对 θ 积分得到 2θ，而不是 2x！",
+        "formula": "\\int(\\cos\\theta+2)\\,d\\theta"
+      },
+      {
+        "change": "对 cos θ + 2 关于 θ 逐项积分并补上 +C",
+        "text": "∫cos θ dθ = sin θ，合起来写作 sin θ + 2θ + C。",
+        "formula": "\\sin\\theta+2\\theta+C"
+      }
+    ],
+    "teaching": {
+      "target": "在复杂三角乘积前先用倒数/商数定义展开消分母，同时紧盯微分号 dθ 使用正确的变量字母 θ。",
+      "prerequisites": [
+        "记住 sin θ · cot θ = cos θ 与 sin θ · csc θ = 1（sin θ ≠ 0）",
+        "会按微分符号 dθ 写出常数 2 的积分 2θ"
+      ],
+      "strategy": "cancel-sin-theta-inside-bracket",
+      "solution": "\\begin{gathered}\\int\\sin\\theta(\\cot\\theta+2\\csc\\theta)\\,d\\theta\\\\[4pt]=\\int(\\cos\\theta+2)\\,d\\theta\\\\[4pt]=\\sin\\theta+2\\theta+C\\end{gathered}",
+      "solutionExplanation": "将 sin θ 乘进括号并与 cot θ = cos θ/sin θ、csc θ = 1/sin θ 约分，化简成 cos θ + 2 后对 θ 积分得 sin θ + 2θ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-24-1",
+          "goal": "第一步：把 sin θ 乘进括号，约去 cot θ 和 csc θ 分母上的 sin θ",
+          "plain": "看到正弦乘以余切和余割，先把 cot 写成 cos/sin、把 csc 写成 1/sin，再把括号乘开，分母立刻全都约掉啦！",
+          "formula": "\\sin\\theta\\cot\\theta+2\\sin\\theta\\csc\\theta=\\cos\\theta+2",
+          "detail": "sin θ·(cos θ/sin θ) = cos θ；2sin θ·(1/sin θ) = 2。",
+          "check": {
+            "prompt": "在 sin θ ≠ 0 上把 sin θ(cot θ + 2csc θ) 乘开并约分化简，被积函数变成？",
+            "choices": [
+              "sin θ + 2cos θ",
+              "cos θ + 2sec θ",
+              "cos θ + 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "sin θ 乘以 cot θ = cos θ/sin θ 留的是 cos θ，而 sin θ 乘以 csc θ = 1/sin θ 直接约成常数 1。",
+              "csc θ 是 1/sin θ，跟 sin θ 相乘后全抵消成常数 2，不会变成 sec θ。",
+              "对，约去 sin θ 后只剩最基础的 cos θ + 2，两项都一眼能积出来。"
+            ],
+            "prerequisite": "cot θ = cos θ/sin θ 且 csc θ = 1/sin θ。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-24-2",
+          "goal": "第二步：对着 dθ 把 cos θ + 2 积出来，注意变量字母用 θ",
+          "plain": "化简完已经是送分一步：∫(cos θ + 2) dθ。只有一处笔误隐患——惯性写题容易把常数 2 积成 2x，留心这里积分变量是 θ！",
+          "formula": "\\int(\\cos\\theta+2)\\,d\\theta=\\sin\\theta+2\\theta+C",
+          "detail": "∫cos θ dθ = sin θ，∫2 dθ = 2θ。",
+          "check": {
+            "prompt": "对化简出来的 ∫(cos θ + 2) dθ 关于角度 θ 积分（加 +C），结果应写作？",
+            "choices": [
+              "sin θ + 2θ + C",
+              "sin θ + 2x + C",
+              "−sin θ + 2θ + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，角度变量统一用 θ，结果是 sin θ + 2θ + C。",
+              "看清末尾的 dθ，常量 2 的原函数必须写成 2θ 而不是 2x。",
+              "cos θ 求导才是 −sin θ，反过来积分 ∫cos θ dθ 是正的 sin θ。"
+            ],
+            "prerequisite": "记住 ∫cos θ dθ = sin θ，并且保持积分变量与 d 后字母 θ 一致。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-24-3",
+          "goal": "第三步：做一题用 cos θ 消 tan θ 与 sec θ 的对称练习",
+          "plain": "把正弦换成余弦，tan θ = sin θ/cos θ、sec θ = 1/cos θ，乘进去一样能把分母里的 cos θ 约光！算算看新题里的常数项系数。",
+          "formula": "\\sin\\theta+2\\theta+C",
+          "detail": "对 sin θ + 2θ 求关于 θ 的导数得 cos θ + 2，完全成立。",
+          "transfer": {
+            "prompt": "迁移练习：在 cos θ ≠ 0 上，若 ∫cos θ(tan θ + 3sec θ) dθ = −cos θ + k θ + C，系数 k 等于多少？",
+            "answer": 3,
+            "signFeedback": "cos θ·tan θ = sin θ，cos θ·(3sec θ) = 3，对 3 关于 θ 积分得 3θ。",
+            "remediation": "cos θ(tan θ + 3sec θ) = sin θ + 3，积分得 −cos θ + 3θ + C，故 k = 3。",
+            "solution": "\\begin{gathered}\\cos\\theta(\\tan\\theta+3\\sec\\theta)=\\sin\\theta+3\\\\[4pt]\\implies\\int(\\sin\\theta+3)\\,d\\theta=-\\cos\\theta+3\\theta+C,\\;k=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-cos",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-25",
@@ -3501,7 +6258,99 @@
       "套用公式得到 x+3arctan x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "利用分子配分母“加几减几”（这里是把 4 拆成 1 + 3）",
+        "text": "分子次方（2 次）不低于分母（2 次），在分子上写成 (x² + 1) + 3 就能直接拆开约掉分母！",
+        "formula": "\\frac{x^2+4}{x^2+1}=\\frac{(x^2+1)+3}{x^2+1}"
+      },
+      {
+        "change": "把分式拆成 1 ＋ 3/(x²+1)",
+        "text": "(x²+1)/(x²+1) 约成 1，余项是 3/(x²+1)。",
+        "formula": "1+\\frac{3}{x^2+1}"
+      },
+      {
+        "change": "逐项积出 x 与 3arctan x 并补上 +C",
+        "text": "1 积得 x，3/(x²+1) 积得 3arctan x。",
+        "formula": "x+3\\arctan x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在同次有理假分式里用“分子硬凑分母 (x²+1)”秒做带余除法，零计算量劈出 1 + 3/(x²+1)。",
+      "prerequisites": [
+        "知道只要分子最高次 ≥ 分母最高次，先化带分式（多项式 + 真分式）再积分",
+        "记住 ∫dx/(x²+1) = arctan x + C"
+      ],
+      "strategy": "split-improper-x2-plus-1",
+      "solution": "\\begin{gathered}\\int\\frac{x^2+4}{x^2+1}\\,dx\\\\[4pt]=\\int\\left(1+\\frac{3}{x^2+1}\\right)dx\\\\[4pt]=x+3\\arctan x+C\\end{gathered}",
+      "solutionExplanation": "将分子 x² + 4 拆写为 (x² + 1) + 3，劈出常数 1 与真分式 3/(x² + 1)，分别积分即得 x + 3arctan x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-25-1",
+          "goal": "第一步：把分子 x² + 4 凑成 (x² + 1) + 3 再拆项",
+          "plain": "分子和分母都是二次式，不能直接用反正切！也不用摆长除法竖式，只要一眼看出 x² + 4 = (x² + 1) + 3，分子自己就能跟分母约出一个干净的 1。",
+          "formula": "\\begin{gathered}\\frac{x^2+4}{x^2+1}=\\frac{(x^2+1)+3}{x^2+1}\\\\[4pt]=1+\\frac{3}{x^2+1}\\end{gathered}",
+          "detail": "这一招叫“加一减一/拆常数配分母”，极其省时间。",
+          "check": {
+            "prompt": "把 (x² + 4)/(x² + 1) 拆成“整式 + 真分式”，正确拆分结果是？",
+            "choices": [
+              "1 + 3/(x² + 1)",
+              "1 + 4/(x² + 1)",
+              "x² + 3/(x² + 1)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，(x²+1)/(x²+1) = 1，4 拿走 1 后分子剩下 +3，两边完全相等。",
+              "4 里分了 1 给 x² + 1 变成常数 1，分子余下的应是 4 − 1 = 3。",
+              "x² 必须带上 +1 才能和分母 (x² + 1) 约成 1，不能单约出 x²。"
+            ],
+            "prerequisite": "反向通分验证：1 + 3/(x²+1) = [(x²+1) + 3]/(x²+1) = (x²+4)/(x²+1)。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-25-2",
+          "goal": "第二步：分别积分 1 与 3/(x²+1) 并补 +C",
+          "plain": "拆开以后每一项都再常规不过了：1 积分是 x，3/(x² + 1) 提取 3 后就是 arctan x。",
+          "formula": "\\begin{gathered}\\int 1\\,dx+3\\int\\frac{dx}{x^2+1}\\\\[4pt]=x+3\\arctan x+C\\end{gathered}",
+          "detail": "千万别把 3/(x²+1) 当成什么对数函数——分子并没有 x，稳稳对应反正切。",
+          "check": {
+            "prompt": "完成 ∫[1 + 3/(x² + 1)] dx 的积分并补上常数，最终结果是？",
+            "choices": [
+              "1 + 3arctan x + C",
+              "x + 3arctan x + C",
+              "x + 3ln(x² + 1) + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "整式部分的 1 积完必须变成 x，不能还保留常数 1。",
+              "对，x + 3arctan x + C。",
+              "分子 3 不含 x，因此 ∫dx/(x² + 1) 是 arctan x 而不是 ln(x² + 1)。"
+            ],
+            "prerequisite": "∫1 dx = x，∫dx/(x²+1) = arctan x。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-25-3",
+          "goal": "第三步：换分子常数再配一遍分母，秒算反正切系数",
+          "plain": "以后见到 (x² + c)/(x² + 1)，闭着眼都能拆成 1 + (c − 1)/(x² + 1)。把常数换成 6 试一次！",
+          "formula": "x+3\\arctan x+C",
+          "detail": "求导检验：(x + 3arctan x)′ = 1 + 3/(x²+1) = (x²+4)/(x²+1)。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫[(x² + 6)/(x² + 1)] dx = x + k arctan x + C，常数 k 等于多少？",
+            "answer": 5,
+            "signFeedback": "把 6 拆成 1 + 5，分子配出 (x² + 1) + 5。",
+            "remediation": "(x² + 6)/(x² + 1) = 1 + 5/(x² + 1)，积分得 x + 5arctan x + C，因此 k = 5。",
+            "solution": "\\begin{gathered}\\frac{x^2+6}{x^2+1}=1+\\frac{5}{x^2+1}\\\\[4pt]\\implies x+5\\arctan x+C,\\quad k=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-arctan",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-2-26",
@@ -3527,7 +6376,99 @@
       "逐项积分得到 (2/3)x³−3x+3arctan x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分子 4 次、分母 2 次，用多项式除法或连续拆项降次",
+        "text": "想消掉 2x⁴ 就配 2x²(x² + 1) = 2x⁴ + 2x²；先凑第一项，看还余下多少 −x² 项。",
+        "formula": "2x^4-x^2=2x^2(x^2+1)-3x^2"
+      },
+      {
+        "change": "对余下的 −3x² 继续配 (x² + 1)，凑出 −3(x² + 1) + 3",
+        "text": "整块分子化为 (2x² − 3)(x² + 1) + 3，除以分母 (x² + 1) 就能变成多项式加真分式。",
+        "formula": "\\frac{2x^4-x^2}{x^2+1}=2x^2-3+\\frac{3}{x^2+1}"
+      },
+      {
+        "change": "逐项对 2x²、−3 与 3/(x²+1) 积分并带上 +C",
+        "text": "依次积出 (2/3)x³、−3x 以及 3arctan x。",
+        "formula": "\\frac23 x^3-3x+3\\arctan x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在四次除以二次的假分式里用连续配分母（或多项式除法）逐层剥出 2x² − 3，直到余数低于 2 次再积分。",
+      "prerequisites": [
+        "会做高次假分式对 (x² + 1) 的多项式除法或逐级配凑",
+        "知道只有余数次数严格小于分母次数（即剩下常数）才能收工转积分"
+      ],
+      "strategy": "poly-division-quartic-over-x2-1",
+      "solution": "\\begin{gathered}\\frac{2x^4-x^2}{x^2+1}=2x^2-3+\\frac{3}{x^2+1}\\\\[4pt]\\int\\left(2x^2-3+\\frac{3}{x^2+1}\\right)dx\\\\[4pt]=\\frac23 x^3-3x+3\\arctan x+C\\end{gathered}",
+      "solutionExplanation": "经多项式除法得 2x² − 3 与真分式余项 3/(x² + 1)，分别对这三项积分得 (2/3)x³ − 3x + 3arctan x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-1-2-26-1",
+          "goal": "第一步：先把 2x⁴ − x² 用 x² + 1 配除一次，剥出 2x²",
+          "plain": "分子最高 4 次、分母最高 2 次，比上一题高了两阶。先用 2x²(x² + 1) = 2x⁴ + 2x² 盯住首项 2x⁴，看看做完减法后分子的 x² 项还留着几倍。",
+          "formula": "2x^4-x^2=2x^2(x^2+1)-3x^2",
+          "detail": "−x² 减去多配出来的 +2x²，剩下 −3x²。",
+          "check": {
+            "prompt": "用 2x⁴ − x² 减去 2x²(x² + 1) 来消去四次项后，余下来的二次项是？",
+            "choices": [
+              "+x²",
+              "−3x²",
+              "+3x²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−x² 减去 +2x² 是越减越负，变成 −3x² 而不是 +x²。",
+              "对，−x² − 2x² = −3x²；接着把 −3x² 继续配出 −3(x² + 1) + 3。",
+              "原来的 −x² 和减去的 2x² 都是负方向，结果是 −3x²。"
+            ],
+            "prerequisite": "计算 (2x⁴ − x²) − (2x⁴ + 2x²) 时注意两项都是减。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-26-2",
+          "goal": "第二步：把 −3x² 配成 −3(x² + 1) + 3，写出完整商式和余数",
+          "plain": "−3x² 次数依然和分母 x² + 1 一样高，必须再剥最后一层！写出 −3x² = −3(x² + 1) + 3（留心余数符号！），除以 x² + 1 就拆完了。",
+          "formula": "\\frac{2x^4-x^2}{x^2+1}=2x^2-3+\\frac{3}{x^2+1}",
+          "detail": "−3(x² + 1) = −3x² − 3，所以后面必须加回 +3 才能还原为 −3x²。",
+          "check": {
+            "prompt": "把 (2x⁴ − x²)/(x² + 1) 完全做完多项式除法后，等于哪个表达式？",
+            "choices": [
+              "2x² − 3 − 3/(x² + 1)",
+              "2x² + 3 − 3/(x² + 1)",
+              "2x² − 3 + 3/(x² + 1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "−3(x² + 1) 展开末尾是 −3，要添 +3 才消成 0，所以余数前面是加号。",
+              "上一轮余项是 −3x²，所以商式的常数项是 −3。",
+              "对，通分验算 (2x² − 3)(x² + 1) + 3 = 2x⁴ − x² − 3 + 3 = 2x⁴ − x²。"
+            ],
+            "prerequisite": "把 −3x² 改写成 −3x² − 3 + 3 = −3(x² + 1) + 3。"
+          }
+        },
+        {
+          "id": "jc935-4-1-2-26-3",
+          "goal": "第三步：逐项积分收尾，再算一题换了首项系数的四次分式余数",
+          "plain": "积分 2x² − 3 + 3/(x² + 1) 得 (2/3)x³ − 3x + 3arctan x + C。如果把分子四次系数 2 改成 3（3x⁴ − x²），试算一遍余项系数 c 是几！",
+          "formula": "\\frac23 x^3-3x+3\\arctan x+C",
+          "detail": "验证通法：在假分式里代 x² = −1，分母变 0、分子变成 2(−1)² − (−1) = 3，余数恰好就是 3！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫[(3x⁴ − x²)/(x² + 1)] dx = x³ + b x + c arctan x + C，求 arctan x 前的系数 c。",
+            "answer": 4,
+            "signFeedback": "3x⁴ − x² = 3x²(x² + 1) − 4x²，接着 −4x² = −4(x² + 1) + 4。",
+            "remediation": "(3x⁴ − x²)/(x² + 1) = 3x² − 4 + 4/(x² + 1)，积分得 x³ − 4x + 4arctan x + C，故 c = 4。",
+            "solution": "\\begin{gathered}\\frac{3x^4-x^2}{x^2+1}=3x^2-4+\\frac{4}{x^2+1}\\\\[4pt]\\implies x^3-4x+4\\arctan x+C,\\;c=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-arctan",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-3-1",
@@ -3553,7 +6494,99 @@
       "于是所求特解为 y=(1/3)(x+3)³+2。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "对右端 (x+3)² 求不定积分得到含 +C 的通解",
+        "text": "因为 d(x+3) = dx，直接把 (x+3) 当作整体用幂公式积得 (1/3)(x+3)³ + C（或展开后逐项积）。",
+        "formula": "y=\\int(x+3)^2\\,dx=\\frac13(x+3)^3+C"
+      },
+      {
+        "change": "把初值条件 x = −3, y = 2 代入通解定出 C",
+        "text": "看到初值选在 x = −3 真是太巧了！代入进去 (x+3)³ 恰好变成 0。",
+        "formula": "2=\\frac13(-3+3)^3+C\\implies C=2"
+      },
+      {
+        "change": "把定好的常数写回通解，得到唯一特解",
+        "text": "代回 C = 2 即得 y = (1/3)(x+3)³ + 2。",
+        "formula": "y=\\frac13(x+3)^3+2"
+      }
+    ],
+    "teaching": {
+      "target": "通过把 (x+3) 整体凑微分积分（不硬展开）并用初值 x = −3 一次清零立方项，秒解一阶初值问题。",
+      "prerequisites": [
+        "知道 d(x + a) = dx，所以 ∫(x + a)ⁿ dx = (x + a)ⁿ⁺¹/(n+1) + C",
+        "知道求微分方程初值特解分两步：先积分出含 +C 的通解，再代点确定 C"
+      ],
+      "strategy": "ivp-first-order-linear-shift",
+      "solution": "\\begin{gathered}y=\\int(x+3)^2\\,dx=\\frac13(x+3)^3+C\\\\[4pt]\\left.y\\right|_{x=-3}=2\\implies 0+C=2\\\\[4pt]\\implies y=\\frac13(x+3)^3+2\\end{gathered}",
+      "solutionExplanation": "用整体凑 d(x+3) = dx 积分得通解 y = (1/3)(x+3)³ + C，代入 x = −3 时 y = 2 立得 C = 2，特解为 y = (1/3)(x+3)³ + 2。",
+      "steps": [
+        {
+          "id": "jc935-4-1-3-1-1",
+          "goal": "第一步：把 x + 3 当整体积分，快速写出含 +C 的通解",
+          "plain": "题目要从 dy/dx = (x+3)² 反求原函数 y(x)。当然可以展开成 x²+6x+9 再积，但留神看：题目偏偏给了 x = −3 处的初值！保持 (x+3) 整体不拆开，待会儿代入超方便。",
+          "formula": "\\begin{gathered}y=\\int(x+3)^2\\,d(x+3)\\\\[4pt]=\\frac13(x+3)^3+C\\end{gathered}",
+          "detail": "因 (x+3)′ = 1，直接套 ∫u² du = u³/3 + C（如果展开再积，求出的 C 只和 (1/3)3³ 差个常数合并）。",
+          "check": {
+            "prompt": "保持 (x+3) 为整体求出 dy/dx = (x+3)² 的通解 y(x)，应该是？",
+            "choices": [
+              "y = 2(x + 3) + C",
+              "y = (x + 3)³ + C",
+              "y = (1/3)(x + 3)³ + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2(x + 3) 是导数而非原函数。",
+              "升到 3 次方别忘记除以新指数 3。",
+              "对，y = (1/3)(x + 3)³ + C，接着把初值代入就能直接出 C。"
+            ],
+            "prerequisite": "由于 d(x+3) = dx 没有多余倍数，∫(x+3)² dx = (x+3)³/3 + C。"
+          }
+        },
+        {
+          "id": "jc935-4-1-3-1-2",
+          "goal": "第二步：代入 x = −3, y = 2 确定特解常数 C",
+          "plain": "看！刚才没急着把 (x+3)² 展开是多明智——把 x = −3 放进 (1/3)(x+3)³ + C，立方项当场变 0，一眼就看出 C。",
+          "formula": "2=\\frac13(-3+3)^3+C\\implies C=2",
+          "detail": "如果刚才展开成 x³/3 + 3x² + 9x + C₁ 再代入 x = −3，算半天也是同一条曲线 y = x³/3 + 3x² + 9x + 11。",
+          "check": {
+            "prompt": "把条件 y|_{x=−3} = 2 代入 y = (1/3)(x + 3)³ + C 后，得到常数 C 与特解分别为？",
+            "choices": [
+              "C = 2，特解 y = (1/3)(x + 3)³ + 2",
+              "C = −2，特解 y = (1/3)(x + 3)³ − 2",
+              "C = 11，特解 y = (1/3)(x + 3)³ + 11"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，x = −3 使 (x + 3)³ = 0，直接读出 C = 2，代入即得完整特解。",
+              "0 + C = 2 解出来的是正 2，不需要变号。",
+              "11 是写成展开式 x³/3 + 3x² + 9x + C₁ 时的常数项，放在 (1/3)(x+3)³ 后面会令 y(−3) = 11 ≠ 2。"
+            ],
+            "prerequisite": "x = −3 代入时括号 (−3 + 3) = 0，所以 0 + C = 2。"
+          }
+        },
+        {
+          "id": "jc935-4-1-3-1-3",
+          "goal": "第三步：用换平移量的同类初值问题算一点的函数值",
+          "plain": "遇到括号是 x − a 而初值恰在 x = a，就是提示你不要展开，保持 (x − a) 整体积分最稳最快！算一道从 x = −2 出发的特解值。",
+          "formula": "y=\\frac13(x+3)^3+2",
+          "detail": "检查两项条件：y′ = (x+3)² 且 y(−3) = 2，全满足。",
+          "transfer": {
+            "prompt": "迁移练习：若 dy/dx = (x + 2)² 且初值 y|_{x=−2} = 5，求该函数在 x = 1 处的值 y(1)。",
+            "answer": 14,
+            "signFeedback": "保持整体积分得 y = (1/3)(x + 2)³ + C，代 x = −2 得 C = 5，再算 x = 1。",
+            "remediation": "y = (1/3)(x + 2)³ + C，由 y(−2) = 5 得 C = 5；代入 x = 1 得 y(1) = (1/3)·3³ + 5 = 9 + 5 = 14。",
+            "solution": "\\begin{gathered}y=\\frac13(x+2)^3+5\\\\[4pt]\\implies y(1)=\\frac{27}{3}+5=14\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-3-2",
@@ -3579,7 +6612,98 @@
       "代入 t=1 时 x=3，得 1+4+C₂=3，故 C₂=−2，即 x=1/t²+4t−2。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "对二阶导数 6t⁻⁴ 积分一次，先用 t = 1 时的速度定出 C₁",
+        "text": "切忌两次都积完才乱代两个条件！按规范积完第一次就立刻利用 (dx/dt)|_{t=1} = 2 把 C₁ 钉死再做第二次积分。",
+        "formula": "\\frac{dx}{dt}=\\int 6t^{-4}\\,dt=-\\frac{2}{t^3}+C_1,\\quad 2=-2+C_1"
+      },
+      {
+        "change": "定出 C₁ = 4 后，对 dx/dt = −2t⁻³ + 4 做第二次积分",
+        "text": "注意 −2t⁻³ 指数加 1 变成 −2，除以 −2 正好约成正的 +t⁻² = 1/t²！再带上新常数 C₂。",
+        "formula": "x=\\int(-2t^{-3}+4)\\,dt=\\frac{1}{t^2}+4t+C_2"
+      },
+      {
+        "change": "利用第二个初值 x|_{t=1} = 3 定出 C₂",
+        "text": "代 t = 1 得 1 + 4 + C₂ = 3 ⇒ C₂ = −2，写全特解公式。",
+        "formula": "x=\\frac{1}{t^2}+4t-2"
+      }
+    ],
+    "teaching": {
+      "target": "在二阶积分初值问题里学会“积一次、定一个常数”，一步清零再往下积，同时守住两次负指数加 1 的符号变化。",
+      "prerequisites": [
+        "理解二阶导数倒推回原函数要连积两次、产生 C₁ 和 C₂ 两个常数",
+        "会在负指数加 1（t⁻⁴ → t⁻³ → t⁻²）时准确处理除以负指数的符号"
+      ],
+      "strategy": "ivp-second-order-power",
+      "solution": "\\begin{gathered}\\frac{dx}{dt}=\\int 6t^{-4}\\,dt=-\\frac{2}{t^3}+C_1\\\\[4pt]t=1\\implies -\\frac{2}{1}+C_1=2,\\;C_1=4\\\\[4pt]x=\\int(-2t^{-3}+4)\\,dt=\\frac{1}{t^2}+4t+C_2\\\\[4pt]t=1\\implies 5+C_2=3,\\;C_2=-2\\\\[4pt]\\implies x=\\frac{1}{t^2}+4t-2\\end{gathered}",
+      "solutionExplanation": "先对 6t⁻⁴ 积分得 dx/dt = −2/t³ + C₁，由 t=1 时为 2 定出 C₁ = 4；再积分得 x = 1/t² + 4t + C₂，代入 x(1) = 3 得 C₂ = −2。",
+      "steps": [
+        {
+          "id": "jc935-4-1-3-2-1",
+          "goal": "第一步：第一次积分求一阶导 dx/dt，并用条件定出 C₁",
+          "plain": "二阶导数就像“加速度”，我们先积一次倒推出“速度” dx/dt。对 6/t⁴ = 6t⁻⁴ 积分得 −2/t³ + C₁（别忘了除以 −3），接着马上把 t=1 时 dx/dt=2 代进去算出 C₁！",
+          "formula": "\\begin{gathered}\\frac{dx}{dt}=-\\frac{2}{t^3}+C_1\\\\[4pt]-2+C_1=2\\implies C_1=4\\end{gathered}",
+          "detail": "6t⁻³/(−3) = −2t⁻³；代 t=1 得 −2 + C₁ = 2 ⇒ C₁ = 4。",
+          "check": {
+            "prompt": "对 d²x/dt² = 6/t⁴ 积分一次并利用 (dx/dt)|_{t=1} = 2，算得的一阶导式 dx/dt 是？",
+            "choices": [
+              "−2/t³ + 4",
+              "2/t³",
+              "−2/t³ + 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，−2/t³ + C₁ 在 t=1 取值 −2 + C₁ = 2，解出 C₁ = 4。",
+              "6t⁻⁴ 积分要除以 −3 得 −2t⁻³，符号是负的不是正的。",
+              "不能直接把导数值 2 抄作 C₁，必须先算出 t=1 时主项的值 −2 再移项。"
+            ],
+            "prerequisite": "−2 + C₁ = 2 移项得 C₁ = 4（不是 2）。"
+          }
+        },
+        {
+          "id": "jc935-4-1-3-2-2",
+          "goal": "第二步：对 −2t⁻³ + 4 做第二次积分，再用 x(1)=3 定出 C₂",
+          "plain": "手里有了清晰的 dx/dt = −2t⁻³ + 4，再积第二次倒推位置 x(t)。留神 −2t⁻³ 升到 −2 次方再除以 −2 后两个负号相消变正号！然后用 x(1) = 3 求 C₂。",
+          "formula": "\\begin{gathered}x=\\frac{1}{t^2}+4t+C_2\\\\[4pt]1+4+C_2=3\\implies C_2=-2\\end{gathered}",
+          "detail": "(−2)/(−2) = +1，所以得到 +1/t² + 4t + C₂；代入 t = 1 得 5 + C₂ = 3 ⇒ C₂ = −2。",
+          "check": {
+            "prompt": "第二次积分后算出最终特解 x(t)，完整正确的式子是？",
+            "choices": [
+              "x = −1/t² + 4t + 4",
+              "x = 1/t² + 4t − 2",
+              "x = 1/t² + 4t + 3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−2t⁻³ 积分除以 −2 后，−2/−2 = +1 变成正的 +1/t²。",
+              "对，由 1 + 4 + C₂ = 3 得 C₂ = −2，因此 x = 1/t² + 4t − 2。",
+              "别忘记代入 x(1) = 3 时前两项就已经贡献 1 + 4 = 5，所以 C₂ = 3 − 5 = −2。"
+            ],
+            "prerequisite": "确认 ∫(−2t⁻³)dt = +t⁻²，且 x(1) = 1 + 4 + C₂ = 3。"
+          }
+        },
+        {
+          "id": "jc935-4-1-3-2-3",
+          "goal": "第三步：掌握步步消常数法，自己完整跑一遍换系数算 x(2)",
+          "plain": "“积一步、代一次条件定常数”，思路比带着 C₁t + C₂ 到最后清晰十倍！换个条件算一算 t = 2 的位置值。",
+          "formula": "x=\\frac{1}{t^2}+4t-2",
+          "detail": "验算两次求导：x′ = −2/t³ + 4（t=1 时为 2），x″ = 6/t⁴；x(1) = 1 + 4 − 2 = 3。",
+          "transfer": {
+            "prompt": "迁移练习：在 t > 0 上若 d²x/dt² = 12/t⁴，且 (dx/dt)|_{t=1} = 1、x|_{t=1} = 5，求 x(2) 的值。（可填小数或分数）",
+            "answer": 8.5,
+            "signFeedback": "dx/dt = −4/t³ + C₁ 代 t=1 得 C₁=5；再积得 x = 2/t² + 5t + C₂，代 x(1)=5 得 C₂=−2。",
+            "remediation": "dx/dt = −4/t³ + 5，再积得 x = 2/t² + 5t − 2；代入 t = 2 得 x(2) = 2/4 + 10 − 2 = 8.5。",
+            "solution": "\\begin{gathered}\\frac{dx}{dt}=-\\frac{4}{t^3}+5,\\quad x=\\frac{2}{t^2}+5t-2\\\\[4pt]\\implies x(2)=\\frac12+10-2=8.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-4-1",
@@ -3605,7 +6729,98 @@
       "由初始位移 s(0)=0 得 C₂=0，于是 s(t)=−(1/2)kt²+30t。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把加速度 −k 对时间 t 积分一次，写出速度表达式并用初速定 C₁",
+        "text": "ds/dt 就是瞬时速度，对常数 −k 积分得 −kt + C₁，令 t = 0 时速度为 30。",
+        "formula": "\\begin{gathered}\\frac{ds}{dt}=-kt+C_1\\\\[4pt]\\left.\\frac{ds}{dt}\\right|_{t=0}=30\\implies C_1=30\\end{gathered}"
+      },
+      {
+        "change": "再把速度 −kt + 30 积分一次写出位移 s(t)",
+        "text": "t 升成 t²/2，所以 −kt 积分得到 −(1/2)kt²；再加新常数 C₂。",
+        "formula": "s(t)=\\int(-kt+30)\\,dt=-\\frac12 kt^2+30t+C_2"
+      },
+      {
+        "change": "利用刹车起步时刻 s(0) = 0 确定 C₂ = 0",
+        "text": "把 t = 0 代入得 C₂ = 0，直接给出经典的匀减速位移公式。",
+        "formula": "s(t)=-\\frac12 kt^2+30t"
+      }
+    ],
+    "teaching": {
+      "target": "亲手从“二阶加速度方程 d²s/dt² = −k”通过两次积分导出中学记过无数遍的匀减速位移公式 s(t) = v₀t − (1/2)kt²。",
+      "prerequisites": [
+        "明确物理含义：ds/dt 是速度 v(t)，d²s/dt² 是加速度 a(t)",
+        "知道匀减速运动意味着加速度与速度反向，写为 −k（k > 0）"
+      ],
+      "strategy": "kinematics-deceleration-step1",
+      "solution": "\\begin{gathered}\\frac{ds}{dt}=-kt+C_1,\\quad C_1=30\\\\[4pt]s(t)=\\int(-kt+30)\\,dt\\\\[4pt]=-\\frac12 kt^2+30t+C_2\\\\[4pt]s(0)=0\\implies s(t)=-\\frac12 kt^2+30t\\end{gathered}",
+      "solutionExplanation": "先对恒定加速度 −k 积分并代初速 30 得速度 −kt + 30，再积分一次并由初始位移 s(0) = 0 得 s(t) = −(1/2)kt² + 30t。",
+      "steps": [
+        {
+          "id": "jc935-4-1-4-1-1",
+          "goal": "第一步：从加速度 d²s/dt² = −k 积分求速度函数 ds/dt",
+          "plain": "物理里的公式 s = v₀t − (1/2)at² 其实根本不用死背，微积分两步就能长出来！先对常数加速度 −k 关于 t 积分得速度，并代入 t = 0 时的初速 30 m/s。",
+          "formula": "\\begin{gathered}\\frac{ds}{dt}=-kt+C_1\\\\[4pt]v(0)=30\\implies \\frac{ds}{dt}=-kt+30\\end{gathered}",
+          "detail": "对常数 −k 积分得 −kt + C₁，t = 0 时 C₁ = 30。",
+          "check": {
+            "prompt": "已知 d²s/dt² = −k 且 t = 0 时速度 ds/dt = 30，首次积分后速度表达式是？",
+            "choices": [
+              "ds/dt = kt − 30",
+              "ds/dt = −kt + 30",
+              "ds/dt = −(1/2)kt² + 30"
+            ],
+            "correct": 1,
+            "feedback": [
+              "刹车减速方向与初速相反，加速度前面必须保持 −k。",
+              "对，t = 0 时刚好读出初速 30，接下来再把速度积分就是位移。",
+              "−(1/2)kt² 是第二次积分（求位移）才出来的 t² 项，首次积分只出 −kt。"
+            ],
+            "prerequisite": "把常数 −k 关于 t 积分一次为 −kt + C₁。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-1-2",
+          "goal": "第二步：对速度函数 −kt + 30 再积分一次求位移 s(t)",
+          "plain": "现在把 ds/dt = −kt + 30 再关于 t 积一遍。留意 −kt 升次后前面要除以 2，同时由刹车起步位置 s(0) = 0 定出第二个常数。",
+          "formula": "\\begin{gathered}s(t)=-\\frac12 kt^2+30t+C_2\\\\[4pt]s(0)=0\\implies C_2=0\\end{gathered}",
+          "detail": "−kt 积分是 −(1/2)kt²；30 积分是 30t；s(0) = 0 给出 C₂ = 0。",
+          "check": {
+            "prompt": "完成第二次积分并代入初始位置 s(0) = 0，位移函数 s(t) 等于？",
+            "choices": [
+              "(1/2)kt² + 30t",
+              "−kt² + 30t",
+              "−(1/2)kt² + 30t"
+            ],
+            "correct": 2,
+            "feedback": [
+              "减速度 −k 的负号要全程保持到位移表达式的前面。",
+              "把一次项 −kt 积分升到 t² 时别忘掉除以新指数 2。",
+              "对，正是熟悉的匀减速位移公式 s(t) = 30t − (1/2)kt²！"
+            ],
+            "prerequisite": "∫(−kt) dt = −(1/2)kt²，且 s(0) = 0 说明没有常数偏差。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-1-3",
+          "goal": "第三步：验证公式还原初条件，代具体数字算一次第 3 秒位移",
+          "plain": "回头求导验证：s′(t) = −kt + 30（初值 30），s″(t) = −k，全对！试试已知 k = 4、初速 20 时第 3 秒滑出多远。",
+          "formula": "s(t)=-\\frac12 kt^2+30t",
+          "detail": "这三步小问把一个实际工程问题拆成“建模→求极值时间→反标参数”。",
+          "transfer": {
+            "prompt": "迁移练习：若另一辆试验车减速度常数 k = 4（即 d²s/dt² = −4）、初速 v(0) = 20、初始位移 s(0) = 0，求 t = 3 秒时的位移 s(3)（单位：m）。",
+            "answer": 42,
+            "signFeedback": "由相同两次积分得 s(t) = −2t² + 20t，代入 t = 3。",
+            "remediation": "s(t) = −(1/2)(4)t² + 20t = −2t² + 20t，故 s(3) = −18 + 60 = 42。",
+            "solution": "\\begin{gathered}s(t)=-2t^2+20t\\\\[4pt]\\implies s(3)=-2\\cdot 9+60=42\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-4-2",
@@ -3631,7 +6846,98 @@
       "化简得到刹车距离 s=450/k。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "翻译“停住”为数学条件：瞬时速度等于零",
+        "text": "列车刹停的瞬间速度 ds/dt = 0，直接解方程 −kt + 30 = 0 求出停住用时 t。",
+        "formula": "-kt+30=0\\implies t=\\frac{30}{k}"
+      },
+      {
+        "change": "把停车时刻 t = 30/k 代回上一步位移函数 s(t)",
+        "text": "算一算 −(1/2)k(30/k)² + 30(30/k)，留意分母 k 会跟前一项外头的 k 约去一个！",
+        "formula": "s=-\\frac12 k\\left(\\frac{30}{k}\\right)^2+30\\left(\\frac{30}{k}\\right)"
+      },
+      {
+        "change": "合并两项分母为 k 的分数求出刹车距离",
+        "text": "−450/k + 900/k 刚好等于正 450/k。",
+        "formula": "s=-\\frac{450}{k}+\\frac{900}{k}=\\frac{450}{k}"
+      }
+    ],
+    "teaching": {
+      "target": "把物理文字“刹车停住”精确译成瞬时速度归零 ds/dt = 0，再用代入化简消出含参数的刹车距离 450/k。",
+      "prerequisites": [
+        "理解“完全停住的那一刻”意味着速度 ds/dt = 0",
+        "会细心约分参数平方 (−1/2)·k·(900/k²) = −450/k"
+      ],
+      "strategy": "kinematics-braking-time-distance",
+      "solution": "\\begin{gathered}\\frac{ds}{dt}=-kt+30=0\\implies t=\\frac{30}{k}\\\\[4pt]s=-\\frac12 k\\left(\\frac{30}{k}\\right)^2+30\\left(\\frac{30}{k}\\right)\\\\[4pt]=-\\frac{450}{k}+\\frac{900}{k}=\\frac{450}{k}\\end{gathered}",
+      "solutionExplanation": "令速度 −kt + 30 = 0 解得停车时间 t = 30/k；将其代回位移式 s(t) 化简得 s = −450/k + 900/k = 450/k。",
+      "steps": [
+        {
+          "id": "jc935-4-1-4-2-1",
+          "goal": "第一步：令瞬时速度 ds/dt = 0，求出刹车用时 t",
+          "plain": "“列车滑行停住”不是指位移等于 0，而是指那一瞬间速度彻底降为 0！对位移公式求导就是速度 −kt + 30，让它等于 0 算出停住时间 t。",
+          "formula": "-kt+30=0\\implies t=\\frac{30}{k}",
+          "detail": "因 k > 0，t = 30/k > 0（正好也在开口向下抛物线的顶点处）。",
+          "check": {
+            "prompt": "令速度方程 ds/dt = −kt + 30 = 0，解出的停车时间 t（用 k 表示）等于？",
+            "choices": [
+              "60/k",
+              "30k",
+              "30/k"
+            ],
+            "correct": 2,
+            "feedback": [
+              "方程是 −kt + 30 = 0 移项得 kt = 30，分子是 30 不是 60。",
+              "kt = 30 解 t 要除以 k，不是乘 k（减速越快 k 越大，用时越短才合理）。",
+              "对，t = 30/k，接下来把时间代进位移公式 s(t) 就能算出总滑行距离。"
+            ],
+            "prerequisite": "从 kt = 30 解出 t，想一想物理直觉：k 越大刹车越猛、耗时越短。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-2-2",
+          "goal": "第二步：把 t = 30/k 代入 s(t) = −(1/2)kt² + 30t 计算刹车距离",
+          "plain": "代入分式时细心写一遍：第一项里有个 (30/k)² = 900/k²，乘前面的 −(1/2)k 后恰好把分母 k² 约成一次 k，所以第一项是 −450/k。",
+          "formula": "s=-\\frac12\\cdot\\frac{900}{k}+\\frac{900}{k}=\\frac{450}{k}",
+          "detail": "第一项是第二项的 −1/2 倍，两项加起来正好剩 +900/(2k) = 450/k。",
+          "check": {
+            "prompt": "把 t = 30/k 代入 s(t) = −(1/2)kt² + 30t 化简后，总刹车距离 s 为？",
+            "choices": [
+              "450/k",
+              "900/k",
+              "225/k"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，−450/k + 900/k = 450/k，刚好等于物理公式 v₀²/(2k)！",
+              "900/k 只算了 30t 一项，忘记减掉匀减速拖慢的那一半 −450/k。",
+              "30² = 900，除以 2 得 450（注意不是 450/2）。"
+            ],
+            "prerequisite": "分别算清 −(1/2)k(900/k²) = −450/k 和 30(30/k) = 900/k 再相加。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-2-3",
+          "goal": "第三步：接通物理公式 v₀²/(2k)，算一道新初速车的停住距离",
+          "plain": "你发现 450/k 其实就是物理课里的 v₀²/(2k) = 30²/(2k) 吗？微积分跟运动学在这里完美合流！按初速 20 m/s、k = 5 算一下停车距离。",
+          "formula": "t=\\frac{30}{k},\\quad s=\\frac{450}{k}",
+          "detail": "用公式 s = 450/k 就能为第三步“测 75m 求 k”铺好路。",
+          "transfer": {
+            "prompt": "迁移练习：若另一辆车速度规律为 v(t) = −5t + 20、位移为 s(t) = −(5/2)t² + 20t（t ≥ 0），求它刹车停住时的滑行距离 s（单位：m）。",
+            "answer": 40,
+            "signFeedback": "先令 v(t) = −5t + 20 = 0 算出停住时间 t = 4 秒，再代进 s(t)。",
+            "remediation": "由 −5t + 20 = 0 得 t = 4，代入位移式得 s(4) = −(5/2)×16 + 20×4 = −40 + 80 = 40。",
+            "solution": "\\begin{gathered}-5t+20=0\\implies t=4\\\\[4pt]s(4)=-\\frac52(16)+80=40\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-4-3",
@@ -3657,7 +6963,98 @@
       "因为 d²s/dt²=−k，所以刹车加速度为 a=−6 m/s²。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "令上一步得到的刹车距离表达式 450/k 等于观测到的 75 m",
+        "text": "实际测出了总滑行距离是 75 m，直接列倒数方程 450/k = 75 即可求解常数大小 k。",
+        "formula": "\\frac{450}{k}=75\\implies k=\\frac{450}{75}"
+      },
+      {
+        "change": "算出 k = 6 并区分“减速度大小 k”与“刹车加速度 a = −k”",
+        "text": "题目问了两个量：常数 k 的数值是正数 6，而刹车加速度方向与运动相反要写负号！",
+        "formula": "k=6,\\quad a=\\frac{d^2s}{dt^2}=-k"
+      },
+      {
+        "change": "写全 k 与带单位、带负号的刹车加速度 a",
+        "text": "k = 6，刹车加速度 a = −6 m/s²（合乎初速 30 m/s 用 5 秒停下、平均速度 15×5 = 75 m）。",
+        "formula": "k=6,\\quad a=-6\\;\\mathrm{m/s^2}"
+      }
+    ],
+    "teaching": {
+      "target": "用实测总滑行距离 75 m 反标出未知参数 k，同时清晰区分标量大小 k 与带方向负号的加速度 a = −k。",
+      "prerequisites": [
+        "能把模型预测距离 s = 450/k 与实验实测值联立求参数 k",
+        "知道加速度矢量的方向符号：减速时 a = −k < 0"
+      ],
+      "strategy": "kinematics-solve-deceleration-k",
+      "solution": "\\begin{gathered}\\frac{450}{k}=75\\implies k=6\\\\[4pt]a=\\frac{d^2s}{dt^2}=-k=-6\\;\\mathrm{m/s^2}\\end{gathered}",
+      "solutionExplanation": "令距离 450/k = 75 解得常数 k = 6；因题目模型为 d²s/dt² = −k，故刹车加速度带负号为 a = −6 m/s²。",
+      "steps": [
+        {
+          "id": "jc935-4-1-4-3-1",
+          "goal": "第一步：利用实测刹车距离 75 m 反解常数 k",
+          "plain": "前两步我们已经把停车距离表示为 450/k 了。现在实地测出滑了 75 米停稳，直接让模型等于实测值解方程吧。",
+          "formula": "\\frac{450}{k}=75\\implies k=\\frac{450}{75}=6",
+          "detail": "75 × 6 = 450，刚好除尽成整数 6。",
+          "check": {
+            "prompt": "解方程 450/k = 75，求出的常数 k（减速度大小）等于多少？",
+            "choices": [
+              "6",
+              "5",
+              "7.5"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，450 ÷ 75 = 6（也可看作平均速度 15 m/s 跑 75 米花了 5 秒，30 ÷ 5 = 6）。",
+              "5 × 75 = 375 ≠ 450，再增大一点到 6。",
+              "450 ÷ 60 才是 7.5，题目距离给的是 75。"
+            ],
+            "prerequisite": "方程 a/k = b ⇒ k = a/b，算 450 ÷ 75。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-3-2",
+          "goal": "第二步：从常数大小 k = 6 写回带方向的刹车加速度 a",
+          "plain": "工程与大题里很爱抠这个字眼：前面假设了“以恒定减速度大小 k > 0 减速，d²s/dt² = −k”。既然求得 k = 6，那刹车加速度 a 该怎么写？",
+          "formula": "a=\\frac{d^2s}{dt^2}=-k=-6\\;\\mathrm{m/s^2}",
+          "detail": "减速度大小是 k = 6 m/s²，而作为有方向的加速度则必须带负号 a = −6 m/s²。",
+          "check": {
+            "prompt": "已知 k = 6 且运动学方程为 d²s/dt² = −k，完整的常数 k 与刹车加速度 a 应写成？",
+            "choices": [
+              "k = −6，a = 6 m/s²",
+              "k = 6，a = −6 m/s²",
+              "k = 6，a = 6 m/s²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "题目限定了 k > 0 是减速度大小，所以 k 必须是正数 6。",
+              "对，k = 6 表示减速度大小，a = −k = −6 m/s² 表示加速度反向（减速）。",
+              "因为 d²s/dt² = −k，作为加速度矢量 a 必须保留负号 −6 m/s²。"
+            ],
+            "prerequisite": "分清“减速度大小 k > 0”与“加速度 a = d²s/dt² = −k”的正负符号约定。"
+          }
+        },
+        {
+          "id": "jc935-4-1-4-3-3",
+          "goal": "第三步：用停住时间反查全过程，再用 90 m 滑行距算一次 k",
+          "plain": "来验算全套物理情景：初速 30、减速度 6 ⇒ 用 5 秒停住 ⇒ 位移 −(1/2)(6)(25) + 30(5) = −75 + 150 = 75 米！试想如果滑行了 90 米才停住，k 是多少？",
+          "formula": "k=6,\\quad a=-6\\;\\mathrm{m/s^2}",
+          "detail": "滑行距离越长，说明减速度 k 越小。",
+          "transfer": {
+            "prompt": "迁移练习：保持初速不变（关系仍为 s = 450/k），若实测滑行距离为 s = 90 m，常数 k 等于多少？",
+            "answer": 5,
+            "signFeedback": "由 450/k = 90 解出 k = 450/90。",
+            "remediation": "列方程 450/k = 90，解得 k = 5。",
+            "solution": "\\begin{gathered}\\frac{450}{k}=90\\implies k=\\frac{450}{90}=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-5",
@@ -3683,7 +7080,98 @@
       "代入 f(e³)=5 得 2·3+C=5，即 C=−1，故曲线方程为 y=2ln x−1（x>0）。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把“切线斜率等于 2/x”写成导数方程再求原函数",
+        "text": "切线斜率就是导数 y′ = 2/x；又已知曲线在右半平面 x > 0 上，对数可以不加绝对值直接写成 2ln x + C。",
+        "formula": "y=\\int\\frac{2}{x}\\,dx=2\\ln x+C\\quad(x>0)"
+      },
+      {
+        "change": "把经过点 (e³, 5) 代入曲线族确定高度常数 C",
+        "text": "利用 ln(e³) = 3，令 x = e³ 时 y 等于 5 来算出 C。",
+        "formula": "5=2\\ln(e^3)+C=6+C"
+      },
+      {
+        "change": "解出负数常数 C = −1 并写出完整曲线方程",
+        "text": "写方程时顺手标上定义域 x > 0 才算严密。",
+        "formula": "y=2\\ln x-1\\quad(x>0)"
+      }
+    ],
+    "teaching": {
+      "target": "把几何语言“切线斜率 2/x 与过点 (e³, 5)”翻译成导数与初值，并算准负数平移常数 C = −1。",
+      "prerequisites": [
+        "知道曲线在 (x, y) 处的切线斜率即导数 y′",
+        "熟悉 ln(eⁿ) = n 以及在 x > 0 区间 ∫(2/x) dx = 2ln x + C"
+      ],
+      "strategy": "geometry-tangent-slope-to-curve",
+      "solution": "\\begin{gathered}y=\\int\\frac{2}{x}\\,dx=2\\ln x+C\\quad(x>0)\\\\[4pt]y(e^3)=2\\cdot 3+C=5\\implies C=-1\\\\[4pt]\\implies y=2\\ln x-1\\quad(x>0)\\end{gathered}",
+      "solutionExplanation": "由斜率 y′ = 2/x（x > 0）积分得曲线族 y = 2ln x + C，代入点 (e³, 5) 得 6 + C = 5 ⇒ C = −1，故所求方程为 y = 2ln x − 1（x > 0）。",
+      "steps": [
+        {
+          "id": "jc935-4-1-5-1",
+          "goal": "第一步：用切线斜率积分出曲线族 y = 2ln x + C（x > 0）",
+          "plain": "“任一点切线斜率是 2/x”就是直接告诉你 y′ = 2/x。因为题目限定在右半平面 x > 0，积完出来的对数不用套绝对值号。",
+          "formula": "y=\\int\\frac{2}{x}\\,dx=2\\ln x+C\\quad(x>0)",
+          "detail": "千万别忘掉这个 +C——导数一样的一族对数曲线只是上下平移位置不同。",
+          "check": {
+            "prompt": "对切线斜率 y′ = 2/x（x > 0）积分后，曲线族的通解是？",
+            "choices": [
+              "y = −2/x² + C",
+              "y = 2ln x + C",
+              "y = ln(x²) + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−2/x² 是 2/x 的导数，从斜率恢复原曲线要做的是积分不是再求导。",
+              "对，接下来只要把点 (e³, 5) 代进去算出 C 就把唯一一条曲线钉住了。",
+              "x > 0 时 ln(x²) 虽等于 2ln x，但题目规范写法是提取 2 写作 2ln x + C。"
+            ],
+            "prerequisite": "∫(2/x) dx = 2∫(1/x) dx = 2ln x + C（x > 0）。"
+          }
+        },
+        {
+          "id": "jc935-4-1-5-2",
+          "goal": "第二步：代入过点 (e³, 5)，利用 ln(e³) = 3 解出 C",
+          "plain": "把横坐标 x = e³ 和纵坐标 y = 5 同时放进 y = 2ln x + C。先口算 ln(e³) = 3，于是方程变成 6 + C = 5，小心 C 是负数！",
+          "formula": "2\\ln(e^3)+C=5\\implies 6+C=5\\implies C=-1",
+          "detail": "算出 C = −1 后代回写清 x > 0。",
+          "check": {
+            "prompt": "代入 (e³, 5) 解出平移常数 C 后，完整的曲线方程（含 x > 0）是？",
+            "choices": [
+              "y = 2ln x + 5",
+              "y = 2ln x + 1",
+              "y = 2ln x − 1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "5 是 x = e³ 处的 y 值，不能当成 x = 1 处的截距直接加上去。",
+              "移项计算 5 − 6 应得负数 −1，不要写反加减号。",
+              "对，2ln(e³) − 1 = 6 − 1 = 5，正好穿过点 (e³, 5)。"
+            ],
+            "prerequisite": "由 6 + C = 5 移项得 C = 5 − 6 = −1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-5-3",
+          "goal": "第三步：换条斜率为 3/x 的对数曲线，算一点在 x = 1 的纵坐标",
+          "plain": "在 x = 1 时 2ln 1 = 0，所以这曲线与纵线 x = 1 的交点纵坐标正好就是 C 本身！试一题 3/x 配点 (e², 4) 算 y(1)。",
+          "formula": "y=2\\ln x-1\\quad(x>0)",
+          "detail": "检查导数 y′ = 2/x 且经过 (e³, 5)。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，一条曲线切线斜率始终为 y′ = 3/x，且经过点 (e², 4)，求该曲线在 x = 1 处的函数值 y(1)。",
+            "answer": -2,
+            "signFeedback": "积分得 y = 3ln x + C，代 x = e² 得 6 + C = 4 ⇒ C = −2，又 ln 1 = 0。",
+            "remediation": "y = 3ln x + C，由 y(e²) = 3·2 + C = 4 得 C = −2，于是 y(1) = 3ln 1 − 2 = −2。",
+            "solution": "\\begin{gathered}y=3\\ln x+C\\\\[4pt]y(e^2)=6+C=4\\implies C=-2\\\\[4pt]\\implies y(1)=0-2=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-6-1",
@@ -3709,7 +7197,98 @@
       "代入 t=2 得 s(2)=2⁴=16 m。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "通过对速度 v(t) = 4t³ 积分得到位移函数 s(t)",
+        "text": "向正方向运动且已知速度，位移 s(t) 就是速度 v(t) 的原函数。",
+        "formula": "s(t)=\\int 4t^3\\,dt=t^4+C"
+      },
+      {
+        "change": "用“从出发点出发”的条件 s(0) = 0 确定 C = 0",
+        "text": "t = 0 时刻还在原点，代入 0⁴ + C = 0 立得 C = 0。",
+        "formula": "s(0)=0\\implies C=0,\\quad s(t)=t^4"
+      },
+      {
+        "change": "把 t = 2 秒代入位移函数 s(t) = t⁴ 计算结果",
+        "text": "算好 2⁴ 并写明单位 m。",
+        "formula": "s(2)=2^4=16\\;\\mathrm{m}"
+      }
+    ],
+    "teaching": {
+      "target": "在变速直线运动中建立“位移 = ∫速度 dt”，用出发点 s(0)=0 定出常数并算出具体时刻路程。",
+      "prerequisites": [
+        "知道速度是位移的导数，因此位移是速度的一个原函数",
+        "会根据题目中“从出发点开始”列出 s(0) = 0 定出 C"
+      ],
+      "strategy": "variable-speed-displacement-s2",
+      "solution": "\\begin{gathered}s(t)=\\int 4t^3\\,dt=t^4+C\\\\[4pt]s(0)=0\\implies C=0\\implies s(t)=t^4\\\\[4pt]\\implies s(2)=2^4=16\\;\\mathrm{m}\\end{gathered}",
+      "solutionExplanation": "对速度 4t³ 积分得位移 s(t) = t⁴ + C，由 t = 0 处于出发点得 C = 0，故 2 秒后离开出发点 s(2) = 2⁴ = 16 m。",
+      "steps": [
+        {
+          "id": "jc935-4-1-6-1-1",
+          "goal": "第一步：对速度 v(t) = 4t³ 积分并用初始位置定常数 C",
+          "plain": "小车一直在加速（t = 0 时速度为 0，2 秒时飙到 32 m/s），所以绝不能拿某一时刻的速度乘时间！老实用微积分：对 v(t) = 4t³ 积分，由起点位置 s(0) = 0 定常数。",
+          "formula": "s(t)=\\int 4t^3\\,dt=t^4+C,\\quad s(0)=0\\Rightarrow C=0",
+          "detail": "4t³ 升成 t⁴/4 与 4 约掉得 t⁴。",
+          "check": {
+            "prompt": "结合“由出发点开始运动”（s(0) = 0），积分得到小车的位移规律 s(t) 是？",
+            "choices": [
+              "s(t) = 12t²",
+              "s(t) = 4t⁴",
+              "s(t) = t⁴"
+            ],
+            "correct": 2,
+            "feedback": [
+              "12t² 是对 4t³ 求导得到的加速度，求位移要往上积分。",
+              "t³ 积分升成 t⁴ 时别忘除以新指数 4，跟前面的 4 约成 1。",
+              "对，s(t) = t⁴，接下来只需把时间 t = 2 代进去。"
+            ],
+            "prerequisite": "∫4t³ dt = 4·(t⁴/4) + C = t⁴ + C，且 s(0) = 0 ⇒ C = 0。"
+          }
+        },
+        {
+          "id": "jc935-4-1-6-1-2",
+          "goal": "第二步：代入 t = 2 计算 2 秒后离开出发点的距离",
+          "plain": "把 t = 2 代入 s(t) = t⁴，注意算清楚 2 的 4 次方，别错算成 v(2) = 32 m/s。",
+          "formula": "s(2)=2^4=16\\;\\mathrm{m}",
+          "detail": "因 v(t) = 4t³ ≥ 0 始终向正方向运动，位移大小就是路程 16 m。",
+          "check": {
+            "prompt": "经过 t = 2 秒后，小车离开出发点的距离 s(2) 是多少米？",
+            "choices": [
+              "16 m",
+              "32 m",
+              "8 m"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，2⁴ = 16 m；速度虽到了 32 m/s，但路程是速度累积出来的 16 m。",
+              "32 是第 2 秒那一瞬间的瞬时速度 v(2) = 4×8 = 32 m/s，不是总位移。",
+              "2⁴ = 2×2×2×2 = 16，不是 2×4 = 8。"
+            ],
+            "prerequisite": "计算 s(2) = 2⁴ = 16。"
+          }
+        },
+        {
+          "id": "jc935-4-1-6-1-3",
+          "goal": "第三步：练一道立方增长速度 v(t) = 3t² 算第 3 秒位移",
+          "plain": "体会一下“加速度不是常数也能用微积分直接积出位移”，再对三次方增速降一阶试试 v(t) = 3t²。",
+          "formula": "s(2)=16\\;\\mathrm{m}",
+          "detail": "这个 s(t) = t⁴ 模型紧接着会在下一小问反过来算时间。",
+          "transfer": {
+            "prompt": "迁移练习：若另一辆小车从原点由静止出发（s(0) = 0），速度为 v(t) = 3t² m/s（t ≥ 0），求 3 秒后离开出发点的距离 s(3)（单位：m）。",
+            "answer": 27,
+            "signFeedback": "先积分得 s(t) = t³ + C，由 s(0) = 0 得 C = 0，再算 3³。",
+            "remediation": "s(t) = ∫3t² dt = t³，代入 t = 3 得 s(3) = 3³ = 27。",
+            "solution": "\\begin{gathered}s(t)=\\int 3t^2\\,dt=t^3\\\\[4pt]\\implies s(3)=3^3=27\\;\\mathrm{m}\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-6-2",
@@ -3735,7 +7314,98 @@
       "数值计算得 ⁴√200≈3.76 s。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把目标位移 200 m 代入已有的位移函数 s(t) = t⁴",
+        "text": "这回反过来已知位置求时间，直接解四次方程 t⁴ = 200 即可。",
+        "formula": "t^4=200\\quad(t\\ge 0)"
+      },
+      {
+        "change": "利用时间非负 t ≥ 0 舍去负根，写出四次方根精确值",
+        "text": "方程在实数上有 ±⁴√200 两个解，因运动从 t = 0 向后，取正的四次方根。",
+        "formula": "t=\\sqrt[4]{200}\\;\\mathrm{s}"
+      },
+      {
+        "change": "估算数值并与相邻整数的 4 次方对照",
+        "text": "3⁴ = 81，4⁴ = 256，所以时间落在 3 到 4 秒之间（3.76⁴ ≈ 199.87 ≈ 200）。",
+        "formula": "t=\\sqrt[4]{200}\\;\\mathrm{s}\\approx 3.76\\;\\mathrm{s}"
+      }
+    ],
+    "teaching": {
+      "target": "把上一问求出的 s(t) = t⁴ 当作现成模型方程，按物理要求 t ≥ 0 求解四次方根并养成量纲与范围估算习惯。",
+      "prerequisites": [
+        "会解基本幂方程 t⁴ = A（t ≥ 0 时取正算术四次方根）",
+        "会用邻近整数四次方（3⁴ = 81, 4⁴ = 256）检验数值近似是否合理"
+      ],
+      "strategy": "inverse-time-from-t4",
+      "solution": "\\begin{gathered}s(t)=t^4=200\\quad(t\\ge 0)\\\\[4pt]\\implies t=\\sqrt[4]{200}\\;\\mathrm{s}\\approx 3.76\\;\\mathrm{s}\\end{gathered}",
+      "solutionExplanation": "令位移方程 t⁴ = 200 并取非负时间解，得精确时间 ⁴√200 s（介于 3⁴=81 与 4⁴=256 之间，约合 3.76 s）。",
+      "steps": [
+        {
+          "id": "jc935-4-1-6-2-1",
+          "goal": "第一步：列出位移方程并按 t ≥ 0 筛选唯一实根",
+          "plain": "刚才算出 t 秒位移就是 s(t) = t⁴。现在要求走够 200 米花几秒，列出 t⁴ = 200 并想清楚时间能取负号吗？",
+          "formula": "t^4=200,\\quad t\\ge 0\\implies t=\\sqrt[4]{200}\\;\\mathrm{s}",
+          "detail": "t = −⁴√200 被物理条件 t ≥ 0 排除，唯一正实根是 ⁴√200。",
+          "check": {
+            "prompt": "已知 s(t) = t⁴（t ≥ 0），求小车走完 200 m 所用时间的精确表达式应为？",
+            "choices": [
+              "t = ⁴√200 s",
+              "t = ±⁴√200 s",
+              "t = √200 s"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，四次方根且结合物理时间 t ≥ 0 只保留正根 ⁴√200 s。",
+              "题目限定 t ≥ 0（从 0 秒向正方向起步），负数时间在物理场景里舍掉。",
+              "位移是 t 的 4 次方而不是 2 次方，要开四次方根。"
+            ],
+            "prerequisite": "根据 t⁴ = 200 且 t ≥ 0，需要开算术四次方根。"
+          }
+        },
+        {
+          "id": "jc935-4-1-6-2-2",
+          "goal": "第二步：用 3⁴ 与 4⁴ 夹逼范围，核对 ≈ 3.76 s 的合理性",
+          "plain": "题干还要求给出近似值。口算一下：3⁴ = 81 太小，4⁴ = 256 又超过了 200，所以时间一定在 3 到 4 秒靠 4 秒那一边（而且 16 m/s⁴ 加速可快了）。",
+          "formula": "\\begin{gathered}3^4=81<200<256=4^4\\\\[4pt]\\implies \\sqrt[4]{200}\\approx 3.76\\;\\mathrm{s}\\end{gathered}",
+          "detail": "√200 ≈ 14.1421，再开一次平方 √14.1421 ≈ 3.7606 ≈ 3.76。",
+          "check": {
+            "prompt": "用相邻整数四次方快速估计精确时间 ⁴√200 s，它最接近下面哪一个（保留两位小数）？",
+            "choices": [
+              "14.14 s",
+              "3.76 s",
+              "50.00 s"
+            ],
+            "correct": 1,
+            "feedback": [
+              "14.14 ≈ √200，还要再开一次平方根才是四次方根！",
+              "对，因为 3⁴ = 81、4⁴ = 256 且 200 更靠近 256，所以约为 3.76 s。",
+              "50 是 200 ÷ 4，把开四次方错算成除以 4 了。"
+            ],
+            "prerequisite": "四次方根等价于连开两次平方根：⁴√200 = √(√200)。"
+          }
+        },
+        {
+          "id": "jc935-4-1-6-2-3",
+          "goal": "第三步：换成可凑整的 81 m 位移练一次口算开方",
+          "plain": "考试没计算器时题目通常给能凑整的数字（比如 81 m）。试着用 t⁴ 模型心算一下走完 81 m 要几秒。",
+          "formula": "t=\\sqrt[4]{200}\\;\\mathrm{s}\\approx 3.76\\;\\mathrm{s}",
+          "detail": "写大题务必同时保留精确根式和题干要求的近似值与单位。",
+          "transfer": {
+            "prompt": "迁移练习：同样按位移公式 s(t) = t⁴（t ≥ 0，单位 m），小车走完 81 m 需要多少秒？",
+            "answer": 3,
+            "signFeedback": "解 t⁴ = 81（t ≥ 0），3⁴ = 81。",
+            "remediation": "由 t⁴ = 81 且 t ≥ 0，开四次方根得 t = 3 s。",
+            "solution": "\\begin{gathered}t^4=81,\\;t\\ge 0\\\\[4pt]\\implies t=\\sqrt[4]{81}=3\\;\\mathrm{s}\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-1-7",
@@ -3761,7 +7431,101 @@
       "三者在 (0, 2) 上导数相同，故皆为原函数；代入 x=1 得 F₁(1)=0、F₂(1)=F₃(1)=π/2，即 F₂−F₁=F₃−F₁=π/2。"
     ],
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分别求 F₁、F₂ 与 F₃ 的导数，确认都在 (0, 2) 等于 1/√(2x−x²)",
+        "text": "对 F₁、F₂ 套 (arcsin u)′ 和 (arccos u)′；对 F₃ 套用链式法则连环求导并化简根式。",
+        "formula": "\\begin{gathered}\\bigl(\\arcsin(x-1)\\bigr)'=\\frac{1}{\\sqrt{1-(x-1)^2}}\\\\[4pt]=\\frac{1}{\\sqrt{2x-x^2}}\\end{gathered}"
+      },
+      {
+        "change": "仔细完成 F₃ 的复合求导与分式化简",
+        "text": "记住 (arctan u)′ = u′/(1+u²)，把 1 + x/(2−x) 通分成 2/(2−x)，最后和商法则出来的 2/(2−x)² 相约。",
+        "formula": "\\begin{gathered}F_3'(x)=\\frac{2}{1+\\frac{x}{2-x}}\\\\[4pt]\\quad\\cdot\\frac12\\sqrt{\\frac{2-x}{x}}\\cdot\\frac{2}{(2-x)^2}\\end{gathered}"
+      },
+      {
+        "change": "利用“同区间导数相等 ⇔ 两函数相差常数”，取内点 x = 1 算出常数差",
+        "text": "在开区间 (0, 2) 上导数全相等说明彼此只差常数；代入最简单的 x = 1 读出常数差均为 π/2。",
+        "formula": "F_2(1)-F_1(1)=\\frac{\\pi}{2}-0=\\frac{\\pi}{2}"
+      }
+    ],
+    "teaching": {
+      "target": "在复杂反三角求导验算中理解“外形迥异的函数也能同为原函数”，并借助区间同导数只差常数来速定差值。",
+      "prerequisites": [
+        "记住同区间原函数核心定理：若 F′ = G′，则 G − F 必为常数",
+        "会用复合链式与商法则处理 2arctan√[x/(2−x)] 的导数化简"
+      ],
+      "strategy": "prove-three-equivalent-antiderivatives",
+      "solution": "\\begin{gathered}F_1'(x)=F_2'(x)=\\frac{1}{\\sqrt{2x-x^2}}\\\\[4pt]F_3'(x)=\\frac{2-x}{2}\\sqrt{\\frac{2-x}{x}}\\\\[4pt]\\quad\\cdot\\frac{2}{(2-x)^2}=\\frac{1}{\\sqrt{2x-x^2}}\\\\[4pt]x=1\\implies F_2-F_1=F_3-F_1=\\frac{\\pi}{2}\\end{gathered}",
+      "solutionExplanation": "在 (0, 2) 上依次算出 F₁′ = F₂′ = F₃′ = 1/√(2x−x²)，即三者同为原函数；故彼此差值为常数，取 x = 1 算得均差 π/2。",
+      "steps": [
+        {
+          "id": "jc935-4-1-7-1",
+          "goal": "第一步：算 F₁(x) = arcsin(x−1) 与 F₂(x) = arccos(1−x) 的导数",
+          "plain": "三个函数长相完全不同，先挑前两个简单的求导！关键在把根号下面展开化简：1 − (x − 1)² 到底变成什么？别忘了 arccos 求导自带一个负号，刚好跟内部 (1 − x)′ = −1 抵消。",
+          "formula": "\\begin{gathered}1-(x-1)^2=2x-x^2\\\\[4pt]F_1'(x)=F_2'(x)=\\frac{1}{\\sqrt{2x-x^2}}\\end{gathered}",
+          "detail": "F₂′(x) = [−1/√(1−(1−x)²)]·(−1) = +1/√(2x−x²)，在 x ∈ (0, 2) 上 2x − x² = x(2−x) > 0。",
+          "check": {
+            "prompt": "把 F₂(x) = arccos(1−x) 求导时，负号与内部 (1−x)′ 抵消、并化简根号里面后得 F₂′(x) = ？",
+            "choices": [
+              "−1/√(2x − x²)",
+              "+1/√(2x − x²)",
+              "+1/√(2x + x²)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "别漏乘内层 (1−x)′ = −1，arccos 外层的负号和内层的 −1 刚好碰成正号。",
+              "对，展开 1 − (1 − 2x + x²) = 2x − x²，与 F₁′(x) 完全一致！",
+              "展开括号时 −(x²) 还是减 x²，不是加号。"
+            ],
+            "prerequisite": "arccos u 求导为 −u′/√(1−u²)，这里 u′ = (1−x)′ = −1。"
+          }
+        },
+        {
+          "id": "jc935-4-1-7-2",
+          "goal": "第二步：完成 F₃ = 2arctan√[x/(2−x)] 的三层复合求导，并解释为何只需算一个点就能定常数差",
+          "plain": "最硬核的是 F₃(x) 三层复合：先对 arctan，再对 √，最后对商式 x/(2−x)（商导数分子 = (2−x)+x = 2）。算完之后约成 1/√[x(2−x)] = 1/√(2x−x²)。三者导数都相等之后，凭什么确定在 (0, 2) 上它们相差的是同一个常数？",
+          "formula": "\\begin{gathered}F_3'(x)=\\frac{2-x}{2}\\sqrt{\\frac{2-x}{x}}\\\\[4pt]\\quad\\cdot\\frac{2}{(2-x)^2}=\\frac{1}{\\sqrt{x(2-x)}}\\end{gathered}",
+          "detail": "外层 2 / [1 + x/(2−x)] = 2 / [2/(2−x)] = (2−x)；中间 (1/2)√((2−x)/x) 与末层 2/(2−x)² 中系数 2 相约，再按 (2−x)^(3/2)/(2−x)² = 1/√(2−x) 收拢。",
+          "check": {
+            "prompt": "证得在开区间 (0, 2) 上 F₁′(x) = F₂′(x) = F₃′(x) 后，为什么立刻能断定 F₂ − F₁ 与 F₃ − F₁ 都是常数？",
+            "choices": [
+              "因为任意函数只要在 x = 1 处值存在，全局就相差常数",
+              "因为只要是三角函数互相相减，结果就必然化简为 0",
+              "由微积分定理：同一区间上导数处处相等的两个可导函数，必仅差一个常数"
+            ],
+            "correct": 2,
+            "feedback": [
+              "单点存在绝不保证整个区间只差常数，决定它们相差常数的依据是区间上“导数处处相等”。",
+              "这三项并不是互相等于 0，而是各自互相差一个固定常数 π/2。",
+              "对！因为 (F₂ − F₁)′ 处处为 0，在连通开区间 (0, 2) 上由拉格朗日中值定理推论必为常值函数，挑 x = 1 一算就知道这个常数是 π/2。"
+            ],
+            "prerequisite": "导数恒等于零的函数在单个连通区间上必是常数（可联系拉格朗日中值定理理解）。"
+          }
+        },
+        {
+          "id": "jc935-4-1-7-3",
+          "goal": "第三步：记住“长相不同却只差常数”的现象，练一题有理函数的常数差",
+          "plain": "其实在代 x = 1 时就能看清：F₁(1) = arcsin 0 = 0，F₂(1) = arccos 0 = π/2，F₃(1) = 2arctan 1 = π/2。同一个不定积分写出来样子完全不一样并不稀奇，只要相差常数都算对！用代数分式也体会一次这种现象吧。",
+          "formula": "\\begin{gathered}F_2(1)-F_1(1)=\\frac{\\pi}{2}-0\\\\[4pt]F_3(1)-F_1(1)=2\\arctan 1=\\frac{\\pi}{2}\\end{gathered}",
+          "detail": "也可用恒等式 arcsin u + arccos u = π/2 直接印证 F₂ − F₁ = π/2。",
+          "transfer": {
+            "prompt": "迁移练习：函数 H₁(x) = 3/(1+x²) 和 H₂(x) = −3x²/(1+x²) 在全体实数上导数完全相等，说明 H₁(x) − H₂(x) 是一个常数。算一算这个常数等于多少？",
+            "answer": 3,
+            "signFeedback": "既然差值是常数，把最简单的 x = 0 代进 H₁(0) − H₂(0) 即可（也可直接通分相减）。",
+            "remediation": "H₁(x) − H₂(x) = (3 + 3x²)/(1 + x²) = 3，即两函数处处相差常数 3。",
+            "solution": "\\begin{gathered}H_1(x)-H_2(x)=\\frac{3}{1+x^2}-\\left(-\\frac{3x^2}{1+x^2}\\right)\\\\[4pt]=\\frac{3(1+x^2)}{1+x^2}=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-family",
+      "diff-arcsin",
+      "diff-arctan",
+      "chain",
+      "quotient"
+    ]
   },
   {
     "id": "jc935-4-2-1-1",
