@@ -3,7 +3,9 @@
     "id": "p25",
     "lessonId": "antiderivative",
     "formulaIds": [
-      "integral-power"
+      "integral-power",
+      "integral-family",
+      "diff-power"
     ],
     "title": "幂函数积分的系数",
     "formula": "\\int x^2\\,dx=kx^3+C,\\quad k=?",
@@ -17,13 +19,102 @@
     "errorTag": "integral_power",
     "errorLabel": "幂函数积分",
     "unit": "请输入数值或分数",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把“求原函数”翻成“求导回原”来列式",
+        "text": "等式左边对 x² 求不定积分，意思就是右边 kx³ + C 求导以后必须变回 x²。",
+        "formula": "\\frac{d}{dx}(kx^3+C)=x^2"
+      },
+      {
+        "change": "先对 kx³ + C 逐项求导",
+        "text": "常数 C 的导数是 0；由幂函数求导法则 (x³)′ = 3x²，先把右边导函数的表达式算出来。",
+        "formula": "(kx^3+C)'=3kx^2"
+      },
+      {
+        "change": "对齐两边 x² 前的系数求解 k",
+        "text": "令 3kx² 与 x² 的系数相等，一步除法就能定出前面该补的倍率 k。",
+        "formula": "3k=1\\implies k=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "用“先求导、再对系数”的办法，算出幂函数 x² 积分前面要配的分母倍率 1/3。",
+      "prerequisites": [
+        "记住常数 C 求导等于 0",
+        "会用幂函数求导法则 (xⁿ)′ = n·xⁿ⁻¹"
+      ],
+      "strategy": "power-antiderivative-coeff-match",
+      "referenceAnswer": 0.3333333333333333,
+      "solution": "\\begin{gathered}\\frac{d}{dx}(kx^3+C)=3kx^2=x^2\\\\[4pt]\\implies 3k=1\\implies k=\\frac13\\end{gathered}",
+      "solutionExplanation": "对右边 kx³ + C 求导会掉出一个因子 3 变成 3kx²；要让它正好等于 x²，前面的系数 k 就得是 1/3。",
+      "steps": [
+        {
+          "id": "p25-1",
+          "goal": "第一步：把右边的 kx³ + C 求导，看会掉出什么系数",
+          "plain": "积分和求导正好是一对反操作。先把右边式子对 x 求一次导（常数 C 会自动消失），看看 x² 前面挂了多少倍。",
+          "formula": "\\frac{d}{dx}(kx^3+C)=3kx^2",
+          "detail": "(kx³)′ = k·3x² = 3kx²，任意常数 C 的导数为 0。",
+          "check": {
+            "prompt": "对 kx³ + C 关于 x 求导后，x² 前面的系数变成了多少？",
+            "choices": [
+              "3k",
+              "k/3",
+              "2k"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，次数 3 掉下来乘在前面，得到 3k。",
+              "求导时次数是拿下来相乘，不是除以 3。",
+              "原来次幂是 3 不是 2，掉下来乘的系数是 3。"
+            ],
+            "prerequisite": "幂函数求导是把指数 3 拿到前面相乘、指数减 1 变成 2。"
+          }
+        },
+        {
+          "id": "p25-2",
+          "goal": "第二步：令求导结果等于被积函数 x²",
+          "plain": "既然左边积出来的原函数求导后必须回到 1·x²，就把刚才得到的 x² 系数和 1 画上等号，准备解 k。",
+          "formula": "3kx^2=1\\cdot x^2\\implies 3k=1",
+          "detail": "比较同次幂系数，3k = 1，所以 k = 1/3。",
+          "check": {
+            "prompt": "要让 3kx² 和原来的被积函数 x² 完全相等，应该列出哪个方程来求 k？",
+            "choices": [
+              "k = 3",
+              "3k = 1",
+              "k + 3 = 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "若 k = 3，求导后变成 9x²，和 x² 不相等。",
+              "对，x² 前默认系数是 1，所以 3k = 1，解得 k = 1/3。",
+              "k 和指数 3 是相乘关系 3k，不是相加。"
+            ],
+            "prerequisite": "看被积函数 x² 前没有写数字，相当于 1·x²。"
+          }
+        },
+        {
+          "id": "p25-3",
+          "goal": "第三步：记住“升次后除以新指数”，再用更高一次幂迁移",
+          "plain": "幂函数积分的规律就是指数加 1 后除以新指数。用同一招算一道 x³ 的积分系数。",
+          "formula": "\\int x^2\\,dx=\\frac{x^{2+1}}{2+1}+C=\\frac13 x^3+C",
+          "detail": "由 3k = 1 得 k = 1/3（也可写成 1/3）。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫x³ dx = kx⁴ + C，那么系数 k 等于多少？（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "对 kx⁴ + C 求导得 4kx³，令 4k = 1 解出 k。",
+            "remediation": "指数从 3 升到 4，前面要除以新指数 4，所以 4k = 1，k = 1/4 = 0.25。",
+            "solution": "\\begin{gathered}\\frac{d}{dx}(kx^4+C)=4kx^3=x^3\\\\[4pt]\\implies k=\\frac14=0.25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p26",
     "lessonId": "antiderivative",
     "formulaIds": [
-      "integral-family"
+      "integral-family",
+      "integral-power"
     ],
     "title": "用初值确定积分常数",
     "formula": "\\begin{gathered}F'(x)=2x,\\quad F(1)=4\\\\F(x)=x^2+C,\\quad C=?\\end{gathered}",
@@ -37,7 +128,95 @@
     "errorTag": "integral_constant",
     "errorLabel": "积分常数与初值",
     "unit": "请输入数值或分数",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "明白 +C 代表一族上下平移的平行曲线",
+        "text": "所有 F(x) = x² + C 的导数都是 2x；给定一个点 F(1) = 4，就是在这一族曲线里挑出刚好经过 (1, 4) 的那一条。",
+        "formula": "F(x)=x^2+C,\\quad F(1)=4"
+      },
+      {
+        "change": "把已知横坐标 x = 1 代入通解式",
+        "text": "把 x = 1 放进 x² + C，得到 1² + C，让它等于已知高度 4。",
+        "formula": "F(1)=1^2+C=4"
+      },
+      {
+        "change": "解出唯一满足条件的常数 C",
+        "text": "把左边的 1 移到等号右边相减，就能定出 C。",
+        "formula": "1+C=4\\implies C=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "搞懂导数只决定坡度、不决定高度，并学会用已知点 (1, 4) 把积分常数 C 钉死。",
+      "prerequisites": [
+        "知道常数 C 求导为 0，不影响 F′(x)",
+        "会代入函数自变量求解一元一次方程"
+      ],
+      "strategy": "initial-value-pin-constant",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}F(1)=1^2+C=4\\\\[4pt]\\implies C=4-1=3\\end{gathered}",
+      "solutionExplanation": "通解 x² + C 有无数条上下平移的抛物线，代入 F(1) = 4 得到 1 + C = 4，把曲线钉在高度 C = 3 上。",
+      "steps": [
+        {
+          "id": "p26-1",
+          "goal": "第一步：把 x = 1 代进 F(x) = x² + C",
+          "plain": "F′(x) = 2x 已经帮我们积出了 x² + C。现在要利用 F(1) = 4 这条额外线索，先把 x = 1 代入表达式右边。",
+          "formula": "F(1)=1^2+C=1+C",
+          "detail": "x = 1 时，x² 等于 1，加上待定常数就是 1 + C。",
+          "check": {
+            "prompt": "把 x = 1 代入 F(x) = x² + C，左边写成 F(1) 后右边变成什么？",
+            "choices": [
+              "2 + C",
+              "1 + C",
+              "4 + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "2 是导数 F′(1) = 2×1 的值，不是代入原函数 x² 的结果。",
+              "对，1² + C = 1 + C，接下来只要让它等于 4 就行。",
+              "4 是最终函数值 F(1) 的目标高度，不是代入 1² 算出的部分。"
+            ],
+            "prerequisite": "分清代入目标：是代入原函数 F(x) = x² + C，不是代入导数 F′(x) = 2x。"
+          }
+        },
+        {
+          "id": "p26-2",
+          "goal": "第二步：令 F(1) 等于已知数值 4，列出关于 C 的方程",
+          "plain": "刚算出的 F(1) 表达式已经用 C 表示出来了，再对照题干给的函数值 4，就能列出确定 C 的方程。",
+          "formula": "1+C=4",
+          "detail": "解 1 + C = 4 得 C = 3，于是这条唯一的原函数是 F(x) = x² + 3。",
+          "check": {
+            "prompt": "结合条件 F(1) = 4，这一步用来确定常数 C 的等式是哪一个？",
+            "choices": [
+              "2C = 4",
+              "4 + C = 1",
+              "1 + C = 4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "C 和 x² 是相加关系，不是和系数 2 相乘。",
+              "把自变量 x = 1 和函数值 4 放反了位置。",
+              "对，1 + C = 4 移项就能解出 C = 3。"
+            ],
+            "prerequisite": "等号左边放代入 x = 1 后的式子，等号右边放对应的函数值 4。"
+          }
+        },
+        {
+          "id": "p26-3",
+          "goal": "第三步：解出 C 并做一道换条件迁移题",
+          "plain": "解开一步加减确认 C = 3，再换个经过的点试试定常数的套路。",
+          "formula": "C=4-1=3\\implies F(x)=x^2+3",
+          "detail": "最后回代检验：F(1) = 1 + 3 = 4，且 F′(x) = 2x。",
+          "transfer": {
+            "prompt": "迁移练习：已知 F′(x) = 2x 且过点 F(2) = 9，把原函数写成 F(x) = x² + C，这里的常数 C 是多少？",
+            "answer": 5,
+            "signFeedback": "把 x = 2 代入 x² + C 得 4 + C = 9，再求 C。",
+            "remediation": "代入 x = 2 得 2² + C = 9，即 4 + C = 9，所以 C = 5。",
+            "solution": "\\begin{gathered}F(2)=2^2+C=9\\\\[4pt]\\implies 4+C=9\\implies C=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p44",
@@ -54,7 +233,100 @@
     "explanation": "对右侧求导得到 2kx cos(x²)，比较得 k=1/2。",
     "errorTag": "substitution",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "盯住 cos 括号里的 x²，凑出它的微分",
+        "text": "括号里面是 u = x²，外面刚好乘着一个 x，这提示用第一类换元法（凑微分）把 x dx 打包成 du 的倍数。",
+        "formula": "u=x^2\\implies du=2x\\,dx"
+      },
+      {
+        "change": "把 x dx 改写成 (1/2)du 并积分",
+        "text": "由 du = 2x dx 除以 2 得 x dx = du/2，因此原积分前面会自动带出一个 1/2，再对 cos u 积分。",
+        "formula": "\\int\\cos(x^2)\\cdot x\\,dx=\\frac12\\int\\cos u\\,du"
+      },
+      {
+        "change": "积出 sin u 后代回 u = x² 比较系数",
+        "text": "∫cos u du = sin u + C（不带负号），乘上前边的倍数即可对照出 k。",
+        "formula": "\\frac12\\sin(x^2)+C=k\\sin(x^2)+C"
+      }
+    ],
+    "teaching": {
+      "target": "看懂“外面的 x 正好凑成里面 x² 的导数”，并在换元后把多出来的因子 2 化成前边的 1/2。",
+      "prerequisites": [
+        "会求幂函数微分 d(x²) = 2x dx",
+        "记住 ∫cos u du = sin u + C"
+      ],
+      "strategy": "u-sub-x-cos-x2",
+      "referenceAnswer": 0.5,
+      "solution": "\\begin{gathered}u=x^2,\\quad x\\,dx=\\frac12\\,du\\\\[4pt]\\int x\\cos(x^2)\\,dx=\\frac12\\sin(x^2)+C\\\\[4pt]\\implies k=\\frac12\\end{gathered}",
+      "solutionExplanation": "设 u = x²，则 du = 2x dx，外面的 x dx 只有 du 的一半，因此系数 k = 1/2。",
+      "steps": [
+        {
+          "id": "p44-1",
+          "goal": "第一步：选好整体代换 u = x²，写出 du",
+          "plain": "cos 里面不是单纯的 x 而是 x²，先把它看成一个整体变量 u = x²，求一遍微分看看需要配怎样的因子。",
+          "formula": "u=x^2\\implies du=2x\\,dx",
+          "detail": "(x²)′ = 2x，所以 du = 2x dx。",
+          "check": {
+            "prompt": "令 u = x²，微分 du 等于哪一项？",
+            "choices": [
+              "2 dx",
+              "x dx",
+              "2x dx"
+            ],
+            "correct": 2,
+            "feedback": [
+              "别漏掉求导剩下的 x，(x²)′ 是 2x 不是 2。",
+              "给 x² 求导还要把指数 2 拿到前面，应该是 2x dx。",
+              "对，du = 2x dx，跟原题外面的 x dx 只差一个倍数 2。"
+            ],
+            "prerequisite": "公式为 du = u′(x) dx，先把 x² 求导得 2x。"
+          }
+        },
+        {
+          "id": "p44-2",
+          "goal": "第二步：用 du/2 替换掉原积分里的 x dx",
+          "plain": "原式外头只有 1 个 x dx，没有 2，于是把 x dx 改写成 du/2 放回积分号里。",
+          "formula": "\\int x\\cos(x^2)\\,dx=\\frac12\\int\\cos u\\,du",
+          "detail": "常数因子 1/2 提到积分号外，变成可以直接查公式的 ∫cos u du。",
+          "check": {
+            "prompt": "把 u = x² 和 x dx = du/2 代入后，原积分化成哪一个关于 u 的积分？",
+            "choices": [
+              "(1/2)∫cos u du",
+              "2∫cos u du",
+              "−(1/2)∫cos u du"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，外面的 x dx 等于 du/2，提出 1/2 后对 cos u 积分即可。",
+              "du = 2x dx，反解 x dx 是除以 2，不是乘以 2。",
+              "cos u 的导数才有负号，这里换元本身并没有出现负号。"
+            ],
+            "prerequisite": "等式 du = 2x dx 两边同除以 2 得到 x dx = (1/2)du。"
+          }
+        },
+        {
+          "id": "p44-3",
+          "goal": "第三步：积出 sin(x²)/2，再做一道括号内带系数 2 的迁移题",
+          "plain": "对 cos u 积分得到 sin u（注意 sin 求导才是 +cos），换回 x² 得 k = 1/2。再试一题指数系数变化的版本。",
+          "formula": "\\frac12\\sin u+C=\\frac12\\sin(x^2)+C",
+          "detail": "若对 k sin(x²) 求导得 2kx cos(x²)，也可直接看出 2k = 1 ⇒ k = 1/2。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫x cos(2x²) dx = k sin(2x²) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "设 u = 2x²，则 du = 4x dx，所以 x dx = du/4。",
+            "remediation": "令 u = 2x² 得 du = 4x dx，故原式 = (1/4)∫cos u du = (1/4)sin(2x²) + C，k = 1/4 = 0.25。",
+            "solution": "\\begin{gathered}u=2x^2,\\quad x\\,dx=\\frac14\\,du\\\\[4pt]\\implies k=\\frac14=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-cos",
+      "differential"
+    ]
   },
   {
     "id": "p45",
@@ -71,7 +343,99 @@
     "explanation": "分部积分得到 (2x−2)eˣ+C。",
     "errorTag": "parts",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "识别“多项式 × 指数”结构并分配 u 与 dv",
+        "text": "2x 求导一次就会变成常数 2，eˣ 积分后还是 eˣ，所以选 u = 2x、dv = eˣ dx 做分部积分。",
+        "formula": "u=2x,\\quad dv=e^x\\,dx"
+      },
+      {
+        "change": "代入分部积分公式 ∫u dv = uv − ∫v du",
+        "text": "分别算出 du = 2 dx 和 v = eˣ，注意减号后面还会剩下一个 ∫2eˣ dx。",
+        "formula": "\\int 2xe^x\\,dx=2xe^x-\\int 2e^x\\,dx"
+      },
+      {
+        "change": "把剩下的指数积分算完再合并 eˣ 公因式",
+        "text": "∫2eˣ dx = 2eˣ，减掉后提取公因式 eˣ，对照 (2x + k)eˣ 看 k 的正负号。",
+        "formula": "2xe^x-2e^x+C=(2x+k)e^x+C"
+      }
+    ],
+    "teaching": {
+      "target": "通过把一次项 2x 拿去求导“降次数”，走通分部积分并看清减号如何决定常数项 k。",
+      "prerequisites": [
+        "记住分部积分公式 ∫u dv = uv − ∫v du",
+        "知道 ∫eˣ dx = eˣ + C"
+      ],
+      "strategy": "ibp-linear-exp",
+      "referenceAnswer": -2,
+      "solution": "\\begin{gathered}\\int 2xe^x\\,dx=2xe^x-\\int 2e^x\\,dx\\\\[4pt]=2xe^x-2e^x+C=(2x-2)e^x+C\\\\[4pt]\\implies k=-2\\end{gathered}",
+      "solutionExplanation": "令 u = 2x、dv = eˣ dx，套用 uv − ∫v du 得到 2xeˣ − 2eˣ + C，提出 eˣ 后就是 (2x − 2)eˣ + C，所以 k = −2。",
+      "steps": [
+        {
+          "id": "p45-1",
+          "goal": "第一步：选 u = 2x 和 dv = eˣ dx，算出 du 与 v",
+          "plain": "分部积分的秘诀是让求导会变简单的那一项当 u，让容易积分的一项当 dv。这里 2x 求导只剩 2，eˣ 积出来还是自己。",
+          "formula": "u=2x\\Rightarrow du=2\\,dx,\\quad dv=e^x\\,dx\\Rightarrow v=e^x",
+          "detail": "一次式配指数，固定优先把多项式部分选作 u。",
+          "check": {
+            "prompt": "取 u = 2x、dv = eˣ dx，那么对应的 du 和 v 分别是？",
+            "choices": [
+              "du = 2 dx，v = eˣ",
+              "du = x² dx，v = eˣ",
+              "du = 2x dx，v = xeˣ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，2x 求导得 2 dx，eˣ 积分得回 eˣ。",
+              "u 是用来求导降次的，不是积分；(2x)′ = 2。",
+              "eˣ 的原函数就是 eˣ，多乘一个 x 反倒把导数算歪了。"
+            ],
+            "prerequisite": "u 这一侧要求导写微分 du，dv 这一侧要求原函数写 v。"
+          }
+        },
+        {
+          "id": "p45-2",
+          "goal": "第二步：套进 uv − ∫v du，写出剩下的简单积分",
+          "plain": "把 uv 写出来后，别漏掉中间的减号和后面的 ∫v du。",
+          "formula": "\\int 2xe^x\\,dx=2xe^x-\\int 2e^x\\,dx",
+          "detail": "v du = eˣ·2 dx = 2eˣ dx。",
+          "check": {
+            "prompt": "把 u = 2x、du = 2 dx、v = eˣ 代入公式 uv − ∫v du，2xeˣ 后面要减掉哪一个积分？",
+            "choices": [
+              "∫eˣ dx",
+              "∫2eˣ dx",
+              "∫2xeˣ dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "du = 2 dx 里还有系数 2，别在抄进 ∫v du 时丢掉。",
+              "对，v du = 2eˣ dx，接下去只要直接积 ∫2eˣ dx = 2eˣ。",
+              "2xeˣ 是原来的被积函数，分部之后 x 已经被求导消掉了。"
+            ],
+            "prerequisite": "把算好的 v = eˣ 和 du = 2 dx 直接相乘放进 ∫v du。"
+          }
+        },
+        {
+          "id": "p45-3",
+          "goal": "第三步：完成剩余积分提公因式，再算一题换系数版本",
+          "plain": "把 ∫2eˣ dx = 2eˣ 减掉后提取公因式 eˣ，就能看清 k 带着负号等于 −2。再用 3xeˣ 练一次。",
+          "formula": "2xe^x-2e^x+C=(2x-2)e^x+C",
+          "detail": "题干写的是 (2x + k)eˣ，所以 k = −2，千万不要丢负号。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫3xeˣ dx = (3x + k)eˣ + C，常数 k 等于多少？",
+            "answer": -3,
+            "signFeedback": "注意 uv − ∫v du 中减号，∫3eˣ dx = 3eˣ 前要带负号。",
+            "remediation": "令 u = 3x, dv = eˣ dx，得 3xeˣ − ∫3eˣ dx = (3x − 3)eˣ + C，故 k = −3。",
+            "solution": "\\begin{gathered}\\int 3xe^x\\,dx=3xe^x-\\int 3e^x\\,dx\\\\[4pt]=(3x-3)e^x+C\\implies k=-3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp"
+    ]
   },
   {
     "id": "p46",
@@ -88,7 +452,98 @@
     "explanation": "多项式恒等式给出 4=2A，故 A=2。",
     "errorTag": "partial_fractions",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "去分母：两边同乘最简公分母 x(x+2)",
+        "text": "为了求出分子上的待定系数 A 和 B，先把整个分式方程通分去分母，变成多项式恒等式。",
+        "formula": "4=A(x+2)+Bx"
+      },
+      {
+        "change": "挑特殊点消去含 B 的项",
+        "text": "这个恒等式对任何 x 都成立，挑一个能让 Bx 变成 0 的 x 值代入，A 就能直接留下来。",
+        "formula": "x=0\\implies 4=A(0+2)+B\\cdot 0"
+      },
+      {
+        "change": "解出方程得出待定系数 A",
+        "text": "化简 4 = 2A 就能立即求出 A。",
+        "formula": "4=2A\\implies A=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "掌握求部分分式待定系数的“去分母＋赋零消元法”，直接揪出其中的系数 A。",
+      "prerequisites": [
+        "会对两个一次因子的分式去分母通分",
+        "知道恒等式可以代入让某一项为零的数（遮盖法思想）"
+      ],
+      "strategy": "partial-fraction-coverup-p46",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}4=A(x+2)+Bx\\\\[4pt]x=0\\implies 4=2A\\implies A=2\\end{gathered}",
+      "solutionExplanation": "两边乘 x(x + 2) 得到恒等式 4 = A(x + 2) + Bx，代 x = 0 消掉 Bx 后即得 4 = 2A，A = 2。",
+      "steps": [
+        {
+          "id": "p46-1",
+          "goal": "第一步：两边同乘公分母 x(x+2)，化掉分母",
+          "plain": "带着分母不好比对系数。先给等式左右同时乘上左边分母 x(x+2)，看看右边两项分别还剩哪个因式乘在旁边。",
+          "formula": "4=A(x+2)+Bx",
+          "detail": "A/x 乘以 x(x+2) 约掉 x 剩 A(x+2)；B/(x+2) 约掉 (x+2) 剩 Bx。",
+          "check": {
+            "prompt": "把 4/[x(x+2)] = A/x + B/(x+2) 两边同乘 x(x+2) 后，得到哪个多项式恒等式？",
+            "choices": [
+              "4 = A + B",
+              "4 = A(x+2) + Bx",
+              "4 = Ax + B(x+2)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分别约分后，A 旁边多出来的是 (x+2)，B 旁边是 x，不能直接加。",
+              "对，第一项约去 x 留 (x+2)，第二项约去 (x+2) 留 x。",
+              "弄反了：A 原来下面配的是 x，约掉后应该剩另一个因式 (x+2)。"
+            ],
+            "prerequisite": "逐项乘上 x(x+2)：谁原本做分母，就约掉谁，留下另一个因式。"
+          }
+        },
+        {
+          "id": "p46-2",
+          "goal": "第二步：挑一个能干掉 Bx 的数代入",
+          "plain": "刚拿到的恒等式不管 x 取几都成立。既然我们只想算 A，最偷懒的做法就是挑个能让 B 前面乘数为 0 的 x 值。",
+          "formula": "x=0\\implies 4=2A",
+          "detail": "令 x = 0 后 Bx 项立刻变 0，只剩 4 = A(0 + 2) = 2A。",
+          "check": {
+            "prompt": "在恒等式 4 = A(x+2) + Bx 里，代入哪个数能消掉 B 只留下 A？",
+            "choices": [
+              "x = 2",
+              "x = −2",
+              "x = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "代 x = 2 会同时留着 4A 和 2B，没消掉未知数。",
+              "代 x = −2 消掉的是 A(x+2)，求出来的反而是 B，不是题目要的 A。",
+              "对，令 x = 0 就让 Bx 归零，直接列出 4 = 2A。"
+            ],
+            "prerequisite": "想保住谁，就代入使另外那一项系数为零的根。"
+          }
+        },
+        {
+          "id": "p46-3",
+          "goal": "第三步：解出 A = 2，再练一道不同分母系数的部分分式",
+          "plain": "由 4 = 2A 得 A = 2。原式积分拆成 2/x − 2/(x+2) 后就很好积了。再来练习一道换数字的拆分。",
+          "formula": "2A=4\\implies A=2",
+          "detail": "顺手代 x = −2 可查出 B = −2，回去通分 2/x − 2/(x+2) = 4/[x(x+2)] 刚好吻合。",
+          "transfer": {
+            "prompt": "迁移练习：若 9/[x(x+3)] = A/x + B/(x+3)，那么待定系数 A 等于多少？",
+            "answer": 3,
+            "signFeedback": "乘公分母得 9 = A(x+3) + Bx，令 x = 0 得 9 = 3A。",
+            "remediation": "去分母得 9 = A(x+3) + Bx，代 x = 0 得 9 = 3A，所以 A = 3。",
+            "solution": "\\begin{gathered}9=A(x+3)+Bx\\\\[4pt]x=0\\implies 9=3A\\implies A=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions"
+    ]
   },
   {
     "id": "p139",
@@ -106,7 +561,99 @@
     "explanation": "F(2)＝16−12+C＝5，得到 C＝1，因此 F(0)＝1。",
     "unit": "请输入数值或分数",
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "对 F′(x) = 4x³ − 6x 逐项积分写出含 C 的通解",
+        "text": "用幂函数积分公式分别处理 4x³ 和 −6x，别忘记把积分常数 +C 一起写上。",
+        "formula": "F(x)=\\int(4x^3-6x)\\,dx=x^4-3x^2+C"
+      },
+      {
+        "change": "代入初值 F(2) = 5 算出积分常数 C",
+        "text": "把 x = 2 放进 F(x) = x⁴ − 3x² + C，由已知值 5 解出 C。",
+        "formula": "2^4-3\\cdot 2^2+C=5\\implies C=1"
+      },
+      {
+        "change": "再把 x = 0 代入完整的 F(x) 求 F(0)",
+        "text": "注意到 x = 0 时 x⁴ 和 −3x² 都变成 0，F(0) 实际上就是刚求出的 C。",
+        "formula": "F(0)=0^4-3\\cdot 0^2+C=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "先通过逐项积分恢复原函数 F(x)，再用远端已知点 F(2)=5 算出常数项并读取 F(0)。",
+      "prerequisites": [
+        "会用幂函数积分 ∫xⁿ dx = xⁿ⁺¹/(n+1) + C",
+        "明白求出的常数 C 就是多项式在 x = 0 处的函数值"
+      ],
+      "strategy": "poly-antiderivative-at-zero",
+      "referenceAnswer": 1,
+      "solution": "\\begin{gathered}F(x)=x^4-3x^2+C\\\\[4pt]F(2)=16-12+C=5\\implies C=1\\\\[4pt]F(0)=0-0+1=1\\end{gathered}",
+      "solutionExplanation": "先积分得 F(x) = x⁴ − 3x² + C，用 F(2) = 5 确定 C = 1，再代 x = 0 立刻得出 F(0) = C = 1。",
+      "steps": [
+        {
+          "id": "p139-1",
+          "goal": "第一步：对 F′(x) = 4x³ − 6x 逐项求出原函数",
+          "plain": "要从导函数倒推原函数 F(x)，先把每一项的次幂加 1 再除以新次幂，末尾挂上常数 C。",
+          "formula": "F(x)=x^4-3x^2+C",
+          "detail": "4x³ 积分得 4·(x⁴/4) = x⁴；−6x 积分得 −6·(x²/2) = −3x²。",
+          "check": {
+            "prompt": "对 F′(x) = 4x³ − 6x 求不定积分，得到的通用原函数 F(x) 是？",
+            "choices": [
+              "x⁴ − 6x² + C",
+              "4x⁴ − 3x² + C",
+              "x⁴ − 3x² + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "−6x 升次到 x² 后要除以 2，−6/2 = −3，不是 −6。",
+              "4x³ 升次到 x⁴ 后要除以 4，把前面的 4 约掉了。",
+              "对，x⁴ − 3x² + C 求导正好还原成 4x³ − 6x。"
+            ],
+            "prerequisite": "逐项把指数加 1 后拿旧系数除以新指数。"
+          }
+        },
+        {
+          "id": "p139-2",
+          "goal": "第二步：用条件 F(2) = 5 列出求解 C 的方程",
+          "plain": "有了带 C 的通解，就把题干给的点 x = 2 代进去，和 5 对上号。",
+          "formula": "F(2)=16-12+C=5\\implies C=1",
+          "detail": "2⁴ = 16，3×2² = 12，所以 4 + C = 5，定出 C = 1。",
+          "check": {
+            "prompt": "把 x = 2 代入 F(x) = x⁴ − 3x² + C 并令 F(2) = 5，会列出哪个等式？",
+            "choices": [
+              "16 − 12 + C = 5",
+              "8 − 6 + C = 5",
+              "16 + 12 + C = 5"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，2⁴ = 16、3×2² = 12，由 4 + C = 5 得 C = 1。",
+              "2⁴ 是 2×2×2×2 = 16 不是 8；3×2² = 12 不是 6。",
+              "原函数里是 −3x²，代入 x = 2 时中间还是减号。"
+            ],
+            "prerequisite": "算清楚 2⁴ = 16 与 3×2² = 12 的加减顺序。"
+          }
+        },
+        {
+          "id": "p139-3",
+          "goal": "第三步：读取 F(0) 并做一道换初值迁移题",
+          "plain": "代回 x = 0 到 x⁴ − 3x² + 1，非常省心地得到 F(0) = 1。换一个 F(2) 条件再自己走一遍。",
+          "formula": "F(0)=0^4-3\\cdot 0^2+1=1",
+          "detail": "没有常数以外的项在 x = 0 存活，所以求 F(0) 本质就是定出 C。",
+          "transfer": {
+            "prompt": "迁移练习：若导函数仍是 F′(x) = 4x³ − 6x，但条件改成 F(2) = 7，那么 F(0) 等于多少？",
+            "answer": 3,
+            "signFeedback": "通解还是 x⁴ − 3x² + C，由 F(2) = 4 + C = 7 求出 C 即为 F(0)。",
+            "remediation": "F(x) = x⁴ − 3x² + C，代 x = 2 得 16 − 12 + C = 7 ⇒ C = 3，因此 F(0) = 3。",
+            "solution": "\\begin{gathered}F(2)=16-12+C=7\\implies C=3\\\\[4pt]\\implies F(0)=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "p140",
@@ -124,7 +671,100 @@
     "explanation": "原函数在 1 和 0 的差为 (2⁵−1⁵)/10＝31/10。",
     "unit": "请输入数值或分数",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "看清内层 u = 1 + x² 的微分如何匹配外面的 x",
+        "text": "括号里面是 1 + x²，求导得 2x；而外头只给了 x，差一个因子 2。",
+        "formula": "u=1+x^2\\implies x\\,dx=\\frac12\\,du"
+      },
+      {
+        "change": "求 u⁴ 的原函数并利用 F(0) = 0 定常数",
+        "text": "算出 (1/2)∫u⁴ du = u⁵/10 + C 后代回 x，特别注意 x = 0 时 1 + x² = 1 并不等于 0！",
+        "formula": "F(x)=\\frac{(1+x^2)^5}{10}+C,\\quad F(0)=0"
+      },
+      {
+        "change": "算出 C = −1/10 后代入 x = 1",
+        "text": "算出 (1 + 1²)⁵/10 再加上 C（也就是做一次 2⁵ − 1⁵ 再除以 10）。",
+        "formula": "F(1)=\\frac{2^5-1^5}{10}=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "用整体代换 u = 1 + x² 积分，并避开“以为 x = 0 时原函数式子也归零”的常见坑。",
+      "prerequisites": [
+        "能把 (1+x²)⁴ 配合外面的 x dx 凑成 u⁴·(du/2)",
+        "知道 F(0) = 0 不代表 C = 0，必须把 x = 0 实际代进去算"
+      ],
+      "strategy": "u-sub-power-nonzero-c",
+      "referenceAnswer": 3.1,
+      "solution": "\\begin{gathered}u=1+x^2,\\quad F(x)=\\frac{(1+x^2)^5}{10}+C\\\\[4pt]F(0)=\\frac1{10}+C=0\\implies C=-\\frac1{10}\\\\[4pt]F(1)=\\frac{32}{10}-\\frac{1}{10}=3.1\\end{gathered}",
+      "solutionExplanation": "凑微分积分得 F(x) = (1+x²)⁵/10 + C；代 F(0) = 0 算出 C = −1/10（别误当成 0），再代 x = 1 得 (32−1)/10 = 3.1。",
+      "steps": [
+        {
+          "id": "p140-1",
+          "goal": "第一步：设 u = 1 + x²，把外面的 x dx 换成 du",
+          "plain": "对着 (1+x²)⁴ 展开四次方太费事。把括号里打包成 u = 1 + x²，看看外面的 x dx 对应几个 du。",
+          "formula": "u=1+x^2,\\quad du=2x\\,dx\\implies x\\,dx=\\frac{du}{2}",
+          "detail": "于是 ∫x(1+x²)⁴ dx 化简成 (1/2)∫u⁴ du。",
+          "check": {
+            "prompt": "令 u = 1 + x² 后，原式外面的因子 x dx 可以改写成什么？",
+            "choices": [
+              "du/2",
+              "2 du",
+              "u du"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，du = 2x dx 除以 2 得到 x dx = du/2。",
+              "2x dx 才等于 du，外头没有 2 时反解要除以 2 不是乘 2。",
+              "u 是 1 + x² 整体，求导产生的是 2x dx 而不是 u du。"
+            ],
+            "prerequisite": "算清楚 du = (1 + x²)′ dx = 2x dx，再反解出 x dx。"
+          }
+        },
+        {
+          "id": "p140-2",
+          "goal": "第二步：完成 u⁴ 积分，写出带 +C 的 F(x)",
+          "plain": "算 (1/2)∫u⁴ du 时，u⁴ 升次会除以 5，再乘上外头原有的 1/2。",
+          "formula": "F(x)=\\frac{(1+x^2)^5}{10}+C",
+          "detail": "分母是 2 × 5 = 10。接下来还得代入 x = 0 才能确定 C。",
+          "check": {
+            "prompt": "对 (1/2)∫u⁴ du 积分并代回 u = 1 + x² 后，F(x) 等于哪一项？",
+            "choices": [
+              "(1+x²)⁵/5 + C",
+              "(1+x²)⁵/10 + C",
+              "(1+x²)⁴/8 + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "算 u⁵/5 时漏掉了换元前提出的那个 1/2，两者相乘分母是 10。",
+              "对，u⁴ 积分出 u⁵/5，乘上前面的 1/2 正好得到 (1+x²)⁵/10 + C。",
+              "积分是次数加 1 变成 5 次方，不是保持 4 次方。"
+            ],
+            "prerequisite": "1/2 乘以 1/5 等于 1/10，别漏了换元系数。"
+          }
+        },
+        {
+          "id": "p140-3",
+          "goal": "第三步：用 F(0)=0 扣掉 1/10 再算 F(1)，并练一题低一次幂的变式",
+          "plain": "x=0 时 (1+0)⁵/10 = 1/10，所以 C = −1/10，绝不能偷懒写成 0！于是 F(1) = 32/10 − 1/10 = 3.1。换个次方练一下。",
+          "formula": "F(1)=\\frac{2^5}{10}-\\frac{1}{10}=\\frac{31}{10}=3.1",
+          "detail": "每次见到 F(0)=0，依然必须老实代 x = 0 检查表达式是不是 0。",
+          "transfer": {
+            "prompt": "迁移练习：若 F′(x) = 4x(1+x²)³ 且 F(0) = 0，则 F(1) 等于多少？（可填小数或分数）",
+            "answer": 7.5,
+            "signFeedback": "积分得 (1+x²)⁴/2 + C，代入 F(0)=0 得 C = −1/2。",
+            "remediation": "4x dx = 2 du，故 F(x) = 2(u⁴/4)+C = (1+x²)⁴/2 + C；由 F(0)=1/2+C=0 得 C=−1/2，于是 F(1)=16/2−1/2=7.5。",
+            "solution": "\\begin{gathered}F(x)=\\frac{(1+x^2)^4}{2}-\\frac12\\\\[4pt]\\implies F(1)=\\frac{16-1}{2}=7.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "p141",
@@ -142,7 +782,100 @@
     "explanation": "两次分部得到 eˣ(x²−2x+2)+C，因此 b＝2；初值只决定 C。",
     "unit": "请输入数值或分数",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "第一次分部积分：先让 x² 降成一次",
+        "text": "取 u = x²、dv = eˣ dx 做第一轮分部，把问题化成求 ∫2xeˣ dx。",
+        "formula": "\\int x^2e^x\\,dx=x^2e^x-\\int 2xe^x\\,dx"
+      },
+      {
+        "change": "第二次分部积分：先算清 ∫2xeˣ dx",
+        "text": "对 ∫2xeˣ dx 再取 u = 2x、dv = eˣ dx，算出它是 (2x − 2)eˣ，外面的负号最后一起分配进去。",
+        "formula": "\\int 2xe^x\\,dx=2xe^x-2e^x"
+      },
+      {
+        "change": "分配负号并提取 eˣ，读取 b（不被 F(0)=0 干扰）",
+        "text": "注意括号外的负号会把里面的 −2eˣ 变成 +2eˣ；F(0)=0 只决定外头单独的常数 C，不改变括号内的 b。",
+        "formula": "x^2e^x-(2xe^x-2e^x)+C=e^x(x^2+ax+b)+C"
+      }
+    ],
+    "teaching": {
+      "target": "连做两次分部积分把 x² 降幂消掉，并守住两层减号叠加后的常数项符号。",
+      "prerequisites": [
+        "做过一次分部积分 ∫xeˣ dx = (x−1)eˣ",
+        "分清带 eˣ 括号里的常数项 b 和外面的游离常数 C 是两回事"
+      ],
+      "strategy": "double-ibp-x2-exp",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}I=x^2e^x-\\int 2xe^x\\,dx\\\\[4pt]=x^2e^x-(2xe^x-2e^x)+C\\\\[4pt]=e^x(x^2-2x+2)+C\\implies b=2\\end{gathered}",
+      "solutionExplanation": "做两次分部得 x²eˣ − (2xeˣ − 2eˣ) + C，去括号变号整理为 eˣ(x² − 2x + 2) + C，因此 b = 2；条件 F(0)=0 只决定外头的 C。",
+      "steps": [
+        {
+          "id": "p141-1",
+          "goal": "第一步：做第一次分部，把 x² 降成一次多项式",
+          "plain": "x² 要连求两次导才会消失。先做第一遍分部，取 u = x²、dv = eˣ dx，看减号后面留下哪个降了一次的积分。",
+          "formula": "\\int x^2e^x\\,dx=x^2e^x-\\int 2xe^x\\,dx",
+          "detail": "du = 2x dx、v = eˣ，所以剩下要减的是 ∫2xeˣ dx。",
+          "check": {
+            "prompt": "取 u = x²、dv = eˣ dx 进行第一次分部积分后，x²eˣ 后面紧接的完整一项是？",
+            "choices": [
+              "+ ∫2xeˣ dx",
+              "− ∫2xeˣ dx",
+              "− ∫x²eˣ dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分部公式 uv − ∫v du 中间是减号，不是加号。",
+              "对，因为 (x²)′ = 2x，剩下 −∫2xeˣ dx，接着再对它分部一次。",
+              "u = x² 已经被求导成 2x 了，次数应该从 2 降到 1。"
+            ],
+            "prerequisite": "代入 uv − ∫v du 时，用 du = 2x dx 和 v = eˣ。"
+          }
+        },
+        {
+          "id": "p141-2",
+          "goal": "第二步：对 ∫2xeˣ dx 再做一次分部（暂留外面的减号）",
+          "plain": "先把 ∫2xeˣ dx 单独拿出来积完。建议先算准它的结果再用括号包起来，最后一步再统一翻外头的减号，就不容易算错正负号。",
+          "formula": "\\int 2xe^x\\,dx=2xe^x-\\int 2e^x\\,dx=2xe^x-2e^x",
+          "detail": "单独看 ∫2xeˣ dx，它等于 (2x − 2)eˣ。",
+          "check": {
+            "prompt": "先把外面的减号放一边，单独把 ∫2xeˣ dx 用分部积分算出来等于什么（不写常数）？",
+            "choices": [
+              "2xeˣ + 2eˣ",
+              "x²eˣ − 2eˣ",
+              "2xeˣ − 2eˣ"
+            ],
+            "correct": 2,
+            "feedback": [
+              "uv − ∫v du 里有减号，对 ∫2eˣ dx 积分时应带负号。",
+              "这里积的是 2xeˣ，首项是 2xeˣ 而不是 x²eˣ。",
+              "对，接着把它代回 x²eˣ − (2xeˣ − 2eˣ) 就能看清去括号后的符号变化。"
+            ],
+            "prerequisite": "令 u = 2x、dv = eˣ dx，算 2xeˣ − ∫2eˣ dx。"
+          }
+        },
+        {
+          "id": "p141-3",
+          "goal": "第三步：去括号得 b = 2，并算一题带 3 倍因子的变式",
+          "plain": "负负得正！x²eˣ − (2xeˣ − 2eˣ) + C = eˣ(x² − 2x + 2) + C，读出 b = 2。条件 F(0)=0 只决定外头的 C = −2，不影响括号内的 b。",
+          "formula": "x^2e^x-(2xe^x-2e^x)+C=e^x(x^2-2x+2)+C",
+          "detail": "顺手求导检验：[eˣ(x²−2x+2)]′ = eˣ(x²−2x+2+2x−2) = x²eˣ。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫3x²eˣ dx = eˣ(3x² + ax + b) + C，那么括号里的常数项 b 等于多少？",
+            "answer": 6,
+            "signFeedback": "整个被积函数乘了 3，括号里 eˣ(x² − 2x + 2) 各项也要整体乘 3。",
+            "remediation": "3∫x²eˣ dx = 3eˣ(x² − 2x + 2) + C = eˣ(3x² − 6x + 6) + C，故 b = 6。",
+            "solution": "\\begin{gathered}3\\int x^2e^x\\,dx=e^x(3x^2-6x+6)+C\\\\[4pt]\\implies b=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-family"
+    ]
   },
   {
     "id": "p142",
@@ -160,7 +893,98 @@
     "explanation": "−2＝2A，因此 A＝−1。代入的是去分母后的恒等式。",
     "unit": "请输入数值或分数",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "去分母，展开成多项式恒等式",
+        "text": "等式两边同乘公分母 (x+1)(x+3)，把分子 3x + 1 留给右边两项交叉相乘后的和。",
+        "formula": "3x+1=A(x+3)+B(x+1)"
+      },
+      {
+        "change": "令 x+1=0 即代入 x = −1 消去 B",
+        "text": "代 x = −1 可以直接把 B(x+1) 归零，算清楚左右两边的数字。",
+        "formula": "3(-1)+1=A(-1+3)"
+      },
+      {
+        "change": "求解一次方程得到 A",
+        "text": "左边算出来是负数 −2，除以右边的 2 就能定出 A。",
+        "formula": "-2=2A\\implies A=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "在带一次式分子的部分分式里，继续用去分母和代根 x = −1 算出系数 A，特别注意负数运算。",
+      "prerequisites": [
+        "能把分母 (x+1)(x+3) 乘到左边与右边约分",
+        "能准确代入 x = −1 计算一次式正负号"
+      ],
+      "strategy": "partial-fraction-linear-numerator",
+      "referenceAnswer": -1,
+      "solution": "\\begin{gathered}3x+1=A(x+3)+B(x+1)\\\\[4pt]x=-1\\implies -2=2A\\implies A=-1\\end{gathered}",
+      "solutionExplanation": "两边同乘 (x+1)(x+3) 得 3x+1 = A(x+3) + B(x+1)，代入让 B 消失的 x = −1，得到 −2 = 2A，解出 A = −1。",
+      "steps": [
+        {
+          "id": "p142-1",
+          "goal": "第一步：同乘公分母 (x+1)(x+3) 消掉所有分母",
+          "plain": "跟前一道一样，不要带分母硬算。把 (x+1)(x+3) 乘到右边每一项，看清楚 A 和 B 各自该乘上哪个括号。",
+          "formula": "3x+1=A(x+3)+B(x+1)",
+          "detail": "A 原本分母是 (x+1)，约掉后乘另一个因式 (x+3)；B 乘 (x+1)。",
+          "check": {
+            "prompt": "两边乘以 (x+1)(x+3) 去分母后，正确的恒等式是？",
+            "choices": [
+              "3x + 1 = A(x+1) + B(x+3)",
+              "3x + 1 = A + B",
+              "3x + 1 = A(x+3) + B(x+1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "约分写反啦：A 下面是 (x+1)，乘完公分母后剩的应该是 (x+3)。",
+              "必须乘上公共分母里剩下的另一个括号，不能把 x+3 和 x+1 直接扔掉。",
+              "对，交叉匹配各自缺少的因式，得到 3x + 1 = A(x+3) + B(x+1)。"
+            ],
+            "prerequisite": "A 下面缺 (x+3)，B 下面缺 (x+1)，各自补齐缺少的因式即可。"
+          }
+        },
+        {
+          "id": "p142-2",
+          "goal": "第二步：代入 x = −1 消去 B，读出方程",
+          "plain": "虽然原分式在 x = −1 处没定义，但去分母后的多项式恒等式在任何实数都成立，放心把 x = −1 代进 3x + 1 和 A(x+3)。",
+          "formula": "x=-1\\implies -2=2A",
+          "detail": "左边 3(−1)+1 = −2，右边 A(−1+3)+0 = 2A。",
+          "check": {
+            "prompt": "把 x = −1 代入 3x + 1 = A(x+3) + B(x+1) 后，得到的简化方程是？",
+            "choices": [
+              "−2 = 2A",
+              "4 = 4A",
+              "−2 = −2A"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，3×(−1)+1 = −2，−1+3 = 2，所以 −2 = 2A，立刻解得 A = −1。",
+              "x 是 −1 不是 +1，左边算出来是 −3+1 = −2。",
+              "右边括号是 −1+3 = +2 不是 −2，别在 +3 上写反符号。"
+            ],
+            "prerequisite": "把 x = −1 同时代进左边 3x+1 和右边 A(x+3)。"
+          }
+        },
+        {
+          "id": "p142-3",
+          "goal": "第三步：算出 A = −1，再用不同分子练一遍",
+          "plain": "解出 A = −1（也可顺手查出 B = 4 用来验算）。再做一道改写分子的一次多项式分解题。",
+          "formula": "-2=2A\\implies A=-1",
+          "detail": "验算 −1/(x+1) + 4/(x+3) = (−x−3+4x+4)/[(x+1)(x+3)] = (3x+1)/[(x+1)(x+3)]。",
+          "transfer": {
+            "prompt": "迁移练习：若 (5x+1)/[(x+1)(x+3)] = A/(x+1) + B/(x+3)，求系数 A。",
+            "answer": -2,
+            "signFeedback": "去分母后把 x = −1 代入 5x + 1 = A(x+3) + B(x+1)。",
+            "remediation": "x = −1 时左边 5(−1)+1 = −4，右边 2A，所以 2A = −4 ⇒ A = −2。",
+            "solution": "\\begin{gathered}5x+1=A(x+3)+B(x+1)\\\\[4pt]x=-1\\implies -4=2A\\implies A=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions"
+    ]
   },
   {
     "id": "p143",
@@ -178,7 +1002,98 @@
     "explanation": "左边 8，右边 −2C，因此 C＝−4。",
     "unit": "请输入数值或分数",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "重根因子拆分时，去分母两边同乘 x(x+2)²",
+        "text": "注意 (x+2)² 已经包含 (x+2)，所以三项里最高次就是 x(x+2)²，别把次数乘高了。",
+        "formula": "x^2+4=A(x+2)^2+Bx(x+2)+Cx"
+      },
+      {
+        "change": "代入重根 x = −2 一次消掉 A 和 B 两项",
+        "text": "由于 A 和 B 后面都带着 (x+2)，只要代 x = −2，右边就只剩最后一项 Cx。",
+        "formula": "(-2)^2+4=C\\cdot(-2)"
+      },
+      {
+        "change": "小心右边 (−2) 带来的负号解出 C",
+        "text": "左边是 4 + 4 = 8，右边是 −2C，做除法时别把负号弄丢。",
+        "formula": "8=-2C\\implies C=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "看懂重根部分分式去分母后的结构，并学会用重根 x = −2 一箭双雕地只留下 Cx 来求解 C。",
+      "prerequisites": [
+        "知道重根因子 (x+2)² 在拆分里要同时列出 (x+2) 和 (x+2)²",
+        "会用最简公分母 x(x+2)² 约分"
+      ],
+      "strategy": "partial-fraction-repeated-root",
+      "referenceAnswer": -4,
+      "solution": "\\begin{gathered}x^2+4=A(x+2)^2\\\\[4pt]\\qquad+Bx(x+2)+Cx\\\\[4pt]x=-2\\implies 8=-2C\\\\[4pt]\\implies C=-4\\end{gathered}",
+      "solutionExplanation": "同乘最简公分母 x(x+2)² 得 x² + 4 = A(x+2)² + Bx(x+2) + Cx，代 x = −2 同时消掉 A 与 B，得 8 = −2C ⇒ C = −4。",
+      "steps": [
+        {
+          "id": "p143-1",
+          "goal": "第一步：同乘最简公分母 x(x+2)²，写出右边三项",
+          "plain": "这题有重根 (x+2)²，所以右边出现了 B/(x+2) 和 C/(x+2)² 两项。同乘公分母 x(x+2)² 时，仔细核对 C 约掉分母后还剩谁。",
+          "formula": "x^2+4=A(x+2)^2+Bx(x+2)+Cx",
+          "detail": "C/(x+2)² 乘以 x(x+2)²，正好把平方分母整个约光，只剩一个 Cx。",
+          "check": {
+            "prompt": "把恒等式两边同乘 x(x+2)² 去分母，右边变成哪一串式子？",
+            "choices": [
+              "A(x+2)² + Bx(x+2) + Cx",
+              "Ax + B(x+2) + C",
+              "A(x+2) + Bx(x+2)² + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，B 约掉一个 (x+2) 后还剩一个 (x+2) 和 x；C 把 (x+2)² 全约掉只剩 x。",
+              "少了因式：A 要补 (x+2)²，B 要补 x(x+2)，C 要补 x。",
+              "C/(x+2)² 乘公分母 x(x+2)² 后还带着未知数 x，不能写成常数 C。"
+            ],
+            "prerequisite": "逐项约掉各自的分母，只留公分母 x(x+2)² 中多出来的因式。"
+          }
+        },
+        {
+          "id": "p143-2",
+          "goal": "第二步：代入 x = −2 一锅端掉 A 项与 B 项",
+          "plain": "发现没有，A(x+2)² 和 Bx(x+2) 都含着 (x+2)。只要选定 x = −2，这两大串一起归零，留下一个极简单的方程。",
+          "formula": "(-2)^2+4=-2C\\implies 8=-2C",
+          "detail": "x = −2 代进左边 (−2)² + 4 = 8，右边是 −2C。",
+          "check": {
+            "prompt": "在 x² + 4 = A(x+2)² + Bx(x+2) + Cx 中代入 x = −2，得到哪个方程？",
+            "choices": [
+              "8 = 2C",
+              "8 = −2C",
+              "0 = −2C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "C 旁边乘的是 x = −2，不是 +2，负号必须留着。",
+              "对，(−2)² + 4 = 8，右边只剩 −2C，算一步就得 C = −4。",
+              "左边 (−2)² = +4 再加 4 是 8，不是 −4 + 4。"
+            ],
+            "prerequisite": "注意 (−2)² 是正 4，而右边 C·(−2) 保留了负号。"
+          }
+        },
+        {
+          "id": "p143-3",
+          "goal": "第三步：解出 C = −4，并用稍微改变分子的同型题检查",
+          "plain": "两边同除以 −2 得 C = −4。记住重根项最顶层那个系数总是能用“代根一次求出”。",
+          "formula": "8=-2C\\implies C=-4",
+          "detail": "如果要继续求 A、B，可代 x = 0 得 A = 1，再对比 x² 系数 1 = A + B 得 B = 0。",
+          "transfer": {
+            "prompt": "迁移练习：若 (x²+2)/[x(x+2)²] = A/x + B/(x+2) + C/(x+2)²，求系数 C。",
+            "answer": -3,
+            "signFeedback": "同乘 x(x+2)² 后代 x = −2，算清楚左边 (−2)² + 2 = 6，右边是 −2C。",
+            "remediation": "x = −2 时左边 4 + 2 = 6，右边 −2C，因此 C = −3。",
+            "solution": "\\begin{gathered}x^2+2=A(x+2)^2\\\\[4pt]\\qquad+Bx(x+2)+Cx\\\\[4pt]x=-2\\implies 6=-2C\\\\[4pt]\\implies C=-3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions"
+    ]
   },
   {
     "id": "p186",
@@ -196,7 +1111,99 @@
     "explanation": "导数只告诉我们曲线有多斜，没告诉曲线放得多高。用 F(e³)＝6+C＝10 把曲线摆好，C 就是 4。因此 F(1)＝4。",
     "unit": "请输入数值或分数",
     "errorLabel": "积分常数与初值",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "在 x > 0 上写出 2/x 的原函数通解",
+        "text": "倒数积分 ∫(1/x)dx = ln|x| + C，既然题目已限定 x > 0，绝对值可以直接拿掉。",
+        "formula": "F(x)=2\\ln x+C,\\qquad x>0"
+      },
+      {
+        "change": "利用 ln(e³) = 3 把条件 F(e³) = 10 转成关于 C 的方程",
+        "text": "把 x = e³ 代进 2ln x + C，先算清楚 ln(e³) 的值再跟 10 对照。",
+        "formula": "F(e^3)=2\\ln(e^3)+C=6+C=10"
+      },
+      {
+        "change": "求出 C 后代入 x = 1 读取 F(1)",
+        "text": "记住 ln 1 = 0，因此 F(1) 就正好等于刚才定好的常数 C。",
+        "formula": "F(1)=2\\ln 1+C=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "在 x > 0 上通过倒数积分得到对数函数族，用指数点 F(e³)=10 定出曲线高度后计算 F(1)。",
+      "prerequisites": [
+        "记住 ∫(1/x) dx = ln|x| + C（幂次 n = −1 的例外情形）",
+        "熟悉常用对数值 ln(eⁿ) = n 与 ln 1 = 0"
+      ],
+      "strategy": "reciprocal-log-initial-value",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}F(x)=2\\ln x+C\\quad(x>0)\\\\[4pt]F(e^3)=2\\cdot 3+C=10\\implies C=4\\\\[4pt]F(1)=2\\ln 1+4=4\\end{gathered}",
+      "solutionExplanation": "2/x 的原函数是 2ln x + C；代入 F(e³) = 6 + C = 10 算出 C = 4，又因 ln 1 = 0，直接得 F(1) = 4。",
+      "steps": [
+        {
+          "id": "p186-1",
+          "goal": "第一步：写出 x > 0 上 2/x 的原函数族",
+          "plain": "x⁻¹ 是幂函数积分公式里唯一例外的指数——不能套 x⁰/0，必须改用对数。题干已经保证了 x > 0，直接写出原函数。",
+          "formula": "F(x)=2\\ln x+C,\\qquad x>0",
+          "detail": "导数 (2ln x + C)′ = 2/x。",
+          "check": {
+            "prompt": "在 x > 0 的区间上，F′(x) = 2/x 对应的原函数通解是？",
+            "choices": [
+              "−2/x² + C",
+              "2ln x + C",
+              "ln(2x) + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−2/x² 是 2/x 的导数，方向求反了，我们要的是积分还原回原函数。",
+              "对，∫(2/x) dx = 2∫(1/x) dx = 2ln x + C。",
+              "[ln(2x)]′ = 1/x，少掉了前面的 2 倍（因为常数 2 在 ln 里变成相加常数）。"
+            ],
+            "prerequisite": "x⁻¹ 的原函数是对数函数 ln x（x > 0）。"
+          }
+        },
+        {
+          "id": "p186-2",
+          "goal": "第二步：代入 x = e³ 定出 C，并看清 F(1) 里 ln 1 的值",
+          "plain": "把 x = e³ 放进 2ln x + C 得到 2·3 + C = 10，从而把曲线高度固定为 C = 4。再看题目问的 F(1) 需要算出 ln 1。",
+          "formula": "F(e^3)=6+C=10\\implies C=4,\\quad \\ln 1=0",
+          "detail": "ln(e³) = 3、ln 1 = 0 都是不用按计算器就能口算的常用点。",
+          "check": {
+            "prompt": "定出 C = 4 后，计算 F(1) = 2ln 1 + 4 时，其中的 ln 1 等于多少？",
+            "choices": [
+              "1",
+              "e",
+              "0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "ln e 才等于 1，而真数为 1 时对数值为 0。",
+              "以 e 为底 1 的对数是问 e 的几次方等于 1，答案是 0 次方。",
+              "对，e⁰ = 1 所以 ln 1 = 0，代进去得 F(1) = 0 + 4 = 4。"
+            ],
+            "prerequisite": "任何正底数的 0 次方都等于 1，故 ln 1 = 0。"
+          }
+        },
+        {
+          "id": "p186-3",
+          "goal": "第三步：得出 F(1) = 4，并用换系数的新条件巩固",
+          "plain": "2ln 1 归零，F(1) 就刚好等于 C = 4。再来试一题 3/x 配上 F(e²)=11。",
+          "formula": "F(1)=2\\ln 1+4=4",
+          "detail": "顺手代回检查：F(e³) = 2×3 + 4 = 10，完全符合。",
+          "transfer": {
+            "prompt": "迁移练习：已知 F′(x) = 3/x（x > 0）且 F(e²) = 11，求 F(1)。",
+            "answer": 5,
+            "signFeedback": "先写出 F(x) = 3ln x + C，利用 ln(e²) = 2 解出 C。",
+            "remediation": "F(e²) = 3×2 + C = 11 ⇒ C = 5，又 ln 1 = 0，故 F(1) = 5。",
+            "solution": "\\begin{gathered}F(x)=3\\ln x+C\\\\[4pt]F(e^2)=6+C=11\\implies C=5\\\\[4pt]\\implies F(1)=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "p187",
@@ -214,7 +1221,99 @@
     "explanation": "用 u 这把尺量，x 的一小格等于 u 的七小格。反过来，一个 u 小格只占原来一个 x 小格的七分之一，所以 k＝1/7。",
     "unit": "请输入数值或分数",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "对代换关系 u = 7x + 9 求微分",
+        "text": "把 x 变成新尺子 u = 7x + 9，先看 x 走一小步时 u 会跟着变几倍。",
+        "formula": "u=7x+9\\implies du=7\\,dx"
+      },
+      {
+        "change": "把 du = 7 dx 两边倒过来解出 dx",
+        "text": "题干要的是 dx = k du 而不是 du = 7 dx，别把乘 7 和除以 7 写反。",
+        "formula": "7\\,dx=du\\implies dx=\\frac17\\,du"
+      },
+      {
+        "change": "读出 dx 前面要填的分数倍率 k",
+        "text": "如果记成比喻：1 个 x 步长等于 7 个 u 步长，那么 1 个 u 小步只抵得上几分之几个 x？",
+        "formula": "dx=k\\,du\\implies k=\\,?"
+      }
+    ],
+    "teaching": {
+      "target": "彻底分清 du = 7 dx 与反解出来的 dx = (1/7) du，不再在直线换元时乘错系数。",
+      "prerequisites": [
+        "知道线性函数的微分 du = (ax + b)′ dx = a dx",
+        "会区分正方向缩放和反方向倒数缩放"
+      ],
+      "strategy": "linear-substitution-scale-factor",
+      "referenceAnswer": 0.14285714285714285,
+      "solution": "\\begin{gathered}du=d(7x+9)=7\\,dx\\\\[4pt]\\implies dx=\\frac17\\,du\\implies k=\\frac17\\end{gathered}",
+      "solutionExplanation": "对 u = 7x + 9 求微分得 du = 7 dx；反解 dx 就得两边除以 7，即 dx = (1/7)du，所以 k = 1/7。",
+      "steps": [
+        {
+          "id": "p187-1",
+          "goal": "第一步：先把 u = 7x + 9 微分，算出 du 用 dx 怎么表示",
+          "plain": "换元时先正着求导最稳。对着 u = 7x + 9 求一次导再乘上 dx，常数 +9 求导直接消失，看看 du 等于几倍 dx。",
+          "formula": "du=(7x+9)'\\,dx=7\\,dx",
+          "detail": "u 随着 x 以 7 倍速度变化，所以 du = 7 dx。",
+          "check": {
+            "prompt": "对 u = 7x + 9 取微分，正确的关系式是 du 等于什么？",
+            "choices": [
+              "(7x + 9) dx",
+              "9 dx",
+              "7 dx"
+            ],
+            "correct": 2,
+            "feedback": [
+              "要对 7x + 9 求导后再写 dx，不能直接把原式搬过来。",
+              "常数 +9 求导变成 0，保留下来的是 x 前的斜率 7。",
+              "对，du = 7 dx，接着只要把 7 除过去就能得到 dx = k du。"
+            ],
+            "prerequisite": "线性函数 u = ax + b 的微分永远只留斜率：du = a dx。"
+          }
+        },
+        {
+          "id": "p187-2",
+          "goal": "第二步：从 du = 7 dx 反解 dx，确认要除以几",
+          "plain": "题干写的是 dx = k du。很多同学一着急直接把 7 填进去，那就相当于把 dx 放大了 7 倍。记住 dx 和 7 是相乘在一起的！",
+          "formula": "7\\,dx=du\\implies dx=\\frac{du}{7}",
+          "detail": "反解 dx 需要把系数 7 移到等号另一边作分母，也就是乘 1/7。",
+          "check": {
+            "prompt": "要从 du = 7 dx 求出 dx = k du，需要把等式两边同时除以哪个数？",
+            "choices": [
+              "7",
+              "1/7",
+              "9"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，两边同除以 7，立刻得到 dx = (1/7) du，所以 k = 1/7。",
+              "除以 1/7 等同于乘以 7，会错写成 dx = 7 du。",
+              "常数 9 在求导时就已经消掉了，不再参与换元倍率。"
+            ],
+            "prerequisite": "由 7·dx = du 解 dx，跟解方程 7x = y 得到 x = y/7 完全一样。"
+          }
+        },
+        {
+          "id": "p187-3",
+          "goal": "第三步：写出 k = 1/7，再快速反解一道换系数的线式换元",
+          "plain": "得到 k = 1/7（分数可直接输入 1/7）。换个带减号的线性式子再练一遍手感。",
+          "formula": "dx=\\frac17\\,du\\implies k=\\frac17",
+          "detail": "顺手记住通法：若 u = ax + b (a≠0)，积分号里的 dx 总能直接换成 du/a。",
+          "transfer": {
+            "prompt": "迁移练习：若做代换 u = 4x − 5，那么 dx = k du 中的 k 等于多少？（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "对 u = 4x − 5 求微分得 du = 4 dx，反解 dx 要除以 4。",
+            "remediation": "du = 4 dx ⇒ dx = (1/4)du，所以 k = 1/4 = 0.25；减 5 不影响微分。",
+            "solution": "\\begin{gathered}du=4\\,dx\\\\[4pt]\\implies dx=\\frac14\\,du,\\quad k=\\frac14=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "differential"
+    ]
   },
   {
     "id": "p188",
@@ -232,7 +1331,101 @@
     "explanation": "先把 x 这一层变简单，留下一个更短的余项。第一次积分带来一个 1/3，余下的余弦再积分又带来一个 1/3。两次乘起来，B＝1/9。",
     "unit": "请输入数值或分数",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "取 u = x, dv = sin(3x) dx 并把 1/3 的系数带进 v 里",
+        "text": "sin(3x) 的原函数是 −cos(3x)/3，别忘掉负号和分母 3。",
+        "formula": "u=x,\\quad v=\\int\\sin(3x)\\,dx=-\\frac{\\cos(3x)}{3}"
+      },
+      {
+        "change": "注意 −∫v du 中双负号相消变正号",
+        "text": "套公式 uv − ∫v du 时，v 自己带一个负号，公式里原本也有一个减号，两负得正！",
+        "formula": "F(x)=-\\frac{x\\cos(3x)}{3}+\\frac13\\int\\cos(3x)\\,dx"
+      },
+      {
+        "change": "再积分一次 cos(3x) 拿第二个 1/3，算出 B",
+        "text": "∫cos(3x) dx = sin(3x)/3（正号），乘上前面的 +1/3，即可看清正弦项的最终系数。",
+        "formula": "\\frac13\\cdot\\frac{\\sin(3x)}{3}=B\\sin(3x)"
+      }
+    ],
+    "teaching": {
+      "target": "在带系数 sin(3x) 的分部积分里连续算准两次负号与 1/3 倍率，避免漏算第二个 1/3。",
+      "prerequisites": [
+        "记住 ∫sin(ax) dx = −cos(ax)/a + C 和 ∫cos(ax) dx = sin(ax)/a + C",
+        "能细心处理 uv − ∫v du 中两重负号"
+      ],
+      "strategy": "ibp-x-sin-kx",
+      "referenceAnswer": 0.1111111111111111,
+      "solution": "\\begin{gathered}u=x,\\quad v=-\\frac{\\cos(3x)}{3}\\\\[4pt]F(x)=-\\frac{x\\cos(3x)}{3}\\\\[4pt]\\qquad+\\frac13\\int\\cos(3x)\\,dx\\\\[4pt]=-\\frac{x\\cos(3x)}{3}+\\frac{\\sin(3x)}{9}+C\\\\[4pt]\\implies B=\\frac19\\end{gathered}",
+      "solutionExplanation": "v = −cos(3x)/3 先带来一个 −1/3；套 uv − ∫v du 时负负得正变成 +(1/3)∫cos(3x)dx，再积出 +(1/3)sin(3x)，两次 1/3 相乘得 B = 1/9。",
+      "steps": [
+        {
+          "id": "p188-1",
+          "goal": "第一步：选定 u = x 与 dv = sin(3x) dx，先把 v 算准",
+          "plain": "先把乘法里的一次项 x 选作 u 降幂，余下 sin(3x) dx 选作 dv。求 v 时要格外盯住两点：sin 积分变 cos 的负号，还有角速度 3 倒过来的分母 3。",
+          "formula": "v=\\int\\sin(3x)\\,dx=-\\frac{\\cos(3x)}{3}",
+          "detail": "求导检验：(−cos(3x)/3)′ = (−1/3)(−3sin(3x)) = sin(3x)。",
+          "check": {
+            "prompt": "取 dv = sin(3x) dx 时，它的原函数 v 等于哪一个？",
+            "choices": [
+              "−cos(3x)/3",
+              "cos(3x)/3",
+              "−3cos(3x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，sin 积分带负号成 −cos，里面 3x 换元再除以 3。",
+              "少了个负号：cos(3x)/3 求导得到的是 −sin(3x)，和原题差个负号。",
+              "积分凑 d(3x) 需要除以 3 不是乘 3；−3cos(3x) 是 sin(3x) 的导数相关倍数。"
+            ],
+            "prerequisite": "记得 cos′ = −sin，所以反过来 ∫sin = −cos，且 3x 的换元因子是 1/3。"
+          }
+        },
+        {
+          "id": "p188-2",
+          "goal": "第二步：代入 uv − ∫v du，算清剩下来的剩余积分与符号",
+          "plain": "这里最容易踩坑的是两个负号碰在一起：v 里有一个负号，分部公式 uv − ∫v du 本身也有减号。把这两项老实拼起来化简再看。",
+          "formula": "-\\frac{x\\cos(3x)}{3}+\\frac13\\int\\cos(3x)\\,dx",
+          "detail": "−∫(−cos(3x)/3) dx 负负得正，变成 +(1/3)∫cos(3x) dx。",
+          "check": {
+            "prompt": "将 u = x、du = dx 与 v = −cos(3x)/3 代入 uv − ∫v du 并抵消多余负号后，式子整理成？",
+            "choices": [
+              "−x cos(3x)/3 − (1/3)∫cos(3x) dx",
+              "−x cos(3x)/3 + (1/3)∫cos(3x) dx",
+              "x cos(3x)/3 + (1/3)∫sin(3x) dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "公式的减号减去 v 自带的负号应该变加号，不能只留减号。",
+              "对，后面这一项是正的 +(1/3)∫cos(3x) dx，接着再积一遍 cos(3x) 就能得出正弦项。",
+              "uv 是 x 乘 −cos(3x)/3，第一项负号要留着，而且剩余积分里已经是 cos(3x)。"
+            ],
+            "prerequisite": "把 −∫[−cos(3x)/3]dx 里的两个负号相抵成 +。"
+          }
+        },
+        {
+          "id": "p188-3",
+          "goal": "第三步：积出 sin(3x)/9，再用 2x 变式验算一遍",
+          "plain": "+(1/3)∫cos(3x) dx = +(1/3)·sin(3x)/3 = +(1/9)sin(3x)，因此 B = 1/9。用 sin(2x) 自己算一次同型系数。",
+          "formula": "F(x)=-\\frac{x\\cos(3x)}{3}+\\frac19\\sin(3x)+C",
+          "detail": "两步各自带来一个 1/3，合起来就是 1/9。",
+          "transfer": {
+            "prompt": "迁移练习：已知 F′(x) = x sin(2x)，把原函数写成 F(x) = Ax cos(2x) + B sin(2x) + C，求正弦项系数 B。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "第一步 v = −cos(2x)/2，负负得正成 +(1/2)∫cos(2x) dx，再积一次乘 1/2 得 +1/4。",
+            "remediation": "F(x) = −x cos(2x)/2 + (1/2)∫cos(2x) dx = −x cos(2x)/2 + sin(2x)/4 + C，故 B = 1/4 = 0.25。",
+            "solution": "\\begin{gathered}F(x)=-\\frac{x\\cos(2x)}{2}+\\frac14\\sin(2x)+C\\\\[4pt]\\implies B=\\frac14=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sin",
+      "integral-cos",
+      "integral-substitution"
+    ]
   },
   {
     "id": "p189",
@@ -250,7 +1443,100 @@
     "explanation": "把 x³ 除以 x+2 后，只有余数那一小份会变成对数。余数是 (−2)³＝−8，所以对数的系数就是 −8。",
     "unit": "请输入数值或分数",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "识别假分式，先拆分再谈积分",
+        "text": "分子次数（3 次）比分母（1 次）高，是个典型的假分式，积分前要先用多项式除法拆成“整式多项式 ＋ 真分式余数”。",
+        "formula": "\\frac{x^3}{x+2}=Q(x)+\\frac{r}{x+2}"
+      },
+      {
+        "change": "整式 Q(x) 积分仍只出多项式，对数项全来自余数 r/(x+2)",
+        "text": "写恒等式 x³ = Q(x)(x+2) + r，只要代 x = −2 就能把 Q(x)(x+2) 消掉，直接算出常数余数 r。",
+        "formula": "x=-2\\implies r=(-2)^3"
+      },
+      {
+        "change": "积出常数余数除以 (x+2) 的结果即得 A",
+        "text": "在 x > −2 时，∫r/(x+2) dx = r ln(x+2) + C，对照题目就看清 A 就是 r。",
+        "formula": "\\int\\frac{r}{x+2}\\,dx=A\\ln(x+2)+C"
+      }
+    ],
+    "teaching": {
+      "target": "弄明白为什么只有真分式余项会积成对数，并用代根余数定理一步抠出 ln(x+2) 的系数 A。",
+      "prerequisites": [
+        "知道假分式要先做多项式除法化为“商式 ＋ 余数/分母”",
+        "知道整式多项式 P(x) 积分之后还是多项式，不会生出对数项"
+      ],
+      "strategy": "improper-rational-remainder-log",
+      "referenceAnswer": -8,
+      "solution": "\\begin{gathered}x^3=(x^2-2x+4)(x+2)-8\\\\[4pt]\\frac{x^3}{x+2}=x^2-2x+4-\\frac{8}{x+2}\\\\[4pt]\\implies F(x)=P(x)\\\\[4pt]\\qquad-8\\ln(x+2)+C\\\\[4pt]\\implies A=-8\\end{gathered}",
+      "solutionExplanation": "做除法后多项式部分积不出对数，全靠分子上的常数余数 r/(x+2) 给出 A ln(x+2)；由余数定理代 x = −2 得 r = (−2)³ = −8。",
+      "steps": [
+        {
+          "id": "p189-1",
+          "goal": "第一步：看清分子次数高于分母，决定先拆成商式加余数",
+          "plain": "分子是 x³、分母是 x+2，上面次数高于下面，这种分式没法直接积分，也不能直接写对数。第一步要先做什么处理？",
+          "formula": "\\frac{x^3}{x+2}=Q(x)+\\frac{r}{x+2}",
+          "detail": "商式 Q(x) 是二次多项式，余数 r 是一个与 x 无关的常数。",
+          "check": {
+            "prompt": "面对分子次数高于分母的分式 x³/(x+2)，积分前的第一步应该是？",
+            "choices": [
+              "直接写成 x³ ln(x+2)",
+              "做多项式除法拆成商式与余数分式",
+              "把 x = 0 代进被积函数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只有分子是常数（或分母导数倍数）时积分才是 ln，x³ 不能留着当常系数。",
+              "对，先化成多项式 Q(x) 加上常数余项 r/(x+2)，各自都能立刻积分。",
+              "代 x = 0 只能看在某一点的函数值，帮不上积分分解。"
+            ],
+            "prerequisite": "只要分子的最高次 ≥ 分母最高次，有理分式第一步永远是多项式除法降次。"
+          }
+        },
+        {
+          "id": "p189-2",
+          "goal": "第二步：用代值余数定理速算余数 r",
+          "plain": "既然题目只要问对数项前面那个系数 A，而多项式 Q(x) 积分只会变成 P(x)，所以 A 就等于常数余数 r。把 x³ = Q(x)(x+2) + r 里的 Q(x) 消掉就行了。",
+          "formula": "x^3=Q(x)(x+2)+r,\\quad x=-2\\Rightarrow r=(-2)^3",
+          "detail": "令 x+2 = 0 即 x = −2，可得 r = (−2)³ = −8，连长除法列竖式都能省掉。",
+          "check": {
+            "prompt": "想从 x³ = Q(x)(x+2) + r 中直接算出常数余数 r，应该代入哪个 x 值？",
+            "choices": [
+              "x = 0",
+              "x = 2",
+              "x = −2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "代 x = 0 后 Q(0)·2 还在，没消掉未知的商式。",
+              "代 x = 2 让 (x+2) 等于 4 而不是 0，依然消不掉 Q(x)。",
+              "对，代 x = −2 把 (x+2) 变 0，立刻算出 r = (−2)³ = −8，因此 A = −8。"
+            ],
+            "prerequisite": "代入能使除式 x + 2 归零的根。"
+          }
+        },
+        {
+          "id": "p189-3",
+          "goal": "第三步：确认 A = −8，再算一道偶数次幂的假分式余数",
+          "plain": "由 ∫(−8)/(x+2) dx = −8ln(x+2) + C（题目已给 x > −2），得出 A = −8。用 x²/(x+3) 再试一次余数符号。",
+          "formula": "\\int\\frac{-8}{x+2}\\,dx=-8\\ln(x+2)+C\\implies A=-8",
+          "detail": "若做长除法也会得到 x³/(x+2) = x² − 2x + 4 − 8/(x+2)，结论完全一致。",
+          "transfer": {
+            "prompt": "迁移练习：若 F′(x) = x²/(x+3)（x > −3），写成 F(x) = P(x) + A ln(x+3) + C，求对数系数 A。",
+            "answer": 9,
+            "signFeedback": "令除式 x + 3 = 0 得 x = −3，余数是 (−3)²，注意平方后是正数。",
+            "remediation": "x² = Q(x)(x+3) + r，代 x = −3 得 r = (−3)² = 9，因此 A = 9。",
+            "solution": "\\begin{gathered}x^2=Q(x)(x+3)+r\\\\[4pt]x=-3\\implies A=r=(-3)^2=9\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-log-derivative",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "p224",
@@ -274,7 +1560,98 @@
     ],
     "solution": "\\frac87 x^{7/2}+C",
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把根号写成分数指数并合并幂次",
+        "text": "先别按乘法拆开积分——幂函数积不出“各积各的”，在 x > 0 时把 x² 和 √x = x¹/² 合成一个单项幂。",
+        "formula": "4x^2\\sqrt{x}=4x^{2+1/2}=4x^{5/2}"
+      },
+      {
+        "change": "给新指数加 1，并除以加完后的指数",
+        "text": "套用幂函数积分公式时，指数从 5/2 加 1 变成 7/2，前面的系数 4 要除以 7/2。",
+        "formula": "4\\cdot\\frac{x^{7/2}}{7/2}+C"
+      },
+      {
+        "change": "化简分数除法并带上积分常数 +C",
+        "text": "记住除以 7/2 等于乘以倒数 2/7，最后补齐 + C。",
+        "formula": "4\\cdot\\frac27 x^{7/2}+C=\\frac87 x^{7/2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "学会把“整式幂 × 根式”合并成同一个分数指数幂，直接一步套用幂函数积分公式。",
+      "prerequisites": [
+        "熟悉同底数幂相乘法则 xᵃ·xᵇ = xᵃ⁺ᵇ",
+        "会把分数除法 a ÷ (p/q) 化成 a·(q/p)"
+      ],
+      "strategy": "fractional-power-combine",
+      "solution": "\\begin{gathered}\\int 4x^2\\sqrt{x}\\,dx=4\\int x^{5/2}\\,dx\\\\[4pt]=4\\cdot\\frac{2}{7}x^{7/2}+C=\\frac{8}{7}x^{7/2}+C\\end{gathered}",
+      "solutionExplanation": "把 x²√x 写成同底幂 x²⁺¹/² = x⁵/²，积分升次成 x⁷/² 并除以 7/2，整理得 (8/7)x⁷/² + C。",
+      "steps": [
+        {
+          "id": "p224-1",
+          "goal": "第一步：把 x²·√x 写成同一个分数次幂",
+          "plain": "积分不能拆成“各自积分再相乘”，想用幂函数公式就得先把 4x²√x 里的两个 x 并成一个。已知 √x 是 x¹/²，合起来的指数是多少？",
+          "formula": "4x^2\\sqrt{x}=4x^{2+\\frac12}=4x^{5/2}",
+          "detail": "2 + 1/2 = 5/2，于是被积函数变成单纯的幂函数 4x⁵/²。",
+          "check": {
+            "prompt": "在 x > 0 时，x²·√x 写成单一幂函数形式 xⁿ，等于哪一个？",
+            "choices": [
+              "x³/²",
+              "x",
+              "x⁵/²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x² 与 √x 是相乘关系，指数要相加 2 + 1/2，不是相减 2 − 1/2。",
+              "x² 和 x¹/² 的指数相加得 5/2，不是相乘 2 × (1/2) = 1。",
+              "对，x²·x¹/² = x²⁺¹/² = x⁵/²，这就能套用幂函数积分公式了。"
+            ],
+            "prerequisite": "记住 √x = x¹/²，且同底数相乘时指数直接相加。"
+          }
+        },
+        {
+          "id": "p224-2",
+          "goal": "第二步：指数加 1 后除以新指数，整理最前面的系数",
+          "plain": "指数从 5/2 加 1 升到 7/2。再拿原本的系数 4 除以新指数 7/2，算出乘在最前面的分数。",
+          "formula": "4\\int x^{5/2}\\,dx=4\\cdot\\frac{2}{7}x^{7/2}+C=\\frac87 x^{7/2}+C",
+          "detail": "除以分数等于乘以它的倒数，4 ÷ (7/2) = 4 × (2/7) = 8/7。",
+          "check": {
+            "prompt": "计算 4∫x⁵/² dx 时，x⁷/² 前面的系数化简后等于多少？",
+            "choices": [
+              "8/7",
+              "2/7",
+              "14"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，4 ÷ (7/2) = 4 × (2/7) = 8/7，最后再补上 +C 就写完了。",
+              "这里不是除以 14，除以 7/2 时分母里的 2 会翻到分子上和 4 相乘。",
+              "14 是 4×(7/2)，把“乘”和“除”弄反了；记得幂积分要除以新指数。"
+            ],
+            "prerequisite": "套用 ∫xⁿ dx = xⁿ⁺¹/(n+1) + C，把分母 7/2 倒成乘 2/7。"
+          }
+        },
+        {
+          "id": "p224-3",
+          "goal": "第三步：记住补 +C，再算一道低一次幂的同型题",
+          "plain": "合并指数再套公式只需要两行就能写得清清楚楚。练一道 3x√x 的系数检验。",
+          "formula": "\\int 4x^2\\sqrt{x}\\,dx=\\frac87 x^{7/2}+C",
+          "detail": "写完结果随手求导：d/dx[(8/7)x⁷/²] = (8/7)·(7/2)x⁵/² = 4x⁵/²，恰好还原。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫3x√x dx = k x⁵/² + C（x > 0），系数 k 等于多少？（可填小数或分数）",
+            "answer": 1.2,
+            "signFeedback": "先把 x√x 并成 x³/²，升次成 x⁵/² 后用 3 除以 5/2。",
+            "remediation": "3x√x = 3x³/²，积分得 3 ÷ (5/2)·x⁵/² + C = (6/5)x⁵/² + C，故 k = 6/5 = 1.2。",
+            "solution": "\\begin{gathered}\\int 3x^{3/2}\\,dx=3\\cdot\\frac25 x^{5/2}+C\\\\[4pt]=\\frac65 x^{5/2}+C,\\quad k=1.2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "p225",
@@ -298,7 +1675,98 @@
     ],
     "solution": "\\frac45 x^5+4x^3+9x+C",
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先利用完全平方公式把被积函数拆开",
+        "text": "括号外没有 x 可用来凑微分，必须先把 (2x² + 3)² 展开成三项多项式（切勿漏掉交叉项 2ab）。",
+        "formula": "(2x^2+3)^2=4x^4+12x^2+9"
+      },
+      {
+        "change": "逐项对多项式使用幂函数积分",
+        "text": "加减拆开积分以后，分别积 4x⁴、12x² 和常数 9。",
+        "formula": "\\frac45 x^5+\\frac{12}{3}x^3+9x+C"
+      },
+      {
+        "change": "约分整理系数，并核对常数 9 的原函数",
+        "text": "12/3 化简为 4，确认三项完整后再写 +C。",
+        "formula": "\\frac45 x^5+4x^3+9x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在无法直接换元的平方整式前，记住先完全展开（带上交叉项 2ab）再逐项幂积分。",
+      "prerequisites": [
+        "熟记完全平方展开式 (a + b)² = a² + 2ab + b²",
+        "会对常数项和幂函数逐项积分"
+      ],
+      "strategy": "expand-square-polynomial",
+      "solution": "\\begin{gathered}\\int(2x^2+3)^2\\,dx\\\\[4pt]=\\int(4x^4+12x^2+9)\\,dx\\\\[4pt]=\\frac45 x^5+4x^3+9x+C\\end{gathered}",
+      "solutionExplanation": "先用完全平方展开成 4x⁴ + 12x² + 9，再对三项逐项积分得 (4/5)x⁵ + 4x³ + 9x + C。",
+      "steps": [
+        {
+          "id": "p225-1",
+          "goal": "第一步：把 (2x² + 3)² 完整展开，别丢交叉项",
+          "plain": "很多同学想直接把 (2x²+3)³ 除以 3 就完事——那少了内层导数 4x 是不对的。先老老实实把它用完全平方公式拆成相加的三项。",
+          "formula": "(2x^2+3)^2=4x^4+12x^2+9",
+          "detail": "交叉项是 2·(2x²)·3 = 12x²。",
+          "check": {
+            "prompt": "把 (2x² + 3)² 展开成标准多项式，正确结果是？",
+            "choices": [
+              "4x⁴ + 12x² + 9",
+              "4x⁴ + 9",
+              "2x⁴ + 6x² + 9"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，展开完整是 4x⁴ + 12x² + 9，每一项都能直接套幂公式。",
+              "丢掉了完全平方中间那一项 2·2x²·3 = 12x²。",
+              "首项 (2x²)² 的系数要平方成 4，中间项也要乘 2 成 12x²。"
+            ],
+            "prerequisite": "对照 (a + b)² = a² + 2ab + b²，其中 a = 2x²、b = 3。"
+          }
+        },
+        {
+          "id": "p225-2",
+          "goal": "第二步：三项各自积分并化简系数",
+          "plain": "加减号可以把积分直接拆成三段来算。算中间那一项 ∫12x² dx 时，指数从 2 升到 3 顺便要把 12 除以 3。",
+          "formula": "\\frac45 x^5+4x^3+9x+C",
+          "detail": "∫4x⁴ dx = (4/5)x⁵，∫12x² dx = 4x³，∫9 dx = 9x。",
+          "check": {
+            "prompt": "逐项积分时，中间项 ∫12x² dx 化简后的结果是？",
+            "choices": [
+              "6x³",
+              "4x³",
+              "12x³"
+            ],
+            "correct": 1,
+            "feedback": [
+              "12 要除以升次后的新指数 3，不是除以旧指数 2。",
+              "对，12x³/3 = 4x³；再加上 (4/5)x⁵ 和 9x 就是完整解答。",
+              "算完升次忘了把系数的分母 3 除进去。"
+            ],
+            "prerequisite": "x² 积分升到 x³，系数同步除以 3。"
+          }
+        },
+        {
+          "id": "p225-3",
+          "goal": "第三步：收尾写全 +C，再算一道换数字平方展开的积分系数",
+          "plain": "把三项连同常数 +C 合并，也可以通过 (4x⁵/5 + 4x³ + 9x)′ = 4x⁴ + 12x² + 9 = (2x²+3)² 来验算。再来一题算 x³ 项系数。",
+          "formula": "\\int(2x^2+3)^2\\,dx=\\frac45 x^5+4x^3+9x+C",
+          "detail": "顺便记住，遇到常数 9 的原函数是 9x，不要漏掉 x。",
+          "transfer": {
+            "prompt": "迁移练习：把 ∫(3x² + 2)² dx 展开积分后写成 ax⁵ + bx³ + cx + C，其中 x³ 项的系数 b 是多少？",
+            "answer": 4,
+            "signFeedback": "(3x² + 2)² 的中间交叉项是 2·3x²·2 = 12x²，积分后再除以 3。",
+            "remediation": "展开为 9x⁴ + 12x² + 4，积分得 (9/5)x⁵ + 4x³ + 4x + C，所以 x³ 项系数 b = 4。",
+            "solution": "\\begin{gathered}(3x^2+2)^2=9x^4+12x^2+4\\\\[4pt]\\int 12x^2\\,dx=4x^3\\implies b=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "p226",
@@ -322,7 +1790,99 @@
     ],
     "solution": "-e^{-3x^2}+C",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "挑出指数上的 −3x² 作为整体 u",
+        "text": "e 的头顶挂着 −3x²，外边正好乘着 6x，差一个正负号，先令 u = −3x² 看看 du 长啥样。",
+        "formula": "u=-3x^2\\implies du=-6x\\,dx"
+      },
+      {
+        "change": "用 −du 替掉积分里的 6x dx",
+        "text": "du = −6x dx 说明原式里的 6x dx 正好等于 −du，所以积分号前会出来一个负号。",
+        "formula": "\\int 6xe^{-3x^2}\\,dx=-\\int e^u\\,du"
+      },
+      {
+        "change": "对 eᵘ 积分后把 u 换回 −3x²",
+        "text": "∫eᵘ du 还是 eᵘ，把开头的负号留好，再代回 u = −3x² 与常数 C。",
+        "formula": "-e^u+C=-e^{-3x^2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在指数复合积分里盯紧 u = −3x² 的负号，把外层的 6x dx 精准换成 −du。",
+      "prerequisites": [
+        "会求 (−3x²)′ = −6x",
+        "知道 ∫eᵘ du = eᵘ + C"
+      ],
+      "strategy": "u-sub-exp-sign",
+      "solution": "\\begin{gathered}u=-3x^2,\\quad du=-6x\\,dx\\\\[4pt]\\int 6xe^{-3x^2}\\,dx=-\\int e^u\\,du\\\\[4pt]=-e^{-3x^2}+C\\end{gathered}",
+      "solutionExplanation": "设 u = −3x²，微分 du = −6x dx 恰好与外面的 6x dx 差一个负号，化为 −∫eᵘ du = −e⁻³ˣ² + C。",
+      "steps": [
+        {
+          "id": "p226-1",
+          "goal": "第一步：设 u = −3x²，算准含负号的微分 du",
+          "plain": "指数头上不是单一字母，先把它设为 u = −3x²。求微分时千万把最前面那个负号带着，不要在途中丢掉。",
+          "formula": "u=-3x^2\\implies du=-6x\\,dx",
+          "detail": "(−3x²)′ = −6x，和外头的 +6x 只差一个负号。",
+          "check": {
+            "prompt": "取代换 u = −3x² 时，微分 du 等于多少？",
+            "choices": [
+              "−3x dx",
+              "−6x dx",
+              "6x dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−3x² 求导时，指数 2 要拿下来乘 −3，得 −6x 而不是 −3x。",
+              "对，du = −6x dx，正好能把外面的 6x dx 抵成 −du。",
+              "丢掉了指数上原有的负号，记得保留 −6x dx。"
+            ],
+            "prerequisite": "对 −3x² 求导：指数 2 乘系数 −3 得 −6x。"
+          }
+        },
+        {
+          "id": "p226-2",
+          "goal": "第二步：把 6x dx 换成 −du，化出关于 u 的积分",
+          "plain": "由 du = −6x dx 两边乘 −1 得 6x dx = −du。代进去后原来的因子 6 会被整个吞掉，只留一个负号在积分外。",
+          "formula": "\\int 6xe^{-3x^2}\\,dx=-\\int e^u\\,du",
+          "detail": "由于 −∫eᵘ du 已经是最基本公式，一步就能积出 −eᵘ + C。",
+          "check": {
+            "prompt": "把 u = −3x² 与 6x dx = −du 代回原积分，式子变成哪一个？",
+            "choices": [
+              "∫eᵘ du",
+              "−6∫eᵘ du",
+              "−∫eᵘ du"
+            ],
+            "correct": 2,
+            "feedback": [
+              "u 的微分自带着 −6，原式前面是 +6，所以还差一个负号不能丢。",
+              "系数 6 已经在凑 du = −6x dx 时用掉了，不要再乘一遍 6。",
+              "对，6x dx 刚好整个替换成 −du，直接积出 −eᵘ + C。"
+            ],
+            "prerequisite": "等式 du = −6x dx 中 6x dx 就是 −du，原有的 6 已经被合并进 du 里面了。"
+          }
+        },
+        {
+          "id": "p226-3",
+          "goal": "第三步：代回 −3x² 加 C，并用有残余倍数 2 的指数积分迁移",
+          "plain": "把 u 换回 −3x² 就完事了，最后再求导检验 (−e⁻³ˣ²)′ = 6xe⁻³ˣ²。下面试试外层多一倍的变式。",
+          "formula": "-e^u+C=-e^{-3x^2}+C",
+          "detail": "凑微分时如果外层系数的绝对值刚好等于内层导数系数，结果前面就只会剩 ±1。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫8xe⁻²ˣ² dx = k e⁻²ˣ² + C，常数 k 等于多少？",
+            "answer": -2,
+            "signFeedback": "设 u = −2x²，du = −4x dx，外面的 8x dx 等于 −2 du。",
+            "remediation": "u = −2x² 时 du = −4x dx，所以 8x dx = −2 du，积出 −2e⁻²ˣ² + C，故 k = −2。",
+            "solution": "\\begin{gathered}u=-2x^2,\\quad 8x\\,dx=-2\\,du\\\\[4pt]\\implies -2\\int e^u\\,du=-2e^{-2x^2}+C,\\;k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-exp",
+      "differential"
+    ]
   },
   {
     "id": "p227",
@@ -346,7 +1906,99 @@
     ],
     "solution": "\\frac32\\ln(x^2+4x+9)+C",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先把分母整体 g(x) = x² + 4x + 9 求一次导",
+        "text": "观察分子 3x + 6 和分母 x² + 4x + 9 的次数刚好差 1，先算分母的导数看它俩是否成比例。",
+        "formula": "g(x)=x^2+4x+9\\implies g'(x)=2x+4"
+      },
+      {
+        "change": "把分子 3x + 6 写成 g′(x) 的常数倍",
+        "text": "3x + 6 = 3(x + 2)，而 g′(x) = 2(x + 2)，看出分子正好等于 (3/2)g′(x)。",
+        "formula": "3x+6=\\frac32(2x+4)"
+      },
+      {
+        "change": "套用 ∫[g′(x)/g(x)] dx = ln|g(x)| + C 并说明为何无需绝对值",
+        "text": "把倍数 3/2 拿到积分号外；分母配成 (x+2)² + 5 恒大于 0，所以绝对值符号可写为小括号。",
+        "formula": "\\frac32\\int\\frac{g'(x)}{g(x)}\\,dx=\\frac32\\ln(x^2+4x+9)+C"
+      }
+    ],
+    "teaching": {
+      "target": "练就“一眼看出分子是分母导数常数倍”的直觉，并用配方确认对数真数恒正。",
+      "prerequisites": [
+        "记住分母导数型积分 ∫[g′(x)/g(x)] dx = ln|g(x)| + C",
+        "会配方检查二次式 x² + 4x + 9 始终大于 0"
+      ],
+      "strategy": "log-derivative-scaled-numerator",
+      "solution": "\\begin{gathered}(x^2+4x+9)'=2x+4\\\\[4pt]\\int\\frac{3x+6}{x^2+4x+9}\\,dx\\\\[4pt]=\\frac32\\int\\frac{2x+4}{x^2+4x+9}\\,dx\\\\[4pt]=\\frac32\\ln(x^2+4x+9)+C\\end{gathered}",
+      "solutionExplanation": "分母导数是 2x + 4，分子 3x + 6 正好等于它的 3/2 倍，套分母导数型积分即得 (3/2)ln(x² + 4x + 9) + C（配方为 (x+2)² + 5 > 0 故无需绝对值）。",
+      "steps": [
+        {
+          "id": "p227-1",
+          "goal": "第一步：算出分母 g(x) = x² + 4x + 9 的导数",
+          "plain": "分母是个二次多项式、分子是个一次多项式时，先别急着因式分解或配完全平方——试着把分母求一次导，十有八九能直接撞见分子的兄弟。",
+          "formula": "g(x)=x^2+4x+9\\implies g'(x)=2x+4",
+          "detail": "(x²)′ = 2x，(4x)′ = 4，常数 9 导数为 0。",
+          "check": {
+            "prompt": "设分母 g(x) = x² + 4x + 9，它的导函数 g′(x) 等于？",
+            "choices": [
+              "x + 4",
+              "2x",
+              "2x + 4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x² 求导结果是 2x 不是 x。",
+              "别漏了 4x 求导产生的常数 +4，这恰好决定了分子是否成倍数。",
+              "对，g′(x) = 2x + 4，提取 2 就是 2(x + 2)。"
+            ],
+            "prerequisite": "逐项对二次三项式 x² + 4x + 9 求导。"
+          }
+        },
+        {
+          "id": "p227-2",
+          "goal": "第二步：对比分子 3x + 6 与导数 2x + 4 之间的常数倍率",
+          "plain": "拿分子 3(x+2) 去比上分母导数 2(x+2)，括号里的 (x+2) 一样，所以分子跟分母导数之间只隔着一个固定倍数。",
+          "formula": "\\frac{3x+6}{2x+4}=\\frac{3(x+2)}{2(x+2)}=\\frac32",
+          "detail": "于是被积函数变成 (3/2) · [g′(x)/g(x)]。",
+          "check": {
+            "prompt": "分子 3x + 6 等于分母导数 2x + 4 的多少倍？",
+            "choices": [
+              "3/2",
+              "2/3",
+              "3"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，3x + 6 = (3/2)(2x + 4)，把 3/2 提到外面就变成直接的对数积分。",
+              "把分子和分母导数颠倒了：(3/2) 倍的 (2x+4) 才还原成 3x + 6。",
+              "2x + 4 里本身就带着因子 2，乘 3 会变成 6x + 12。"
+            ],
+            "prerequisite": "把 3x + 6 写成 3(x+2)，把 2x + 4 写成 2(x+2) 再比对系数。"
+          }
+        },
+        {
+          "id": "p227-3",
+          "goal": "第三步：用小括号写出对数结果，再测一题改了分子倍数的同类式",
+          "plain": "配方得 x² + 4x + 9 = (x+2)² + 5 ≥ 5 > 0，真数永远为正，写成 (3/2)ln(x² + 4x + 9) + C 就够简洁。换个分子倍数练练眼神。",
+          "formula": "\\frac32\\ln(x^2+4x+9)+C",
+          "detail": "如果不肯定分母有没有零点，保险写法是保留绝对值 ln|g(x)|。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫[(5x + 10)/(x² + 4x + 9)] dx = k ln(x² + 4x + 9) + C，系数 k 等于多少？（可填小数或分数）",
+            "answer": 2.5,
+            "signFeedback": "分母导数仍是 2x + 4 = 2(x+2)，而分子 5x + 10 = 5(x+2)。",
+            "remediation": "5x + 10 = (5/2)(2x + 4)，故积分系数 k = 5/2 = 2.5。",
+            "solution": "\\begin{gathered}5x+10=\\frac52(2x+4)\\\\[4pt]\\implies\\frac52\\ln(x^2+4x+9)+C,\\quad k=2.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-log-derivative",
+      "integral-substitution",
+      "integral-reciprocal"
+    ]
   },
   {
     "id": "p228",
@@ -370,7 +2022,99 @@
     ],
     "solution": "\\frac47\\tan^7 x+C",
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把外层的 sec²x dx 看成 d(tan x)",
+        "text": "记得正切的导数 (tan x)′ = sec²x 吗？这意味着外面乘着的 sec²x 刚好用来给 u = tan x 凑微分。",
+        "formula": "u=\\tan x\\implies du=\\sec^2 x\\,dx"
+      },
+      {
+        "change": "把 4 tan⁶x sec²x dx 写成 4 u⁶ du 并积分",
+        "text": "现在积分里只剩下单纯的幂函数 4u⁶，次数升到 7 后把 4 除以 7。",
+        "formula": "4\\int u^6\\,du=\\frac47 u^7+C"
+      },
+      {
+        "change": "把 u 换回 tan x 并补全积分常数 +C",
+        "text": "写清最终答案对 x 的表达，注意是在不穿过正切极点的区间上成立。",
+        "formula": "\\frac47\\tan^7 x+C"
+      }
+    ],
+    "teaching": {
+      "target": "辨认出“三角高次幂旁配着自己的导数”，用 u = tan x 把三角积分化为一步幂积分。",
+      "prerequisites": [
+        "熟记正切求导公式 (tan x)′ = sec²x",
+        "会计算简单幂函数积分 ∫uⁿ du"
+      ],
+      "strategy": "u-sub-tan-sec2",
+      "solution": "\\begin{gathered}u=\\tan x,\\quad du=\\sec^2 x\\,dx\\\\[4pt]\\int 4\\tan^6 x\\sec^2 x\\,dx\\\\[4pt]=4\\int u^6\\,du=\\frac47\\tan^7 x+C\\end{gathered}",
+      "solutionExplanation": "由 (tan x)′ = sec²x，令 u = tan x 可把 sec²x dx 整个吸收进 du，原式直接变为 4∫u⁶ du = (4/7)tan⁷ x + C。",
+      "steps": [
+        {
+          "id": "p228-1",
+          "goal": "第一步：认出谁是谁的导数，设 u = tan x 算出 du",
+          "plain": "看到 tan⁶x 和 sec²x 挤在一起别慌——回想一下基本求导表里 tan x 求导等于谁，那位正好在外面等着当 du 呢。",
+          "formula": "u=\\tan x\\implies du=\\sec^2 x\\,dx",
+          "detail": "每次见到 tanᵏx 与 sec²x 相乘，都优先凑 d(tan x)。",
+          "check": {
+            "prompt": "为了把 sec²x dx 整个收进微分里，令 u = tan x 时 du 等于？",
+            "choices": [
+              "sec²x dx",
+              "tan x sec x dx",
+              "−csc²x dx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，(tan x)′ = sec²x，所以外面的 sec²x dx 直接替换成 du。",
+              "tan x sec x 是 sec x 的导数，不是 tan x 的导数。",
+              "−csc²x 是 cot x 的导数，别和 tan x 的导数混在一起。"
+            ],
+            "prerequisite": "回顾三角求导公式：(tan x)′ = sec²x。"
+          }
+        },
+        {
+          "id": "p228-2",
+          "goal": "第二步：对 4∫u⁶ du 做幂函数积分",
+          "plain": "sec²x dx 已经被打包成 du 了，剩下的部分简直小学生级：对 4u⁶ 积分。",
+          "formula": "4\\int u^6\\,du=\\frac47 u^7+C",
+          "detail": "次数从 6 升到 7，分母除以新指数 7。",
+          "check": {
+            "prompt": "把 u = tan x 代入后，原积分化成 4∫u⁶ du，它的原函数（不写常数）是？",
+            "choices": [
+              "4u⁶/7",
+              "4u⁷/7",
+              "24u⁵"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分母除对了 7，但上面幂次也要跟着加 1 变成 u⁷。",
+              "对，(4/7)u⁷，最后一步只要把 u 换回 tan x 再加 C。",
+              "24u⁵ 是对 4u⁶ 求导的结果，不是积分。"
+            ],
+            "prerequisite": "用幂函数积分公式：指数加 1，系数除以新指数。"
+          }
+        },
+        {
+          "id": "p228-3",
+          "goal": "第三步：代回 tan x 收尾，并用干净系数再练一道",
+          "plain": "写回 (4/7)tan⁷x + C 就大功告成！再做一题换次方和系数的同型练习检验一下。",
+          "formula": "\\frac47\\tan^7 x+C",
+          "detail": "如果题目出现 cotᵏx·csc²x，则同样可凑 d(cot x) = −csc²x dx。",
+          "transfer": {
+            "prompt": "迁移练习：在不穿过正切极点的区间上，若 ∫5 tan⁴x sec²x dx = k tan⁵x + C，系数 k 等于多少？",
+            "answer": 1,
+            "signFeedback": "设 u = tan x 后积 5∫u⁴ du，注意外面的 5 会跟分母 5 约掉。",
+            "remediation": "5∫u⁴ du = 5·(u⁵/5) + C = u⁵ + C = tan⁵x + C，所以 k = 1。",
+            "solution": "\\begin{gathered}\\int 5\\tan^4 x\\sec^2 x\\,dx=5\\int u^4\\,du\\\\[4pt]=\\tan^5 x+C,\\quad k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "diff-tan"
+    ]
   },
   {
     "id": "p229",
@@ -394,7 +2138,100 @@
     ],
     "solution": "x\\ln(3x)-x+C",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "给单独出现的 ln(3x) 配上隐形因子 1 做分部积分",
+        "text": "被积函数只有 ln(3x) 一项，直接令 u = ln(3x)、dv = 1·dx，靠“1”来扮演可以积分的那一半。",
+        "formula": "u=\\ln(3x),\\quad dv=dx"
+      },
+      {
+        "change": "注意链式求导时 [ln(3x)]′ 里的常数 3 会上下约掉",
+        "text": "算 du 时记得乘内层 (3x)′ = 3，于是 3/(3x) 约分化成 1/x，再乘上 v = x。",
+        "formula": "du=\\frac{3}{3x}\\,dx=\\frac1x\\,dx,\\quad v=x"
+      },
+      {
+        "change": "完成 uv − ∫v du 里简单的 ∫1 dx 并补 +C",
+        "text": "x 和 1/x 相乘正好抵消成 1，减掉 ∫1 dx = x 即可。",
+        "formula": "x\\ln(3x)-\\int 1\\,dx=x\\ln(3x)-x+C"
+      }
+    ],
+    "teaching": {
+      "target": "学会给孤零零的对数函数配一个“1 dx”来做分部积分，并看清 [ln(3x)]′ 里的 3 会约掉。",
+      "prerequisites": [
+        "知道可以把 ∫f(x) dx 看成 ∫f(x)·1 dx 使用分部积分",
+        "会用链式法则算 [ln(ax)]′ = a/(ax) = 1/x（或拆分 ln(ax) = ln a + ln x）"
+      ],
+      "strategy": "ibp-lonely-log-3x",
+      "solution": "\\begin{gathered}u=\\ln(3x)\\Rightarrow du=\\frac{dx}{x},\\quad v=x\\\\[4pt]\\int\\ln(3x)\\,dx=x\\ln(3x)-\\int x\\cdot\\frac1x\\,dx\\\\[4pt]=x\\ln(3x)-x+C\\end{gathered}",
+      "solutionExplanation": "配 dv = dx 得 v = x；对 u = ln(3x) 链式求导得 (3/3x)dx = (1/x)dx，因此 v du = x·(1/x)dx = dx，积分即得 x ln(3x) − x + C。",
+      "steps": [
+        {
+          "id": "p229-1",
+          "goal": "第一步：选 u = ln(3x)、dv = dx，算准链式微分 du",
+          "plain": "只有一个对数函数看着没法拆？其实 dx 前面就藏着因子 1。取 dv = 1 dx（v = x），把 ln(3x) 拿去求导，注意真数里的 3！",
+          "formula": "u=\\ln(3x)\\implies du=\\frac{3}{3x}\\,dx=\\frac1x\\,dx",
+          "detail": "也可以把 ln(3x) = ln 3 + ln x 拆开求导，同样只剩 1/x。",
+          "check": {
+            "prompt": "用链式法则求 u = ln(3x) 的微分 du，约分后等于哪一个？",
+            "choices": [
+              "(3/x) dx",
+              "(1/x) dx",
+              "[1/(3x)] dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "链式法则中分母是 3x、分子是 (3x)′ = 3，相约得到 1/x 而不是 3/x。",
+              "对，3/(3x) 约掉 3 刚好等于 (1/x) dx，这也是为什么后面 x 和 1/x 会抵消。",
+              "只套了外层倒数 1/(3x)，忘记乘上内层 (3x)′ = 3。"
+            ],
+            "prerequisite": "复合对数求导是内层导数除以内层本身：[ln(kx)]′ = k/(kx) = 1/x。"
+          }
+        },
+        {
+          "id": "p229-2",
+          "goal": "第二步：代入 uv − ∫v du，约掉 x 和 1/x",
+          "plain": "现在把 u = ln(3x)、v = x 和刚才约好的 du = (1/x)dx 放进分部积分公式，看一看后面那个积分简单成什么样。",
+          "formula": "x\\ln(3x)-\\int x\\cdot\\frac1x\\,dx=x\\ln(3x)-\\int 1\\,dx",
+          "detail": "x 与 1/x 在 x > 0 上相乘恒为 1。",
+          "check": {
+            "prompt": "把 v = x 和 du = (1/x) dx 乘起来放进 ∫v du 后，这个剩余积分化简为？",
+            "choices": [
+              "∫ln(3x) dx",
+              "∫(1/x) dx",
+              "∫1 dx"
+            ],
+            "correct": 2,
+            "feedback": [
+              "ln(3x) 求导后已经变成 1/x 了，没有回到原式。",
+              "别忘了还乘着一个 v = x，x 乘 1/x 会消掉。",
+              "对，x·(1/x) = 1，直接变成 ∫1 dx = x。"
+            ],
+            "prerequisite": "把算好的 v = x 和 du = (1/x) dx 乘在一起约分。"
+          }
+        },
+        {
+          "id": "p229-3",
+          "goal": "第三步：得出 x ln(3x) − x + C，并迁移到带系数 3 的对数积分",
+          "plain": "记着末尾永远有 −x + C（可口诀记成“x ln x 减 x”）。如果外头再乘常数，记得整个 −x 也要跟着乘。",
+          "formula": "x\\ln(3x)-x+C",
+          "detail": "可用求导验算：[x ln(3x) − x]′ = ln(3x) + 1 − 1 = ln(3x)；注意 ln(3x) = ln 3 + ln x，所以 (ln 3)x 是线性项而非常数，正符合原函数中的 x ln(3x)。",
+          "transfer": {
+            "prompt": "迁移练习：已知 ∫3 ln(5x) dx = 3x ln(5x) + kx + C（x > 0），常数 k 等于多少？",
+            "answer": -3,
+            "signFeedback": "类比 ∫ln(ax) dx = x ln(ax) − x + C，再整体乘外头的 3。",
+            "remediation": "3∫ln(5x) dx = 3[x ln(5x) − x] + C = 3x ln(5x) − 3x + C，所以 k = −3。",
+            "solution": "\\begin{gathered}\\int 3\\ln(5x)\\,dx=3\\bigl(x\\ln(5x)-x\\bigr)+C\\\\[4pt]=3x\\ln(5x)-3x+C,\\quad k=-3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-log",
+      "diff-log",
+      "chain"
+    ]
   },
   {
     "id": "p230",
@@ -418,7 +2255,99 @@
     ],
     "solution": "\\frac{x^4}{4}\\ln x-\\frac{x^4}{16}+C",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "幂函数配对数时，永远选 u = ln x、dv = x³ dx",
+        "text": "与多项式配对时，不要让 ln x 当 dv（否则还要单独积分对数）；让 ln x 当 u 求导变 1/x，就能跟多项式愉快约分。",
+        "formula": "u=\\ln x,\\quad dv=x^3\\,dx"
+      },
+      {
+        "change": "算出 du = (1/x)dx 与 v = x⁴/4 并代入公式",
+        "text": "把 (x⁴/4)(1/x) 约掉一个 x，剩下的 ∫(x³/4) dx 只是很普通的幂积分。",
+        "formula": "\\frac{x^4}{4}\\ln x-\\int\\frac{x^4}{4}\\cdot\\frac1x\\,dx"
+      },
+      {
+        "change": "积出 (x⁴/16) 并带上前面的减号与常数 +C",
+        "text": "x³ 积分得 x⁴/4，再乘原有的 1/4 就是 x⁴/16。",
+        "formula": "\\frac{x^4}{4}\\ln x-\\frac{x^4}{16}+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“对数配幂函数必选 u = ln x”的选法顺序，算清约分后二度出现的分母因子。",
+      "prerequisites": [
+        "记住分部积分面对“幂×对数”时的优先级：对数当 u，幂当 dv",
+        "会计算 ∫(xⁿ/a) dx 并相乘两个分母"
+      ],
+      "strategy": "ibp-power-times-log",
+      "solution": "\\begin{gathered}u=\\ln x\\Rightarrow du=\\frac{dx}{x},\\quad v=\\frac{x^4}{4}\\\\[4pt]\\int x^3\\ln x\\,dx=\\frac{x^4}{4}\\ln x-\\int\\frac{x^3}{4}\\,dx\\\\[4pt]=\\frac{x^4}{4}\\ln x-\\frac{x^4}{16}+C\\end{gathered}",
+      "solutionExplanation": "令 u = ln x、dv = x³ dx 得 du = dx/x、v = x⁴/4，代入 uv − ∫v du 约掉一个 x 化成 (x⁴/4)ln x − ∫(x³/4)dx = (x⁴/4)ln x − x⁴/16 + C。",
+      "steps": [
+        {
+          "id": "p230-1",
+          "goal": "第一步：把对数分配给 u 求导、立方配给 dv 积分",
+          "plain": "这回乘在一起的是 x³ 和 ln x。要是让 x³ 当 u 降次，剩下的 ∫x²(x ln x−x) dx 只会越积越乱；反过来把 ln x 当 u，一求导变 1/x，反而能跟 x⁴ 约掉！先算准 du 和 v。",
+          "formula": "u=\\ln x\\Rightarrow du=\\frac1x\\,dx,\\quad dv=x^3\\,dx\\Rightarrow v=\\frac{x^4}{4}",
+          "detail": "口诀“反对幂指三”（前求导后积分）：对数排在幂前面，选作 u。",
+          "check": {
+            "prompt": "选定 u = ln x、dv = x³ dx 后，正确的 du 和 v 是？",
+            "choices": [
+              "du = (1/x) dx，v = 3x²",
+              "du = x dx，v = x⁴/4",
+              "du = (1/x) dx，v = x⁴/4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "dv = x³ dx 是要去积分不是求导，x³ 的原函数是 x⁴/4 不是 3x²。",
+              "u = ln x 求导是 1/x，怎么跑成 x 了呢。",
+              "对，ln x 微分出 (1/x) dx，x³ 积分出 x⁴/4。"
+            ],
+            "prerequisite": "u 这一边做求导 (ln x)′ = 1/x；dv 这一边做积分 ∫x³ dx = x⁴/4。"
+          }
+        },
+        {
+          "id": "p230-2",
+          "goal": "第二步：约去 1/x 并完成剩余的 ∫(x³/4) dx",
+          "plain": "代入 uv − ∫v du 时，(x⁴/4)·(1/x) 刚好把分母的 x 约掉变成 x³/4。积分升回 x⁴ 时要再除一次 4。",
+          "formula": "-\\int\\frac{x^3}{4}\\,dx=-\\frac{x^4}{16}+C",
+          "detail": "4 乘 4 等于 16，且别忘掉保留原本前面的负号。",
+          "check": {
+            "prompt": "把 −∫v du = −∫(x⁴/4)(1/x) dx 约分再积分后，添在 (x⁴/4)ln x 后面的项是？",
+            "choices": [
+              "−x⁴/16 + C",
+              "+x⁴/16 + C",
+              "−x⁴/4 + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，先约成 −∫(x³/4) dx，积分再除一次 4 得到 −x⁴/16 + C。",
+              "分部公式 uv − ∫v du 这里的减号要留在后面这一项前面。",
+              "漏掉了 v 自带的那个 1/4；两个 1/4 相乘分母应是 16。"
+            ],
+            "prerequisite": "算清楚分母倍率：原来的 1/4 乘上积分新除的 1/4 等于 1/16。"
+          }
+        },
+        {
+          "id": "p230-3",
+          "goal": "第三步：记住双分母乘法，再练一题 x ln x 的系数",
+          "plain": "合起来就是 (x⁴/4)ln x − x⁴/16 + C。换成最经典的 ∫x ln x dx，心算一下后面的 x² 系数吧。",
+          "formula": "\\frac{x^4}{4}\\ln x-\\frac{x^4}{16}+C",
+          "detail": "一般结论：对 n ≠ −1，∫xⁿ ln x dx = xⁿ⁺¹/(n+1)·ln x − xⁿ⁺¹/(n+1)² + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫x ln x dx = (x²/2)ln x + kx² + C（x > 0），系数 k 等于多少？（可填小数或分数）",
+            "answer": -0.25,
+            "signFeedback": "u = ln x, v = x²/2，剩下的 −∫(x/2) dx = −x²/4，所以 k 带负号且分母是 2² = 4。",
+            "remediation": "∫x ln x dx = (x²/2)ln x − ∫(x/2) dx = (x²/2)ln x − x²/4 + C，故 k = −1/4 = −0.25。",
+            "solution": "\\begin{gathered}\\int x\\ln x\\,dx=\\frac{x^2}{2}\\ln x-\\int\\frac{x}{2}\\,dx\\\\[4pt]=\\frac{x^2}{2}\\ln x-\\frac{x^2}{4}+C,\\;k=-0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "diff-log"
+    ]
   },
   {
     "id": "p231",
@@ -442,7 +2371,100 @@
     ],
     "solution": "\\frac{e^{-2x}}5(\\sin x-2\\cos x)+C",
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "记原积分为 I，做第一次分部得到含 sin x 的同类积分 J",
+        "text": "取 u = cos x、dv = e⁻²ˣ dx，算出 v = −e⁻²ˣ/2、du = −sin x dx；注意 (−1)·(−1)·(−1) 三个负号留在 ∫v du 前面还是负号！",
+        "formula": "I=-\\frac{e^{-2x}\\cos x}{2}-\\frac12 J,\\quad J=\\int e^{-2x}\\sin x\\,dx"
+      },
+      {
+        "change": "保持同向选择（三角当 u、指数当 dv）再分部 J 一次",
+        "text": "如果第二次改把 e⁻²ˣ 当 u 会倒退回原地！必须坚持再让 sin x 当 u、e⁻²ˣ dx 当 dv，用两层积分把原积分 I 召回来。",
+        "formula": "J=-\\frac{e^{-2x}\\sin x}{2}+\\frac12 I"
+      },
+      {
+        "change": "把 J 代回 I 的式子并移项解出 I",
+        "text": "代回后会出现 −I/4，移到左边和 I 合并成 (5/4)I，最后消去 5/4 并补上常数 +C。",
+        "formula": "\\frac54 I=\\frac{e^{-2x}(\\sin x-2\\cos x)}{4}\\implies I=\\frac{e^{-2x}}{5}(\\sin x-2\\cos x)+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“指数 × 三角”连做两次分部后移项解方程的循环消元法，步步盯死三个负号。",
+      "prerequisites": [
+        "理解连续两次分部能把 ∫eᵃˣ cos(bx)dx 变回自己，从而像解方程一样求解 I",
+        "记住两次分部必须选同一类函数作 u（若反选会原地抵消 0 = 0）"
+      ],
+      "strategy": "ibp-exp-cos-cyclic-equation",
+      "solution": "\\begin{gathered}I=-\\frac{e^{-2x}\\cos x}{2}-\\frac12 J\\\\[4pt]J=-\\frac{e^{-2x}\\sin x}{2}+\\frac12 I\\\\[4pt]\\implies\\frac54 I=\\frac{e^{-2x}}{4}(\\sin x-2\\cos x)\\\\[4pt]\\implies I=\\frac{e^{-2x}}{5}(\\sin x-2\\cos x)+C\\end{gathered}",
+      "solutionExplanation": "记 I = ∫e⁻²ˣcos x dx，保持让三角当 u、e⁻²ˣ dx 当 dv 连做两次分部，得到 I = e⁻²ˣ(sin x − 2cos x)/4 − I/4，把 −I/4 移项合并得 (5/4)I 再除以 5/4 即得解。",
+      "steps": [
+        {
+          "id": "p231-1",
+          "goal": "第一步：设原积分为 I，先做一次分部得到含 sin x 的式子",
+          "plain": "指数和三角求导都不会停，所以一次分部算不完，但做两次会绕回原来的 I！先选 u = cos x、dv = e⁻²ˣ dx（v = −e⁻²ˣ/2），小心地数清楚 −∫v du 里的三个负号（公式减号、v 的负号、du = −sin x dx 的负号）。",
+          "formula": "I=-\\frac{e^{-2x}\\cos x}{2}-\\frac12\\int e^{-2x}\\sin x\\,dx",
+          "detail": "三负相乘仍是负号，所以后面接的是 −(1/2)∫e⁻²ˣ sin x dx。",
+          "check": {
+            "prompt": "取 u = cos x、dv = e⁻²ˣ dx（du = −sin x dx、v = −e⁻²ˣ/2），首次分部后 I 等于？",
+            "choices": [
+              "−e⁻²ˣcos x/2 − (1/2)∫e⁻²ˣsin x dx",
+              "−e⁻²ˣcos x/2 + (1/2)∫e⁻²ˣsin x dx",
+              "e⁻²ˣcos x/2 − 2∫e⁻²ˣsin x dx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，uv 带着负号，而 −∫(−e⁻²ˣ/2)(−sin x dx) 一共三个负号，化简后仍是减号。",
+              "数漏了一个负号：du = −sin x dx、v = −e⁻²ˣ/2、公式也有负号，一共三个负号。",
+              "e⁻²ˣ 积分是除以 −2（即 −1/2）不是乘 2，第一项也有负号。"
+            ],
+            "prerequisite": "算 −∫v du 时把公式减号、v 的负号和 (cos x)′ = −sin x 的负号一一摆出来相乘。"
+          }
+        },
+        {
+          "id": "p231-2",
+          "goal": "第二步：同向再分部一次把原积分 I 带回来，移项合并",
+          "plain": "继续让 sin x 当 u、e⁻²ˣ dx 当 dv，算出 J = ∫e⁻²ˣsin x dx = −e⁻²ˣsin x/2 + (1/2)I。代进第一步式子并分配外面的 −1/2，得到右边剩一个 −I/4，把它移到等号左边！",
+          "formula": "\\begin{gathered}I=\\frac{e^{-2x}}{4}(\\sin x-2\\cos x)-\\frac14 I\\\\[4pt]\\implies\\frac54 I=\\frac{e^{-2x}}{4}(\\sin x-2\\cos x)\\end{gathered}",
+          "detail": "−(1/2)·(+1/2 I) = −I/4，移到左边 I + I/4 = (5/4)I。",
+          "check": {
+            "prompt": "把 −I/4 移到等号左边与原本的 I 合并，左边系数变为多少？",
+            "choices": [
+              "(3/4)I",
+              "(5/4)I",
+              "(1/4)I"
+            ],
+            "correct": 1,
+            "feedback": [
+              "左边本来有 1·I，−I/4 移过去变加号 I + I/4，不是减号。",
+              "对，(5/4)I = e⁻²ˣ(sin x − 2cos x)/4，两边同乘 4/5 就直接把两个分母 4 约掉了。",
+              "移过去要把 I 和 I/4 加起来，不是只留 1/4。"
+            ],
+            "prerequisite": "右边是减号 (−I/4)，跨越等号移项到左边后变加号 (+I/4)。"
+          }
+        },
+        {
+          "id": "p231-3",
+          "goal": "第三步：消去系数补 +C，再算一道不含 2 的经典循环积分系数",
+          "plain": "乘上 4/5 约掉分母 4，最后在结果末尾加上 +C（过程移项可先不写常数）。试算一下去掉 2 的简化版 ∫e⁻ˣcos x dx。",
+          "formula": "I=\\frac{e^{-2x}}{5}(\\sin x-2\\cos x)+C",
+          "detail": "口算验算：(e⁻²ˣ(sin x−2cos x)/5)′ = e⁻²ˣ(cos x+2sin x−2sin x+4cos x)/5 = e⁻²ˣcos x。",
+          "transfer": {
+            "prompt": "迁移练习：若 I = ∫e⁻ˣ cos x dx = k e⁻ˣ(sin x − cos x) + C，系数 k 等于多少？（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "两次分部得 I = −e⁻ˣcos x + e⁻ˣsin x − I，把 −I 移项成 2I。",
+            "remediation": "I = −e⁻ˣcos x − (−e⁻ˣsin x + I) ⇒ 2I = e⁻ˣ(sin x − cos x)，故 k = 1/2 = 0.5。",
+            "solution": "\\begin{gathered}I=-e^{-x}\\cos x-(-e^{-x}\\sin x+I)\\\\[4pt]\\implies 2I=e^{-x}(\\sin x-\\cos x)\\\\[4pt]\\implies I=\\frac12 e^{-x}(\\sin x-\\cos x)+C,\\;k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-sin",
+      "integral-cos"
+    ]
   },
   {
     "id": "p232",
@@ -466,7 +2488,99 @@
     ],
     "solution": "\\ln|x|-\\tfrac12\\ln(x^2+4)+C",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "按一次项与不可约二次项拆成部分分式",
+        "text": "分母是 x 乘上不可分解的 (x² + 4)，利用分子观察 (x² + 4) − x² = 4 直接把 4 拆成两块。",
+        "formula": "\\frac{4}{x(x^2+4)}=\\frac{(x^2+4)-x^2}{x(x^2+4)}=\\frac1x-\\frac{x}{x^2+4}"
+      },
+      {
+        "change": "识别第二项分子 x 与分母 x² + 4 导数的倍数关系",
+        "text": "x² + 4 的导数是 2x，分子刚好是它的一半 x，所以第二项能用分母导数型积分直接变成对数。",
+        "formula": "\\int\\frac{x}{x^2+4}\\,dx=\\frac12\\int\\frac{2x}{x^2+4}\\,dx=\\frac12\\ln(x^2+4)"
+      },
+      {
+        "change": "合并两项结果，注意 ln|x| 与减号、常数 +C",
+        "text": "第一项保留绝对值 ln|x|（因 x 只要求非零，可正可负），第二项 x² + 4 恒正，不要忘了减号和 +C。",
+        "formula": "\\ln|x|-\\frac12\\ln(x^2+4)+C"
+      }
+    ],
+    "teaching": {
+      "target": "学会用“分子凑分母相减”秒拆 x(x²+a²) 型分式，并准确认出二次分母配对数时的系数 1/2。",
+      "prerequisites": [
+        "知道不可约二次因子 (x²+4) 拆分子式时分子允许含一次项 x",
+        "能区分何时积出 ln(x²+4)（分子含 x）与 arctan(x/2)（分子是常数）"
+      ],
+      "strategy": "partial-fraction-quadratic-split",
+      "solution": "\\begin{gathered}\\frac{4}{x(x^2+4)}=\\frac1x-\\frac{x}{x^2+4}\\\\[4pt]\\int\\left(\\frac1x-\\frac{x}{x^2+4}\\right)dx\\\\[4pt]=\\ln|x|-\\frac12\\ln(x^2+4)+C\\end{gathered}",
+      "solutionExplanation": "把分子 4 写成 (x²+4) − x²，拆成 1/x − x/(x²+4)；前者积得 ln|x|，后者分子是分母导数 2x 的一半，积得 −(1/2)ln(x²+4) + C。",
+      "steps": [
+        {
+          "id": "p232-1",
+          "goal": "第一步：把 4/[x(x²+4)] 拆成两个认识的简单分式",
+          "plain": "当然可以用待定系数设 A/x + (Bx+C)/(x²+4) 慢慢解。但仔细瞧一眼分母的两部分：x² + 4 和 x² 只相差一个 4！把分子 4 写成 (x²+4) − x² 约分试试。",
+          "formula": "\\frac{4}{x(x^2+4)}=\\frac{(x^2+4)-x^2}{x(x^2+4)}=\\frac1x-\\frac{x}{x^2+4}",
+          "detail": "第一块约去 (x²+4) 得 1/x；第二块约去一个 x 得 −x/(x²+4)。",
+          "check": {
+            "prompt": "将 4/[x(x²+4)] 拆成部分分式相减（或相加）的正确结果是？",
+            "choices": [
+              "1/x + x/(x²+4)",
+              "1/x − x/(x²+4)",
+              "4/x − 4/(x²+4)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "加起来通分分子会变成 2x² + 4，多出了 2x² 项消不掉。",
+              "对，通分检查 [(x²+4) − x·x] / [x(x²+4)] = 4 / [x(x²+4)]，一分不差。",
+              "4/x − 4/(x²+4) 通分分子是 4x² + 16 − 4x，跟 4 不等。"
+            ],
+            "prerequisite": "验证拆分是否正确最快的方法就是当场交叉通分看分子能否消去 x²。"
+          }
+        },
+        {
+          "id": "p232-2",
+          "goal": "第二步：别把 x/(x²+4) 误积成 arctan，认清它是对数型",
+          "plain": "1/x 积分直接是 ln|x|。处理后半块 ∫x/(x²+4) dx 时要看清分子上有个 x！分母 x² + 4 求导刚好是 2x，这回是走对数公式而不是反正切。",
+          "formula": "\\int\\frac{x}{x^2+4}\\,dx=\\frac12\\int\\frac{2x}{x^2+4}\\,dx=\\frac12\\ln(x^2+4)",
+          "detail": "x²+4 恒正，去掉绝对值即可；前面原本带的负号稍后一并写上。",
+          "check": {
+            "prompt": "单独看第二项的不定积分 ∫[x/(x²+4)] dx（不写常数），结果是？",
+            "choices": [
+              "arctan(x/2)",
+              "ln(x²+4)",
+              "(1/2)ln(x²+4)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分子是常数 1 时 ∫1/(x²+4)dx 才出 arctan；这里分子多了一个 x，正好配成 d(x²+4)/2。",
+              "x² + 4 求导是 2x，分子只有 1 个 x，外面别忘了补因子 1/2。",
+              "对，(1/2)ln(x²+4)，别忘了题里这一整项前面本来有个减号。"
+            ],
+            "prerequisite": "分母 x² + 4 的导数是 2x，所以 x = (1/2)(x² + 4)′。"
+          }
+        },
+        {
+          "id": "p232-3",
+          "goal": "第三步：拼回减号与绝对值，再试一道数字变成 18 和 x²+9 的题目",
+          "plain": "合并成 ln|x| − (1/2)ln(x²+4) + C，记住 ln|x| 带着绝对值、因为题目只限制了 x≠0。下面换个常数 9 试试拆分倍速！",
+          "formula": "\\ln|x|-\\frac12\\ln(x^2+4)+C",
+          "detail": "顺手求导检验：1/x − (1/2)·2x/(x²+4) = 4/[x(x²+4)]。",
+          "transfer": {
+            "prompt": "迁移练习：在 x≠0 的区间求 ∫18/[x(x²+9)] dx = 2 ln|x| + k ln(x²+9) + C，系数 k 等于多少？",
+            "answer": -1,
+            "signFeedback": "先把 18 写成 2[(x²+9) − x²] 拆成 2/x − 2x/(x²+9)，注意 2x 正好就是 x²+9 的导数！",
+            "remediation": "18/[x(x²+9)] = 2/x − 2x/(x²+9)，第二项积分是 −ln(x²+9)，所以 k = −1。",
+            "solution": "\\begin{gathered}\\frac{18}{x(x^2+9)}=\\frac{2}{x}-\\frac{2x}{x^2+9}\\\\[4pt]\\implies 2\\ln|x|-\\ln(x^2+9)+C,\\quad k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-log-derivative"
+    ]
   },
   {
     "id": "p233",
@@ -490,7 +2604,98 @@
     ],
     "solution": "2\\arctan\\left(\\frac{x-2}{3}\\right)+C",
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "通过配方把 x² − 4x + 13 化为平方和 (x − h)² + a²",
+        "text": "二次分母没有实根、分子又是常数 6，思路一定是配出 (x − 2)² 加上某个常数，再向反正切公式靠拢。",
+        "formula": "x^2-4x+13=(x-2)^2+9"
+      },
+      {
+        "change": "套用 ∫du/(u²+a²) = (1/a)arctan(u/a) + C（其中 u = x − 2, a = 3）",
+        "text": "du = dx 没有缩放因子，直接套 a = 3 的反正切公式；千万记得公式里括号外面本身就有一个 1/a。",
+        "formula": "\\int\\frac{6\\,dx}{(x-2)^2+3^2}=6\\cdot\\frac13\\arctan\\left(\\frac{x-2}{3}\\right)+C"
+      },
+      {
+        "change": "算清 6 × (1/3) = 2 并带上完整积分常数 +C",
+        "text": "把系数约分完毕即可得到最后答案。",
+        "formula": "2\\arctan\\left(\\frac{x-2}{3}\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "通过“分母配方出 (x−h)² + a²”，把杂乱的二次分式归化到标准的反正切公式并守住 1/a 系数。",
+      "prerequisites": [
+        "会用半系数平方给二次三项式配方",
+        "熟记反正切积分 ∫dx/(x²+a²) = (1/a)arctan(x/a) + C"
+      ],
+      "strategy": "complete-square-arctan",
+      "solution": "\\begin{gathered}\\int\\frac{6\\,dx}{x^2-4x+13}=6\\int\\frac{d(x-2)}{(x-2)^2+3^2}\\\\[4pt]=6\\cdot\\frac13\\arctan\\left(\\frac{x-2}{3}\\right)+C\\\\[4pt]=2\\arctan\\left(\\frac{x-2}{3}\\right)+C\\end{gathered}",
+      "solutionExplanation": "先把分母配方成 (x−2)² + 3²，套用 ∫du/(u²+a²) = (1/a)arctan(u/a) + C 得 6·(1/3)arctan[(x−2)/3] + C = 2arctan[(x−2)/3] + C。",
+      "steps": [
+        {
+          "id": "p233-1",
+          "goal": "第一步：把分母 x² − 4x + 13 配成完全平方加常数",
+          "plain": "先看判别式 Δ = 16 − 52 < 0，分母在实数里拆不成两项相乘。那就不分解了，直接拿一次项系数 −4 的一半去配方，看能拆出几加几。",
+          "formula": "x^2-4x+13=(x^2-4x+4)+9=(x-2)^2+3^2",
+          "detail": "从 13 里拆出 4 来凑成 (x−2)²，正好还剩 9 = 3²。",
+          "check": {
+            "prompt": "对分母 x² − 4x + 13 进行配方，改写后等于哪一个表达式？",
+            "choices": [
+              "(x − 2)² + 13",
+              "(x − 4)² + 9",
+              "(x − 2)² + 9"
+            ],
+            "correct": 2,
+            "feedback": [
+              "凑 (x−2)² 用掉了 4，后面的 13 必须减去 4 剩下 9，不能还是 13。",
+              "配方要取一次项系数 −4 的一半也就是 −2，不能直接拿 −4 来平方。",
+              "对，(x − 2)² + 3²，这样一眼就能看出标准反正切结构。"
+            ],
+            "prerequisite": "x² − 4x + 4 = (x−2)²，所以 13 要拆成 4 + 9。"
+          }
+        },
+        {
+          "id": "p233-2",
+          "goal": "第二步：套反正切公式 1/a，算出外头最终系数",
+          "plain": "令 u = x − 2（du = dx），积分变成 6∫du/(u² + 3²)。注意公式 1/(u² + a²) 积完后前面要自动带上一个 1/a（这里 a = 3），拿原本分子上的 6 去乘它。",
+          "formula": "6\\cdot\\frac13\\arctan\\left(\\frac{x-2}{3}\\right)+C=2\\arctan\\left(\\frac{x-2}{3}\\right)+C",
+          "detail": "好多同学经常忘记写反正切公式前面的 1/a，或者误除成 a² = 9。",
+          "check": {
+            "prompt": "套用 ∫du/(u²+3²) = (1/3)arctan(u/3) + C 后，6∫du/(u²+3²) 的反正切外面系数化简为？",
+            "choices": [
+              "2",
+              "6",
+              "18"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，6 × (1/3) = 2，千万别漏掉反正切公式自带的 1/a。",
+              "如果写成 6，相当于套 ∫du/(u²+9) 时把前面的 1/3 丢掉了。",
+              "不是乘 3，是乘 1/a 也就是除以 3。"
+            ],
+            "prerequisite": "对照公式 ∫du/(u² + a²) = (1/a)arctan(u/a) + C，认清这里是 a = 3（不是 9）。"
+          }
+        },
+        {
+          "id": "p233-3",
+          "goal": "第三步：写完整代入结果，再做一道新配方反正切迁移题",
+          "plain": "最后把 u = x − 2 填回反正切的括号里，2 arctan[(x−2)/3] + C 就算彻底完成了。自己配方试试下面这题。",
+          "formula": "2\\arctan\\left(\\frac{x-2}{3}\\right)+C",
+          "detail": "顺手求导验证：2 · [1 / (1 + (x−2)²/9)] · (1/3) = (2/3) · 9 / [(x−2)² + 9] = 6/(x²−4x+13)。",
+          "transfer": {
+            "prompt": "迁移练习：求 ∫[8 / (x² − 2x + 5)] dx = k arctan[(x − 1)/2] + C 中的系数 k。",
+            "answer": 4,
+            "signFeedback": "先把分母配方成 (x − 1)² + 4 = (x − 1)² + 2²，说明 a = 2，于是 k = 8 / 2。",
+            "remediation": "x² − 2x + 5 = (x − 1)² + 2²，积分得 8·(1/2)arctan[(x − 1)/2] + C = 4arctan[(x − 1)/2] + C，k = 4。",
+            "solution": "\\begin{gathered}x^2-2x+5=(x-1)^2+2^2\\\\[4pt]\\implies 8\\cdot\\frac12\\arctan\\left(\\frac{x-1}{2}\\right)+C,\\quad k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-arctan",
+      "integral-substitution"
+    ]
   },
   {
     "id": "jc935-4-1-1-1",
