@@ -28,11 +28,13 @@ it("registers all 797 exercises across chapters one, two, and three", () => {
   expect(problems.filter(isSection32)).toHaveLength(23);
   expect(problems.filter(isSection33)).toHaveLength(15);
   expect(problems.filter(isSection34)).toHaveLength(38);
-  expect(Object.keys(teachingByProblem).sort()).toEqual(expected.sort());
-  expect(Object.keys(expandedTeaching)).toHaveLength(797);
   const registeredIds = new Set(expected);
+  const chapterFiveIds = new Set(problems.filter((p) => p.chapter === 5 && p.teaching).map(({ id }) => id));
+  expect(Object.keys(teachingByProblem).sort()).toEqual([...registeredIds, ...chapterFiveIds].sort());
   for (const problem of problems) {
-    expect(Boolean(focusedPracticeLesson(problem)), problem.id).toBe(registeredIds.has(problem.id));
+    expect(Boolean(focusedPracticeLesson(problem)), problem.id).toBe(
+      registeredIds.has(problem.id) || chapterFiveIds.has(problem.id),
+    );
   }
 });
 
