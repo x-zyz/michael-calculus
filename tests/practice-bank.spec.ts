@@ -25,14 +25,27 @@ test("chapter navigation supports arrows and swipes and remembers submitted ques
   await page.getByRole("button", { name: "上一题" }).click();
   await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
 
-  const swipe = (x: number, y: number) => page.locator(".practice-focus-paper").getByRole("heading", { level: 1 }).evaluate((target, end) => {
-    const touch = (clientX: number, clientY: number) => new Touch({ identifier: 1, target, clientX, clientY });
-    target.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [touch(250, 160)] }));
-    target.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [touch(end.x, end.y)] }));
-  }, { x, y });
-  await swipe(240, 65);
-  await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
-  await swipe(110, 158);
+  const heading = page.locator(".practice-focus-paper").getByRole("heading", {
+    name: problemIndex.find(({ id }) => id === "p8")!.title, level: 1,
+  });
+  await expect(heading).toBeVisible();
+  const session = await page.context().newCDPSession(page);
+  const swipe = async (dx: number, dy: number) => {
+    const bounds = (await heading.boundingBox())!;
+    const x = Math.round(bounds.x + bounds.width * 0.7);
+    const y = Math.round(bounds.y + bounds.height / 2);
+    await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+    await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + dx, y: y + dy }] });
+    await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  };
+  try {
+    await swipe(-10, -95);
+    await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
+    await heading.scrollIntoViewIfNeeded();
+    await swipe(-140, -2);
+  } finally {
+    await session.detach();
+  }
   await expect(page).toHaveURL(/[?&]problem=p9(?:&|$)/);
   await page.getByRole("button", { name: "上一题" }).click();
   await expect(page.getByRole("heading", { name: "含负号的第二个重要极限" })).toBeVisible();

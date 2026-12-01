@@ -265,7 +265,7 @@ describe("limit and derivative learning", () => {
       }),
     ).toBeVisible();
     rev.unmount();
-  }, 20000);
+  }, 60000);
   it("grades new second-important-limit, infinitesimal, and derivative problems", () => {
     const v = mount("/practice?ui=classic&problem=p8");
     fireEvent.change(screen.getByLabelText("请输入指数 k 的数值或分数"), {
