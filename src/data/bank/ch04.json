@@ -20153,7 +20153,99 @@
       "化简根号内表达式为 (1/3)ln|3x+√(9x²-16)|+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 9x² 写成 (3x)²，先把 3x 整体放进微分 d(3x)",
+        "text": "标准积分表里底是 u² − a²，这里是 9x² − 16 = (3x)² − 4²，所以 dx 必须换成 (1/3)d(3x)。",
+        "formula": "\\frac13\\int\\frac{d(3x)}{\\sqrt{(3x)^2-4^2}}"
+      },
+      {
+        "change": "对照根式对数型标准公式 ∫ du/√(u² − a²) = ln|u + √(u² − a²)| + C",
+        "text": "别漏掉最前面凑微分出来的 1/3，也别漏掉当 x < −4/3 时必需的绝对值号。",
+        "formula": "\\frac13\\ln\\left|3x+\\sqrt{(3x)^2-4^2}\\right|+C"
+      },
+      {
+        "change": "把 (3x)² − 4² 还原写回 9x² − 16",
+        "text": "最后简写为 (1/3)ln|3x + √(9x² − 16)| + C 即可。",
+        "formula": "\\frac13\\ln\\left|3x+\\sqrt{9x^2-16}\\right|+C"
+      }
+    ],
+    "teaching": {
+      "target": "在查标准积分表前先做“线性缩尺”：把 9x² − 16 配成 (3x)² − 4² 并提出 1/3，确保变量与微分号内的 3x 完全对齐。",
+      "prerequisites": [
+        "记住积分表双曲对数公式 ∫ du/√(u² − a²) = ln|u + √(u² − a²)| + C",
+        "会凑线性微分 dx = (1/k)d(kx)"
+      ],
+      "strategy": "table-linear-scale-sqrt-diff",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{\\sqrt{9x^2-16}}\\\\[4pt]=\\frac13\\int\\frac{d(3x)}{\\sqrt{(3x)^2-4^2}}\\\\[4pt]=\\frac13\\ln\\left|3x+\\sqrt{9x^2-16}\\right|+C\\end{gathered}",
+      "solutionExplanation": "先把 9x² − 16 写成 (3x)² − 4² 并配出 (1/3)d(3x)，再套用 ∫ du/√(u² − a²) = ln|u + √(u² − a²)| + C，最后注意绝对值对 |x| > 4/3 全定义域适用。",
+      "steps": [
+        {
+          "id": "jc935-4-5-1-1",
+          "goal": "第一步：识别平方缩放 u = 3x，把 dx 凑作 (1/3)d(3x)",
+          "plain": "想套公式 ∫ du/√(u² − a²)，必须先看清谁在平方里面！9x² = (3x)²，因此变量是 u = 3x 而不是 9x，凑微分出来的是 1/3 而不是 1/9。",
+          "formula": "\\begin{gathered}\\frac{dx}{\\sqrt{9x^2-16}}\\\\[4pt]=\\frac13\\cdot\\frac{d(3x)}{\\sqrt{(3x)^2-4^2}}\\end{gathered}",
+          "detail": "定义域 |x| > 4/3 包含 x > 4/3 与 x < −4/3 两支，后续对数要留绝对值。",
+          "check": {
+            "prompt": "把 ∫ dx/√(9x² − 16) 化成积分表标准型 (k)∫ du/√(u² − a²) 时，(u, a, k) 依次是？",
+            "choices": [
+              "u = 3x, a = 4, k = 1/3",
+              "u = 3x, a = 16, k = 3",
+              "u = 9x, a = 16, k = 1/9"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(3x)² − 4² = 9x² − 16，dx = (1/3)d(3x) 所以外面倍数 k = 1/3。",
+              "dx = d(3x)/3 是除以 3 而不是乘 3。",
+              "9x² 开方才是 3x，16 开方才是 4；不能直接拿原系数 9 和 16。"
+            ],
+            "prerequisite": "把 9x² − 16 改写为 (3x)² − 4² 匹配平方差底数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-1-2",
+          "goal": "第二步：代入双曲对数公式，确认对数内第一项是 3x 且带绝对值",
+          "plain": "套完公式之后，对数里面第一项是 u（就是 3x）而不是孤零零的 x！写完 (1/3)ln|3x + √(9x² − 16)| + C，记得再给真数套牢绝对值号。",
+          "formula": "\\frac13\\ln\\left|3x+\\sqrt{9x^2-16}\\right|+C",
+          "detail": "当 x < −4/3 时 3x + √(9x²−16) < 0（因为 −3x > √(9x²−16)），所以绝对值号必不可少！",
+          "check": {
+            "prompt": "为什么 ln|3x + √(9x² − 16)| 里的第一项必须是 3x 而不能只写 x？",
+            "choices": [
+              "只是为了书写对称",
+              "因为标准公式中的 u 是被平方的整体 3x，求导时 3x + √(9x²−16) 的导数才跟分母 3√(9x²−16) 相约",
+              "因为 x 与 3x 只差一个常因子所以其实相等"
+            ],
+            "correct": 1,
+            "feedback": [
+              "不是美观问题！如果写成 ln|x + √(9x²−16)|，求导后分子变 1 + 9x/√(...)，消不掉根号。",
+              "找对了！(3x + √(9x²−16))′ = 3 + 9x/√(9x²−16) = 3[√(9x²−16) + 3x]/√(9x²−16)，刚好跟原式约分！",
+              "ln|x + ...| 与 ln|3x + ...| 导数完全不同，绝不是常数倍关系。"
+            ],
+            "prerequisite": "求导验证 ln(u + √(u² − a²)) 为什么要求 u 必须等于 √(u²) 中的底数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-1-3",
+          "goal": "第三步：换成 4x² − 9 练一遍 2x 缩放倍数",
+          "plain": "换成 ∫ dx/√(4x² − 9)（|x| > 3/2），把 4x² 看成 (2x)² 凑进去之后，算出 ln|2x + √(4x² − 9)| 前面的系数 k！",
+          "formula": "\\frac13\\ln\\left|3x+\\sqrt{9x^2-16}\\right|+C",
+          "detail": "注意看清分母对数值：∫ dx/√(a²x² − b²) 永远出 (1/|a|)ln|ax + √(a²x²−b²)| + C。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| > 3/2 上，若 ∫ dx/√(4x² − 9) = k ln|2x + √(4x² − 9)| + C，求系数 k。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "因 4x² = (2x)²，凑 d(2x) 掉出系数 +1/2 = +0.5，对数公式本身前面无负号。",
+            "remediation": "∫ dx/√((2x)² − 3²) = (1/2)∫ d(2x)/√((2x)² − 3²) = (1/2)ln|2x + √(4x² − 9)| + C，故 k = 0.5。",
+            "solution": "\\begin{gathered}\\frac12\\int\\frac{d(2x)}{\\sqrt{(2x)^2-3^2}}\\\\[4pt]=\\frac12\\ln\\left|2x+\\sqrt{4x^2-9}\\right|+C\\implies k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-sqrt-difference-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-2",
@@ -20179,7 +20271,99 @@
       "套用反正切公式得 (1/3)arctan((x+2)/3)+C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "检查二次分母判别式 Δ = 16 − 52 < 0，动手配完全平方",
+        "text": "x² + 4x + 13 = (x + 2)² + 9，9 就是 3²，正巧开出漂亮整数 a = 3！",
+        "formula": "x^2+4x+13=(x+2)^2+3^2"
+      },
+      {
+        "change": "把 dx 改写为平移微分 d(x + 2)，不用额外调整常数倍数",
+        "text": "因为 x + 2 前系数是 1，d(x + 2) = dx，直接与标准形 ∫ du/(u² + a²) 对齐。",
+        "formula": "\\int\\frac{d(x+2)}{(x+2)^2+3^2}"
+      },
+      {
+        "change": "套用 (1/a)arctan(u/a)（这里 a = 3）写出最终式",
+        "text": "1/3 乘 arctan((x+2)/3) 再加 + C。",
+        "formula": "\\frac13\\arctan\\frac{x+2}{3}+C"
+      }
+    ],
+    "teaching": {
+      "target": "分母是不含分子的纯常数 1 除以不可约二次三项式时，先配方成 (x + h)² + a² 再直接查反正切公式，注意 a 是常数余数的平方根。",
+      "prerequisites": [
+        "会准确配方 x² + bx + c = (x + b/2)² + (c − b²/4)",
+        "熟记 ∫ du/(u² + a²) = (1/a)arctan(u/a) + C，避免错写成 1/a²"
+      ],
+      "strategy": "table-complete-square-arctan",
+      "solution": "\\begin{gathered}x^2+4x+13=(x+2)^2+3^2\\\\[4pt]I=\\int\\frac{d(x+2)}{(x+2)^2+3^2}\\\\[4pt]=\\frac13\\arctan\\frac{x+2}{3}+C\\end{gathered}",
+      "solutionExplanation": "配方将 x² + 4x + 13 写为 (x + 2)² + 3²，由 d(x + 2) = dx 对齐 a = 3 套反正切公式即得 (1/3)arctan((x + 2)/3) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-5-2-1",
+          "goal": "第一步：给分母 x² + 4x + 13 配方成 (x + 2)² + 3²",
+          "plain": "拿到常数 1 除以二次式，先瞄一眼能不能分解。4² − 4·13 = −36 < 0 分解不了，那就立刻配完全平方：取 4 的一半得 +2，(x + 2)² 吃掉 4 之后，13 − 4 = 9 = 3²！",
+          "formula": "x^2+4x+13=(x^2+4x+4)+9=(x+2)^2+3^2",
+          "detail": "分母最低点是 x = −2 处取正数 9，因此全实轴光滑可积。",
+          "check": {
+            "prompt": "把 x² + 4x + 13 配成 (x + h)² + a²（a > 0）后，参数 a 等于？",
+            "choices": [
+              "9",
+              "3",
+              "2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "9 是剩余常数 a²，必须再开平方得到 a = 3！",
+              "对！13 − 2² = 9 = 3²，因此半径参数 a = 3。",
+              "2 是平方式里中心的平移量 h = 2，不是常数半径 a。"
+            ],
+            "prerequisite": "算出 13 − (4/2)² 后对其开平方定出 a。"
+          }
+        },
+        {
+          "id": "jc935-4-5-2-2",
+          "goal": "第二步：套 ∫ du/(u² + 3²) = (1/3)arctan(u/3) + C，双倍核对 3",
+          "plain": "平移 d(x+2) = dx 没有任何缩放倍数，所以外面就只有套反正切公式掉出来的那个 1/a = 1/3！记住外面除 3、括号里面也除 3，两处的分母必须同为 3。",
+          "formula": "\\int\\frac{d(x+2)}{(x+2)^2+3^2}=\\frac13\\arctan\\frac{x+2}{3}+C",
+          "detail": "快速验算：(1/3)·(1/3)/[((x+2)/3)² + 1] = 1/[(x+2)² + 9] = 1/(x²+4x+13)。",
+          "check": {
+            "prompt": "如果忘掉 formula 里的 1/a 错写成 arctan((x+2)/3)，求导回来会变成原本的多少倍？",
+            "choices": [
+              "9 倍",
+              "1/3 倍",
+              "3 倍"
+            ],
+            "correct": 2,
+            "feedback": [
+              "((x+2)/3)′ = 1/3 与 9 相乘只留 3，不是 9 倍。",
+              "求导 (x+2)/3 出 1/3，除在分母 9 里把 1/(1+(x+2)²/9) 变 9/[(x+2)²+9] 再乘 1/3 得 3/[(x+2)²+9] = 原式 3 倍！",
+              "找对了！如果少写了外边的 1/3，求导出来就会比原式大 3 倍。"
+            ],
+            "prerequisite": "计算 [arctan((x + 2)/3)]′ 与原分式比较倍数关系。"
+          }
+        },
+        {
+          "id": "jc935-4-5-2-3",
+          "goal": "第三步：换作分母 x² + 6x + 13，练习中心 +3 与半径 2 的搭配",
+          "plain": "换成 ∫ dx/(x² + 6x + 13)：先给 6 折半得 (x + 3)²，再用 13 − 3² 算常数并开根号得 a，口算 arctan((x + 3)/2) 前面的系数 k！",
+          "formula": "\\frac13\\arctan\\frac{x+2}{3}+C",
+          "detail": "永远记牢：配方完成后常数部分是 4 = 2²，对应 a = 2 而不是 4。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(x² + 6x + 13) = k arctan((x + 3)/2) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "因 x² + 6x + 13 = (x + 3)² + 4 = (x + 3)² + 2²，故 a = 2 给出 k = 1/2 = 0.5。",
+            "remediation": "x² + 6x + 13 = (x + 3)² + 2²，直接套公式得 (1/2)arctan((x + 3)/2) + C，故 k = 0.5。",
+            "solution": "\\begin{gathered}x^2+6x+13=(x+3)^2+2^2\\\\[4pt]\\implies\\frac12\\arctan\\frac{x+3}{2}+C\\implies k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-3",
@@ -20205,7 +20389,99 @@
       "套用公式并还原得 ln(x-3+√(x²-6x+10))+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把根号里的二次三项式配方：x² − 6x + 10 = (x − 3)² + 1",
+        "text": "6 的一半是 3，(x − 3)² 拿走 9，10 − 9 恰剩正的 +1！",
+        "formula": "x^2-6x+10=(x-3)^2+1"
+      },
+      {
+        "change": "写成标准形 ∫ d(x − 3)/√((x − 3)² + 1)",
+        "text": "对应公式 ∫ du/√(u² + a²) = ln(u + √(u² + a²)) + C（这里 u = x − 3, a = 1）。",
+        "formula": "\\int\\frac{d(x-3)}{\\sqrt{(x-3)^2+1}}"
+      },
+      {
+        "change": "注意 u + √(u² + 1) 恒正，回代后直接写圆括号即可",
+        "text": "因为 √((x−3)² + 1) > |x−3|，所以 (x−3) + √((x−3)²+1) 对所有实数 x 严格大于零！",
+        "formula": "\\begin{gathered}\\ln\\left(x-3+\\sqrt{x^2-6x+10}\\right)\\\\[4pt]+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在根号下遇上 Δ < 0 的 x² − 6x + 10 时，配方变 (x − 3)² + 1 后立刻对应根式加型双曲对数公式，且真数恒正不需加绝对值。",
+      "prerequisites": [
+        "记住积分表公式 ∫ du/√(u² + a²) = ln(u + √(u² + a²)) + C",
+        "理解为何 u + √(u² + a²) 对任何实数 u 与 a > 0 总是严格正数"
+      ],
+      "strategy": "table-complete-square-sqrt-sum",
+      "solution": "\\begin{gathered}x^2-6x+10=(x-3)^2+1\\\\[4pt]I=\\int\\frac{d(x-3)}{\\sqrt{(x-3)^2+1}}\\\\[4pt]=\\ln\\left(x-3+\\sqrt{x^2-6x+10}\\right)+C\\end{gathered}",
+      "solutionExplanation": "先将根号内配方为 (x−3)² + 1，凑 d(x−3) = dx 后套用加型根式对数公式，得 ln(x − 3 + √(x² − 6x + 10)) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-5-3-1",
+          "goal": "第一步：配方露出 (x − 3)² + 1，对号入座找到积分表 u² + a² 型",
+          "plain": "根号里面是 x² − 6x + 10，一眼看上去不在基本表里，一配方马上现原形：(x − 3)² + 1！把 dx 看成 d(x − 3)，正好一模一样套进 ∫ du/√(u² + a²)！",
+          "formula": "\\begin{gathered}\\int\\frac{dx}{\\sqrt{x^2-6x+10}}\\\\[4pt]=\\int\\frac{d(x-3)}{\\sqrt{(x-3)^2+1}}\\end{gathered}",
+          "detail": "切记：配方得到的中心平移量 x − 3 就是随后填进对数第一项里的 u。",
+          "check": {
+            "prompt": "套用 ∫ du/√(u² + a²) = ln(u + √(u² + a²)) + C 解本题时，对数内的第一项 u 是？",
+            "choices": [
+              "x + 3",
+              "x",
+              "x − 3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "一次项是 −6x，配方后是 (x − 3)² 不是 (x + 3)²。",
+              "如果把中心写成 x 就和 √((x−3)² + 1) 对不上，求导约不掉分母。",
+              "对！配方中心是 x − 3，所以 ln 里面第一项也必须是 x − 3。"
+            ],
+            "prerequisite": "配出 (x − 3)² + 1 确认整体换元变量 u = x − 3。"
+          }
+        },
+        {
+          "id": "jc935-4-5-3-2",
+          "goal": "第二步：还原写回 x² − 6x + 10 并理解为什么不用绝对值",
+          "plain": "代回后把 (x − 3)² + 1 还原抄回原来的 x² − 6x + 10。注意到吗？这题连绝对值都没写，因为不论 x − 3 多负，√((x − 3)² + 1) 总比 |x − 3| 还要大一点点，相加永远大于零！",
+          "formula": "\\ln\\left(x-3+\\sqrt{x^2-6x+10}\\right)+C",
+          "detail": "不像减号型 √(u²−a²) 会取负、加绝对值最安全；加号型 √(u²+a²) 天生真数恒正。",
+          "check": {
+            "prompt": "为什么加号型结果 ln(x − 3 + √(x² − 6x + 10)) 对一切实数 x 都有定义且不必套绝对值？",
+            "choices": [
+              "因为 √((x − 3)² + 1) 永远严格大于 |x − 3|，所以两者相加恒大于零",
+              "因为 x² − 6x + 10 永远小于 1",
+              "因为 x − 3 始终大于零"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！√(u² + 1) > √(u²) = |u|，因此 u + √(u² + 1) > u + |u| ≥ 0。",
+              "(x − 3)² + 1 的最小值是 1，永远 ≥ 1 而不是小于 1。",
+              "当 x < 3 时 x − 3 是负数，但后面的根号项比 |x − 3| 还要更大一点，拉正了总和。"
+            ],
+            "prerequisite": "利用不等式 √(u² + 1) > |u| 证明 u + √(u² + 1) > 0。"
+          }
+        },
+        {
+          "id": "jc935-4-5-3-3",
+          "goal": "第三步：换作 √(x² − 4x + 8) 写出配方中心平移量 k",
+          "plain": "换成 ∫ dx/√(x² − 4x + 8)：把根号内配成 (x + k)² + 4，立刻写出真数 ln(x + k + √(x² − 4x + 8)) 里带着正负号的常数 k！",
+          "formula": "\\ln\\left(x-3+\\sqrt{x^2-6x+10}\\right)+C",
+          "detail": "公式里的参数 a = 2（因余数为 4）在没有常系数乘积且写进真数 √(u²+a²) 还原回 x²−4x+8 后会自动隐藏在多项式里！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/√(x² − 4x + 8) = ln(x + k + √(x² − 4x + 8)) + C，求整数 k。",
+            "answer": -2,
+            "signFeedback": "由 x² − 4x + 8 = (x − 2)² + 4 可见平移变量是 u = x − 2，因此 k = −2。",
+            "remediation": "x² − 4x + 8 = (x − 2)² + 4，套 ∫ d(x−2)/√((x−2)²+4) = ln(x − 2 + √(x² − 4x + 8)) + C，故 k = −2。",
+            "solution": "\\begin{gathered}x^2-4x+8=(x-2)^2+4\\\\[4pt]\\implies\\ln\\left(x-2+\\sqrt{x^2-4x+8}\\right)+C\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-sqrt-sum-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-4",
@@ -20231,7 +20507,100 @@
       "化简系数得 (x/2)√(3x²+4)+(2√3/3)ln(√3 x+√(3x²+4))+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 3x² + 4 写成 (√3 x)² + 2²，提出 1/√3 凑成 d(√3 x)",
+        "text": "想查标准积分 ∫ √(u² + a²) du 的表，先确保括号里面的 u = √3 x 和微分号匹配。",
+        "formula": "\\frac{1}{\\sqrt3}\\int\\sqrt{(\\sqrt3 x)^2+2^2}\\,d(\\sqrt3 x)"
+      },
+      {
+        "change": "代入表公式 ∫ √(u²+a²) du = (u/2)√(u²+a²) + (a²/2)ln(u+√(u²+a²))",
+        "text": "这里 u = √3 x、a = 2，故括号里面第二项是 (4/2)ln = +2 ln(√3 x + √(3x²+4))。",
+        "formula": "\\begin{gathered}\\frac{1}{\\sqrt3}\\Bigl[\\frac{\\sqrt3 x}{2}\\sqrt{3x^2+4}\\\\[4pt]+2\\ln\\left(\\sqrt3 x+\\sqrt{3x^2+4}\\right)\\Bigr]+C\\end{gathered}"
+      },
+      {
+        "change": "把外边的 1/√3 乘进括号两项并做分母有理化",
+        "text": "第一项的 √3 刚好互相约光剩 x/2；第二项 2/√3 写成 (2√3)/3。",
+        "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{3x^2+4}\\\\[4pt]+\\frac{2\\sqrt3}{3}\\ln\\left(\\sqrt3 x+\\sqrt{3x^2+4}\\right)+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "遇上 ∫ √(k²x² + a²) dx（如 √(3x²+4)），先按 1/k 缩尺套用“加型根式面积公式” (u/2)√(u²+a²) + (a²/2)ln(u+√(u²+a²))，第一项的 k 必然自动约光。",
+      "prerequisites": [
+        "记住标准公式 ∫ √(u² + a²) du = (u/2)√(u² + a²) + (a²/2)ln(u + √(u² + a²)) + C（也可分部自推）",
+        "注意 1/√3 乘进去时只与第一项约掉 √3，第二项保留 2/√3 = 2√3/3"
+      ],
+      "strategy": "table-sqrt-u2-plus-a2-scaled",
+      "solution": "\\begin{gathered}\\int\\sqrt{3x^2+4}\\,dx\\\\[4pt]=\\frac{1}{\\sqrt3}\\int\\sqrt{3x^2+4}\\,d(\\sqrt3 x)\\\\[4pt]=\\frac{x}{2}\\sqrt{3x^2+4}\\\\[4pt]+\\frac{2\\sqrt3}{3}\\ln|\\sqrt3 x+\\sqrt{3x^2+4}|\\\\[2pt]+C\\end{gathered}",
+      "solutionExplanation": "令 u = √3 x、dx = du/√3，代入 ∫ √(u² + 2²) du = (u/2)√(u²+4) + 2 ln(u + √(u²+4)) 后乘 1/√3 并有理化即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-4-1",
+          "goal": "第一步：凑出 d(√3 x) 与 1/√3，套进 (u/2)√(u²+4) + (4/2)ln(...)",
+          "plain": "查积分表里的 √(u² + a²) 兄弟！把 3x² + 4 看成 (√3 x)² + 2²（u = √3 x, a = 2）。记住公式两半都有除 2：第一半是 (u/2)√(u²+a²)，第二半常数系数是 a²/2 = 4/2 = 2！同时外面别漏掉凑微分出来的 1/√3。",
+          "formula": "\\begin{gathered}\\frac{1}{\\sqrt3}\\Bigl[\\frac{\\sqrt3 x}{2}\\sqrt{3x^2+4}\\\\[4pt]+2\\ln\\left(\\sqrt3 x+\\sqrt{3x^2+4}\\right)\\Bigr]+C\\end{gathered}",
+          "detail": "如果临时忘记积分表公式，用分部积分设 u = √(u²+a²)、v = u 再利用 u² = (u²+a²) − a² 移项两行也能现场推出来！",
+          "check": {
+            "prompt": "套用 ∫ √(u² + a²) du = (u/2)√(u²+a²) + k ln(u + √(u²+a²)) 时（a = 2），未乘外部 1/√3 前括号内对数项的系数 k 是？",
+            "choices": [
+              "2",
+              "1/2",
+              "4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！a = 2 时 a²/2 = 4/2 = 2，所以括号里是 +2 ln(...)。",
+              "常数是 +a²/2，不是 1/a。",
+              "常数系数应为 a²/2，不是直接抄写 a²（忘了除以 2）。"
+            ],
+            "prerequisite": "确认 ∫ √(u² + a²) du 中第二项的系数恒为 +a²/2。"
+          }
+        },
+        {
+          "id": "jc935-4-5-4-2",
+          "goal": "第二步：乘进 1/√3 并有理化，看出 (x/2)√(3x²+4) 的 x/2 永不变",
+          "plain": "把外头 1/√3 乘进去：第一项刚好把 √3 x 里的 √3 彻底约掉，干净剩下 (x/2)√(3x²+4)！（这很合理：因为 x=0 附近求导得出 √(3x²+4) 时一半来自 (x/2)′√ = √/2，另一半由后面的对数与根式求导凑出另半边！）第二项 2/√3 分子分母同乘 √3 化为 (2√3)/3。",
+          "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{3x^2+4}\\\\[4pt]+\\frac{2\\sqrt3}{3}\\ln\\left(\\sqrt3 x+\\sqrt{3x^2+4}\\right)+C\\end{gathered}",
+          "detail": "记住：不论前面怎么缩放 x 为 kx，第一项系数永远稳如泰山是 x/2！",
+          "check": {
+            "prompt": "把外侧因子 1/√3 乘开化简后，第一项 x·√(3x² + 4) 前面的系数是？",
+            "choices": [
+              "1/(2√3)",
+              "1/2",
+              "√3/2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "括号内本来写的 u = √3 x，外边的 1/√3 与 u 里的 √3 抵消成了 1/2！",
+              "找对了！(1/√3) · (√3 x/2) = x/2，跟 3 完全无关。",
+              "与外面的 1/√3 相约了，不会留着 √3 在上面。"
+            ],
+            "prerequisite": "计算 (1/√3) · [(√3 x)/2] 约简过程。"
+          }
+        },
+        {
+          "id": "jc935-4-5-4-3",
+          "goal": "第三步：用整数半径原型 ∫ √(x² + 4) dx 核对对数前系数 +a²/2",
+          "plain": "把 3x² 的 3 换成 1，做 ∫ √(x² + 4) dx（这里连凑微分的 √3 都没有了，a = 2），算出对数 ln(x + √(x² + 4)) 前面的系数 k！",
+          "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{3x^2+4}\\\\[4pt]+\\frac{2\\sqrt3}{3}\\ln\\left(\\sqrt3 x+\\sqrt{3x^2+4}\\right)+C\\end{gathered}",
+          "detail": "记住这个几何与物理超常见的原型 ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2)ln(x + √(x² + a²)) + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ √(x² + 4) dx = (x/2)√(x² + 4) + k ln(x + √(x² + 4)) + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "由公式 (a²/2)ln(...) 且 a² = 4 可见对数项系数 k = +4/2 = +2。",
+            "remediation": "直接代入 ∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2)ln(x + √(x² + a²)) + C（a² = 4），得 k = 4/2 = 2。",
+            "solution": "\\begin{gathered}\\int\\sqrt{x^2+2^2}\\,dx=\\frac{x}{2}\\sqrt{x^2+4}\\\\[4pt]+2\\ln\\left(x+\\sqrt{x^2+4}\\right)+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-sqrt-sum-reciprocal",
+      "integral-by-parts",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-5",
@@ -20257,7 +20626,100 @@
       "整理系数得 (x/2)√(2x²-5)-(5√2/4)ln|√2 x+√(2x²-5)|+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 2x² − 5 配成 (√2 x)² − (√5)²，提出 1/√2 凑 d(√2 x)",
+        "text": "与上一题的唯一核心差别是中间是减号！套表前务必先把 u = √2 x、a = √5 与系数 1/√2 摆整齐。",
+        "formula": "\\begin{gathered}\\frac{1}{\\sqrt2}\\int\\sqrt{(\\sqrt2 x)^2-(\\sqrt5)^2}\\\\[2pt]\\cdot\\,d(\\sqrt2 x)\\end{gathered}"
+      },
+      {
+        "change": "套减号型公式 ∫ √(u²−a²)du = (u/2)√(u²−a²) − (a²/2)ln|u+√(u²−a²)|",
+        "text": "两个关键差异：对数项前是负号 −a²/2（这里 −5/2），并且因允许 x < −√(5/2)，对数必须套绝对值！",
+        "formula": "\\begin{gathered}\\frac{1}{\\sqrt2}\\Bigl[\\frac{\\sqrt2 x}{2}\\sqrt{2x^2-5}\\\\[4pt]-\\frac52\\ln\\left|\\sqrt2 x+\\sqrt{2x^2-5}\\right|\\Bigr]+C\\end{gathered}"
+      },
+      {
+        "change": "把 1/√2 乘进括号并把 5/(2√2) 有理化为 (5√2)/4",
+        "text": "第一项依然约剩 (x/2)√(2x² − 5)，第二项是 −(5√2)/4 ln|...|。",
+        "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{2x^2-5}\\\\[4pt]-\\frac{5\\sqrt2}{4}\\ln\\left|\\sqrt2 x+\\sqrt{2x^2-5}\\right|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "对比牢记 ∫ √(u² − a²) du 与加号型的两大区别：第二项对数前面变成负号 −a²/2，且对数真数因包含负半轴必须加绝对值。",
+      "prerequisites": [
+        "掌握 ∫ √(u² − a²) du = (u/2)√(u² − a²) − (a²/2)ln|u + √(u² − a²)| + C",
+        "能准确有理化常数分数 5/(2√2) = (5√2)/4"
+      ],
+      "strategy": "table-sqrt-u2-minus-a2-scaled",
+      "solution": "\\begin{gathered}\\int\\sqrt{2x^2-5}\\,dx\\\\[4pt]=\\frac{1}{\\sqrt2}\\int\\sqrt{2x^2-5}\\,d(\\sqrt2 x)\\\\[4pt]=\\frac{x}{2}\\sqrt{2x^2-5}\\\\[4pt]-\\frac{5\\sqrt2}{4}\\ln|\\sqrt2 x+\\sqrt{2x^2-5}|\\\\[2pt]+C\\end{gathered}",
+      "solutionExplanation": "将 2x² − 5 改写为 (√2 x)² − (√5)² 并配出 (1/√2)d(√2 x)，套用减号型标准公式后注意对数前为负号且加绝对值，有理化即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-5-1",
+          "goal": "第一步：识别 −a²/2 变负号与绝对值，切莫与上一题加型混淆",
+          "plain": "把上题的加号换成减号：√(2x² − 5) 里 a² = 5。公式长得很像，但是因为是 −a²，对数前面的系数必须反转成负的 −a²/2 = −5/2，而且题干 2x² > 5 包含负半轴 x < 0，绝对值不能漏！",
+          "formula": "\\begin{gathered}\\int\\sqrt{u^2-a^2}\\,du=\\frac{u}{2}\\sqrt{u^2-a^2}\\\\[4pt]-\\frac{a^2}{2}\\ln\\left|u+\\sqrt{u^2-a^2}\\right|+C\\end{gathered}",
+          "detail": "若是临时忘了正负号，回想 √(u² − a²) = (u² − a²)/√(u² − a²)，分部减去时 u² − (u² − a²) 会多出 +a² 留在减号积分 −∫ (+a²)/√ 里，确定是负！",
+          "check": {
+            "prompt": "相比 ∫ √(u² + a²) du，把根号里的加号改成减号计算 ∫ √(u² − a²) du 时，结果最大的两处变化是？",
+            "choices": [
+              "对数变成 arctan",
+              "对数项前面变为负号 −a²/2，且对数内必须保留绝对值",
+              "第一项变成 −(u/2)√(u² − a²)，对数不变"
+            ],
+            "correct": 1,
+            "feedback": [
+              "仍是根式对数形式（因为 √(u² − a²) 在分母积分也是对数，只有 √(a² − u²) 在分母才是 arcsin）。",
+              "对！第一项依然是 +(u/2)√(...)，对数项变成 −(a²/2)ln|u + √(u² − a²)|！",
+              "第一项永远是正的 +(u/2)√(...)，变号只发生在后面的 −(a²/2)ln|...|。"
+            ],
+            "prerequisite": "对比双曲根式公式加型与减型的符号与定义域差异。"
+          }
+        },
+        {
+          "id": "jc935-4-5-5-2",
+          "goal": "第二步：代入 a² = 5 与外侧因子 1/√2，算准 −(5√2)/4",
+          "plain": "括号里第二项是 −(5/2)ln|...|，再乘外面凑 d(√2 x) 掉出来的 1/√2，分母成了 2√2；上下同乘 √2 有理化，变成漂亮的 −(5√2)/4！第一项的 √2 照例跟 (√2 x) 约掉。",
+          "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{2x^2-5}\\\\[4pt]-\\frac{5\\sqrt2}{4}\\ln\\left|\\sqrt2 x+\\sqrt{2x^2-5}\\right|+C\\end{gathered}",
+          "detail": "求导验算极稳：(1/2)√(2x²−5) + x²/√(2x²−5) − 5/[2√(2x²−5)] = (2x²−5/2)/√ + ...? 通分：(2x²−5 + 2x² − 5)/(2√) = (4x²−10)/(2√) = √(2x²−5)！",
+          "check": {
+            "prompt": "把 −(5/2) 与 1/√2 相乘并分母有理化后，对数项前面的系数是？",
+            "choices": [
+              "−(5√2)/2",
+              "−5/4",
+              "−(5√2)/4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分母 2√2 乘上 √2 变成 2×2 = 4，分母应该是 4 而不是 2。",
+              "1/√2 = √2/2，不能直接把 √2 当作 2 抹掉，分子必须留着 √2。",
+              "找对了！−5/(2√2) = −(5√2)/(2·2) = −(5√2)/4。"
+            ],
+            "prerequisite": "计算 −(5/2) · (1/√2) 并做分母有理化。"
+          }
+        },
+        {
+          "id": "jc935-4-5-5-3",
+          "goal": "第三步：练一题整数版 ∫ √(x² − 9) dx 算准 −a²/2",
+          "plain": "换成 ∫ √(x² − 9) dx（|x| > 3）：不用做系数缩放，a = 3（a² = 9），直接心算对数项 ln|x + √(x² − 9)| 前面的带符号小数或分数系数 k！",
+          "formula": "\\begin{gathered}\\frac{x}{2}\\sqrt{2x^2-5}\\\\[4pt]-\\frac{5\\sqrt2}{4}\\ln\\left|\\sqrt2 x+\\sqrt{2x^2-5}\\right|+C\\end{gathered}",
+          "detail": "不要丢负号！减号型永远给出负的对数系数 −a²/2。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| > 3 上，若 ∫ √(x² − 9) dx = (x/2)√(x² − 9) + k ln|x + √(x² − 9)| + C，求系数 k。（可填小数或分数）",
+            "answer": -4.5,
+            "signFeedback": "由减号型公式 −(a²/2)ln|x + √(x² − a²)| 可知，a² = 9 时 k = −9/2 = −4.5。",
+            "remediation": "直接套减号型公式 ∫ √(x² − 3²) dx = (x/2)√(x² − 9) − (9/2)ln|x + √(x² − 9)| + C，故 k = −4.5。",
+            "solution": "\\begin{gathered}\\int\\sqrt{x^2-3^2}\\,dx=\\frac{x}{2}\\sqrt{x^2-9}\\\\[4pt]-\\frac92\\ln\\left|x+\\sqrt{x^2-9}\\right|+C\\implies k=-4.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-sqrt-difference-reciprocal",
+      "integral-by-parts",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-6",
@@ -20283,7 +20745,101 @@
       "求导验证系数：9+4=13、-6+6=0，确认无误。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "识别指数乘余弦标准查表公式 ∫ e^(ax) cos bx dx = e^(ax)(a cos bx + b sin bx)/(a² + b²) + C",
+        "text": "直接对应参数 a = 3（e 的指数系数）与 b = 2（余弦频率系数），分母就是 3² + 2² = 13。",
+        "formula": "a=3,\\;b=2\\implies a^2+b^2=13"
+      },
+      {
+        "change": "核对括号里是谁配 a、谁配 b，用一次求导口算秒检",
+        "text": "余弦对应 +a cos bx + b sin bx：试着想象 e^(3x)(3 cos 2x + 2 sin 2x) 求导，sin 项系数的 3·2 与 2·(−3) 刚好消零！",
+        "formula": "\\frac{e^{3x}}{13}(3\\cos 2x+2\\sin 2x)+C"
+      },
+      {
+        "change": "验证求导后 cos 2x 系数是否为 (9 + 4)/13 = 1",
+        "text": "3·3 + 2·2 = 13 刚好除以 13 得 1，一秒锁定没背反 a 和 b 或正负号！",
+        "formula": "\\begin{gathered}(3\\cdot 3+2\\cdot 2)\\cos 2x\\\\[4pt]+(3\\cdot 2-2\\cdot 3)\\sin 2x=13\\cos 2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在积分表查用 ∫ e^(ax) cos bx dx 公式时，不仅能一秒算出分母 a² + b² = 13，更要学会“对括号求导消去 sin 项”的十秒抗错检验法。",
+      "prerequisites": [
+        "记住积分表公式 ∫ e^(ax) cos bx dx = e^(ax)(a cos bx + b sin bx)/(a² + b²) + C",
+        "会用乘法求导心算快速验证分子里 a 和 b 的位置与加减号"
+      ],
+      "strategy": "table-exp-cos-direct-verify",
+      "solution": "\\begin{gathered}a=3,\\;b=2,\\;a^2+b^2=13\\\\[4pt]\\int e^{3x}\\cos 2x\\,dx\\\\[4pt]=\\frac{e^{3x}}{13}(3\\cos 2x+2\\sin 2x)+C\\end{gathered}",
+      "solutionExplanation": "对号代入 a = 3、b = 2 到标准积分公式，分母 a² + b² = 13，分子为 e^(3x)(3 cos 2x + 2 sin 2x)，并用求导验证正弦交叉项抵消为零。",
+      "steps": [
+        {
+          "id": "jc935-4-5-6-1",
+          "goal": "第一步：找准参数 a = 3, b = 2，套入分母 a² + b² = 13",
+          "plain": "上节我们靠循环分部自己推过它，这节直接查积分表！对照 ∫ e^(ax) cos(bx) dx，这题 a = 3, b = 2，所以分母一口答出 3² + 2² = 13。记住分子里面谁乘 cos、谁乘 sin：原本积谁（cos）就让指数系数 a 留在 cos 前，所以是 3 cos 2x！",
+          "formula": "\\begin{gathered}\\frac{e^{ax}(a\\cos bx+b\\sin bx)}{a^2+b^2}\\Big|_{a=3,\\,b=2}\\\\[4pt]=\\frac{e^{3x}(3\\cos 2x+2\\sin 2x)}{13}\\end{gathered}",
+          "detail": "如果是 e^(ax) sin(bx)，同样留在 sin 前的是 a，变成 (a sin bx − b cos bx)。",
+          "check": {
+            "prompt": "套用公式 ∫ e^(3x) cos 2x dx = e^(3x)(p cos 2x + q sin 2x)/13 + C 时，(p, q) 依次为？",
+            "choices": [
+              "p = 3, q = −2",
+              "p = 2, q = 3",
+              "p = 3, q = 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "如果写成减号 −2 sin 2x，求导时 cos 系数会变成 9 − 4 = 5 而消不掉 sin。",
+              "如果写成 2 cos 2x + 3 sin 2x，求导时 sin 2x 前面会多出 9 − 4 = 5 而不是 0。",
+              "对！指数系数 a = 3 配给原本的 cos 2x，频率 b = 2 配给 sin 2x，且中间是加号。"
+            ],
+            "prerequisite": "确认原本积分 cos(bx) 时分子为 +(a cos bx + b sin bx)。"
+          }
+        },
+        {
+          "id": "jc935-4-5-6-2",
+          "goal": "第二步：花 5 秒反向求导心算验号，考场上永远不背错公式",
+          "plain": "就算突然忘掉括号里到底谁是加谁是减，直接用导数倒逼：设 e^(3x)(3 cos 2x ± 2 sin 2x) 求导，外层 e^(3x) 求导乘 3 得 3·(±2)sin 2x = ±6 sin 2x，内层 3 cos 2x 求导得 −6 sin 2x。要让 ±6 与 −6 抵消，括号内那项必定是 +2 sin 2x！",
+          "formula": "\\begin{gathered}\\bigl(3\\cos 2x+2\\sin 2x\\bigr)\\cdot 3\\\\[2pt]+\\bigl(3\\cos 2x+2\\sin 2x\\bigr)'\\\\[4pt]=13\\cos 2x+(6-6)\\sin 2x\\\\[2pt]=13\\cos 2x\\end{gathered}",
+          "detail": "以后做循环积分哪怕背不清公式，五秒钟用 3·q − 3·2 = 0 的求导检验都能立刻定死全部系数。",
+          "check": {
+            "prompt": "给 e^(3x)(3 cos 2x + 2 sin 2x)/13 求导检验时，为什么恰好消掉了 sin 2x 项？",
+            "choices": [
+              "因为 e^(3x) 求导乘出来的 +6 sin 2x 与 cos 2x 求导出来的 −6 sin 2x 正好互相抵消",
+              "因为 13 把 sin 2x 约掉了",
+              "因为 e^(3x) 求导变 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！外导 3·(2 sin 2x) = +6 sin 2x 与内导 (3 cos 2x)′ = −6 sin 2x 互为相反数，精准消零！",
+              "13 是整体分母，不会挑着约掉 sin。",
+              "(e^(3x))′ = 3e^(3x) 不为零。"
+            ],
+            "prerequisite": "计算 e^(3x)(3 cos 2x + 2 sin 2x) 乘积求导后 sin 2x 的合并系数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-6-3",
+          "goal": "第三步：换作勾股数 (4, 3) 练一题 ∫ e^(4x) cos 3x dx",
+          "plain": "把参数换成 a = 4, b = 3 计算 ∫ e^(4x) cos 3x dx，说出分母 a² + b² 的整整数值 k！",
+          "formula": "\\frac{e^{3x}}{13}(3\\cos 2x+2\\sin 2x)+C",
+          "detail": "无论 a, b 取正还是负，分母平方和 a² + b² 永远严格为正。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(4x) cos 3x dx = [e^(4x)/k](4 cos 3x + 3 sin 3x) + C，求正整数 k。",
+            "answer": 25,
+            "signFeedback": "由分母规律 a² + b² = 4² + 3² = 16 + 9 = 25 可直接算得 k = 25。",
+            "remediation": "对 a = 4, b = 3，代入标准公式得 e^(4x)(4 cos 3x + 3 sin 3x)/(4² + 3²) + C，故分母 k = 25。",
+            "solution": "\\begin{gathered}a=4,\\;b=3\\implies k=4^2+3^2=25\\\\[4pt]\\implies\\frac{e^{4x}}{25}(4\\cos 3x+3\\sin 3x)+C\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-cos",
+      "integral-sin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-7",
@@ -20309,7 +20865,100 @@
       "合并同类项得 (x²/2-9/4)arcsin(x/3)+(x/4)√(9-x²)+C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分部把 x 放进 d(x²/2)，或者在查表前用 u = x/3 归一化",
+        "text": "令 u = arcsin(x/3)、dv = x dx（v = x²/2），求导得 du = dx/√(9 − x²)。",
+        "formula": "\\begin{gathered}\\frac{x^2}{2}\\arcsin\\frac{x}{3}\\\\[4pt]-\\frac12\\int\\frac{x^2}{\\sqrt{9-x^2}}\\,dx\\end{gathered}"
+      },
+      {
+        "change": "对积分号里的 x² 用添减 9 法：x² = 9 − (9 − x²) 拆开（不用再做三角代换！）",
+        "text": "或者借着已知表公式 ∫ x²/√(9 − x²) dx = (9/2)arcsin(x/3) − (x/2)√(9 − x²)，两种思路一模一样！",
+        "formula": "\\begin{gathered}\\int\\frac{9-(9-x^2)}{\\sqrt{9-x^2}}\\,dx\\\\[4pt]=\\int\\frac{9\\,dx}{\\sqrt{9-x^2}}-\\int\\sqrt{9-x^2}\\,dx\\end{gathered}"
+      },
+      {
+        "change": "代入根式减型公式 ∫ √(9 − x²) dx = (x/2)√(9 − x²) + (9/2)arcsin(x/3)，合并同类项",
+        "text": "或者巧选分部原函数 v = (x² − 9/2)/2 同样一口气推到底，结果合并 arcsin(x/3) 系数得 (x²/2 − 9/4)！",
+        "formula": "\\begin{gathered}\\left(\\frac{x^2}{2}-\\frac94\\right)\\arcsin\\frac{x}{3}\\\\[4pt]+\\frac{x}{4}\\sqrt{9-x^2}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在幂函数配反三角 ∫ x arcsin(x/a) dx 中（既可直查也可分部），通过 −(1/2)∫ x²/√(a²−x²) dx（或者巧配 v = (x²−a²/2)/2）合并出 (x²/2 − a²/4)arcsin(x/a) + (x/4)√(a²−x²)。",
+      "prerequisites": [
+        "记住反三角求导 (arcsin(x/3))′ = 1/√(9 − x²)",
+        "记住 4.2 节已推导过的 ∫ x²/√(a² − x²) dx = (a²/2)arcsin(x/a) − (x/2)√(a² − x²) + C"
+      ],
+      "strategy": "table-ibp-x-arcsin-over-3",
+      "solution": "\\begin{gathered}I=\\frac{x^2}{2}\\arcsin\\frac{x}{3}\\\\[2pt]-\\frac12\\int\\frac{x^2\\,dx}{\\sqrt{9-x^2}}\\\\[4pt]\\int\\frac{x^2\\,dx}{\\sqrt{9-x^2}}\\\\[2pt]=\\frac92\\arcsin\\frac{x}{3}-\\frac{x}{2}\\sqrt{9-x^2}\\\\[4pt]\\implies I=\\left(\\frac{x^2}{2}-\\frac94\\right)\\\\[2pt]\\cdot\\arcsin\\frac{x}{3}+\\frac{x}{4}\\sqrt{9-x^2}+C\\end{gathered}",
+      "solutionExplanation": "先令 u = arcsin(x/3)、v = x²/2 分部出 −(1/2)∫ x²/√(9−x²) dx；代入第 4.2 节根式表公式 (9/2)arcsin(x/3) − (x/2)√(9−x²) 后，乘进 −1/2 合并同类的 arcsin(x/3) 即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-7-1",
+          "goal": "第一步：分部把 x 进 dv = d(x²/2)，变出熟悉的 ∫ x²/√(9 − x²) dx",
+          "plain": "前面学 ∫ arcsin(x/3) dx 时是拿 v = x 去凑，现在前面乘了个 x，就顺水推舟设 v = x²/2 啦！分部展开立刻化成 (x²/2)arcsin(x/3) − (1/2)∫ x²/√(9 − x²) dx。记住后边这个根式积分我们第 4.2 节刚彻底推导过，查表即可直接引用！",
+          "formula": "\\begin{gathered}\\frac{x^2}{2}\\arcsin\\frac{x}{3}\\\\[4pt]-\\frac12\\int\\frac{x^2}{\\sqrt{9-x^2}}\\,dx\\end{gathered}",
+          "detail": "|x| < 3 保证 √(9 − x²) > 0 且 arcsin(x/3) 可导。",
+          "check": {
+            "prompt": "做 ∫ x arcsin(x/3) dx（选 u = arcsin(x/3), v = x²/2）第一次分部之后，残余积分是？",
+            "choices": [
+              "−(1/2)∫ x²/√(9 − x²) dx",
+              "−(1/6)∫ x²/√(9 − x²) dx",
+              "−(1/2)∫ x/√(9 − x²) dx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(arcsin(x/3))′ = (1/3)/√(1 − x²/9) = 1/√(9 − x²)，里面的 3 与分母的 3 正好约掉，不留 1/3。",
+              "分子 3 与分母 3 在化简 √(1 − x²/9) 时互相抵消成 1，前面只有 v 的 1/2。",
+              "v = x²/2 是二次方，乘上 dx/√(9 − x²) 后分子留的是 x² 而不是 x。"
+            ],
+            "prerequisite": "计算 (arcsin(x/3))′ = 1/√(9 − x²) 后与 v = x²/2 相乘。"
+          }
+        },
+        {
+          "id": "jc935-4-5-7-2",
+          "goal": "第二步：乘进 −1/2 到标准积分表结果 (9/2)arcsin − (x/2)√，特别留意正负号！",
+          "plain": "查 4.2 节已知结论：∫ x²/√(9−x²) dx = (9/2)arcsin(x/3) − (x/2)√(9−x²)。外头还乘着一个负的 −1/2！分别乘进去：arcsin 那项变成负的 −(9/4)arcsin(x/3)，而根号项两个负号抵消翻正成 +(x/4)√(9−x²)！",
+          "formula": "\\begin{gathered}-\\frac12\\Bigl(\\frac92\\arcsin\\frac{x}{3}\\\\[2pt]-\\frac{x}{2}\\sqrt{9-x^2}\\Bigr)\\\\[4pt]=-\\frac94\\arcsin\\frac{x}{3}+\\frac{x}{4}\\sqrt{9-x^2}\\end{gathered}",
+          "detail": "高手捷径：直接取 v = x²/2 − 9/4 同样能一脚把分部残余式里 arcsin 系数提前约光。",
+          "check": {
+            "prompt": "全部合并整理完成之后，括号里与 x²/2 相加减的常数和最后根式项前的符号依次是？",
+            "choices": [
+              "−9/2 和 +",
+              "−9/4 和 +",
+              "+9/4 和 −"
+            ],
+            "correct": 1,
+            "feedback": [
+              "别忘了 ∫ x²/√(9 − x²) dx 里原本就带着 9/2，乘 1/2 后是 9/4 而不是 9/2。",
+              "找对了！−(1/2)·(9/2) = −9/4，而 −(1/2)·(−x/2) = +x/4 为正号。",
+              "后半段积分前面本就有负号，乘到各自两项后第一项变负 (−9/4)、第二项翻正 (+x/4)。"
+            ],
+            "prerequisite": "展开 −(1/2)[(9/2)arcsin(x/3) − (x/2)√(9 − x²)] 核对正负与分母。"
+          }
+        },
+        {
+          "id": "jc935-4-5-7-3",
+          "goal": "第三步：把半径 3 换成 2（|x| < 2），算清 arcsin(x/2) 括号里的常数 −a²/4",
+          "plain": "换成 ∫ x arcsin(x/2) dx（a = 2, a² = 4）：套同样的合并公式 (x²/2 − a²/4)arcsin(x/a) + (x/4)√(a² − x²)，说出括号里带的常数 k！",
+          "formula": "\\begin{gathered}\\left(\\frac{x^2}{2}-\\frac94\\right)\\arcsin\\frac{x}{3}\\\\[4pt]+\\frac{x}{4}\\sqrt{9-x^2}+C\\end{gathered}",
+          "detail": "记忆通用表公式：∫ x arcsin(x/a) dx = (x²/2 − a²/4)arcsin(x/a) + (x/4)√(a² − x²) + C。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| < 2 上，若 ∫ x arcsin(x/2) dx = (x²/2 + k)arcsin(x/2) + (x/4)√(4 − x²) + C，求整数 k。",
+            "answer": -1,
+            "signFeedback": "因 −a²/4 = −4/4 = −1，故括号里常数为负的 −1。",
+            "remediation": "(x²/2)arcsin(x/2) − (1/2)[2 arcsin(x/2) − (x/2)√(4−x²)] + C = (x²/2 − 1)arcsin(x/2) + (x/4)√(4−x²) + C，故 k = −1。",
+            "solution": "\\begin{gathered}a=2\\implies-\\frac{a^2}{4}=-\\frac44=-1\\\\[4pt]\\left(\\frac{x^2}{2}-1\\right)\\arcsin\\frac{x}{2}\\\\[4pt]+\\frac{x}{4}\\sqrt{4-x^2}+C\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-arcsin",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-8",
@@ -20335,7 +20984,99 @@
       "相乘合并得 x/(8(x²+4))+(1/16)arctan(x/2)+C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "记住积分表里重二次不可约分式的降幂递推公式（这里 n=2, a=2）",
+        "text": "∫ dx/(x²+a²)² = x/[2a²(x²+a²)] + [1/(2a²)]∫ dx/(x²+a²)，也可以拆分子 (x²+4−x²)/4 用一次分部现场推出。",
+        "formula": "\\begin{gathered}\\int\\frac{dx}{(x^2+a^2)^2}=\\frac{x}{2a^2(x^2+a^2)}\\\\[4pt]+\\frac{1}{2a^2}\\int\\frac{dx}{x^2+a^2}\\end{gathered}"
+      },
+      {
+        "change": "代入 a = 2（所以 2a² = 8）得到第一步降幂式",
+        "text": "前面的代数项是 x/[8(x²+4)]，留下的积分是 (1/8)∫ dx/(x²+4)。",
+        "formula": "\\frac{x}{8(x^2+4)}+\\frac18\\int\\frac{dx}{x^2+4}"
+      },
+      {
+        "change": "算完最后一项 (1/8)·(1/2)arctan(x/2) = (1/16)arctan(x/2)",
+        "text": "注意 1/(x² + 2²) 本身积分又出一次 1/2，于是总分母是 8 × 2 = 16！",
+        "formula": "\\frac{x}{8(x^2+4)}+\\frac{1}{16}\\arctan\\frac{x}{2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在重二次分母 1/(x² + a²)² 查表递推中盯牢 2a² 的三处落点：第一项分母 2a²、第二项降幂因子 1/(2a²)，以及随后 ∫ dx/(x² + a²) 再掉出的一个 1/a。",
+      "prerequisites": [
+        "记住公式 ∫ dx/(x²+a²)² = x/[2a²(x²+a²)] + [1/(2a³)]arctan(x/a) + C（也可分部或 x = a tan t 推）",
+        "区分 2a² = 8 与后续 2a³ = 16，防止把第二项写成 1/8 arctan(x/2)"
+      ],
+      "strategy": "table-reduction-quad-squared-a2",
+      "solution": "\\begin{gathered}a=2,\\;2a^2=8\\\\[4pt]I=\\frac{x}{8(x^2+4)}\\\\[2pt]+\\frac18\\int\\frac{dx}{x^2+4}\\\\[4pt]=\\frac{x}{8(x^2+4)}\\\\[2pt]+\\frac{1}{16}\\arctan\\frac{x}{2}+C\\end{gathered}",
+      "solutionExplanation": "代入 a = 2 到 1/(x² + a²)² 降幂公式得 x/[8(x²+4)] + (1/8)∫ dx/(x²+4)；再把末尾的 ∫ dx/(x²+2²) = (1/2)arctan(x/2) 相乘合并得 1/16。",
+      "steps": [
+        {
+          "id": "jc935-4-5-8-1",
+          "goal": "第一步：识别 a = 2 算出 2a² = 8，完成一次降幂",
+          "plain": "上一节做有理函数拆项时用过的重二次平方分母公式，今天正式当作积分表递推来用！令 a = 2（即 2a² = 8），瞬间降次成有理项 x/[8(x² + 4)] 加上 (1/8)∫ dx/(x² + 4)。",
+          "formula": "\\frac{x}{8(x^2+4)}+\\frac18\\int\\frac{dx}{x^2+4}",
+          "detail": "验证方法：用 x = 2 tan u 代入 2 sec²u/(16 sec⁴u) = (1/8)cos²u 也能十秒复核出这个 1/8。",
+          "check": {
+            "prompt": "把 1/(x² + 4)² 套用降幂递推写成 x/[k(x²+4)] + (1/k)∫ dx/(x²+4) 时，k = 2a² 等于？",
+            "choices": [
+              "4",
+              "8",
+              "16"
+            ],
+            "correct": 1,
+            "feedback": [
+              "4 是 a² 的值，公式分母里面必须是 2a² = 2 × 4 = 8。",
+              "对！因为 x² + 4 里 a² = 4，所以 2a² = 8。",
+              "16 是末尾 arctan(x/2) 项才会出现的分母 2a³ = 2·8 = 16。"
+            ],
+            "prerequisite": "分清 x² + 4 中 a² = 4，再乘 2 算得 2a² = 8。"
+          }
+        },
+        {
+          "id": "jc935-4-5-8-2",
+          "goal": "第二步：对 (1/8)∫ dx/(x² + 4) 再出一次 1/2，得 +1/16 arctan(x/2)",
+          "plain": "收尾别手滑！递推残余的那项是 (1/8)∫ dx/(x² + 2²)，其中 ∫ dx/(x² + 2²) 自己还会出来一个 (1/2)arctan(x/2)！相乘得出 1/(8·2) = 1/16！",
+          "formula": "\\frac{x}{8(x^2+4)}+\\frac{1}{16}\\arctan\\frac{x}{2}+C",
+          "detail": "直观验导在 x = 0：1/8 + (1/16)·(1/2) = 1/8 + 1/32? 算错啦！1/8 + 1/32 = 5/32 ≠ 1/16？停，查清楚！(x/[8(x²+4)])′ 在 0 处是 1/32！+ (1/16)(1/2) = 1/32，相加正是 2/32 = 1/16 = 1/4²！",
+          "check": {
+            "prompt": "用 x = 0 处的导数值 1/(0 + 4)² = 1/16 核对答案两项：x/[8(x²+4)] 与 (1/16)arctan(x/2) 在 0 处的导数分别是？",
+            "choices": [
+              "1/16 和 1/16",
+              "1/8 和 1/16",
+              "1/32 和 1/32"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两者各自只贡献了一半的导数 1/32。",
+              "x/[8(x²+4)] 在 x = 0 处分母是 8×4 = 32，所以导数是 1/32；(1/16)arctan(x/2) 求导也乘个 1/2 同样得 1/32！",
+              "找对了！1/32 + 1/32 = 1/16，刚好精准回原 1/(0+4)² = 1/16！"
+            ],
+            "prerequisite": "计算 x = 0 处第一项导数 1/(8·4) 与第二项导数 (1/16)·(1/2)。"
+          }
+        },
+        {
+          "id": "jc935-4-5-8-3",
+          "goal": "第三步：记牢最简单位型 ∫ dx/(x² + 1)² 的常数系数",
+          "plain": "把 4 缩成 1（a = 1），写完最核心的递推基石 ∫ dx/(x² + 1)² = x/[2(x² + 1)] + k arctan x + C，报出 k 的数值！",
+          "formula": "\\frac{x}{8(x^2+4)}+\\frac{1}{16}\\arctan\\frac{x}{2}+C",
+          "detail": "无论以后遇到任何 1/(u²+1)²，闭着眼都要会条件反射写出 u/[2(u²+1)] + (1/2)arctan u。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(x² + 1)² = x/[2(x² + 1)] + k arctan x + C，求系数 k。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "由 a = 1 得 2a³ = 2，所以 arctan x 前的系数是正的 +1/2 = +0.5。",
+            "remediation": "代入 a = 1 到递推式得 x/[2(x²+1)] + (1/2)∫ dx/(x²+1) = x/[2(x²+1)] + (1/2)arctan x + C，故 k = 0.5。",
+            "solution": "\\begin{gathered}a=1\\implies\\frac{x}{2(x^2+1)}+\\frac12\\arctan x+C\\\\[4pt]\\implies k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-9",
@@ -20361,7 +21102,99 @@
       "写出最终结果 sin x/(2cos²x)+(1/2)ln|sec x+tan x|+C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 1/cos³x 写成 sec³x = sec x · sec²x（令 dv = sec²x dx = d(tan x)）做循环分部",
+        "text": "若不想硬背表公式，sec³x 分部只需 2 行即可现场重推：I = sec x tan x − ∫ sec x tan²x dx。",
+        "formula": "\\int\\sec^3 x\\,dx=\\sec x\\tan x-\\int\\sec x\\tan^2 x\\,dx"
+      },
+      {
+        "change": "用 tan²x = sec²x − 1 拆回 sec³x 与 sec x，移项解出 2I",
+        "text": "右端变 −∫ sec³x dx + ∫ sec x dx，把 −I 移回左边成 2I = sec x tan x + ∫ sec x dx！",
+        "formula": "2\\int\\sec^3 x\\,dx=\\frac{\\sin x}{\\cos^2 x}+\\int\\sec x\\,dx"
+      },
+      {
+        "change": "代回经典 ∫ sec x dx = ln|sec x + tan x| + C 并两边除以 2",
+        "text": "注意把 sec x tan x 写成 sin x / cos²x，两部分各自都有因子 1/2。",
+        "formula": "\\begin{gathered}\\frac{\\sin x}{2\\cos^2 x}\\\\[4pt]+\\frac12\\ln|\\sec x+\\tan x|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "彻底吃透“经典名题” ∫ sec³x dx 的递推与自推：把 sec²x 进微分 d(tan x) 分部，再用 tan²x = sec²x − 1 转成方程 2I = sec x tan x + ∫ sec x dx 求解。",
+      "prerequisites": [
+        "熟记 d(sec x) = sec x tan x dx 与 d(tan x) = sec²x dx",
+        "记住基本积分 ∫ sec x dx = ln|sec x + tan x| + C"
+      ],
+      "strategy": "table-reduction-sec-cubed",
+      "solution": "\\begin{gathered}I=\\int\\sec x\\,d(\\tan x)\\\\[4pt]=\\sec x\\tan x-\\int\\sec x(\\sec^2 x-1)\\,dx\\\\[4pt]\\implies 2I=\\frac{\\sin x}{\\cos^2 x}\\\\[2pt]+\\ln|\\sec x+\\tan x|\\\\[4pt]\\implies I=\\frac{\\sin x}{2\\cos^2 x}\\\\[4pt]+\\frac12\\ln|\\sec x+\\tan x|+C\\end{gathered}",
+      "solutionExplanation": "将 1/cos³x 写成 sec x·sec²x dx = sec x d(tan x) 分部，并利用 tan²x = sec²x − 1 得 2I = sec x tan x + ∫ sec x dx；代入 ∫ sec x dx = ln|sec x + tan x| 后除以 2。",
+      "steps": [
+        {
+          "id": "jc935-4-5-9-1",
+          "goal": "第一步：查递推表（或现场分部）：拆成 sec x·sec²x 推出 2I = …",
+          "plain": "求 ∫ dx/cos³x 就是 ∫ sec³x dx！递推怎么来的超好记：留一个 sec x，把 sec²x dx 凑进 d(tan x) 做分部，变成 sec x tan x − ∫ sec x tan²x dx。再把 tan²x 换成 sec²x − 1，负负得正给出 −I + ∫ sec x dx，移回左边正是 2I = sec x tan x + ∫ sec x dx！",
+          "formula": "2\\int\\sec^3 x\\,dx=\\sec x\\tan x+\\int\\sec x\\,dx",
+          "detail": "把 sec x tan x 写成 sin x / cos²x，这样与原积分里的 1/cos³x 风格统一。",
+          "check": {
+            "prompt": "把 sec³x 分部成 sec x tan x − ∫ sec x tan²x dx 后，代入 tan²x = sec²x − 1 得到关于 I = ∫ sec³x dx 的方程是？",
+            "choices": [
+              "I = sec x tan x − I − ∫ sec x dx",
+              "I = sec x tan x + I − ∫ sec x dx",
+              "I = sec x tan x − I + ∫ sec x dx"
+            ],
+            "correct": 2,
+            "feedback": [
+              "前面有减号，tan²x 里又有减 1，负负得正后应当是 +∫ sec x dx。",
+              "−∫ sec³x dx 前一定是减号 −I，不能是 +I（否则两边 I 就抵消了）。",
+              "对！−∫ sec x(sec²x − 1)dx = −I + ∫ sec x dx，移项恰好变 2I = sec x tan x + ∫ sec x dx。"
+            ],
+            "prerequisite": "仔细展开 −∫ sec x(sec²x − 1) dx 的两项符号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-9-2",
+          "goal": "第二步：填入 ∫ sec x dx = ln|sec x + tan x|，两项统一除以 2",
+          "plain": "记住两个 1/2 谁也不能少！前一项变成 sin x/(2 cos²x)，后一项变成 (1/2)ln|sec x + tan x| + C。考试里算弧长或抛物线积分（例如 ∫ √(1+x²) dx 设 x = tan t）几乎天天遇到它！",
+          "formula": "\\frac{\\sin x}{2\\cos^2 x}+\\frac12\\ln|\\sec x+\\tan x|+C",
+          "detail": "如果在 x = 0 点试导数：1/2 + 1/2 = 1，恰等于 1/cos³0 = 1！",
+          "check": {
+            "prompt": "用 x = 0 处原被积函数值为 1/(cos 0)³ = 1 来速验答案 sin x/(2 cos²x) + (1/2)ln|sec x + tan x|，这两项在 x=0 处的导数分别是？",
+            "choices": [
+              "1/2 和 1/2",
+              "1/2 和 1",
+              "1 和 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！第一项 1/2 与第二项 1/2 相加正是 1，完美验证两处 1/2 系数全准。",
+              "加起来是 3/2 就不等于 1 了，两项各有一半即 1/2。",
+              "x = 0 处 (ln|sec x + tan x|)′ = sec 0 = 1，所以 (1/2)ln|...| 的导数也是 1/2！"
+            ],
+            "prerequisite": "分别计算 sin x/(2 cos²x) 与 (1/2)ln|sec x + tan x| 在 x = 0 处的导数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-9-3",
+          "goal": "第三步：算一题 4 倍积分 ∫ 4 sec³x dx 练练倍数分配",
+          "plain": "把整个积分放大 4 倍成 ∫ 4 sec³x dx，同样把上面两个 1/2 都乘以 4，求出 sin x/cos²x 前的系数 k！",
+          "formula": "\\begin{gathered}\\frac{\\sin x}{2\\cos^2 x}\\\\[4pt]+\\frac12\\ln|\\sec x+\\tan x|+C\\end{gathered}",
+          "detail": "记忆：4 乘进去两项同时变 2，连带着对数项也成了 2 ln|sec x + tan x|。",
+          "transfer": {
+            "prompt": "迁移练习：在 cos x ≠ 0 上，若 ∫ 4 sec³x dx = k·(sin x / cos²x) + 2 ln|sec x + tan x| + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "因 ∫ sec³x dx 第一项是 (1/2)(sin x / cos²x)，乘 4 后变成 +2，故 k = 2。",
+            "remediation": "4·[(1/2)sin x/cos²x + (1/2)ln|sec x + tan x|] + C = 2 sin x/cos²x + 2 ln|sec x + tan x| + C，故 k = 2。",
+            "solution": "\\begin{gathered}4\\int\\sec^3 x\\,dx=2\\frac{\\sin x}{\\cos^2 x}\\\\[4pt]+2\\ln|\\sec x+\\tan x|+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sec-squared",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-10",
@@ -20387,7 +21220,101 @@
       "提负号写成 -(e^(-3x)/25)(3sin 4x+4cos 4x)+C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "识别 ∫ e^(ax) sin(bx) dx = e^(ax)(a sin bx − b cos bx)/(a² + b²) + C 中的参数",
+        "text": "这回是 a = −3、b = 4，先算勾股平方和分母：(−3)² + 4² = 9 + 16 = 25！",
+        "formula": "a=-3,\\;b=4\\implies a^2+b^2=25"
+      },
+      {
+        "change": "直接代入公式里的分子部分 (a sin bx − b cos bx)",
+        "text": "a = −3、−b = −4 居然两边同时带负号：−3 sin 4x − 4 cos 4x！",
+        "formula": "\\frac{e^{-3x}(-3\\sin 4x-4\\cos 4x)}{25}+C"
+      },
+      {
+        "change": "把公共负号统一提到分式最前面",
+        "text": "提负号之后括号内变正，干净写成 −(e^(−3x)/25)(3 sin 4x + 4 cos 4x) + C。",
+        "formula": "\\begin{gathered}-\\frac{e^{-3x}}{25}(3\\sin 4x+4\\cos 4x)\\\\[4pt]+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "使用公式 ∫ e^(ax) sin bx dx = e^(ax)(a sin bx − b cos bx)/(a² + b²) 时，当 a < 0、b > 0 恰好使括号两项同时为负，提出总负号后反而不易看错。",
+      "prerequisites": [
+        "分清 sin 公式是 a sin bx − b cos bx，cos 公式是 a cos bx + b sin bx",
+        "当 a = −3, b = 4 时会提公共负号并能通过求导验算检验无误"
+      ],
+      "strategy": "table-exp-neg3x-sin4x",
+      "solution": "\\begin{gathered}a=-3,\\;b=4,\\;a^2+b^2=25\\\\[4pt]I=\\frac{e^{-3x}(-3\\sin 4x-4\\cos 4x)}{25}+C\\\\[4pt]=-\\frac{e^{-3x}}{25}(3\\sin 4x+4\\cos 4x)+C\\end{gathered}",
+      "solutionExplanation": "将 a = −3, b = 4 代入标准公式 e^(ax)(a sin bx − b cos bx)/(a² + b²) + C，算得分母 25 并将两项负号一并提出即可。",
+      "steps": [
+        {
+          "id": "jc935-4-5-10-1",
+          "goal": "第一步：对比辨析：sin 公式分子用减号 (a sin bx − b cos bx)",
+          "plain": "跟第 6 题（cos 版）做个精准对照：积分 e^(ax) cos(bx) 时括号里面是 +b sin bx；但这题积分的是 e^(ax) sin(bx)，括号里面变成减号 −b cos bx！把 a = −3、b = 4 代进去，一正一负恰变出 −3 sin 4x − 4 cos 4x，正好双双带负号。",
+          "formula": "\\begin{gathered}\\frac{e^{-3x}\\bigl((-3)\\sin 4x-4\\cos 4x\\bigr)}{(-3)^2+4^2}\\\\[4pt]=-\\frac{e^{-3x}}{25}(3\\sin 4x+4\\cos 4x)\\end{gathered}",
+          "detail": "记忆法：第一轮分部把 e^(ax) 求导凑进，留给 cos bx 的导数是负 −b cos bx。",
+          "check": {
+            "prompt": "把 a = −3、b = 4 代入 e^(ax)(a sin bx − b cos bx)/(a² + b²) 后，(3 sin 4x ± 4 cos 4x) 提出最外层负号后里面中间是？",
+            "choices": [
+              "加号（+4 cos 4x）",
+              "减号（−4 cos 4x）",
+              "变成 7 sin 4x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！本来两项都是负的 −3 sin 4x − 4 cos 4x，把总负号提去外面，括号里面统统变成正号 +！",
+              "如果里面还是 −4 cos 4x，把外部负号乘回去就变成 +4 cos 4x 了，错了！",
+              "sin 4x 和 cos 4x 是线性无关的，系数不能直接加减合并。"
+            ],
+            "prerequisite": "提取 (−3 sin 4x − 4 cos 4x) 中的公因号 −1。"
+          }
+        },
+        {
+          "id": "jc935-4-5-10-2",
+          "goal": "第二步：用 5 秒求导检验，再也不会怕写错负号",
+          "plain": "用求导校验：对 −(3 sin 4x + 4 cos 4x)e^(−3x)/25 求导，外导 (−3) 与负号变 +3，给出 +(9 sin 4x + 12 cos 4x)；内导 12 cos 4x − 16 sin 4x 带着外头的负号给出 −(12 cos 4x − 16 sin 4x) = −12 cos 4x + 16 sin 4x！两项一加：cos 抵消成 0，sin 合出 25/25 = +1·e^(−3x)sin 4x！",
+          "formula": "\\begin{gathered}3(3\\sin 4x+4\\cos 4x)-(12\\cos 4x-16\\sin 4x)\\\\[4pt]=25\\sin 4x\\end{gathered}",
+          "detail": "甚至直接用 x = 0 处的导数检查常数：3·4 − 12 = 0 = e^0 sin 0，一眼确认两项比例是对的！",
+          "check": {
+            "prompt": "给 −e^(−3x)(3 sin 4x + 4 cos 4x)/25 求导验证，3 sin 4x 前乘外导 3 与内导 (−4 cos 4x)′ 各自贡献多少个 sin 4x？（加到一起乘 1/25）",
+            "choices": [
+              "−9 和 −16，合为 −25",
+              "9 和 +16，合为 25",
+              "9 和 −16，合为 −7"
+            ],
+            "correct": 1,
+            "feedback": [
+              "括号最前面已经提出了负号，和 (−3) 负负得正。",
+              "找对了！外负遇 (−3) 得 +9 sin 4x，外负遇 (4 cos 4x)′ = −16 sin 4x 又变 +16 sin 4x，相加正是 25。",
+              "内层 4 cos 4x 求导本来得 −16 sin 4x，别忘乘上括号最前面的总负号翻正！"
+            ],
+            "prerequisite": "核对 −[e^(−3x)(3 sin 4x + 4 cos 4x)]′ 中两个负号抵消。"
+          }
+        },
+        {
+          "id": "jc935-4-5-10-3",
+          "goal": "第三步：练一题 a = −2, b = 2 的最简衰减正弦积分",
+          "plain": "换成 ∫ e^(−2x) sin 2x dx：这里 a = −2, b = 2，本来得出 e^(−2x)(−2 sin 2x − 2 cos 2x)/8，上下约掉公因子 2，求出最前面正整数分母 k！",
+          "formula": "\\begin{gathered}-\\frac{e^{-3x}}{25}(3\\sin 4x+4\\cos 4x)\\\\[4pt]+C\\end{gathered}",
+          "detail": "当 |a| = b 时不要忘了把分子里的公共因子 |a| 跟分母 2a² 约掉一层！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(−2x) sin 2x dx = −[e^(−2x)/k](sin 2x + cos 2x) + C，求正整数 k。",
+            "answer": 4,
+            "signFeedback": "由 (−2)² + 2² = 8 除以分子公因子 2 约分后，分母为 8/2 = 4。",
+            "remediation": "e^(−2x)(−2 sin 2x − 2 cos 2x)/((−2)² + 2²) + C = −e^(−2x)·2(sin 2x + cos 2x)/8 + C = −(e^(−2x)/4)(sin 2x + cos 2x) + C，故 k = 4。",
+            "solution": "\\begin{gathered}\\frac{-2e^{-2x}(\\sin 2x+\\cos 2x)}{4+4}\\\\[4pt]=-\\frac{e^{-2x}}{4}(\\sin 2x+\\cos 2x)+C\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-sin",
+      "integral-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-11",
@@ -20413,7 +21340,99 @@
       "化简系数得 (1/8)sin 4x-(1/16)sin 8x+C。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "套用积化和差公式 sin α sin β = (1/2)[cos(α − β) − cos(α + β)]",
+        "text": "2x 与 6x 的差角是 −4x（cos(−4x) = cos 4x），和角是 8x，中间必须是减号！",
+        "formula": "\\sin 2x\\sin 6x=\\frac12(\\cos 4x-\\cos 8x)"
+      },
+      {
+        "change": "逐项套余弦积分公式 ∫ cos(kx) dx = (1/k)sin(kx) + C",
+        "text": "第一项除 4、第二项除 8，注意前面还有积化和差带来的因子 1/2。",
+        "formula": "\\frac12\\left(\\frac14\\sin 4x-\\frac18\\sin 8x\\right)+C"
+      },
+      {
+        "change": "乘开括号里的 1/2 化简分母",
+        "text": "1/2 × 1/4 = 1/8，1/2 × 1/8 = 1/16，加上 + C。",
+        "formula": "\\frac18\\sin 4x-\\frac{1}{16}\\sin 8x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在积分表遇上 sin(mx)sin(nx)（m ≠ n）时先按“半个 cos 差减 cos 和”拆开，别忘了外部 1/2 还要乘上各自的 1/4 和 1/8。",
+      "prerequisites": [
+        "记住 sin α sin β = (1/2)[cos(α − β) − cos(α + β)]（差在前、和在后）",
+        "会计算 ∫ cos(kx) dx = (1/k)sin(kx) + C"
+      ],
+      "strategy": "table-product-sum-sin2-sin6",
+      "solution": "\\begin{gathered}\\sin 2x\\sin 6x=\\frac12(\\cos 4x-\\cos 8x)\\\\[4pt]I=\\frac12\\Bigl(\\frac14\\sin 4x\\\\[2pt]-\\frac18\\sin 8x\\Bigr)+C\\\\[4pt]=\\frac18\\sin 4x-\\frac{1}{16}\\sin 8x+C\\end{gathered}",
+      "solutionExplanation": "由积化和差将 sin 2x sin 6x 化为 (1/2)(cos 4x − cos 8x)，积分各乘 1/4 与 1/8 后乘开外层 1/2 即得 (1/8)sin 4x − (1/16)sin 8x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-5-11-1",
+          "goal": "第一步：套用 sin 乘 sin 的积化和差，排准 cos 4x − cos 8x 的顺序",
+          "plain": "不同频率的 sin 2x 与 sin 6x 相乘，直接查表或套积化和差。念顺口诀“sin sin 等于半个 cos 差减 cos 和”：差是 2x−6x = −4x（偶函数保留 cos 4x），和是 8x，所以里面是 cos 4x − cos 8x！",
+          "formula": "\\sin 2x\\sin 6x=\\frac12(\\cos 4x-\\cos 8x)",
+          "detail": "若查积分表里的通用公式 sin mx sin nx = sin((m−n)x)/[2(m−n)] − sin((m+n)x)/[2(m+n)]，把 m−n = −4 与 sin(−4x)/−8 = +sin(4x)/8 约负号也能得出完全一样的正负号！",
+          "check": {
+            "prompt": "用积化和差拆分 sin 2x sin 6x，括号里哪一项前面是正号、哪一项是负号？",
+            "choices": [
+              "+sin 4x − sin 8x",
+              "+cos 4x − cos 8x",
+              "+cos 8x − cos 4x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "两个 sin 相乘展开全变成 cos，不会冒出 sin。",
+              "对！cos(α − β) 在前是正，cos(α + β) 在后是负。",
+              "这是常见反号错法，可通过 cos(4x) = cos(2x−6x) 展开验证确认是 cos 4x 在前。"
+            ],
+            "prerequisite": "记住 cos(α − β) − cos(α + β) = 2 sin α sin β。"
+          }
+        },
+        {
+          "id": "jc935-4-5-11-2",
+          "goal": "第二步：乘进 1/2 和 1/4, 1/8，得到 1/8 与 −1/16",
+          "plain": "cos 4x 积成 (1/4)sin 4x、−cos 8x 积成 −(1/8)sin 8x，最后外面的 1/2 一齐乘进去：得到 +(1/8)sin 4x − (1/16)sin 8x + C！",
+          "formula": "\\frac18\\sin 4x-\\frac{1}{16}\\sin 8x+C",
+          "detail": "求导验算极简：(1/2)cos 4x − (1/2)cos 8x = sin 2x sin 6x！",
+          "check": {
+            "prompt": "把结果 (1/8)sin 4x − (1/16)sin 8x + C 对 x 求导确认等于 sin 2x sin 6x 时，求导后系数是？",
+            "choices": [
+              "(1/4)cos 4x − (1/8)cos 8x",
+              "cos 4x − cos 8x",
+              "(1/2)cos 4x − (1/2)cos 8x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘了 sin 4x 求导会乘出来 4、sin 8x 会乘出来 8！",
+              "系数还有积化和差带来的因子 1/2 在。",
+              "找对了！(1/8)·4 = 1/2，(1/16)·8 = 1/2，正巧还原 (1/2)(cos 4x − cos 8x)。"
+            ],
+            "prerequisite": "算出 (1/8 sin 4x)′ = (1/2)cos 4x 与 (−1/16 sin 8x)′ = −(1/2)cos 8x。"
+          }
+        },
+        {
+          "id": "jc935-4-5-11-3",
+          "goal": "第三步：换成 ∫ sin x sin 3x dx，求拆出两正弦系数之和 a + b",
+          "plain": "换成 ∫ sin x sin 3x dx：积化和差得 (1/2)(cos 2x − cos 4x)，积分后分别得 +(1/4)sin 2x − (1/8)sin 4x + C，把两个系数相加算 a + b！",
+          "formula": "\\frac18\\sin 4x-\\frac{1}{16}\\sin 8x+C",
+          "detail": "注意题设两角分别是 x 和 3x（不相等且互不反号），因此无奇异除以零。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ sin x sin 3x dx = a sin 2x + b sin 4x + C，求 a + b。（可填小数或分数）",
+            "answer": 0.125,
+            "signFeedback": "由 (1/2)(cos 2x − cos 4x) 积出 (1/4)sin 2x − (1/8)sin 4x，故 a = +0.25, b = −0.125，和为 +0.125。",
+            "remediation": "sin x sin 3x = (1/2)(cos 2x − cos 4x)，积分得 (1/4)sin 2x − (1/8)sin 4x + C，所以 a + b = 1/4 − 1/8 = 1/8 = 0.125。",
+            "solution": "\\begin{gathered}\\frac12\\int(\\cos 2x-\\cos 4x)\\,dx\\\\[4pt]=\\frac14\\sin 2x-\\frac18\\sin 4x+C\\\\[4pt]a+b=\\frac14-\\frac18=0.125\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-12",
@@ -20439,7 +21458,100 @@
       "代回 u=2x 约去 1/2 得 x ln³(2x)-3x ln²(2x)+6x ln(2x)-6x+C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先做线性代换 u = 2x（dx = du/2）或者直接凑 d(x) 避开混乱",
+        "text": "先把 2x 整体看作 u，写出 (1/2)∫ ln³u du；其实如果注意到 d(2x) = 2 dx，外面配 1/2 就和表格对数幂公式对齐了！",
+        "formula": "u=2x\\implies\\int\\ln^3(2x)\\,dx=\\frac12\\int\\ln^3 u\\,du"
+      },
+      {
+        "change": "利用对数幂递推公式 ∫ ln^n u du = u ln^n u − n ∫ ln^(n−1) u du 连降三次",
+        "text": "n=3 出 −3∫ ln²u du；里面 −3[u ln²u − 2(u ln u − u)] 展开得到 (u ln³u − 3u ln²u + 6u ln u − 6u)！",
+        "formula": "\\frac12\\left(u\\ln^3 u-3u\\ln^2 u+6u\\ln u-6u\\right)+C"
+      },
+      {
+        "change": "惊喜一步：把 u = 2x 代回，所有项里的 2 正好跟外面的 1/2 约光！",
+        "text": "因为 u/2 = (2x)/2 = x！所以最后外侧全部变成清爽的 x 乘以各次对数（+1, −3, +6, −6 符号交错，刚好是阶乘倍数 3! = 6）。",
+        "formula": "\\begin{gathered}x\\ln^3(2x)-3x\\ln^2(2x)\\\\[4pt]+6x\\ln(2x)-6x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在 ∫ ln^n(ax) dx 里，只要凑进 d(ax) 就能跟 1/a 约消，因此所有常数倍 a 最终只待在对数 ln(ax) 括号里面，前面统统还是纯粹的 x！系数则按交错阶乘 1, −3, +6, −6 递增。",
+      "prerequisites": [
+        "记住对数高次幂公式 ∫ ln³u du = u(ln³u − 3 ln²u + 6 ln u − 6) + C",
+        "看懂为什么 ∫ ln³(kx) dx = x[ln³(kx) − 3 ln²(kx) + 6 ln(kx) − 6] + C 中的 k 不改变前系数"
+      ],
+      "strategy": "table-reduction-ln-cubed-2x",
+      "solution": "\\begin{gathered}u=2x,\\;I=\\frac12\\int\\ln^3 u\\,du\\\\[4pt]=\\frac{u}{2}\\Bigl(\\ln^3 u-3\\ln^2 u\\\\[2pt]+6\\ln u-6\\Bigr)+C\\\\[4pt]=x\\ln^3(2x)-3x\\ln^2(2x)\\\\[4pt]+6x\\ln(2x)-6x+C\\end{gathered}",
+      "solutionExplanation": "令 u = 2x 使 dx = du/2 化出 (1/2)∫ ln³u du；套三次对数递推得 (u/2)(ln³u − 3 ln²u + 6 ln u − 6) + C，回代 u = 2x 后 u/2 = x 完美约去 2。",
+      "steps": [
+        {
+          "id": "jc935-4-5-12-1",
+          "goal": "第一步：连降三次定出符号与系数序列 1, −3, +6, −6（3, 3×2, 3×2×1）",
+          "plain": "递推公式 ∫ ln^n u du = u ln^n u − n ∫ ln^(n−1) u du 记不住也能现场推：每次都会乘一个负的指数 (−n)！从 n=3 开始：第一项 +1；乘 −3 得 −3；再乘 −2 得 +6；再乘 −1 得 −6！记住 1, −3, +6, −6 正负正负交错。",
+          "formula": "\\begin{gathered}\\int\\ln^3 u\\,du=u\\ln^3 u-3\\int\\ln^2 u\\,du\\\\[4pt]=u\\left(\\ln^3 u-3\\ln^2 u+6\\ln u-6\\right)+C\\end{gathered}",
+          "detail": "通式就是 u · ∑ (−1)^k [3!/(3−k)!] ln^(3−k) u，乘数恰好是阶乘下降幂。",
+          "check": {
+            "prompt": "由对数幂递推展开 ∫ ln³u du = u(ln³u − 3 ln²u + p ln u + q) + C，系数 (p, q) 依次为？",
+            "choices": [
+              "p = −6, q = +6",
+              "p = +3, q = −3",
+              "p = +6, q = −6"
+            ],
+            "correct": 2,
+            "feedback": [
+              "符号必须按 +1, −3, +6, −6 正负交替。",
+              "第二轮 ∫ ln²u du 会再多乘个 2 变成 3×2 = 6，而不是 3。",
+              "对！每次乘负指数：−3 → (−3)(−2) = +6 → (+6)(−1) = −6。"
+            ],
+            "prerequisite": "逐次按公式 −3[u ln²u − 2(u ln u − u)] 展开核对系数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-12-2",
+          "goal": "第二步：回代 u = 2x 时，1/2 跟 u = 2x 相消变回清爽的 x！",
+          "plain": "刚刚设 u = 2x 留下的 1/2 差点吓一跳？别担心，代入 u = 2x 之后，每个括号外面乘着 (1/2)u = (1/2)(2x) = x！所以答案前面统统只留干干净净的 x，没有任何 1/2！",
+          "formula": "x\\ln^3(2x)-3x\\ln^2(2x)+6x\\ln(2x)-6x+C",
+          "detail": "求导验算太优雅：各对数项求导刚好接力把前一项降次出来的 3x ln²(2x)/x 等全对消，只留 1·ln³(2x) 与 (−6 + 6) = 0！",
+          "check": {
+            "prompt": "为什么最初凑微分出来的因子 1/2，在最终答案 x ln³(2x) − 3x ln²(2x) + 6x ln(2x) − 6x + C 里看不到了？",
+            "choices": [
+              "因为 1/2 跟回代 u = 2x 时每一项前面乘着的 u = 2x 刚好约成了 x",
+              "因为 ln(2x) = ln 2 + ln x 把 1/2 消掉了",
+              "因为被合并进了常数 C 里"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！因为 (u/2) = (2x)/2 = x，每一项的 u 都把 1/2 精准抵消了。",
+              "即便把 ln(2x) 拆开常数再合并，那也是 1/2 · 2x = x 约去 2 的体现。",
+              "每项都乘着变量 x，不是常数，绝不可能被吸收到 C 里！"
+            ],
+            "prerequisite": "将 u = 2x 代入公式前面的公共乘子 u/2。"
+          }
+        },
+        {
+          "id": "jc935-4-5-12-3",
+          "goal": "第三步：把 2x 换成 5x，秒选结尾 −kx 的常数倍数",
+          "plain": "换成 ∫ ln³(5x) dx（x > 0）：按上面的通用定理，1/5 和 u = 5x 一样互相抵消成 x，算出最后一次项 +k x 里的带符号整数 k！",
+          "formula": "\\begin{gathered}x\\ln^3(2x)-3x\\ln^2(2x)\\\\[4pt]+6x\\ln(2x)-6x+C\\end{gathered}",
+          "detail": "不论里面是 2x 还是 5x，x 前面永远按 +1, −3, +6, −6 排列，最后一次项永远是 −6x！",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ ln³(5x) dx = x ln³(5x) − 3x ln²(5x) + 6x ln(5x) + k x + C，求常数 k。",
+            "answer": -6,
+            "signFeedback": "由 (1/5)·(5x)(ln³(5x) − 3 ln²(5x) + 6 ln(5x) − 6) + C 可知末项是 −6x，故 k = −6。",
+            "remediation": "令 u = 5x 得 (1/5)∫ ln³u du = x[ln³(5x) − 3 ln²(5x) + 6 ln(5x) − 6] + C，所以 k = −6。",
+            "solution": "\\begin{gathered}\\frac15\\bigl[u(\\ln^3 u-3\\ln^2 u+6\\ln u-6)\\bigr]_{u=5x}+C\\\\[4pt]=\\cdots-6x+C\\implies k=-6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-log",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-13",
@@ -20465,7 +21577,100 @@
       "合并对数项得 -1/(2x)+(1/4)ln|x/(2-x)|+C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分母含有重零点因子 x² 与单次因子 (2 − x)，先按重根标准拆分",
+        "text": "重因子 x² 必须设出一次与二次两项：A/x + B/x² + D/(2 − x)。",
+        "formula": "\\frac{1}{x^2(2-x)}=\\frac{A}{x}+\\frac{B}{x^2}+\\frac{D}{2-x}"
+      },
+      {
+        "change": "快速求出 A = 1/4, B = 1/2, D = 1/4（赋值 x=0, x=2 再比 x² 系数）",
+        "text": "x=0 得 B = 1/2；x=2 得 D = 1/4；比 x² 系数 −A + D = 0 ⇒ A = D = 1/4！",
+        "formula": "\\frac{1}{4x}+\\frac{1}{2x^2}+\\frac{1}{4(2-x)}"
+      },
+      {
+        "change": "逐项积分并小心 1/(2 − x) 积分带的负号，最后把两对数合并成商",
+        "text": "∫ 1/(2x²) dx = −1/(2x)；∫ 1/(4(2−x)) dx = −(1/4)ln|2 − x|（因为 d(2−x) = −dx），于是 +(1/4)ln|x| − (1/4)ln|2−x| = (1/4)ln|x/(2−x)|！",
+        "formula": "-\\frac{1}{2x}+\\frac14\\ln\\left|\\frac{x}{2-x}\\right|+C"
+      }
+    ],
+    "teaching": {
+      "target": "对重零点部分分式 1/[x²(2 − x)]，先用赋值与比最高次秒定 1/(4x) + 1/(2x²) + 1/[4(2 − x)]，再牢记 (2 − x) 在分母积分要带负号并合写绝对值商。",
+      "prerequisites": [
+        "记住重根 x² 拆项必须同时设出 A/x 与 B/x²",
+        "注意 ∫ dx/(2 − x) = −ln|2 − x| + C（−x 的负号最易漏）"
+      ],
+      "strategy": "table-rational-double-zero-root",
+      "solution": "\\begin{gathered}\\frac{1}{x^2(2-x)}=\\frac{1}{4x}\\\\[2pt]+\\frac{1}{2x^2}+\\frac{1}{4(2-x)}\\\\[4pt]\\implies I=-\\frac{1}{2x}+\\frac14\\ln|x|\\\\[2pt]-\\frac14\\ln|2-x|+C\\\\[4pt]=-\\frac{1}{2x}+\\frac14\\ln\\left|\\frac{x}{2-x}\\right|+C\\end{gathered}",
+      "solutionExplanation": "先设为 A/x + B/x² + D/(2−x)，由代根与比 x² 系数算得 (1/4, 1/2, 1/4)；积分各得 (1/4)ln|x| − 1/(2x) − (1/4)ln|2−x| 并把两个对数之差合并。",
+      "steps": [
+        {
+          "id": "jc935-4-5-13-1",
+          "goal": "第一步：算出 1/[x²(2−x)] = 1/(4x) + 1/(2x²) + 1/[4(2−x)]",
+          "plain": "千万别偷懒少写了 A/x！或者不用设字母也行，直接凑：1/[x²(2−x)] = 1/2 · [(2−x)+x]/[x²(2−x)] = 1/(2x²) + 1/[2x(2−x)]，接着再裂一次 1/[x(2−x)] = 1/2[1/x + 1/(2−x)]，两行心算直接出 1/(2x²) + 1/(4x) + 1/[4(2−x)]！",
+          "formula": "\\begin{gathered}\\frac{1}{x^2(2-x)}=\\frac{1}{2x^2}\\\\[4pt]+\\frac{1}{4x}+\\frac{1}{4(2-x)}\\end{gathered}",
+          "detail": "逐级降幂凑 2 = (2−x)+x 简直是处理 1/[x^n(a−x)] 的零方程秒杀技！",
+          "check": {
+            "prompt": "把 1/[x²(2 − x)] 展开部分分式为 A/x + B/x² + D/(2 − x) 后，三个系数 (A, B, D) 分别是？",
+            "choices": [
+              "(1/4, 1/2, 1/4)",
+              "(−1/4, 1/2, 1/4)",
+              "(1/2, 1/4, 1/4)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！B = 1/2，D = 1/2² = 1/4，由 −A + D = 0 得 A = 1/4。",
+              "通分检验 x² 项是 A·(2−x)x + D·x² = (−A + D)x² = 0，因此 A 与 D 必同号为 +1/4。",
+              "代 x = 0 进 1/(2 − x) 应得 x² 上面的系数 B = 1/2，而不是 1/4。"
+            ],
+            "prerequisite": "逐项比对分子或做两次 2 = (2−x)+x 降幂拆分。"
+          }
+        },
+        {
+          "id": "jc935-4-5-13-2",
+          "goal": "第二步：注意 1/(2−x) 积分出负号与 1/(2x²) 积分变 −1/(2x)",
+          "plain": "三项积分有两处易错负号：1/(2x²) 是幂函数积分，得出 −1/(2x)；更阴险的是 +1/[4(2−x)]，虽然前面是加号，但对 2 − x 凑微分要吐出一个负号！所以变 −(1/4)ln|2−x|，正好与 +(1/4)ln|x| 合成商 (1/4)ln|x/(2−x)|！",
+          "formula": "\\begin{gathered}\\frac14\\ln|x|-\\frac14\\ln|2-x|-\\frac{1}{2x}+C\\\\[4pt]=-\\frac{1}{2x}+\\frac14\\ln\\left|\\frac{x}{2-x}\\right|+C\\end{gathered}",
+          "detail": "在 x = 1 处自检导数：1/2 + 1/4·(1 + 1) = 1/2 + 1/2 = 1，精确等于 1/[1·(2−1)] = 1！",
+          "check": {
+            "prompt": "为什么原本 +1/(4x) 与 +1/[4(2 − x)] 前都是加号，合并后却变成了商 ln|x / (2 − x)| 而不是乘积？",
+            "choices": [
+              "因为 x − 2 与 2 − x 互为倒数",
+              "因为 d(2 − x) = −dx，所以 ∫ dx/[4(2 − x)] 积出来后翻成了负号 −(1/4)ln|2 − x|",
+              "因为积分表默认把加法变成除法"
+            ],
+            "correct": 1,
+            "feedback": [
+              "2 − x 与 x − 2 互为相反数而不是倒数。",
+              "找对了！x 的系数是 −1（分母是 2 − x），积分后必须带负号，所以两个对数相减合写作商。",
+              "绝不是默认规律，完全由 (2 − x)′ = −1 引起的负号决定。"
+            ],
+            "prerequisite": "算出 ∫ dx/(2 − x) = −ln|2 − x| + C 的准确符号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-13-3",
+          "goal": "第三步：缩去常数 2 换成 ∫ dx/[x²(1 − x)] 练一遍重零点合并",
+          "plain": "把 2 换成 1 做最简模型 ∫ dx/[x²(1 − x)]（x ≠ 0, 1）：写 1/[x²(1 − x)] = [(1 − x) + x]/[x²(1 − x)] = 1/x² + 1/x + 1/(1 − x)，算出 −1/x 前的系数 k！",
+          "formula": "-\\frac{1}{2x}+\\frac14\\ln\\left|\\frac{x}{2-x}\\right|+C",
+          "detail": "1/(x²(1−x)) 这个裂项模型在级数和物理里极高频，务必熟到闭眼都能拆。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0, 1 上，若 ∫ dx/[x²(1 − x)] = k/x + ln|x/(1 − x)| + C，求常数 k。",
+            "answer": -1,
+            "signFeedback": "因 1/x² 积分等于 −1/x，故 k = −1（记得带负号）。",
+            "remediation": "1/[x²(1−x)] = 1/x² + 1/x + 1/(1−x)，积分得 −1/x + ln|x/(1−x)| + C，故 k = −1。",
+            "solution": "\\begin{gathered}\\frac{1}{x^2(1-x)}=\\frac{1}{x^2}+\\frac1x+\\frac{1}{1-x}\\\\[4pt]\\implies I=-\\frac1x+\\ln\\left|\\frac{x}{1-x}\\right|+C\\\\[4pt]\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-14",
@@ -20491,7 +21696,99 @@
       "代回 u=√(x-4) 得 2√(x-4)-4arctan(√(x-4)/2)+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把整个根号设作 u = √(x − 4) > 0，反解 x = u² + 4 与 dx = 2u du",
+        "text": "整块去根号以后，分母变 u² + 4，分子 √(x−4) dx 变成 2u² du。",
+        "formula": "u=\\sqrt{x-4},\\;x=u^2+4\\implies\\int\\frac{2u^2}{u^2+4}\\,du"
+      },
+      {
+        "change": "给分子 u² 添 4 减 4 拆假分式：u² = (u² + 4) − 4",
+        "text": "瞬间化为 2∫ [1 − 4/(u² + 4)] du，连长除法都不用写。",
+        "formula": "\\begin{gathered}2\\int\\left(1-\\frac{4}{u^2+4}\\right)du\\\\[4pt]=2u-4\\arctan\\frac{u}{2}+C\\end{gathered}"
+      },
+      {
+        "change": "别忘 1/(u² + 2²) 出 1/2 乘外边的 2×4 = 8 约得 4，回代 u = √(x − 4)",
+        "text": "2u − 4 arctan(u/2) 回代写成 2√(x − 4) − 4 arctan(√(x − 4)/2) + C。",
+        "formula": "2\\sqrt{x-4}-4\\arctan\\frac{\\sqrt{x-4}}{2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在 √(x − a)/x（x > a）里不要把分子当有理化折腾，直接令 u = √(x − a) 就能化为 2∫ u²/(u² + a) du = 2u − 2√a arctan(u/√a)。",
+      "prerequisites": [
+        "能由 u = √(x − 4) 快速写出 x = u² + 4 与 dx = 2u du",
+        "记住拆假分式 u²/(u² + 4) = 1 − 4/(u² + 4) 并小心 2 × 4 × (1/2) = 4"
+      ],
+      "strategy": "table-radical-sqrt-x4-over-x",
+      "solution": "\\begin{gathered}u=\\sqrt{x-4},\\;dx=2u\\,du\\\\[4pt]I=2\\int\\frac{u^2}{u^2+4}\\,du\\\\[4pt]=2\\int\\left(1-\\frac{4}{u^2+4}\\right)du\\\\[4pt]=2\\sqrt{x-4}-4\\arctan\\frac{\\sqrt{x-4}}{2}+C\\end{gathered}",
+      "solutionExplanation": "令 u = √(x−4) > 0（x = u²+4, dx = 2u du）将积分变为 2∫ u²/(u²+4) du；改写分子 u² = (u²+4)−4 拆项积分，得 2u − 4 arctan(u/2) + C 再回代。",
+      "steps": [
+        {
+          "id": "jc935-4-5-14-1",
+          "goal": "第一步：用 u = √(x − 4) 整个替换，立出假分式 2∫ u²/(u² + 4) du",
+          "plain": "看见 √(x − 4)/x 先想查表也能查，但不如十秒自己动手换 u = √(x − 4)：平方得 x = u² + 4、微分得 dx = 2u du，代进积分分子变 2u²、分母变 u² + 4！",
+          "formula": "u=\\sqrt{x-4}\\implies x=u^2+4,\\;I=2\\int\\frac{u^2}{u^2+4}\\,du",
+          "detail": "题干 x > 4 确保 u > 0 且分母 x ≠ 0。",
+          "check": {
+            "prompt": "设 u = √(x − 4)（x > 4）换元化简之后，原积分等价于？",
+            "choices": [
+              "∫ u²/(u² + 4) du",
+              "2∫ u²/(u² + 4) du",
+              "2∫ u/(u² + 4) du"
+            ],
+            "correct": 1,
+            "feedback": [
+              "dx = 2u du 前面还有因子 2，不能丢掉。",
+              "对！分子本来有 u = √(x−4)，再乘 dx = 2u du 恰成 2u² du。",
+              "原本分子上是 u，乘了 dx 里的 u 才成 u²，不是只有一个 u。"
+            ],
+            "prerequisite": "把 √(x−4) = u、x = u²+4 与 dx = 2u du 一并代入。"
+          }
+        },
+        {
+          "id": "jc935-4-5-14-2",
+          "goal": "第二步：拆 1 − 4/(u²+4)，算准外边 2 乘 4 再乘 (1/2) 得 −4 arctan(u/2)",
+          "plain": "分子配出 (u² + 4) − 4 裂开成 2∫[1 − 4/(u² + 4)] du。注意后面那一项有三处数字碰头：外面的 2、拆出来的 −4、以及 ∫ du/(u² + 2²) 自带的 1/2！三数一乘 2 × (−4) × (1/2) = −4！",
+          "formula": "\\begin{gathered}2\\int\\left(1-\\frac{4}{u^2+4}\\right)du\\\\[4pt]=2u-4\\arctan\\frac{u}{2}+C\\end{gathered}",
+          "detail": "求导验算在 x = 5（u = 1）：1 − 4·(1/2)/(1 + 1/4)·(1/2) = 1 − 4/5 = 1/5 = √(5−4)/5，完全吻合！",
+          "check": {
+            "prompt": "算完 2∫ [1 − 4/(u² + 4)] du 并回代 u = √(x − 4) 后，arctan(√(x−4)/2) 前面的系数是？",
+            "choices": [
+              "−2",
+              "−8",
+              "−4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分子上的拆项常数为 4 不是 2，2 × (−4) × (1/2) = −4。",
+              "−8 是忘了套反正切公式 ∫ du/(u² + 2²) 时还会掉出一个因子 1/2！",
+              "找对了！2 × (−4) × (1/2) = −4，刚好保留负号和系数 4。"
+            ],
+            "prerequisite": "计算 −2 · 4 · ∫ du/(u² + 2²) 的全部乘法系数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-14-3",
+          "goal": "第三步：把 4 缩成 1 计算 ∫ √(x − 1)/x dx，核对带符号系数 k",
+          "plain": "换成 ∫ √(x − 1)/x dx（x > 1）：设 u = √(x − 1) 变 2∫ u²/(u² + 1) du，这回 1/(u² + 1) 不再掉出 1/2，直接算出 arctan√(x − 1) 前的系数 k！",
+          "formula": "2\\sqrt{x-4}-4\\arctan\\frac{\\sqrt{x-4}}{2}+C",
+          "detail": "通式：∫ √(x − a)/x dx = 2√(x − a) − 2√a arctan√((x − a)/a) + C（x > a > 0）。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 1 上，若 ∫ √(x − 1)/x dx = 2√(x − 1) + k arctan√(x − 1) + C，求整数 k。",
+            "answer": -2,
+            "signFeedback": "由 2∫[1 − 1/(u²+1)]du = 2u − 2 arctan u + C 可知第二项前为负的 −2。",
+            "remediation": "令 u = √(x−1)（dx = 2u du）得 2∫[1 − 1/(u²+1)]du = 2√(x−1) − 2 arctan√(x−1) + C，故 k = −2。",
+            "solution": "\\begin{gathered}u=\\sqrt{x-1}\\implies 2\\int\\left(1-\\frac{1}{u^2+1}\\right)du\\\\[4pt]=2\\sqrt{x-1}-2\\arctan\\sqrt{x-1}+C\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-15",
@@ -20517,7 +21814,100 @@
       "约分化简为 x/(2(1+4x²))+(1/4)arctan(2x)+C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 4x² 看成 (2x)²，先提取 1/2 凑成 (1/2)∫ d(2x)/(1 + (2x)²)²",
+        "text": "不要忘了把 u = 2x 整体配进微分 d(2x) 时，外面要先除掉一个 2。",
+        "formula": "\\frac12\\int\\frac{d(2x)}{(1+(2x)^2)^2}"
+      },
+      {
+        "change": "对照已学的 ∫ du/(1 + u²)² = u/[2(1 + u²)] + (1/2)arctan u",
+        "text": "把 u = 2x 代入公式括号内：第一项是 2x/[2(1+4x²)] = x/(1+4x²)。",
+        "formula": "\\begin{gathered}\\frac12\\Bigl[\\frac{2x}{2(1+4x^2)}\\\\[2pt]+\\frac12\\arctan(2x)\\Bigr]+C\\end{gathered}"
+      },
+      {
+        "change": "乘开外层的公因子 1/2 得出最终答案",
+        "text": "1/2 × 1 = 1/2 得 x/[2(1+4x²)]，1/2 × 1/2 = 1/4 得 (1/4)arctan(2x)。",
+        "formula": "\\frac{x}{2(1+4x^2)}+\\frac14\\arctan(2x)+C"
+      }
+    ],
+    "teaching": {
+      "target": "遇上 ∫ dx/(1 + a²x²)²，记住“缩尺系数 1/a 会和第一项分子里的 ax 互约保留 x/[2(1+a²x²)]，而第二项 arctan(ax) 系数缩为 1/(2a)”。",
+      "prerequisites": [
+        "先凑微分 dx = (1/2)d(2x) 对齐基本重二次公式 ∫ du/(1 + u²)²",
+        "小心计算展开 (1/2)·(u/[2(1+u²)] + (1/2)arctan u) 中每一项的分母"
+      ],
+      "strategy": "table-linear-scale-quad-squared",
+      "solution": "\\begin{gathered}\\int\\frac{dx}{(1+4x^2)^2}\\\\[4pt]=\\frac12\\int\\frac{d(2x)}{(1+(2x)^2)^2}\\\\[4pt]=\\frac12\\Bigl[\\frac{x}{1+4x^2}\\\\[2pt]+\\frac12\\arctan(2x)\\Bigr]+C\\\\[4pt]=\\frac{x}{2(1+4x^2)}+\\frac14\\arctan(2x)+C\\end{gathered}",
+      "solutionExplanation": "先将 4x² 写成 (2x)² 凑成 (1/2)d(2x)，代入标准表公式 ∫ du/(1+u²)² = u/[2(1+u²)] + (1/2)arctan u 后乘 1/2 化简即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-15-1",
+          "goal": "第一步：配成 (1/2)∫ du/(1+u²)² 并代入公式（留意分子上的 2x 约去 2）",
+          "plain": "第 8 题我们看的是 1/(x² + a²)²，这一题是 1/(1 + (kx)²)²！同样简单：把 4x² 看成 u²（u = 2x），前面放一个 1/2 凑 d(2x)。套进 ∫ du/(1+u²)²，括号内第一项是 (2x)/[2(1+4x²)]，上下约掉 2 变 x/(1+4x²)，随后再乘外边的 1/2 刚好变回 x/[2(1+4x²)]！",
+          "formula": "\\begin{gathered}\\frac12\\Bigl[\\frac{2x}{2(1+4x^2)}\\\\[2pt]+\\frac12\\arctan(2x)\\Bigr]+C\\end{gathered}",
+          "detail": "又见同一规律：线性缩尺 u = kx 后，第一项分子里的 k 与外层 1/k 互抵，永远保持 x/[2(1+k²x²)]！",
+          "check": {
+            "prompt": "把括号外的公因子 1/2 乘进去化简完毕后，两项的分母倍数（不含 1+4x²）分别是？",
+            "choices": [
+              "4 和 4",
+              "2 和 2",
+              "2 和 4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "第一项分子有 2x，先约分掉了 2，最后分母只有外边的那个 2，而不是 4。",
+              "第二项 (1/2)arctan(2x) 乘上外面的 1/2，分母变为 2×2 = 4。",
+              "对！第一项 (1/2)·[2x/(2(1+4x²))] = x/[2(1+4x²)]（分母 2）；第二项 (1/2)·(1/2) = 1/4（分母 4）。"
+            ],
+            "prerequisite": "分别把 (1/2) 乘上括号里的 x/(1 + 4x²) 与 (1/2)arctan(2x)。"
+          }
+        },
+        {
+          "id": "jc935-4-5-15-2",
+          "goal": "第二步：用 x = 0 点极速验算 1/2 + 1/4·2 = 1",
+          "plain": "做对做错，取 x = 0 一试便知！原式在 x = 0 值是 1/(1+0)² = 1。看我们的答案：第一项 x/[2(1+4x²)] 在 0 处求导是 1/2；第二项 (1/4)arctan(2x) 在 0 处求导乘上 (2x)′ = 2 恰好也是 2/4 = 1/2！1/2 + 1/2 = 1，严丝合缝！",
+          "formula": "\\frac{x}{2(1+4x^2)}+\\frac14\\arctan(2x)+C",
+          "detail": "带系数查表题用 x = 0 验导数往往只需要两秒钟就能抓出全部粗心错误。",
+          "check": {
+            "prompt": "用 x = 0 处导数值应等于 1 来验证答案，其中 (1/4)arctan(2x) 在 x = 0 的导数值为？",
+            "choices": [
+              "1/2",
+              "1",
+              "1/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！内层 2x 导数 2 乘外层 1/4 等于 1/2，加上第一项的 1/2 刚好等于 1。",
+              "这两项各自提供一半即 1/2。",
+              "arctan(2x) 求导时内层 2x 还会给出因子 2，因此 (1/4) × 2 = 1/2。"
+            ],
+            "prerequisite": "利用链式法则求 [(1/4)arctan(2x)]′ 在 x = 0 处的值。"
+          }
+        },
+        {
+          "id": "jc935-4-5-15-3",
+          "goal": "第三步：把 4x² 换成 16x²（u = 4x），口算 arctan(4x) 前面的系数",
+          "plain": "换成 ∫ dx/(1 + 16x²)²：令 u = 4x 提出 1/4，此时第一项依然保持 x/[2(1 + 16x²)]，算出后边 arctan(4x) 前面的系数 k！",
+          "formula": "\\frac{x}{2(1+4x^2)}+\\frac14\\arctan(2x)+C",
+          "detail": "公式归纳：∫ dx/(1 + a²x²)² = x/[2(1+a²x²)] + [1/(2a)]arctan(ax) + C（a > 0）。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(1 + 16x²)² = x/[2(1 + 16x²)] + k arctan(4x) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.125,
+            "signFeedback": "由 16x² = (4x)² 凑出 (1/4)d(4x)，再乘公式里的 1/2 得 k = 1/8 = 0.125。",
+            "remediation": "∫ dx/(1 + (4x)²)² = (1/4)[4x/[2(1+16x²)] + (1/2)arctan(4x)] + C = x/[2(1+16x²)] + (1/8)arctan(4x) + C，故 k = 0.125。",
+            "solution": "\\begin{gathered}\\frac14\\int\\frac{d(4x)}{(1+(4x)^2)^2}\\\\[4pt]=\\frac{x}{2(1+16x^2)}+\\frac18\\arctan(4x)+C\\implies k=0.125\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-16",
@@ -20543,7 +21933,99 @@
       "回代 u=3/x 得 (1/3)arccos(3/x)+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "条件已限定 x > 3：做倒代换 u = 3/x（0 < u < 1），开根号无需考虑负号",
+        "text": "由 x = 3/u 得 dx = −(3/u²)du，分母 x√(x² − 9) = (3/u)·(3√(1−u²)/u) 正好把 3/u² 约走一个！",
+        "formula": "\\begin{gathered}u=\\frac{3}{x}\\;(0<u<1)\\\\[4pt]x=\\frac{3}{u},\\;dx=-\\frac{3}{u^2}\\,du\\end{gathered}"
+      },
+      {
+        "change": "代回并化简为 −(1/3)∫ du/√(1 − u²)",
+        "text": "负号不要丢掉：因为 (arccos u)′ = −1/√(1 − u²)，所以带负号刚好一步出 +arccos u！",
+        "formula": "-\\frac13\\int\\frac{du}{\\sqrt{1-u^2}}=\\frac13\\arccos u+C"
+      },
+      {
+        "change": "把 u = 3/x 代回写作标准反余弦（即 arcsec(x/3)）形式",
+        "text": "注意题干限定了 x > 3，因此不写绝对值；若区间扩大为 |x| > 3 则需写成 |x|。",
+        "formula": "\\frac13\\arccos\\frac{3}{x}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在 x > a 区间上查表用 ∫ dx/[x√(x² − a²)] = (1/a)arccos(a/x) + C（等价于 −(1/a)arcsin(a/x) + C₁），借助倒代换 u = a/x 瞬间看清负号为何消掉。",
+      "prerequisites": [
+        "记住反余弦导数 (arccos u)′ = −1/√(1 − u²)，且与 arcsin u 只差常数 π/2",
+        "注意题设 x > 3（所以 x 与 u = 3/x 均为正）不必套绝对值"
+      ],
+      "strategy": "table-reciprocal-arccos-gt3",
+      "solution": "\\begin{gathered}u=\\frac{3}{x}\\;(0<u<1),\\;dx=-\\frac{3}{u^2}\\,du\\\\[4pt]I=-\\frac13\\int\\frac{du}{\\sqrt{1-u^2}}\\\\[4pt]=\\frac13\\arccos u+C\\\\[4pt]=\\frac13\\arccos\\frac{3}{x}+C\\end{gathered}",
+      "solutionExplanation": "在 x > 3 上令 u = 3/x（0 < u < 1），化为 −(1/3)∫ du/√(1−u²)；利用 (arccos u)′ = −1/√(1−u²) 直接积分并回代即得 (1/3)arccos(3/x) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-5-16-1",
+          "goal": "第一步：借倒代换 u = 3/x 消去 u²，看为什么正适合用 arccos u 而不是 arcsin u",
+          "plain": "4.2 节遇到过这题，那会儿写成 −(1/3)arcsin(3/x)；而积分表里喜欢利用 arccos u + arcsin u = π/2 把前面的负号吃掉，写成干净的正数 +(1/3)arccos(3/x)！你看：倒代换后剩下 −(1/3)∫ du/√(1−u²)，把负号直接塞进 −du/√(1−u²) = d(arccos u)，负号瞬间消失变正！",
+          "formula": "\\begin{gathered}-\\frac13\\int\\frac{du}{\\sqrt{1-u^2}}=\\frac13\\int d(\\arccos u)\\\\[4pt]=\\frac13\\arccos\\frac{3}{x}+C\\end{gathered}",
+          "detail": "两种写法（−1/3 arcsin 与 +1/3 arccos）仅差固定常数 π/6，求导完全一致。",
+          "check": {
+            "prompt": "为何在 x > 3 上，−(1/3)∫ du/√(1 − u²) 可以直接等于正的 +(1/3)arccos u + C？",
+            "choices": [
+              "因为 (arccos u)′ = −1/√(1 − u²)，前面的负号刚好与导数的负号抵消成正",
+              "因为 arccos u = −arcsin u",
+              "因为 x > 3 时 √(1 − u²) 是负的"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(arccos u)′ = −1/√(1 − u²) 自带负号，所以积分号前面的减号正好被它吸收！",
+              "arccos u = π/2 − arcsin u（两者相加等于 π/2，差个常数，不是直接等于 −arcsin u）。",
+              "算术平方根 √(1 − u²) 始终为正。"
+            ],
+            "prerequisite": "对照 (arccos u)′ = −1/√(1 − u²) 与 −(1/3)∫ du/√(1 − u²) 的符号关系。"
+          }
+        },
+        {
+          "id": "jc935-4-5-16-2",
+          "goal": "第二步：注意定义域 x > 3（所以不需要在 3/x 上套 |x|）",
+          "plain": "细看题目限制了“在 x > 3 的区间上”，因此 u = 3/x 永远为正（0 < u < 1），√(x²−9) 拆 u 时直接得出 3√(1−u²)/u（不用套绝对值），结果直接写 (1/3)arccos(3/x) + C。要是换成全定义域 |x| > 3，就需要把 x 写成 |x| 了。",
+          "formula": "\\frac13\\arccos\\frac{3}{x}+C",
+          "detail": "验证导数在 x = 5：(1/3)·[−1/√(1 − 9/25)]·(−3/25) = +1/[(4/5)·25] = 1/20 = 1/(5·√16)，分毫不差！",
+          "check": {
+            "prompt": "对结果 (1/3)arccos(3/x) + C 求导验证等于 1/[x√(x² − 9)]（x > 3），两处负号来自哪里？",
+            "choices": [
+              "对 (1/x) 求导不带负号",
+              "(arccos u)′ 自带一个负号，且 (3/x)′ = −3/x² 也带一个负号，负负得正",
+              "只有 x = 3 时才会消掉负号"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(1/x)′ = −1/x² 一定带负号。",
+              "找对了！链式求导时两重负号负负得正，最后约掉 x 得到正的 1/[x√(x² − 9)]。",
+              "在所有 x > 3 上，(3/x)′ = −3/x² 永远为负，两负永远抵消。"
+            ],
+            "prerequisite": "列出 [(1/3)arccos(3/x)]′ 的链式求导因子验证正负号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-16-3",
+          "goal": "第三步：把 9 换成 25（x > 5）口算系数 1/5",
+          "plain": "换成 ∫ dx/[x√(x² − 25)]（x > 5）：套用查表式 (1/a)arccos(a/x) + C（这里 a = 5），立刻给出小数系数 k！",
+          "formula": "\\frac13\\arccos\\frac{3}{x}+C",
+          "detail": "记住：在 x > a > 0 上，∫ dx/[x√(x²−a²)] = (1/a)arccos(a/x) + C = (1/a)arcsec(x/a) + C。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 5 上，若 ∫ dx/[x√(x² − 25)] = k arccos(5/x) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.2,
+            "signFeedback": "因 a = 5 且公式采用 arccos(a/x)，前面的系数是正的 +1/5 = +0.2。",
+            "remediation": "在 x > 5 上令 u = 5/x 得 −(1/5)∫ du/√(1−u²) = (1/5)arccos(5/x) + C，故 k = 0.2。",
+            "solution": "\\begin{gathered}x>5\\implies\\frac15\\arccos\\frac5x+C\\\\[4pt]\\implies k=0.2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arcsin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-17",
@@ -20569,7 +22051,100 @@
       "回代得 (1/4)ln|3+2x|+3/(4(3+2x))+C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "设 u = 3 + 2x（那么 x = (u − 3)/2, dx = du/2）把平方分母中心对齐到单变量 u²",
+        "text": "也可以直接在分子配 x = [(3 + 2x) − 3]/2，两种写法其实一模一样！",
+        "formula": "\\begin{gathered}u=3+2x,\\;x=\\frac{u-3}{2}\\\\[4pt]\\implies\\frac14\\int\\frac{u-3}{u^2}\\,du\\end{gathered}"
+      },
+      {
+        "change": "把 (u − 3)/u² 拆成 1/u − 3/u² 分别积分",
+        "text": "注意公因子 1/4 = (1/2 from x)·(1/2 from dx) 守在最外面！里面 −3∫ u^(−2) du 积分出 +3/u。",
+        "formula": "\\frac14\\left(\\ln|u|+\\frac{3}{u}\\right)+C"
+      },
+      {
+        "change": "乘开 1/4 并回代 u = 3 + 2x（分式项注意是正号）",
+        "text": "(1/4)ln|3 + 2x| + 3/[4(3 + 2x)] + C。",
+        "formula": "\\frac14\\ln|3+2x|+\\frac{3}{4(3+2x)}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在标准表型 ∫ x/(ax + b)² dx 里用 u = ax + b 平移并缩放，特别留心外侧出 1/a²，以及 −b/u² 积分后变正号 +b/u。",
+      "prerequisites": [
+        "会计算代换 u = 3 + 2x 带来两处因子 1/2 合出 1/4",
+        "牢记 ∫ (−3/u²) du = +3/u，避免第二项写成减号"
+      ],
+      "strategy": "table-linear-over-squared-binom",
+      "solution": "\\begin{gathered}u=3+2x,\\;x=\\frac{u-3}{2},\\;dx=\\frac12\\,du\\\\[4pt]I=\\frac14\\int\\left(\\frac1u-\\frac{3}{u^2}\\right)\\\\[2pt]du\\\\[4pt]=\\frac14\\ln|3+2x|+\\frac{3}{4(3+2x)}+C\\end{gathered}",
+      "solutionExplanation": "设 u = 3 + 2x（x = (u−3)/2, dx = du/2）化为 (1/4)∫(1/u − 3/u²)du；积分出 (1/4)(ln|u| + 3/u) + C 并回代即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-17-1",
+          "goal": "第一步：设 u = 3 + 2x，数清两处的 1/2 怎样乘出外层因子 1/4",
+          "plain": "遇上 ∫ x/(a + bx)² dx，直接把分母里的一次式 3 + 2x 设成整体 u 最痛快！因为从 x = (u − 3)/2 里掉出一个 1/2，从 dx = du/2 里又掉出一个 1/2，合起来外面必须乘上 1/4，被积函数则彻底精简成 (u − 3)/u² = 1/u − 3/u²！",
+          "formula": "\\begin{gathered}\\frac{(u-3)/2}{u^2}\\cdot\\frac{du}{2}\\\\[4pt]=\\frac14\\int\\left(\\frac{1}{u}-\\frac{3}{u^2}\\right)du\\end{gathered}",
+          "detail": "若是查 ∫ x dx/(a + bx)² = [ln|a + bx| + a/(a + bx)]/b² + C，把 a=3, b=2 代进去一样秒出！",
+          "check": {
+            "prompt": "用 u = 3 + 2x 替换完 ∫ x/(3 + 2x)² dx 后，提取出来的纯分数因子是？",
+            "choices": [
+              "1/2",
+              "1/4",
+              "1/8"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x = (u−3)/2 与 dx = du/2 各自给出一个 1/2，相乘等于 1/4。",
+              "对！b = 2 时永远在最外面出现 1/b² = 1/4。",
+              "没有 1/8，总共只出两次 1/2。"
+            ],
+            "prerequisite": "把 x = (u − 3)/2 与 dx = du/2 同时代入检验分母乘积。"
+          }
+        },
+        {
+          "id": "jc935-4-5-17-2",
+          "goal": "第二步：对 −3/u² 积分翻正得 +3/u，并乘进 1/4",
+          "plain": "最容易错符号的地方就在 −∫ 3/u² du！记住 u^(−2) 积分变 −u^(−1)，又来一个负号，因此 −(3) × (−1/u) = +3/u（加号！）！再把 1/4 乘进去，得出 +(3/4)/(3 + 2x)。",
+          "formula": "\\frac14\\ln|3+2x|+\\frac{3}{4(3+2x)}+C",
+          "detail": "反向求导检验（用通分一眼看清）：1/[2(3+2x)] − 3·2/[4(3+2x)²] = [2(3+2x) − 6]/[4(3+2x)²] = x/(3+2x)²，常数 6 精确抵消零！",
+          "check": {
+            "prompt": "积分完毕后，分式项 k/[4(3 + 2x)] 前面的带符号常数系数是？",
+            "choices": [
+              "+3/2",
+              "−3/4",
+              "+3/4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "外面的总因子是 1/4 不是 1/2，所以分子 3 要配分母 4。",
+              "−3u^(−2) 积分时乘出来的指数 −1 会把减号翻转成加号 +3/4。",
+              "找对了！(1/4)∫ (−3/u²) du = +(3/4)/u，分式前面一定是正号。"
+            ],
+            "prerequisite": "计算 (1/4) · (−3) · ∫ u^(−2) du 的正负号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-17-3",
+          "goal": "第三步：把 3 换成 1 计算 ∫ x/(1 + 2x)² dx，算清楚正分数 k",
+          "plain": "换成 ∫ x/(1 + 2x)² dx（1 + 2x ≠ 0）：照着上面的模板 a = 1, b = 2，直接写出 +k/(1 + 2x) 里的正小数值 k！",
+          "formula": "\\frac14\\ln|3+2x|+\\frac{3}{4(3+2x)}+C",
+          "detail": "公式查表检验：∫ x/(a + bx)² dx = [ln|a + bx| + a/(a + bx)]/b² + C 里的 +a/b²。",
+          "transfer": {
+            "prompt": "迁移练习：在 1 + 2x ≠ 0 上，若 ∫ x/(1 + 2x)² dx = (1/4)ln|1 + 2x| + k/(1 + 2x) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "由 u = 1 + 2x 得 (1/4)∫ (1/u − 1/u²) du = (1/4)(ln|u| + 1/u) + C，故 k = +1/4 = +0.25。",
+            "remediation": "令 u = 1 + 2x 得 (1/4)∫ (1/u − 1/u²)du = (1/4)ln|1 + 2x| + 1/[4(1 + 2x)] + C，所以 k = 0.25。",
+            "solution": "\\begin{gathered}u=1+2x\\\\[4pt]\\implies\\frac14\\int\\left(\\frac1u-\\frac{1}{u^2}\\right)du\\\\[4pt]=\\frac14\\ln|1+2x|+\\frac{1}{4(1+2x)}+C\\\\[4pt]\\implies k=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-reciprocal",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-18",
@@ -20595,7 +22170,100 @@
       "将 5/6 乘入各项合并得最终结果并加 +C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "套用正弦幂次递推公式：∫ sin^n x dx = −(1/n)sin^(n−1) x cos x + [(n−1)/n] ∫ sin^(n−2) x dx",
+        "text": "先把 n = 6 代进去降成 ∫ sin⁴x dx；随后再代 n = 4、n = 2 一路递推降到底！",
+        "formula": "\\begin{gathered}\\int\\sin^6 x\\,dx=-\\frac16\\sin^5 x\\cos x\\\\[4pt]+\\frac56\\int\\sin^4 x\\,dx\\end{gathered}"
+      },
+      {
+        "change": "把 n = 4 与 n = 2 依次代入并把括号算清楚",
+        "text": "∫ sin⁴x dx = −(1/4)sin³x cos x + (3/4)[−(1/2)sin x cos x + x/2]。",
+        "formula": "\\begin{gathered}\\int\\sin^4 x\\,dx=-\\frac14\\sin^3 x\\cos x\\\\[4pt]-\\frac38\\sin x\\cos x+\\frac38 x+C_1\\end{gathered}"
+      },
+      {
+        "change": "小心把外层系数 5/6 乘进上面的全部三项",
+        "text": "5/6 × (−1/4) = −5/24；5/6 × (−3/8) = −5/16；5/6 × (+3/8) = +5/16！",
+        "formula": "\\begin{gathered}-\\frac16\\sin^5 x\\cos x-\\frac{5}{24}\\sin^3 x\\cos x\\\\[4pt]-\\frac{5}{16}\\sin x\\cos x+\\frac{5}{16}x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握三角高偶次幂的递推公式降阶法：从 sin⁶x 一级级按 (n−1)/n 缩放降到 4、2、0，并特别看准结尾纯线性项 (5/6)·(3/4)·(1/2)·x = (5/16)x（正像沃利斯积分公式里的偶数因子 5!!/6!!）！",
+      "prerequisites": [
+        "记住三角幂降阶公式 ∫ sin^n x dx = −(1/n)sin^(n−1) x cos x + ((n−1)/n) ∫ sin^(n−2) x dx",
+        "熟悉基础降幂结论 ∫ sin²x dx = −(1/2)sin x cos x + x/2 + C"
+      ],
+      "strategy": "table-reduction-sin-6th",
+      "solution": "\\begin{gathered}\\int\\sin^6 x\\,dx=-\\frac16\\sin^5 x\\cos x\\\\[2pt]+\\frac56\\int\\sin^4 x\\,dx\\\\[4pt]\\int\\sin^4 x\\,dx=-\\frac14\\sin^3 x\\cos x\\\\[2pt]-\\frac38\\sin x\\cos x+\\frac38 x\\\\[4pt]\\implies I=-\\frac16\\sin^5 x\\cos x\\\\[2pt]-\\frac{5}{24}\\sin^3 x\\cos x\\\\[4pt]-\\frac{5}{16}\\sin x\\cos x+\\frac{5}{16}x+C\\end{gathered}",
+      "solutionExplanation": "依次用正弦递推式取 n = 6, 4, 2 逐次降阶：首项出 −(1/6)sin⁵x cos x，接着 5/6 乘入 ∫ sin⁴x dx = −(1/4)sin³x cos x − (3/8)sin x cos x + (3/8)x 即得全部系数。",
+      "steps": [
+        {
+          "id": "jc935-4-5-18-1",
+          "goal": "第一步：连续三次套降阶公式 n = 6 → 4 → 2，注意连乘分数系数 (5/6)(3/4)(1/2)",
+          "plain": "真拿半角公式把 sin⁶x 展开成 (1−cos 2x)³/8 要算三遍倍角和降幂，用递推公式简直爽歪歪！n=6 给 −(1/6)sin⁵x cos x + (5/6)∫ sin⁴x dx；接着展开 ∫ sin⁴x dx = −(1/4)sin³x cos x + (3/4)[−(1/2)sin x cos x + (1/2)x]！记住口诀：每层三角项前负、唯独最后的 x 项前正！",
+          "formula": "\\begin{gathered}\\int\\sin^6 x\\,dx=-\\frac16\\sin^5 x\\cos x\\\\[4pt]+\\frac56\\Bigl(-\\frac14\\sin^3 x\\cos x\\\\[2pt]-\\frac38\\sin x\\cos x+\\frac38 x\\Bigr)+C\\end{gathered}",
+          "detail": "记忆结尾的 x 系数超神：偶数次 (2m) 末尾系数正好就是双阶乘比 (5·3·1)/(6·4·2) = 5/16（也是 sin⁶x 在实轴上的平均值）！",
+          "check": {
+            "prompt": "用递推公式先把 n = 4 的 ∫ sin⁴x dx 算出来（作为下一步乘 5/6 的中间块），其中最后的 x 项系数是？",
+            "choices": [
+              "5/16",
+              "3/4",
+              "3/8"
+            ],
+            "correct": 2,
+            "feedback": [
+              "5/16 是乘了 5/6 之后 ∫ sin⁶x dx 的最终系数。",
+              "3/4 还要再乘上 ∫ sin²x dx 里留下来的常数项 1/2 x，即 (3/4)×(1/2) = 3/8。",
+              "对！∫ sin⁴x dx 末尾是 +(3/4)(1/2)x = +(3/8)x（随后乘外侧 5/6 才会变成 5/16 x）。"
+            ],
+            "prerequisite": "计算 ∫ sin⁴x dx 中 (3/4) · ∫ sin²x dx 产生的线性项。"
+          }
+        },
+        {
+          "id": "jc935-4-5-18-2",
+          "goal": "第二步：展开 5/6 约分算出 −5/24 与 −5/16、+5/16",
+          "plain": "小心把 5/6 分别乘进三项并且约分：5/6 × (−1/4) = −5/24；而 5/6 × (±3/8) 中的 3 跟分母的 6 约掉因子 3 留 2，分母变为 2×8 = 16，一举给出 −5/16 和 +5/16！",
+          "formula": "\\begin{gathered}-\\frac16\\sin^5 x\\cos x-\\frac{5}{24}\\sin^3 x\\cos x\\\\[4pt]-\\frac{5}{16}\\sin x\\cos x+\\frac{5}{16}x+C\\end{gathered}",
+          "detail": "一秒自检：取 x = 0 代入被积式 sin⁶0 = 0；求导答案 −1/6·0 − 0 − 5/16 + 5/16 = 0（因后两项在 x=0 处导数为 −5/16 + 5/16 = 0）！",
+          "check": {
+            "prompt": "利用 x = 0 时被积函数 sin⁶0 = 0 快速自检：在 x = 0 处带 sin⁵ 与 sin³ 的项导数均为 0，剩下那两项导数之和是？",
+            "choices": [
+              "−5/16 + 5/16 = 0（精确验证末尾系数大小相等且一负一正）",
+              "−5/24 + 5/16 ≠ 0",
+              "+5/16 + 5/16 = 5/8"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！(−5/16 sin x cos x)′ 在 0 点是 −5/16，(+5/16 x)′ = +5/16，刚好精准对消为 0！",
+              "sin³x 在 0 处至少是 x³，求导后 x² 项为 0，在 0 点贡献 0；起作用的是 −(5/16)sin x cos x。",
+              "三角乘积项前面全是负号，末尾 x 项前面才是正号，两项互消。"
+            ],
+            "prerequisite": "求 (−5/16 sin x cos x + 5/16 x)′ 在 x = 0 处的值检验系数匹配。"
+          }
+        },
+        {
+          "id": "jc935-4-5-18-3",
+          "goal": "第三步：报出上面中间块 ∫ sin⁴x dx 线性项系数 3/8 = 0.375",
+          "plain": "趁热打铁检验 ∫ sin⁴x dx 自己的线性项系数：按照刚才中间算出来的 +(3/8)x，直接把 3/8 化成小数填写 k！",
+          "formula": "\\begin{gathered}-\\frac16\\sin^5 x\\cos x-\\frac{5}{24}\\sin^3 x\\cos x\\\\[4pt]-\\frac{5}{16}\\sin x\\cos x+\\frac{5}{16}x+C\\end{gathered}",
+          "detail": "记忆偶次幂均值口诀：sin² 平均 1/2、sin⁴ 平均 3/8、sin⁶ 平均 5/16。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ sin⁴x dx = −(1/4)sin³x cos x − (3/8)sin x cos x + k x + C，求系数 k。（可填小数或分数）",
+            "answer": 0.375,
+            "signFeedback": "由 (3/4)·(1/2)x = +(3/8)x 可见末尾一次项是正的 +0.375。",
+            "remediation": "取 n=4 递推：−(1/4)sin³x cos x + (3/4)(−(1/2)sin x cos x + x/2) + C = ⋯ + (3/8)x + C，故 k = 3/8 = 0.375。",
+            "solution": "\\begin{gathered}-\\frac14\\sin^3 x\\cos x\\\\[2pt]+\\frac34\\left(-\\frac12\\sin x\\cos x+\\frac{x}{2}\\right)+C\\\\[4pt]=\\cdots+\\frac38 x+C\\implies k=0.375\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sin",
+      "integral-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-19",
@@ -20621,7 +22289,99 @@
       "化简后一项系数 -2⁴/8=-2，写出完整结果加 +C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "套用二次幂乘双曲根式公式：∫ x²√(x² − a²) dx = (x/8)(2x² − a²)√(x² − a²) − (a⁴/8)ln|x + √(x² − a²)| + C",
+        "text": "或者不想硬记 8 与 a⁴ 系数，也可以将 x²√(x²−a²) 看作 x³−a²x 之微分解分部；查表时先锁定 a = 2！",
+        "formula": "a=2\\implies \\frac{a^4}{8}=\\frac{16}{8}=2"
+      },
+      {
+        "change": "把 a = 2 代入代数项 (x/8)(2x² − 4)√(x² − 4) 并抽出 2 约分",
+        "text": "2x² − 4 = 2(x² − 2)，把 2 跟外边的 8 约简成清爽的 (x/4)(x² − 2)√(x² − 4)。",
+        "formula": "\\begin{gathered}\\frac{x}{8}(2x^2-4)\\sqrt{x^2-4}\\\\[4pt]=\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\end{gathered}"
+      },
+      {
+        "change": "加上负的对数项 −2 ln|x + √(x² − 4)| + C（|x| > 2 必须保留绝对值）",
+        "text": "由于定义域允许 x < −2，对数里面的真数 x + √(x² − 4) 在左半轴取负，绝对值不可少。",
+        "formula": "\\begin{gathered}\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\\\[4pt]-2\\ln\\left|x+\\sqrt{x^2-4}\\right|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握标准表型 ∫ x²√(x² − a²) dx（分母 8、对数前带 −a⁴/8 也是负数且绝对值必保留），并通过代入参数 a = 2 与约简因子 2 得到简洁表达。",
+      "prerequisites": [
+        "记住积分表公式 ∫ x²√(x² − a²) dx = (x/8)(2x² − a²)√(x² − a²) − (a⁴/8)ln|x + √(x² − a²)| + C",
+        "知道题设 |x| > 2 时左半支 x < −2 决定了必须保留对数里的绝对值号"
+      ],
+      "strategy": "table-x2-sqrt-x2-minus-a2",
+      "solution": "\\begin{gathered}a=2,\\;\\frac{a^4}{8}=2\\\\[4pt]I=\\frac{x}{8}(2x^2-4)\\sqrt{x^2-4}\\\\[2pt]-2\\ln\\left|x+\\sqrt{x^2-4}\\right|+C\\\\[4pt]=\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\\\[4pt]-2\\ln\\left|x+\\sqrt{x^2-4}\\right|+C\\end{gathered}",
+      "solutionExplanation": "对号取 a = 2 代入标准公式，将首项 (x/8)(2x²−4)√(x²−4) 约简因子 2 为 (x/4)(x²−2)√(x²−4)，对数系数 −a⁴/8 = −16/8 = −2 且对 |x| > 2 保留绝对值。",
+      "steps": [
+        {
+          "id": "jc935-4-5-19-1",
+          "goal": "第一步：对照积分表把 a = 2 代入，约简首项里的公共因子 2",
+          "plain": "标准表里 ∫ x²√(x² − a²) dx 的分母都是 8！代进 a = 2（即 a² = 4, a⁴ = 16）：前面出现 (x/8)(2x² − 4)√(x² − 4)，看到 2x² − 4 里的 2 了吗？顺手提一个 2 出来和分母 8 约成 4，写得干干净净：(x/4)(x² − 2)√(x² − 4)！",
+          "formula": "\\begin{gathered}\\frac{x}{8}(2x^2-4)\\sqrt{x^2-4}\\\\[4pt]=\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\end{gathered}",
+          "detail": "直观量纲检查：被积函数渐近于 x³，所以首项积分结果最高次必须是 x⁴/4！你看 (x/4)·x²·x = x⁴/4 刚好吻合！",
+          "check": {
+            "prompt": "用无穷远处首项逼近快速核对系数：当 |x| 极大时 x²√(x² − 4) 近似于 x³，其积分最高项必须是 x⁴/4。那么代入 a = 2 约分后，结果首项里写着？",
+            "choices": [
+              "(x/4)(x² − 2)√(x² − 4)",
+              "(x/2)(x² − 2)√(x² − 4)",
+              "(x/8)(x² − 2)√(x² − 4)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(x/4)·x²·x = x⁴/4，一秒用量纲与渐近阶数确定首项绝对是 (x/4) 开头！",
+              "展开变 x⁴/2 大了一倍。",
+              "(x/8)(x²−2)√(...) 展开最高次只有 x⁴/8，少了一半！忘了 (2x² − 4) 约掉的因子 2。"
+            ],
+            "prerequisite": "利用 x → +∞ 时最高幂阶应为 ∫ x³ dx = x⁴/4 核对首项分母 4。"
+          }
+        },
+        {
+          "id": "jc935-4-5-19-2",
+          "goal": "第二步：算对数项 −a⁴/8 = −16/8 = −2 并保持绝对值，用求导复核系数",
+          "plain": "再看后面的对数项系数：记住它是负的四次方 −a⁴/8！对于 a = 2，a⁴ = 16，除以 8 正好得整数 −2，即 −2 ln|x + √(x² − 4)| + C。",
+          "formula": "\\begin{gathered}\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\\\[4pt]-2\\ln\\left|x+\\sqrt{x^2-4}\\right|+C\\end{gathered}",
+          "detail": "如果写忘了求导自检方法：记 (x⁴−2x²)′/... 算出分子 (4x³−4x)(x²−4)？快速验算可在 x = √5 点代入求值！",
+          "check": {
+            "prompt": "代入积分表公式计算 −a⁴/8 · ln|x + √(x² − 4)|（a = 2），对数前的带符号系数是？",
+            "choices": [
+              "−1/2",
+              "−2",
+              "+2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "a⁴ = 2⁴ = 16，16/8 = 2 不是 1/2（若是 a = 1 才给出 −1/8）。",
+              "找对了！−2⁴/8 = −16/8 = −2，而且前号必定为负。",
+              "由于被积根号里是 x² − a²（减号），因此公式尾部的对数项必定带负号。"
+            ],
+            "prerequisite": "代入 a = 2 到 −a⁴/8 并核对负号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-19-3",
+          "goal": "第三步：取单位半径 a = 1（∫ x²√(x² − 1) dx），算清 −1/8 系数",
+          "plain": "把 a = 2 缩回最简原型 a = 1，作 ∫ x²√(x² − 1) dx（|x| > 1）：此时 2x² − 1 没有公因子 2 可约，对数前面则是 −1⁴/8 = −1/8，求出小数 k！",
+          "formula": "\\begin{gathered}\\frac{x}{4}(x^2-2)\\sqrt{x^2-4}\\\\[4pt]-2\\ln\\left|x+\\sqrt{x^2-4}\\right|+C\\end{gathered}",
+          "detail": "记忆：a = 1 是这个积分表公式的原生态面貌 (x/8)(2x²−1)√(x²−1) − (1/8)ln|x+√(x²−1)|。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| > 1 上，若 ∫ x²√(x² − 1) dx = (x/8)(2x² − 1)√(x² − 1) + k ln|x + √(x² − 1)| + C，求系数 k。（可填小数或分数）",
+            "answer": -0.125,
+            "signFeedback": "由公式 −(a⁴/8)ln|...| 取 a = 1 得 k = −1/8 = −0.125（不要漏负号）。",
+            "remediation": "代入 a = 1 到标准公式得 (x/8)(2x²−1)√(x²−1) − (1/8)ln|x+√(x²−1)| + C，故 k = −1/8 = −0.125。",
+            "solution": "\\begin{gathered}a=1\\implies-\\frac{a^4}{8}=-\\frac18=-0.125\\\\[4pt]\\implies k=-0.125\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sqrt-difference-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-20",
@@ -20647,7 +22407,100 @@
       "回代 t=tan(x/2) 得 (1/4)ln|(2+tan(x/2))/(2-tan(x/2))|+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "与第 4.4.15 题一样用万能代换 t = tan(x/2)，但注意分母 3 < 5 会出现负的 t² 系数！",
+        "text": "3(1 + t²) + 5(1 − t²) = 8 − 2t²，这回分母是“常数减平方”而不是“加平方”，结果会变成对数而不是 arctan！",
+        "formula": "\\begin{gathered}t=\\tan\\frac{x}{2}\\\\[4pt]\\implies\\int\\frac{2\\,dt}{3(1+t^2)+5(1-t^2)}\\\\[4pt]=\\int\\frac{dt}{4-t^2}\\end{gathered}"
+      },
+      {
+        "change": "看准分子分母顺序：套 ∫ dt/(a² − t²) = [1/(2a)]ln|(a + t)/(a − t)| + C",
+        "text": "分母是 4 − t² = 2² − t²（t² 在后带减号！），因此分子是 2 + t、分母是 2 − t，且前面系数 1/(2a) = 1/4。",
+        "formula": "\\frac14\\ln\\left|\\frac{2+t}{2-t}\\right|+C"
+      },
+      {
+        "change": "把 t = tan(x/2) 回代并留着绝对值号",
+        "text": "因为 3 + 5 cos x 会跨越 0（cos x = −3/5 处间断），所以绝对值必须保留！",
+        "formula": "\\frac14\\ln\\left|\\frac{2+\\tan(x/2)}{2-\\tan(x/2)}\\right|+C"
+      }
+    ],
+    "teaching": {
+      "target": "分辨三角分式 ∫ dx/(a + b cos x) 的分水岭：当 |a| > |b| 时归结为 arctan，当 |a| < |b| 时分母化成 a² − t²，结果彻底转变为平方差自然对数！",
+      "prerequisites": [
+        "会判别 3(1 + t²) + 5(1 − t²) = 8 − 2t²（t² 项系数变负导致转为对数）",
+        "牢记 ∫ dt/(a² − t²) = [1/(2a)]ln|(a + t)/(a − t)| + C 中谁加谁减的顺序（分子为 +t 时的导数为正）"
+      ],
+      "strategy": "table-weierstrass-3plus5cos-ln",
+      "solution": "\\begin{gathered}t=\\tan\\frac{x}{2},\\;dx=\\frac{2\\,dt}{1+t^2}\\\\[4pt]I=\\int\\frac{2\\,dt}{8-2t^2}\\\\[2pt]=\\int\\frac{dt}{2^2-t^2}\\\\[4pt]=\\frac14\\ln\\left|\\frac{2+t}{2-t}\\right|+C\\\\[2pt](t=\\tan(x/2))\\end{gathered}",
+      "solutionExplanation": "令 t = tan(x/2) 把 1/(3 + 5 cos x) 化为 ∫ 2 dt/(8 − 2t²) = ∫ dt/(4 − t²)；因 t² 前为负号，套 ∫ dt/(a²−t²) = [1/(2a)]ln|(a+t)/(a−t)|（a = 2）即得解。",
+      "steps": [
+        {
+          "id": "jc935-4-5-20-1",
+          "goal": "第一步：识别分水岭 |a| = 3 < |b| = 5，万能变换化出 ∫ dt/(4 − t²)",
+          "plain": "在第 4.4.15 题 ∫ dx/(5 + 3 cos x) 里算出的是 arctan；这回常数 3 和系数 5 调了个头变成 3 + 5 cos x！做万能代换 t = tan(x/2) 一算：3(1+t²) + 5(1−t²) = 8 − 2t²，约掉分子 2 变 ∫ dt/(4 − t²)。因为是 4 减 t²，答案立刻从 arctan 翻盘成 ln！",
+          "formula": "\\begin{gathered}\\frac{2\\,dt}{3(1+t^2)+5(1-t^2)}\\\\[4pt]=\\frac{2\\,dt}{8-2t^2}=\\frac{dt}{2^2-t^2}\\end{gathered}",
+          "detail": "一般定律：对于 1/(A + B cos x)，只要 |A| < |B| 就必有实零点，原函数必为对数形式。",
+          "check": {
+            "prompt": "为何 ∫ dx/(5 + 3 cos x) 的结果是 arctan，而把系数对调成 ∫ dx/(3 + 5 cos x) 后却变成了 ln？",
+            "choices": [
+              "因为只是随便换用公式而已",
+              "因为 3(1 + t²) + 5(1 − t²) = 8 − 2t² 让 t² 前面成了负号，从 u² + a² 变成了 a² − t²",
+              "因为 3 是奇数而 5 是奇数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "这两种函数的原函数类型截然不同，不可能随便互换。",
+              "对！A(1 + t²) + B(1 − t²) 里 t² 的系数是 A − B：5 − 3 > 0 走 arctan，3 − 5 < 0 走 ln！",
+              "与奇偶性无关，完全看常数与余弦系数的大小差 A − B 的正负。"
+            ],
+            "prerequisite": "计算 A(1 + t²) + B(1 − t²) 中 t² 系数 A − B 的符号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-20-2",
+          "goal": "第二步：搞清 ∫ dt/(a² − t²) 分子是 (a + t) 还是 (a − t)（加号在分子！）",
+          "plain": "记公式最易混两个版本：∫ dt/(t² − a²) 出 [1/(2a)]ln|(t − a)/(t + a)|（减号在上）；而这里是 4 − t²（t² 被减！），所以把分式上下颠倒翻符号变成 +[1/(2a)]ln|(2 + t)/(2 − t)|（加号在上）！",
+          "formula": "\\begin{gathered}\\frac14\\ln\\left|\\frac{2+t}{2-t}\\right|+C\\\\[4pt]=\\frac14\\ln\\left|\\frac{2+\\tan(x/2)}{2-\\tan(x/2)}\\right|+C\\end{gathered}",
+          "detail": "一秒自检在 t = 0（x = 0）：ln((2+t)/(2−t))′ = 1/(2+t) + 1/(2−t) = 4/(4−t²)，前面再乘 1/4 刚好变回 +1/(4−t²)，正负号绝对稳！",
+          "check": {
+            "prompt": "计算 ∫ dt/(2² − t²) 且前面写正系数 +1/4 时，对数绝对值里面的分式必须是？",
+            "choices": [
+              "(t − 2)/(t + 2)",
+              "(2 − t)/(2 + t)",
+              "(2 + t)/(2 − t)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "|t − 2| 与 |2 − t| 相等，所以这选项还是把减号放在了分子上，会反号。",
+              "若写 (2−t)/(2+t)，在 t=0 处求导得 −1/(4−t²) 变成了负数，差一个负号！",
+              "找对了！因为 ∫ dt/(4−t²) = (1/4)∫ [1/(2+t) + 1/(2−t)]dt，而 −t 求导又出负号让两项都翻正相加，故是 (2+t)/(2−t)。"
+            ],
+            "prerequisite": "将 1/[(2−t)(2+t)] 裂项为 (1/4)[1/(2+t) + 1/(2−t)] 后注意 d(2−t) = −dt。"
+          }
+        },
+        {
+          "id": "jc935-4-5-20-3",
+          "goal": "第三步：把 +5 cos x 换成 −5 cos x，算 ∫ dx/(3 − 5 cos x) 的系数 k",
+          "plain": "换成 ∫ dx/(3 − 5 cos x)：分母变成 3(1 + t²) − 5(1 − t²) = 8t² − 2 = 2(4t² − 1)！约掉 2 后成了 ∫ dt/((2t)² − 1)（这回 t² 在前面变正了），求出 ln|(2 tan(x/2) − 1)/(2 tan(x/2) + 1)| 前面的系数 k！",
+          "formula": "\\frac14\\ln\\left|\\frac{2+\\tan(x/2)}{2-\\tan(x/2)}\\right|+C",
+          "detail": "体会一下对比：3 + 5 cos x 出 4 − t²（加在上）；3 − 5 cos x 出 (2t)² − 1（减在上），但外部系数竟然都是 1/4！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(3 − 5 cos x) = k ln|(2 tan(x/2) − 1)/(2 tan(x/2) + 1)| + C，求系数 k。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "因 ∫ dt/[(2t)² − 1] = (1/2)∫ d(2t)/[(2t)² − 1] = (1/4)ln|(2t−1)/(2t+1)| + C，故 k = +1/4 = +0.25。",
+            "remediation": "t = tan(x/2) 得 ∫ 2 dt/[3(1+t²) − 5(1−t²)] = ∫ dt/(4t²−1) = (1/4)ln|(2 tan(x/2)−1)/(2 tan(x/2)+1)| + C，故 k = 0.25。",
+            "solution": "\\begin{gathered}\\int\\frac{2\\,dt}{8t^2-2}=\\frac12\\int\\frac{d(2t)}{(2t)^2-1}\\\\[4pt]=\\frac14\\ln\\left|\\frac{2\\tan(x/2)-1}{2\\tan(x/2)+1}\\right|+C\\\\[4pt]\\implies k=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-21",
@@ -20673,7 +22526,100 @@
       "因 u²+1=3x，回代约去 3 得 √(3x-1)/x+3arctan√(3x-1)+C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "设 u = √(3x − 1) > 0（x > 1/3），反解 x = (u² + 1)/3 与 dx = (2/3)u du",
+        "text": "整块去根号后，分母里的 u = √(3x − 1) 会跟 dx 里的 u 约掉，只留 6/(u² + 1)²！",
+        "formula": "u=\\sqrt{3x-1}\\implies x=\\frac{u^2+1}{3},\\;dx=\\frac23 u\\,du"
+      },
+      {
+        "change": "化简系数：(2/3) ÷ (1/9) = 6，然后直接查 1/(u² + 1)² 表公式",
+        "text": "6·[u/[2(u²+1)] + (1/2)arctan u] = 3u/(u² + 1) + 3 arctan u + C。",
+        "formula": "6\\int\\frac{du}{(u^2+1)^2}=\\frac{3u}{u^2+1}+3\\arctan u+C"
+      },
+      {
+        "change": "注意第一项分母 u² + 1 恰好等于 3x！把 3 与 3 约光写回 √(3x−1)/x",
+        "text": "因为 u = √(3x − 1) ⇒ u² + 1 = 3x，于是 3u/(u² + 1) = 3√(3x − 1)/(3x) = √(3x − 1)/x！",
+        "formula": "\\frac{\\sqrt{3x-1}}{x}+3\\arctan\\sqrt{3x-1}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在 ∫ dx/[x²√(ax − 1)] 中先设 u = √(ax − 1) 化归为 2a∫ du/(u² + 1)²，随后套公式并借 u² + 1 = ax 把前面的常数倍数 a 约干抹净，留下纯洁的 √(ax−1)/x + a arctan√(ax−1)。",
+      "prerequisites": [
+        "会计算 (2/3) / ((u²+1)/3)² = 6/(u²+1)² 的分数化简",
+        "套完 ∫ du/(u² + 1)² 后能自觉利用 u² + 1 = 3x 把分式项约去 3"
+      ],
+      "strategy": "table-radical-sub-to-u2-plus-1-sq",
+      "solution": "\\begin{gathered}u=\\sqrt{3x-1},\\;x=\\frac{u^2+1}{3}\\\\[2pt]dx=\\frac23 u\\,du\\\\[4pt]I=6\\int\\frac{du}{(u^2+1)^2}\\\\[4pt]=\\frac{3u}{u^2+1}+3\\arctan u+C\\\\[4pt]=\\frac{\\sqrt{3x-1}}{x}+3\\arctan\\sqrt{3x-1}+C\\end{gathered}",
+      "solutionExplanation": "令 u = √(3x−1)（x = (u²+1)/3, dx = 2/3 u du）约出 6∫ du/(u²+1)²；套重二次平方表公式得 3u/(u²+1) + 3 arctan u + C，因 u²+1 = 3x 约去 3 即得解。",
+      "steps": [
+        {
+          "id": "jc935-4-5-21-1",
+          "goal": "第一步：设 u = √(3x − 1)，细心算好 x² 分母里的 (1/3)² 变出总倍数 6",
+          "plain": "看着像根式 + x² 很难搞？只要令 u = √(3x − 1)，两边平方得出 3x = u² + 1 ⇒ x = (u²+1)/3, dx = (2/3)u du。注意分母是 x²！平方后带来 (1/3)² = 1/9，翻到分子变成乘 9，乘上 (2/3) 正是 6；u 与分母的 √ 约掉，立成 6∫ du/(u² + 1)²！",
+          "formula": "\\begin{gathered}\\frac{\\frac23 u\\,du}{\\left(\\frac{u^2+1}{3}\\right)^2 u}\\\\[4pt]=\\frac{6\\,du}{(u^2+1)^2}\\end{gathered}",
+          "detail": "若是忘了对 1/3 也平方而错用 3，就会少算成 2 而不是 6。",
+          "check": {
+            "prompt": "把 u = √(3x − 1)、x = (u² + 1)/3、dx = (2/3)u du 代回整理后，1/(u² + 1)² 前面的常数倍数是？",
+            "choices": [
+              "18",
+              "2",
+              "6"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x = (u² + 1)/3 平方分母是 9 不是 27，9 × 2/3 = 6。",
+              "分母里是 x² 而不是 x，(1/3)² = 1/9 翻上来乘 2/3 得 9 × 2/3 = 6！",
+              "对！(2/3) ÷ (1/9) = 6，且分子分母各一个 u 互约掉了。"
+            ],
+            "prerequisite": "计算 (2/3) ÷ (1/3)² 注意分母中 x² 带来的 1/9 系数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-21-2",
+          "goal": "第二步：套 1/(u² + 1)² 公式并利用 u² + 1 = 3x 约掉因子 3",
+          "plain": "算出 6·[u/(2(u²+1)) + (1/2)arctan u] = 3u/(u² + 1) + 3 arctan u + C 后别停在半山腰！记住最开始的 u² + 1 就是 3x，代回去一看，分子的 3 和分母 3x 里的 3 约光了，直接缩成清爽的 √(3x − 1)/x！",
+          "formula": "\\begin{gathered}\\frac{3u}{u^2+1}+3\\arctan u+C\\\\[4pt]=\\frac{\\sqrt{3x-1}}{x}+3\\arctan\\sqrt{3x-1}+C\\end{gathered}",
+          "detail": "也可验证导数在 x = 2/3（即 u = 1）：(3/2)/(2/3)？精确算出第一项导数 [(3/2)/√1 · 2/3 − 1/(2/3)²] + 3/2 · 3/(2·2) = 1/(4/9·1) = 9/4，确等于 1/[(2/3)²·1] = 9/4！",
+          "check": {
+            "prompt": "把 3u/(u² + 1) 回代成 √(3x − 1)/x 时，分子里原来的 3 为何不见了？",
+            "choices": [
+              "因为 u² + 1 = 3x，3 刚好与分母 3x 里的因子 3 互相约掉了",
+              "因为 3 是整数常数吸收到 C 里去了",
+              "因为 (3x)′ = 3"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！因为 3√(3x − 1)/(3x) 上下同除 3 即得 √(3x − 1)/x。",
+              "它是乘在变元函数上的因子，绝不能丢给 C；是与分母 3x 约分掉的。",
+              "是代数代换 u² + 1 = 3x 的直接约分结果，并非求导。"
+            ],
+            "prerequisite": "将 u² + 1 代换回 3x 并与分子上的 3 约分。"
+          }
+        },
+        {
+          "id": "jc935-4-5-21-3",
+          "goal": "第三步：把 3x − 1 换成 2x − 1，看前系数依然无 2 且 k = 2",
+          "plain": "换成 ∫ dx/[x²√(2x − 1)]（x > 1/2）：令 u = √(2x − 1) 得 4∫ du/(u² + 1)² = 2u/(u² + 1) + 2 arctan u + C；用 u² + 1 = 2x 约光前面的 2 得 √(2x − 1)/x，说出 arctan√(2x − 1) 前的系数 k！",
+          "formula": "\\frac{\\sqrt{3x-1}}{x}+3\\arctan\\sqrt{3x-1}+C",
+          "detail": "通式真漂亮：∫ dx/[x²√(ax − 1)] = √(ax − 1)/x + a arctan√(ax − 1) + C（x > 1/a）。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 1/2 上，若 ∫ dx/[x²√(2x − 1)] = √(2x − 1)/x + k arctan√(2x − 1) + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "令 u = √(2x−1)（dx = u du）化为 4∫ du/(u²+1)² = 2u/(u²+1) + 2 arctan u + C，故 arctan 前系数 k = 2。",
+            "remediation": "x = (u²+1)/2 ⇒ ∫ du/[(u²+1)/2]² = 4[u/[2(u²+1)] + (1/2)arctan u] + C = √(2x−1)/x + 2 arctan√(2x−1) + C，故 k = 2。",
+            "solution": "\\begin{gathered}u=\\sqrt{2x-1}\\implies 4\\int\\frac{du}{(u^2+1)^2}\\\\[4pt]=\\frac{\\sqrt{2x-1}}{x}+2\\arctan\\sqrt{2x-1}+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-22",
@@ -20699,7 +22645,100 @@
       "第二项 -∫x/√(4-x²)dx=(1/2)∫d(4-x²)/√(4-x²)=√(4-x²)，合并加 +C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "看到 √[(2 − x)/(2 + x)]（|x| < 2），给根号里上下同乘正数 (2 − x) 有理化分子！",
+        "text": "不用设 u = √[(2−x)/(2+x)] 去拆高次分式！根号下同乘 (2 − x) 立刻变成 (2 − x)/√(4 − x²)！",
+        "formula": "\\sqrt{\\frac{2-x}{2+x}}=\\frac{2-x}{\\sqrt{4-x^2}}\\quad(|x|<2)"
+      },
+      {
+        "change": "把 (2 − x)/√(4 − x²) 拆成“常数项（出 arcsin）”和“一次项（凑 d(4−x²)）”两半",
+        "text": "第一半 ∫ 2 dx/√(4 − x²) = 2 arcsin(x/2)；第二半 −∫ x dx/√(4 − x²) = +(1/2)∫ (4−x²)^(−1/2) d(4 − x²)！",
+        "formula": "2\\int\\frac{dx}{\\sqrt{4-x^2}}-\\int\\frac{x\\,dx}{\\sqrt{4-x^2}}"
+      },
+      {
+        "change": "算准后一半负负得正变 +√(4 − x²)",
+        "text": "记住 (√(4 − x²))′ = −x/√(4 − x²)，所以原本的 −x/√(4 − x²) 积分出来恰是正号 +√(4 − x²)！",
+        "formula": "2\\arcsin\\frac{x}{2}+\\sqrt{4-x^2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "遇上 √[(a − x)/(a + x)] 千万别直接硬令根号等于 u 绕大弯，只需上下同乘 √(a − x) 瞬间化成 (a − x)/√(a² − x²)，拆两半一秒搞定！",
+      "prerequisites": [
+        "看懂 |x| < 2 时 2 − x > 0 故 √((2 − x)²) = 2 − x",
+        "会拆一次除以 √(a² − x²) 为 a arcsin(x/a) ∓ √(a² − x²)"
+      ],
+      "strategy": "table-rationalize-num-sqrt-ratio",
+      "solution": "\\begin{gathered}\\sqrt{\\frac{2-x}{2+x}}\\\\[2pt]=\\frac{2-x}{\\sqrt{4-x^2}}\\\\[4pt]I=2\\int\\frac{dx}{\\sqrt{4-x^2}}\\\\[2pt]+\\frac12\\int\\frac{d(4-x^2)}{\\sqrt{4-x^2}}\\\\[4pt]=2\\arcsin\\frac{x}{2}+\\sqrt{4-x^2}+C\\end{gathered}",
+      "solutionExplanation": "在 |x| < 2 上将分子分母同乘 √(2−x) 有理化分子得 (2−x)/√(4−x²)，拆分为 2/√(4−x²) − x/√(4−x²) 并分别套反正弦和根式凑微分即得。",
+      "steps": [
+        {
+          "id": "jc935-4-5-22-1",
+          "goal": "第一步：同乘 √(2 − x) 有理化分子，十秒避开有理大拆分！",
+          "plain": "跟 4.4.23 题外面有 1/x 的情况不同，这题干干净净没有 1/x，千万别去设 u = √[(2−x)/(2+x)] 拆成四次分式了！在 |x| < 2 下 2 − x > 0，给根号里上下同乘 (2 − x)，分子瞬间变成平方式脱掉根号变成 2 − x，分母合成平方差 √(4 − x²)！",
+          "formula": "\\begin{gathered}\\sqrt{\\frac{2-x}{2+x}}=\\frac{\\sqrt{(2-x)^2}}{\\sqrt{4-x^2}}\\\\[4pt]=\\frac{2-x}{\\sqrt{4-x^2}}\\end{gathered}",
+          "detail": "哪怕在 |x| < 2 里碰到 √[(2+x)/(2−x)]，同样同乘 √(2+x) 变成 (2+x)/√(4−x²) 秒解！",
+          "check": {
+            "prompt": "在 |x| < 2 上，将 √[(2 − x)/(2 + x)] 的分子有理化并化成标准拆分型式后等于？",
+            "choices": [
+              "(2 − x)/√(4 − x²)",
+              "(2 + x)/√(4 − x²)",
+              "(4 − x²)/(2 − x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！分子 (2 − x) > 0 直接去掉平方根，分母合成 √((2+x)(2−x)) = √(4 − x²)。",
+              "原本分子是 (2 − x)，要同乘 (2 − x) 才能让分子脱根号。",
+              "应该往分子有理化成 (2 − x)/√(4 − x²)，这样才能拆开接标准表公式。"
+            ],
+            "prerequisite": "在 |x| < 2 上计算 √((2−x)(2−x)) / √((2+x)(2−x))。"
+          }
+        },
+        {
+          "id": "jc935-4-5-22-2",
+          "goal": "第二步：算准 −∫ x dx/√(4 − x²) = +√(4 − x²)（注意负负得正！）",
+          "plain": "劈开成 2∫ dx/√(4−x²) − ∫ x dx/√(4−x²)。前一项直接查表是 2 arcsin(x/2)（注意没有 1/2！∫ dx/√(a²−x²) = arcsin(x/a)，别和 arctan 的 1/a 记串了！）；后一项 −x dx = +(1/2)d(4−x²) 得出正号 +√(4 − x²)！",
+          "formula": "\\begin{gathered}2\\int\\frac{dx}{\\sqrt{2^2-x^2}}\\\\[2pt]+\\frac12\\int(4-x^2)^{-\\frac12}\\,d(4-x^2)\\\\[4pt]=2\\arcsin\\frac{x}{2}+\\sqrt{4-x^2}+C\\end{gathered}",
+          "detail": "考场易错警报：arcsin(x/a) 前面是不除 a 的（只有 1）；而本题分子本身有个 2 才写出 2 arcsin(x/2)。",
+          "check": {
+            "prompt": "用 x = 0 快速验证导数 2 arcsin(x/2) + √(4 − x²) 在 0 处等于 √((2−0)/(2+0)) = 1，第一项 2 arcsin(x/2) 在 0 处的导数是？",
+            "choices": [
+              "2",
+              "1",
+              "1/2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(arcsin(x/2))′ 在 0 处得 1/2，再乘外面的 2 正好等于 1！",
+              "找对了！2·(1/2) + 0 = 1，直接与原题在 x = 0 的值 √(2/2) = 1 吻合！",
+              "前面有常数 2 乘在 arcsin(x/2) 上，所以是 2 × (1/2) = 1。"
+            ],
+            "prerequisite": "计算 [2 arcsin(x/2)]′ 在 x = 0 处的值。"
+          }
+        },
+        {
+          "id": "jc935-4-5-22-3",
+          "goal": "第三步：把分子分母对调成 √[(3 + x)/(3 − x)]，体会正负号翻转",
+          "plain": "换成 ∫ √[(3 + x)/(3 − x)] dx（|x| < 3）：有理化分子得 (3 + x)/√(9 − x²)，这回一次项前面变成正号 +x/√(9 − x²)，算出末尾 √(9 − x²) 前面的整数系数 k！",
+          "formula": "2\\arcsin\\frac{x}{2}+\\sqrt{4-x^2}+C",
+          "detail": "正号项 +x/√(a²−x²) 积分出来恰是负号 −√(a²−x²)，记住永远和分子里的 x 符号相反。",
+          "transfer": {
+            "prompt": "迁移练习：在 |x| < 3 上，若 ∫ √[(3 + x)/(3 − x)] dx = 3 arcsin(x/3) + k√(9 − x²) + C，求整数 k。",
+            "answer": -1,
+            "signFeedback": "因 +x/√(9−x²) 凑成 −(1/2)d(9−x²)/√(9−x²) 得 −√(9 − x²)，故 k = −1。",
+            "remediation": "同乘 √(3+x) 得 ∫ (3+x)/√(9−x²) dx = 3 arcsin(x/3) − √(9 − x²) + C，故 k = −1。",
+            "solution": "\\begin{gathered}\\int\\frac{3+x}{\\sqrt{9-x^2}}\\,dx\\\\[4pt]=3\\arcsin\\frac{x}{3}-\\sqrt{9-x^2}+C\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arcsin",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-23",
@@ -20725,7 +22764,100 @@
       "第二项得 (6/(2√3))ln|(x-2-√3)/(x-2+√3)|=√3 ln|...|，合并加 +C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分母 x² − 4x + 1 判别式 Δ = 12 > 0，用“分母导数 (2x − 4) + 常数”拆分子最省事",
+        "text": "先把分子 x + 4 写成 (1/2)(2x − 4) + 6，前半部分不用配平方直接一步出 (1/2)ln|x² − 4x + 1|！",
+        "formula": "\\begin{gathered}\\frac{x+4}{x^2-4x+1}=\\frac12\\frac{2x-4}{x^2-4x+1}\\\\[4pt]+\\frac{6}{(x-2)^2-(\\sqrt3)^2}\\end{gathered}"
+      },
+      {
+        "change": "记住这回分母配方是 (x − 2)² − 3（减号平方差！），所以后项套对数差公式不是 arctan",
+        "text": "套 ∫ du/(u² − a²) = [1/(2a)]ln|(u − a)/(u + a)| + C（这里 u = x − 2, a = √3）。",
+        "formula": "\\begin{gathered}6\\cdot\\frac{1}{2\\sqrt3}\\ln\\left|\\frac{x-2-\\sqrt3}{x-2+\\sqrt3}\\right|\\\\[4pt]=\\sqrt3\\ln\\left|\\frac{x-2-\\sqrt3}{x-2+\\sqrt3}\\right|\\end{gathered}"
+      },
+      {
+        "change": "合并两项并确保两个对数全加上绝对值",
+        "text": "6/(2√3) = 3/√3 = √3；注意由于 Δ > 0，x² − 4x + 1 在两根之间取负值，两处均需绝对值！",
+        "formula": "\\begin{gathered}\\frac12\\ln|x^2-4x+1|\\\\[4pt]+\\sqrt3\\ln\\left|\\frac{x-2-\\sqrt3}{x-2+ \\sqrt3}\\right|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "判别式 Δ > 0（根为无理数）的一次除以二次分式也能照样“凑导数 + 配方”，只是配方出现 (x − h)² − a² 平方差时后半段改出 ln|(u−a)/(u+a)| 而不是 arctan，且两项都要套绝对值。",
+      "prerequisites": [
+        "通过 Δ > 0 区分配方后是平方差 u² − a²（出对数）而非平方和 u² + a²（出反正切）",
+        "熟记 ∫ du/(u² − a²) = [1/(2a)]ln|(u − a)/(u + a)| + C 并简化 6/(2√3) = √3"
+      ],
+      "strategy": "table-complete-square-real-roots-ln",
+      "solution": "\\begin{gathered}x+4=\\frac12(2x-4)+6\\\\[2pt]x^2-4x+1=(x-2)^2-3\\\\[4pt]I=\\frac12\\int\\frac{2x-4}{x^2-4x+1}\\,dx\\\\[2pt]+6\\int\\frac{dx}{(x-2)^2-(\\sqrt3)^2}\\\\[4pt]=\\frac12\\ln|x^2-4x+1|\\\\[4pt]+\\sqrt3\\ln\\!\\left|\\frac{x-2-\\sqrt3}{x-2+\\sqrt3}\\right|+C\\end{gathered}",
+      "solutionExplanation": "将分子配成 (1/2)(2x−4) + 6，分母配方为 (x−2)² − (√3)²；前半直接出 (1/2)ln|x²−4x+1|，后半套平方差对数公式 6·[1/(2√3)]ln|...| 并约成 √3。",
+      "steps": [
+        {
+          "id": "jc935-4-5-23-1",
+          "goal": "第一步：凑分母导数 (1/2)(2x − 4) 余下 +6，再识别配方后是减号 (x−2)² − 3",
+          "plain": "跟前几道题套路一模一样先凑分母导数：(x²−4x+1)′ = 2x − 4，拿 (1/2)(2x−4) = x − 2 去抵消 x + 4，余下常数 (+4 − (−2)) = +6！配方时猛然发现：x² − 4x + 1 = (x − 2)² − 3（减号！）！带无理根的分母照样可以这么做，只是第二半走的是对数公式而不是反正切！",
+          "formula": "\\begin{gathered}\\frac{x+4}{x^2-4x+1}=\\frac12\\frac{2x-4}{x^2-4x+1}\\\\[4pt]+\\frac{6}{(x-2)^2-3}\\end{gathered}",
+          "detail": "实根虽带 √3，先用凑导数拆分就避免了一上来就用无理根做部分分式拆项的麻烦运算。",
+          "check": {
+            "prompt": "给分子凑出 (1/2)(2x − 4) 后，留作第二项的分子常数是？",
+            "choices": [
+              "+4",
+              "+6",
+              "+2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "算 (1/2)·(−4) = −2 的时候减了 2，所以常数必须补到 4 + 2 = 6 才能配平。",
+              "对！(x − 2) + 6 = x + 4，余项常数是 +6。",
+              "(1/2)(2x − 4) = x − 2，想要回到 x + 4 必须再加 6（(x−2)+6 = x+4）。"
+            ],
+            "prerequisite": "计算 (x + 4) − (1/2)(2x − 4) 的余项常数。"
+          }
+        },
+        {
+          "id": "jc935-4-5-23-2",
+          "goal": "第二步：对 6∫ du/(u² − (√3)²) 除以 2√3，记得两处都要绝对值",
+          "plain": "套表公式 ∫ du/(u² − a²) = [1/(2a)]ln|(u − a)/(u + a)| + C（u = x − 2, a = √3），注意前面还有分子的 6：6/(2√3) = 3/√3 = √3！因为 x² − 4x + 1 在两根 2±√3 之间取负，两项的对数必须通通套牢绝对值。",
+          "formula": "\\begin{gathered}\\frac12\\ln|x^2-4x+1|\\\\[4pt]+\\sqrt3\\ln\\left|\\frac{x-2-\\sqrt3}{x-2+\\sqrt3}\\right|+C\\end{gathered}",
+          "detail": "快速在 x = 0 自检导数：−4/2 + √3·[(−2+√3) − (−2−√3)]/(4−3) = −2 + √3·2√3 = −2 + 6 = +4，精确等于 (0+4)/1 = 4！",
+          "check": {
+            "prompt": "把后半块常数 6 除以配方公式里的 2a（这里 a = √3）并有理化化简后，第二个对数前的系数等于？",
+            "choices": [
+              "2√3",
+              "3",
+              "√3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "公式分母是 2a 而不是 a，要除以 2√3 而不是只除 √3。",
+              "6/2 = 3 还要再除以无理数 √3，3/√3 = √3。",
+              "找对了！6 / (2√3) = 3 / √3 = √3。"
+            ],
+            "prerequisite": "计算 6 ÷ (2√3) 并做分母有理化。"
+          }
+        },
+        {
+          "id": "jc935-4-5-23-3",
+          "goal": "第三步：换作整数实根分母 x² − 2x − 3 核对凑导数拆项常数 k",
+          "plain": "换成 ∫ (x + 3)/(x² − 2x − 3) dx（x ≠ −1, 3）：先写分母导数一半 (1/2)(2x − 2) = x − 1，余出分子 4，分母配方成 (x − 1)² − 2²（a = 2），算出第二项 4/[2(2)]ln|(x−3)/(x+1)| 的整数系数 k！",
+          "formula": "\\begin{gathered}\\frac12\\ln|x^2-4x+1|\\\\[4pt]+\\sqrt3\\ln\\left|\\frac{x-2-\\sqrt3}{x-2+\\sqrt3}\\right|+C\\end{gathered}",
+          "detail": "这样拆还能顺便对比出，若按部分分式分拆 1/(x−3) + 0/(x+1) 原来 (1/2)ln|x−3|+(1/2)ln|x+1| 与 +1 ln|(x−3)/(x+1)| 合并正好得 (3/2)ln|x−3| − (1/2)ln|x+1|。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ −1, 3 上，若 ∫ (x + 3)/(x² − 2x − 3) dx = (1/2)ln|x² − 2x − 3| + k ln|(x − 3)/(x + 1)| + C，求正整数 k。",
+            "answer": 1,
+            "signFeedback": "由 x + 3 = (x − 1) + 4 与 a = 2 可见后项系数为 4/(2·2) = +1，故 k = 1。",
+            "remediation": "拆为 (1/2)(2x−2)/(x²−2x−3) + 4/[(x−1)²−2²]，积分得 (1/2)ln|x²−2x−3| + 4/(2·2)ln|(x−3)/(x+1)| + C，故 k = 1。",
+            "solution": "\\begin{gathered}\\frac{x+3}{x^2-2x-3}=\\frac12\\frac{2x-2}{x^2-2x-3}\\\\[2pt]+\\frac{4}{(x-1)^2-2^2}\\\\[4pt]\\implies k=\\frac{4}{2\\cdot 2}=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-log-derivative",
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-24",
@@ -20751,7 +22883,100 @@
       "第二项积分为 arcsin((x-1)/2)，合并加 +C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "求根号内导数 (3 + 2x − x²)′ = 2 − 2x，据此凑出分子 x = −(1/2)(2 − 2x) + 1",
+        "text": "拆开以后，第一块变成最直接的根号内幂次凑微分，第二块去配方配出 arcsin！",
+        "formula": "\\begin{gathered}\\frac{x}{\\sqrt{3+2x-x^2}}=-\\frac12\\frac{2-2x}{\\sqrt{3+2x-x^2}}\\\\[4pt]+\\frac{1}{\\sqrt{4-(x-1)^2}}\\end{gathered}"
+      },
+      {
+        "change": "第一块按 −(1/2)∫ w^(−1/2) dw = −√w 瞬间算完",
+        "text": "别忘了 ∫ w^(−1/2) dw = 2√w 里的那个 2 会跟 −1/2 约掉，只留负号 −√(3 + 2x − x²)。",
+        "formula": "\\begin{gathered}-\\frac12\\int\\frac{d(3+2x-x^2)}{\\sqrt{3+2x-x^2}}\\\\[4pt]=-\\sqrt{3+2x-x^2}\\end{gathered}"
+      },
+      {
+        "change": "第二块对 3 + 2x − x² 配方为 4 − (x − 1)²，直接出 +arcsin((x−1)/2)",
+        "text": "在 −1 < x < 3 上 4 − (x−1)² > 0 严格成立；注意 arcsin(u/a) 前面系数只有 1（不除 2）。",
+        "formula": "-\\sqrt{3+2x-x^2}+\\arcsin\\frac{x-1}{2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在“一次式除以倒二次方根 √(c + bx − x²)”里，照样先用“根号内导数倍数 + 常数”分道扬镳：前半凑成 −√(c + bx − x²)，后半配方出 +arcsin((x − h)/a)。",
+      "prerequisites": [
+        "会逆向配合根号导数 −2x + 2 把分子 x 写成 −(1/2)(2 − 2x) + 1",
+        "熟练把 3 + 2x − x² 配成 4 − (x − 1)² 并正确写出 arcsin((x−1)/2)（前面系数是 1）"
+      ],
+      "strategy": "table-complete-square-arcsin-combo",
+      "solution": "\\begin{gathered}x=-\\frac12(2-2x)+1\\\\[2pt]3+2x-x^2=4-(x-1)^2\\\\[4pt]I=-\\frac12\\int\\frac{d(3+2x-x^2)}{\\sqrt{3+2x-x^2}}\\\\[2pt]+\\int\\frac{dx}{\\sqrt{2^2-(x-1)^2}}\\\\[4pt]=-\\sqrt{3+2x-x^2}\\\\[2pt]+\\arcsin\\frac{x-1}{2}+C\\end{gathered}",
+      "solutionExplanation": "将分子 x 改写为 −(1/2)(2−2x) + 1 拆为两半；前项按 −(1/2)d(w)/√w 得 −√(3+2x−x²)，后项将根内配作 2² − (x−1)² 得 +arcsin((x−1)/2) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-5-24-1",
+          "goal": "第一步：拿 (3 + 2x − x²)′ = 2 − 2x 来倒配分子 x = −(1/2)(2 − 2x) + 1",
+          "plain": "跟无理分式一样的套路：不要一上来先配方搞三角代换，先求一下根号里面的导数得 2 − 2x！想要拼出分子里的 +x，只需拿 −(1/2) 乘以 (2 − 2x) 得 x − 1，于是再补上一个 +1 就刚好回到 x！",
+          "formula": "\\begin{gathered}x=-\\frac12(2-2x)+1\\\\[4pt]\\implies-\\frac12\\int\\frac{d(3+2x-x^2)}{\\sqrt{3+2x-x^2}}\\\\[4pt]+\\int\\frac{dx}{\\sqrt{4-(x-1)^2}}\\end{gathered}",
+          "detail": "用负号匹配 −2x 时极易把后面补的常数写反成 −1，写完立刻在心里乘开 −(1−x)+1 = x 检验一遍！",
+          "check": {
+            "prompt": "把分子 x 拆成 −(1/2)(2 − 2x) + r 准备分开积分，剩余常数 r 等于？",
+            "choices": [
+              "+2",
+              "−1",
+              "+1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "常数 −1 只需补 +1 就能抵消为零，补 +2 会多出 1。",
+              "−(1/2)(2 − 2x) = −1 + x，如果想回到 x 必须补 +1（不是 −1，否则变成 x − 2）。",
+              "对！−(1/2)(2 − 2x) + 1 = (−1 + x) + 1 = x，精确配平。"
+            ],
+            "prerequisite": "计算 x − [−(1/2)(2 − 2x)] 确认常数项符号。"
+          }
+        },
+        {
+          "id": "jc935-4-5-24-2",
+          "goal": "第二步：算完 −√(3 + 2x − x²) + arcsin((x−1)/2)（谨防 arcsin 前多除 2）",
+          "plain": "两块积分一气呵成：第一块 −(1/2)·2√w = −√(3+2x−x²)；第二块看准配方 3 + 2x − x² = 4 − (x − 1)²（a = 2），套 ∫ du/√(a² − u²) = arcsin(u/a)（前面是 1 而不是 1/2！）。",
+          "formula": "-\\sqrt{3+2x-x^2}+\\arcsin\\frac{x-1}{2}+C",
+          "detail": "定义域 −1 < x < 3 恰对应 |x − 1| < 2，保证分母大于 0 与 arcsin 处于光滑内点。",
+          "check": {
+            "prompt": "第二部分 ∫ dx/√(4 − (x − 1)²) 积分完毕，arcsin((x − 1)/2) 前面的系数应该是？",
+            "choices": [
+              "1",
+              "2",
+              "1/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！分子余项常数为 +1 且 ∫ du/√(a²−u²) = arcsin(u/a) 本身不掉出 1/a，所以系数就是 1。",
+              "前面常数余项是 1 不是 2，所以前面系数是 +1。",
+              "那是 arctan 公式才在前面乘 1/a；arcsin(u/a) 前面系数永远是 1（a = 2 只写在分母括号里面）！"
+            ],
+            "prerequisite": "区分 ∫ du/(a² + u²) = (1/a)arctan(u/a) 与 ∫ du/√(a² − u²) = arcsin(u/a) 是否含 1/a。"
+          }
+        },
+        {
+          "id": "jc935-4-5-24-3",
+          "goal": "第三步：把 3 换成 8（8 + 2x − x² = 9 − (x − 1)²），验证半径变化是否改变 arcsin 前系数",
+          "plain": "换成 ∫ x/√(8 + 2x − x²) dx（−2 < x < 4）：这回配方半径放大成 3（9 − (x − 1)²），照样先把 x 写成 −(1/2)(2 − 2x) + 1，算出 arcsin((x − 1)/3) 前面的系数 k！",
+          "formula": "-\\sqrt{3+2x-x^2}+\\arcsin\\frac{x-1}{2}+C",
+          "detail": "半径不论变成 2 还是 3，只改变根式常数与 arcsin 分母 (x−1)/a，前头系数依然是常数余项 1！",
+          "transfer": {
+            "prompt": "迁移练习：在 −2 < x < 4 上，若 ∫ x/√(8 + 2x − x²) dx = −√(8 + 2x − x²) + k arcsin((x − 1)/3) + C，求正整数 k。",
+            "answer": 1,
+            "signFeedback": "因 8 + 2x − x² = 9 − (x−1)² 且 x = −(1/2)(2−2x) + 1，第二项为 ∫ dx/√(3²−(x−1)²) = +1·arcsin((x−1)/3)，故 k = 1。",
+            "remediation": "拆项得 −(1/2)∫ d(8+2x−x²)/√(8+2x−x²) + ∫ dx/√(3²−(x−1)²) = −√(8+2x−x²) + arcsin((x−1)/3) + C，故 k = 1。",
+            "solution": "\\begin{gathered}x=-\\frac12(2-2x)+1\\\\[2pt]8+2x-x^2=3^2-(x-1)^2\\\\[4pt]\\implies-\\sqrt{8+2x-x^2}\\\\[2pt]+\\arcsin\\frac{x-1}{3}+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-arcsin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-25",
@@ -20777,7 +23002,101 @@
       "末项凑微分得 (81/32)·(1/3)arctan(2x/3)=(27/32)arctan(2x/3)，合并加 +C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分子 4 次 ≥ 分母 2 次：先降次！给 x⁴ 添减常数配出 (4x² + 9)",
+        "text": "用长除或配方：想消 x⁴ 就先配 (1/4)x²(4x²+9) = x⁴ + (9/4)x²；再减 (9/16)(4x²+9) 把 (9/4)x² 消平，最后多减的 −81/16 用 +81/16 补回！",
+        "formula": "\\begin{gathered}\\frac{x^4}{9+4x^2}=\\frac14 x^2-\\frac{9}{16}\\\\[4pt]+\\frac{81/16}{9+4x^2}\\end{gathered}"
+      },
+      {
+        "change": "前两项直接按幂函数积成 x³/12 − (9/16)x，盯紧真分式里的两个 1/2 和 1/3",
+        "text": "9 + 4x² = 3² + (2x)²，所以 ∫ dx/(9 + 4x²) 先出 1/2 凑 d(2x)，再出 1/3 套 a = 3 反正切，合出 (1/6)arctan(2x/3)！",
+        "formula": "\\begin{gathered}\\int\\frac{dx}{9+4x^2}=\\frac12\\int\\frac{d(2x)}{3^2+(2x)^2}\\\\[4pt]=\\frac16\\arctan\\frac{2x}{3}\\end{gathered}"
+      },
+      {
+        "change": "把真分式分子 81/16 乘上 1/6 并约分：81/(16·6) = 27/32",
+        "text": "注意分子分母同约去公因子 3（81 ÷ 3 = 27，6 ÷ 3 = 2），得出最终的 +27/32！",
+        "formula": "\\begin{gathered}\\frac{x^3}{12}-\\frac{9}{16}x\\\\[4pt]+\\frac{27}{32}\\arctan\\frac{2x}{3}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在双偶高次假分式 ∫ x⁴/(a² + b²x²) dx 里用代换降次（或长除）得出商式 + 常数/(a² + b²x²)，再小心串联线性缩尺 1/b 与反正切公式 1/a 后约分。",
+      "prerequisites": [
+        "能做 4 次除以 2 次多项式长除或配项，算出 x⁴/(9+4x²) 的余数 +81/16",
+        "熟练套用 ∫ dx/(a² + b²x²) = [1/(ab)]arctan(bx/a) + C 并约简分数"
+      ],
+      "strategy": "table-improper-x4-over-9plus4x2",
+      "solution": "\\begin{gathered}\\frac{x^4}{9+4x^2}=\\frac14 x^2-\\frac{9}{16}\\\\[2pt]+\\frac{81/16}{9+4x^2}\\\\[4pt]\\frac{81}{16}\\int\\frac{dx}{3^2+(2x)^2}\\\\[2pt]=\\frac{81}{16}\\cdot\\frac{1}{6}\\arctan\\frac{2x}{3}\\\\[4pt]\\implies I=\\frac{x^3}{12}-\\frac{9}{16}x\\\\[4pt]+\\frac{27}{32}\\arctan\\frac{2x}{3}+C\\end{gathered}",
+      "solutionExplanation": "先做假分式降次得 (1/4)x² − 9/16 + (81/16)/(9+4x²)；前两项积分得 x³/12 − (9/16)x，末项结合 ∫ dx/(3²+(2x)²) = (1/6)arctan(2x/3) 并约去 3 得 +(27/32)arctan(2x/3)。",
+      "steps": [
+        {
+          "id": "jc935-4-5-25-1",
+          "goal": "第一步：凑项或长除降次，用 4x² = −9（u = x² = −9/4）一秒核对余数 +81/16",
+          "plain": "分子 4 次、分母 2 次！教你一个超快校验余数的绝招：把 x⁴ 看成 (x²)²，令 x² = −9/4 代入分子（对应除式 4x² + 9 = 0 的根），直接算得 (−9/4)² = +81/16！这下不管是自己配项还是长除，真分式分子闭着眼都知道一定是 +81/16！",
+          "formula": "\\begin{gathered}\\frac{x^4}{4x^2+9}\\\\[2pt]=\\frac14(x^2-\\tfrac94)+\\frac{81/16}{4x^2+9}\\\\[4pt]=\\frac14 x^2-\\frac{9}{16}+\\frac{81/16}{9+4x^2}\\end{gathered}",
+          "detail": "平方差配项 (x² + 9/4)(x² − 9/4) = x⁴ − 81/16 一行算出商式，比竖式快多了！",
+          "check": {
+            "prompt": "把假分式 x⁴/(9 + 4x²) 化为多项式 + R/(9 + 4x²) 形式时，常数余数 R 等于多少？",
+            "choices": [
+              "+81/16",
+              "+9/4",
+              "−81/16"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！利用平方差把 (x² − 9/4)(x² + 9/4) 展开为 x⁴ − 81/16，加上 +81/16 精确回到 x⁴。",
+              "x⁴ 里需要按 (9/4)² 平方算出 81/16，而不是 9/4。",
+              "由 x⁴ = (x² − 9/4)(x² + 9/4) + 81/16 可见加上去的补项余数必须是正的 +81/16。"
+            ],
+            "prerequisite": "令 x² = −9/4 计算 (x²)² 核对余数 81/16。"
+          }
+        },
+        {
+          "id": "jc935-4-5-25-2",
+          "goal": "第二步：算准 (81/16) · (1/(2·3)) = 27/32，注意 1/2 和 1/3 一个都不能漏",
+          "plain": "前面两项 ∫[(1/4)x² − 9/16]dx = x³/12 − (9/16)x 毫不费劲。难点全在尾巴 (81/16)∫ dx/(9 + 4x²)：9 = 3²、4x² = (2x)²，所以凑 d(2x) 出 1/2、套反正切出 1/3，合起来乘 1/6！再约去公因子 3：81/3 = 27，6/3 = 2，最终分母 16 × 2 = 32！",
+          "formula": "\\begin{gathered}\\frac{81}{16}\\cdot\\frac12\\cdot\\frac13\\arctan\\frac{2x}{3}\\\\[4pt]=\\frac{27}{32}\\arctan\\frac{2x}{3}\\end{gathered}",
+          "detail": "用 x = 0 点试导数秒查：0 − 9/16 + (27/32)·(2/3) = −9/16 + 9/16 = 0，确等于 0⁴/(9+0) = 0！",
+          "check": {
+            "prompt": "用 x = 0 处原函数导数应为 0 来快速检查最后两项 −(9/16)x + k arctan(2x/3)：若要使 −9/16 + k·(2/3) = 0，系数 k 必须是？",
+            "choices": [
+              "27/16",
+              "27/32",
+              "9/32"
+            ],
+            "correct": 1,
+            "feedback": [
+              "若写 27/16，求导乘上 2/3 后得出 9/8 ≠ 9/16，正好大两倍。",
+              "找对了！因为 k·(2/3) = 9/16 ⇒ k = (9/16)·(3/2) = 27/32，考场一招秒检！",
+              "9/32 乘 2/3 得 3/16，跟 −9/16 抵消不了。"
+            ],
+            "prerequisite": "计算 [−(9/16)x + k arctan(2x/3)]′ 在 x = 0 处取 0 解出 k。"
+          }
+        },
+        {
+          "id": "jc935-4-5-25-3",
+          "goal": "第三步：缩掉 9 和 4 做单位版 ∫ x⁴/(1 + x²) dx，一眼写出 arctan x 的系数",
+          "plain": "把 9 和 4 都换成 1 做经典最简版 ∫ x⁴/(1 + x²) dx：用平方差拆 (x² − 1)(x² + 1) + 1 马上写出 x³/3 − x + k arctan x + C，报出常数 k！",
+          "formula": "\\begin{gathered}\\frac{x^3}{12}-\\frac{9}{16}x\\\\[4pt]+\\frac{27}{32}\\arctan\\frac{2x}{3}+C\\end{gathered}",
+          "detail": "记忆：对于 ∫ x⁴/(1 + x²) dx，平方差余项恒是 +1。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x⁴/(1 + x²) dx = x³/3 − x + k arctan x + C，求正整数 k。",
+            "answer": 1,
+            "signFeedback": "因 x⁴ = (x² − 1)(x² + 1) + 1，补回的余数是正的 +1/(1 + x²)，故 k = +1。",
+            "remediation": "x⁴/(1+x²) = x² − 1 + 1/(1+x²)，逐项积分得 x³/3 − x + arctan x + C，故 k = 1。",
+            "solution": "\\begin{gathered}\\frac{x^4}{1+x^2}=x^2-1+\\frac{1}{1+x^2}\\\\[4pt]\\implies\\frac{x^3}{3}-x+\\arctan x+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-power",
+      "integral-arctan",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-review-1-1",
