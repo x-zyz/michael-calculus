@@ -8,7 +8,7 @@
 - 题库校验为 1,693 题、993 组逐步提示、993 套 ELI5，KaTeX、Schema、引用和索引均通过。主线 [UI 回归](https://github.com/x-zyz/michael-calculus/actions/runs/46668566776) 通过 145 项 Vitest、842 项 Playwright（20 项按条件跳过）。[签名工作流](https://github.com/x-zyz/michael-calculus/actions/runs/46668628943) 的签名 APK 构建及 `lintRelease` 成功，MuMu 验证了调试包深色冷启动的上下边缘。
 - 正式 APK `com.michael.calculus` 1.7.1 / `versionCode 55`，8,132,277 字节，SHA-256 `e705d436d4acb864188aa0a0399cba42210b6fc87643a94ba1623baae4078056`。下载回验通过，固定证书 SHA-256 `8d7d3a0c3cccb6130ce83dc1d71c7c9721d4266c085f5a68f4b9df8027751706`。离线 PWA ZIP 为 5,123,208 字节，SHA-256 `d8c3ea7154e229babc8406366703b223647c6593d6e2c4f0359347d4adac4cfc`。
 - [Pages](https://x-zyz.github.io/michael-calculus/) 实测 `sw.js` 为 `michael-calculus-v1.7.1`，入口 `index-BZFCL1Rl.js` 和 `index-B7lIsrLS.css` 均返回 HTTP 200，SHA-256 与本地构建一致。对应 [Pages 部署](https://github.com/x-zyz/michael-calculus/actions/runs/46668566915) 成功。
-- ByteVirt 首次同步与[单独重试](https://github.com/x-zyz/michael-calculus/actions/runs/46673338567)均在连接已配置部署机 `141.11.138.234:22` 时超时，尚未确认应用内通道更新到 1.7.1。部署机 SSH 路径恢复后，可用 `gh workflow run bytevirt.yml --ref main -f release_tag=v1.7.1` 同步已经验签的正式包。最后确认的稳定版本为 v1.6.0 / 序列 53。
+- Android 稳定通道已迁至 AppHub 西美 VPS。公网清单为 1.7.1 / build 55 / 序列 55，APK HTTP 200 且 SHA-256 与 Release 一致。旧包序列 53 与 Recite 清单已单独回验。后续部署与回滚见 [Calculus 更新运维](calculus-updates.md)。
 
 ## v1.6.0 发布记录
 
