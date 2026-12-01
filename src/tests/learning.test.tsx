@@ -8,7 +8,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "../app/App";
-import { asciiMathToLatex } from "../components/MathText";
+import MathText, { asciiMathToLatex } from "../components/MathText";
 import { checkAnswer, computeMastery, derivativeAppState, experimentValue, lessons, linearApprox, secantSlope } from "../data/learning";
 import { textbookSections } from "../data/textbookSections";
 import { formulas } from "../data/formulas";
@@ -452,6 +452,8 @@ it("covers every Chapter 1 and Chapter 2 problem with strict KaTeX step-by-step 
 });
 
 it("renders inline ASCII math fractions and powers cleanly as KaTeX in curriculum lessons", () => {
+  expect(asciiMathToLatex("x^2-1+x^-3")).toBe("x^{2}-1+x^{-3}");
+  expect(asciiMathToLatex("1/x^-2")).toBe(String.raw`\frac{1}{x^{-2}}`);
   const samples = ["3/x", "1/(2x)", "1^∞", "[(1 + 2x)^(1/(2x))]⁶", "[1/u(x)] · k", "e^k"];
   for (const sample of samples) {
     const latex = asciiMathToLatex(sample);
@@ -465,6 +467,17 @@ it("renders inline ASCII math fractions and powers cleanly as KaTeX in curriculu
   expect(content.querySelectorAll(".math-inline .katex").length).toBeGreaterThan(3);
   expect(content.querySelectorAll(".katex-error")).toHaveLength(0);
   view.unmount();
+});
+
+it("renders powers in the course experiment description and preserves them on inline parse errors", () => {
+  const fallback = render(<MathText text={String.raw`x^2 \unsupported`} />);
+  expect(fallback.container.querySelector("sup")?.textContent).toBe("2");
+  fallback.unmount();
+
+  mount("/curriculum/euler");
+  fireEvent.click(screen.getByRole("tab", { name: "实验" }));
+  const description = screen.getByText("左右两侧的").closest("p");
+  expect(description?.querySelector(".math-inline msup")).not.toBeNull();
 });
 
 it("forbids third-party textbook brand names anywhere in tracked repository files", () => {

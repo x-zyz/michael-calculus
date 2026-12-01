@@ -116,6 +116,7 @@ function findAtomRight(s: string, start: number): number {
         if (depth === 0) break;
       }
     } else {
+      if (s[i] === "-" || s[i] === "+") i++;
       while (i < n && /[a-zA-Z0-9]/.test(s[i])) i++;
     }
   }
@@ -134,7 +135,7 @@ function convertFractionsAndPowers(input: string): string {
     if (!num || !den) break;
     s = `${s.slice(0, leftStart)}\\frac{${num}}{${den}}${s.slice(rightEnd)}`;
   }
-  s = s.replace(/\^(\((?:[^()]|\([^()]*\))*\)|\\[a-zA-Z]+|[a-zA-Z0-9+-]+)/g, (_, exp: string) => {
+  s = s.replace(/\^(\((?:[^()]|\([^()]*\))*\)|[+-]?(?:\\[a-zA-Z]+|[0-9]+|[a-zA-Z]))/g, (_, exp: string) => {
     return `^{${stripOuterParens(exp)}}`;
   });
   return s;
@@ -222,7 +223,11 @@ export default function MathText({ text }: { text: string }) {
         const latex = asciiMathToLatex(core);
         const html = renderInlineLatex(latex);
         if (!html) {
-          return <span key={idx}>{part}</span>;
+          // Keep simple powers readable even when another expression in the same span is incomplete.
+          const pieces = part.split(/(?<=[a-zA-Z0-9)\]])\^([+−-]?(?:\d+|[a-zA-Z])(?![a-zA-Z0-9]))/);
+          return <span key={idx}>{pieces.map((piece, i) =>
+            i % 2 === 1 ? <sup key={i}>{piece}</sup> : piece,
+          )}</span>;
         }
         return (
           <span key={idx}>
