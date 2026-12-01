@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Moon, Sun, Settings, ChevronRight } from "lucide-react";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { learningModules, modules } from "./modules";
 import { readTheme, saveTheme } from "../db/preferences";
 import { LearningProvider, useLearning } from "../db/learning";
@@ -15,6 +16,8 @@ import AssistantStatus from "../components/AssistantStatus";
 import DanubeBackdrop from "../components/DanubeBackdrop";
 import MembershipBadge from "../components/MembershipBadge";
 import SettingsPage from "../features/settings/SettingsPage";
+const systemBarTheme = registerPlugin<{ apply(options: { background: string; dark: boolean }): Promise<void> }>("SystemBarTheme");
+
 export default function App() {
   return (
     <LearningProvider>
@@ -38,6 +41,10 @@ function Workspace() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     saveTheme(theme);
+    if (Capacitor.getPlatform() === "android" && Capacitor.isPluginAvailable("SystemBarTheme")) {
+      const background = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+      if (background) void systemBarTheme.apply({ background, dark: theme === "dark" }).catch(() => {});
+    }
   }, [theme]);
   useEffect(() => {
     document.title = `${active?.label || "关于与数据备份"} · Michael calculus`;
