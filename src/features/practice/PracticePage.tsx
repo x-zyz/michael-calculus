@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState, type TouchEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, List } from "lucide-react";
 import { chapters, practiceDifficultyLabels, writtenProblemKinds, type PracticeDifficulty, type WrittenProblem } from "../../data/learning";
@@ -12,7 +12,7 @@ import { p8FocusContent } from "./p8FocusContent";
 import { problemIndex, problemIndexById, searchProblemIndex, type ProblemSearchFilter } from "../../data/bank";
 import { useBankProblem } from "../../data/bank/useBankProblem";
 import BankProblemStatus from "../../components/BankProblemStatus";
-import PracticeProblemPicker from "./PracticeProblemPicker";
+import PracticeProblemPicker, { type AttemptFilter } from "./PracticeProblemPicker";
 export default function PracticePage() {
   const { pathname, search } = useLocation();
   const showMistakes = pathname === "/practice/mistakes";
@@ -68,21 +68,32 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   const [kind, setKind] = useState<WrittenProblem["kind"] | "数值题" | "">(() =>
     (["数值题", ...writtenProblemKinds] as const).find((value) => value === query.get("kind")) ?? "",
   );
-  const list = searchProblemIndex(filters).filter(
+  const [attemptFilter, setAttemptFilter] = useState<AttemptFilter>(() => {
+    const status = query.get("attempts");
+    return status === "attempted" || status === "unattempted" ? status : "all";
+  });
+  const latest = new Map(Object.entries(state.questionResults ?? {}));
+  for (const { problemId, correct } of state.attempts) latest.set(problemId, correct);
+  const [id, setId] = useState(query.get("problem"));
+  const scope = searchProblemIndex(filters).filter(
     (entry) => (!difficulty || entry.difficulty === difficulty) && (!kind || entry.kind === kind),
   );
-  const [id, setId] = useState(query.get("problem"));
+  const matchesAttempt = (entry: (typeof scope)[number]) =>
+    attemptFilter === "all" || latest.has(entry.id) === (attemptFilter === "attempted");
+  const results = scope.filter(matchesAttempt);
+  // A submission can change the active question's status while its result is on screen.
+  const list = scope.filter((entry) => matchesAttempt(entry) || entry.id === id);
   const index = Math.max(0, list.findIndex((entry) => entry.id === id));
   const selected = list[index];
   const displayedId = picker ? picker.displayedId : selected?.id;
   const { problem: current, failed, retry } = useBankProblem(displayedId);
   const currentChapter = displayedId ? problemIndexById.get(displayedId)?.ch : undefined;
-  const latest = new Map(state.attempts.map(({ problemId, correct }) => [problemId, correct]));
   function openProblem(nextId: string) {
     const nextQuery = new URLSearchParams(query);
     nextQuery.set("problem", nextId);
     for (const [name, value] of Object.entries({
-      chapter: filters.chapter, tag: filters.tag, q: filters.query, difficulty, kind,
+      chapter: filters.chapter, lesson: filters.lessonId, tag: filters.tag, q: filters.query, difficulty, kind,
+      attempts: attemptFilter === "all" ? "" : attemptFilter,
       eli5: filters.onlyEli5 ? "1" : "", hints: filters.onlyHints ? "1" : "",
     })) {
       if (value) nextQuery.set(name, String(value));
@@ -92,7 +103,30 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   }
 
   const focusedLesson = query.get("ui") !== "classic" && current?.teaching;
+  const previous = index > 0 ? list[index - 1] : undefined;
   const next = list[index + 1];
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  function startSwipe(event: TouchEvent<HTMLElement>) {
+    swipeStart.current = null;
+    const target = event.target;
+    if (event.touches.length !== 1 || !(target instanceof Element) ||
+      target.closest("button, a, input, label, textarea, select, [contenteditable], [role=dialog]")) return;
+    const formula = target.closest(".formula");
+    if (formula && formula.scrollWidth > formula.clientWidth + 1) return;
+    const touch = event.touches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY };
+  }
+  function finishSwipe(event: TouchEvent<HTMLElement>) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 65 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    const destination = dx < 0 ? next : previous;
+    if (destination) openProblem(destination.id);
+  }
   const focused = current && focusedLesson ? (
     <FocusedPractice key={current.id} problem={current} lesson={focusedLesson} embedded={!compact}
       chapter={currentChapter}
@@ -105,56 +139,57 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
     if (!selected) return <EmptyState title="没有匹配的题目" action={<ActionLink to="/practice">返回练习中心</ActionLink>} />;
     return <BankProblemStatus failed={failed} retry={retry} />;
   }
-  if (compact && focused) return focused;
   return (
     <>
       <div className="practice-toolbar">
-        <span>
+        <span aria-live="polite">
           {selected ? `第 ${index + 1} / ${list.length} 题 · 第${selected.ch}章` : "0 道匹配题目"}
+          {selected && <small>{latest.get(selected.id) === true ? "已答对" : latest.has(selected.id) ? "已做待复习" : "未做"}</small>}
         </span>
         <div className="practice-nav">
-          {!focused && <>
           <Button
             className="icon-button"
             variant="ghost"
             aria-label="上一题"
-            disabled={index === 0}
-            onClick={() => setId(list[index - 1].id)}
+            disabled={!previous || Boolean(picker)}
+            onClick={() => previous && openProblem(previous.id)}
           >
             <ChevronLeft size={24} />
           </Button>
           <Button
             className="icon-button"
             variant="ghost"
-            aria-label="下一题"
-            disabled={index >= list.length - 1}
-            onClick={() => setId(list[index + 1].id)}
+            aria-label={focused ? "切换到后一道题" : "下一题"}
+            disabled={!next || Boolean(picker)}
+            onClick={() => next && openProblem(next.id)}
           >
             <ChevronRight size={24} />
           </Button>
-          </>}
           <Button
             className="icon-button"
             aria-label="题目列表"
-            onClick={() => setPicker({ displayedId })}
+            variant="ghost"
+            onClick={() => { if (displayedId) setId(displayedId); setPicker({ displayedId }); }}
           >
             <List size={20} />
           </Button>
         </div>
       </div>
-      {focused ?? (current ? <Question key={current.id} problem={current} teaching={current.teaching} /> : displayedId ? <BankProblemStatus failed={failed} retry={retry} /> : (
-        <EmptyState title="没有匹配的题目" description="可以在题目列表中调整筛选条件。" />
-      ))}
+      <div onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={() => { swipeStart.current = null; }}>
+        {focused ?? (current ? <Question key={current.id} problem={current} teaching={current.teaching} /> : displayedId ? <BankProblemStatus failed={failed} retry={retry} /> : (
+          <EmptyState title="没有匹配的题目" description="可以在题目列表中调整筛选条件。" />
+        ))}
+      </div>
       <PracticeProblemPicker
         open={Boolean(picker)} onClose={() => setPicker(undefined)}
         filters={filters} onFilters={setFilters}
         difficulty={difficulty} onDifficulty={setDifficulty}
         kind={kind} onKind={setKind}
-        results={list} selectedId={displayedId} latest={latest}
+        results={results} selectedId={displayedId} latest={latest}
+        attemptFilter={attemptFilter} onAttemptFilter={setAttemptFilter}
         onSelect={(entry) => {
           setPicker(undefined);
-          if (query.get("ui") !== "classic" && entry.hasEli5) openProblem(entry.id);
-          else setId(entry.id);
+          openProblem(entry.id);
         }}
       />
     </>

@@ -8,6 +8,46 @@ test.beforeEach(async ({ page, isMobile }) => {
   if (isMobile) await page.setViewportSize({ width: 360, height: 740 });
 });
 
+test("chapter navigation supports arrows and swipes and remembers submitted questions", async ({ page }) => {
+  await page.addInitScript(() => {
+    const key = "mc-learning-v1";
+    if (localStorage.getItem(key)) return;
+    const attempt = { correct: false, answer: "0", at: "2026-01-01T00:00:00Z", hints: 0 };
+    localStorage.setItem(key, JSON.stringify({
+      completed: [], lastLesson: "limit",
+      attempts: [{ ...attempt, problemId: "p7" }, ...Array.from({ length: 499 }, () => ({ ...attempt, problemId: "p9" }))],
+    }));
+  });
+  await page.goto("/#/practice?chapter=1&problem=p8");
+  await page.getByRole("button", { name: "切换到后一道题" }).click();
+  await expect(page).toHaveURL(/[?&]problem=p9(?:&|$)/);
+  await expect(page).toHaveURL(/[?&]chapter=1(?:&|$)/);
+  await page.getByRole("button", { name: "上一题" }).click();
+  await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
+
+  const swipe = (x: number, y: number) => page.locator(".practice-focus-paper").getByRole("heading", { level: 1 }).evaluate((target, end) => {
+    const touch = (clientX: number, clientY: number) => new Touch({ identifier: 1, target, clientX, clientY });
+    target.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [touch(250, 160)] }));
+    target.dispatchEvent(new TouchEvent("touchend", { bubbles: true, changedTouches: [touch(end.x, end.y)] }));
+  }, { x, y });
+  await swipe(240, 65);
+  await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
+  await swipe(110, 158);
+  await expect(page).toHaveURL(/[?&]problem=p9(?:&|$)/);
+  await page.getByRole("button", { name: "上一题" }).click();
+  await expect(page.getByRole("heading", { name: "含负号的第二个重要极限" })).toBeVisible();
+  await page.getByRole("textbox").fill("-6");
+  await page.getByRole("button", { name: "检查答案" }).click();
+  await expect(page.getByText("回答正确。", { exact: true })).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "题目列表" }).click();
+  const dialog = page.getByRole("dialog", { name: "题目列表" });
+  await dialog.getByRole("button", { name: "已做", exact: true }).click();
+  await expect(dialog.getByRole("status")).toHaveText("找到 3 道题");
+  await expect(dialog.getByRole("button", { name: /已答对/ })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /第 7 题.*已做待复习/ })).toBeVisible();
+});
+
 test("search combines chapter, teaching and method filters before opening a question", async ({ page }) => {
   await page.goto("/#/practice");
   await page.getByRole("button", { name: "题目列表" }).click();

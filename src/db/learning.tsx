@@ -15,6 +15,8 @@ export interface LearningState {
   completed: string[];
   attempts: Attempt[];
   lastLesson: string;
+  /** Latest result per problem, independent of the rolling attempt log. */
+  questionResults?: Record<string, boolean>;
 }
 const empty: LearningState = {
   completed: [],
@@ -33,6 +35,11 @@ function read(): LearningState {
       lastLesson: lessons.some((l) => l.id === x.lastLesson)
         ? x.lastLesson
         : "limit",
+      ...(x.questionResults && typeof x.questionResults === "object" && !Array.isArray(x.questionResults)
+        ? { questionResults: Object.fromEntries(Object.entries(x.questionResults).filter(
+          ([id, result]) => problemIndexById.has(id) && typeof result === "boolean",
+        )) as Record<string, boolean> }
+        : {}),
       attempts: Array.isArray(x.attempts)
         ? x.attempts
             .filter(
@@ -67,9 +74,17 @@ export function LearningProvider({ children }: { children: ReactNode }) {
     }
   });
   function save(next: LearningState) {
-    setState(next);
+    const latestAttempt = next.attempts.at(-1);
+    const saved = latestAttempt && latestAttempt !== state.attempts.at(-1) ? {
+      ...next,
+      questionResults: {
+        ...state.questionResults,
+        ...Object.fromEntries([...state.attempts, ...next.attempts].map(({ problemId, correct }) => [problemId, correct])),
+      },
+    } : next;
+    setState(saved);
     try {
-      localStorage.setItem(learningKey, JSON.stringify(next));
+      localStorage.setItem(learningKey, JSON.stringify(saved));
       setStorageError(false);
     } catch {
       setStorageError(true);
