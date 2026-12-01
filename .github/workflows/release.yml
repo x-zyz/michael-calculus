@@ -65,7 +65,7 @@ jobs:
           npm run test:signing
           npm run lint
           npm run check:css
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           npm run test:e2e
           npm run android:sync
       - name: Build signed release APK and run Android lint
