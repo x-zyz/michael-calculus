@@ -1,3 +1,4 @@
+import MathText from "../../components/MathText";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PracticeFormulaReference from "./PracticeFormulaReference";
@@ -160,7 +161,7 @@ function NumericQuestion({ problem: p, teaching }: { problem: NumericProblem; te
             setShowSolution(!showSolution);
             if (!showSolution) setSolutionSeen(true);
           }}>{showSolution ? "收起完整解析" : "查看完整解析"}</Button>
-          {showSolution && <div className="learning-tip" aria-label="完整解析"><Formula value={teaching.solution} /><p>{p.explanation}</p></div>}
+          {showSolution && <div className="learning-tip" aria-label="完整解析"><Formula value={teaching.solution} /><p><MathText notationOnly text={p.explanation} /></p></div>}
         </>
       )}
       {submitted && (
@@ -183,7 +184,7 @@ function NumericQuestion({ problem: p, teaching }: { problem: NumericProblem; te
               </p>}
             </section>
           )}
-          {(result || p.id !== "p8") && <p>{p.explanation}</p>}
+          {(result || p.id !== "p8") && <p><MathText notationOnly text={p.explanation} /></p>}
           {!result && <p>复习方向：{p.errorLabel}。此题已加入待复习。</p>}
           <div className="learning-actions">
             {!result && wrongStreak >= 2 && <ObstacleRemediation errorTag={p.errorTag} />}

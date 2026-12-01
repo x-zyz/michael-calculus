@@ -141,7 +141,7 @@ export function Experiment({
         >
           <option value="hole">可去间断：(x² − 1)/(x − 1)</option>
           <option value="sine">第一个重要极限：sin x / x（弧度）</option>
-          <option value="euler">第二个重要极限：(1 + x)^(1/x)</option>
+          <option value="euler">第二个重要极限</option>
           <option value="infinitesimal">等价无穷小：(1 − cos x) / x²</option>
           <option value="jump">跳跃间断：x &lt; 0 时为 0，否则为 1</option>
         </Select>

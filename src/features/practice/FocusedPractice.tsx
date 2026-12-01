@@ -1,3 +1,4 @@
+import MathText from "../../components/MathText";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Compass } from "lucide-react";
@@ -144,7 +145,7 @@ export default function FocusedPractice({ problem, lesson, content, embedded, ch
         )}
         {view === "question" && (
           <>
-            {written && <p>{written.prompt}</p>}
+            {written && <p><MathText notationOnly text={written.prompt} /></p>}
             <Formula value={problem.formula} />
             {written?.questionGraph && <ReferenceGraph graph={written.questionGraph} />}
             {correct !== undefined ? (
@@ -193,11 +194,11 @@ export default function FocusedPractice({ problem, lesson, content, embedded, ch
         )}
         {view === "solution" && (
           <section aria-label="完整解析" className="practice-focus-solution">
-            {content.solutionIntro && <p>{content.solutionIntro}</p>}
+            {content.solutionIntro && <p><MathText notationOnly text={content.solutionIntro} /></p>}
             <Formula value={lesson.solution} />
-            {lesson.solutionExplanation && <p>{lesson.solutionExplanation}</p>}
-            {lesson.solutionSteps && <ol>{lesson.solutionSteps.map((step, index) => <li key={index}>{step}</li>)}</ol>}
-            {written?.commonMistake && <p>{written.commonMistake}</p>}
+            {lesson.solutionExplanation && <p><MathText notationOnly text={lesson.solutionExplanation} /></p>}
+            {lesson.solutionSteps && <ol>{lesson.solutionSteps.map((step, index) => <li key={index}><MathText notationOnly text={step} /></li>)}</ol>}
+            {written?.commonMistake && <p><MathText notationOnly text={written.commonMistake} /></p>}
             {written?.graph && <ReferenceGraph graph={written.graph} />}
             <div className="practice-focus-actions">
               {written && correct === undefined ? (
@@ -229,15 +230,15 @@ export default function FocusedPractice({ problem, lesson, content, embedded, ch
                   setDiagnosticOpen(!diagnosticOpen);
                 }}>{diagnosticOpen ? "收起错因检查" : "看看我可能卡在哪"}</Button>
                 {diagnosticOpen && <>
-                  <p>{diagnostic.describe(parseAnswer(answer) ?? 0)}</p>
-                  <p>{diagnostic.prompt}</p>
+                  <p><MathText notationOnly text={diagnostic.describe(parseAnswer(answer) ?? 0)} /></p>
+                  <p><MathText notationOnly text={diagnostic.prompt} /></p>
                   <div className="practice-focus-actions">
                     {diagnostic.choices.map((choice, index) => (
-                      <Button key={choice.label} aria-pressed={diagnosticAnswer === index}
-                        onClick={() => setDiagnosticAnswer(index)}>{choice.label}</Button>
+                      <Button key={choice.label} aria-label={choice.label} aria-pressed={diagnosticAnswer === index}
+                        onClick={() => setDiagnosticAnswer(index)}><MathText notationOnly text={choice.label} /></Button>
                     ))}
                   </div>
-                  {diagnosticAnswer !== undefined && <p role="status">{diagnostic.choices[diagnosticAnswer].feedback}</p>}
+                  {diagnosticAnswer !== undefined && <p role="status"><MathText notationOnly text={diagnostic.choices[diagnosticAnswer].feedback} /></p>}
                 </>}
               </section>
             )}

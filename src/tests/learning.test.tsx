@@ -5,7 +5,7 @@ import { problemIndex, searchProblemIndex } from "../data/bank";
 import { riemannSum, accumulationSlope } from "../data/integrals";
 import {chooseSelect,completeReading} from './ui';
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import { render, screen, fireEvent, within, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "../app/App";
 import MathText, { asciiMathToLatex } from "../components/MathText";
@@ -478,6 +478,13 @@ it("renders powers in the course experiment description and preserves them on in
   fireEvent.click(screen.getByRole("tab", { name: "实验" }));
   const description = screen.getByText("左右两侧的").closest("p");
   expect(description?.querySelector(".math-inline msup")).not.toBeNull();
+});
+
+it("renders powers in a written problem prompt", async () => {
+  const view = mount("/practice?ui=classic&problem=jc935-exam-1-4");
+  await waitFor(() => expect([...view.container.querySelectorAll("p .math-inline annotation")].some(
+    (node) => node.textContent?.includes("x^{k}"),
+  )).toBe(true));
 });
 
 it("forbids third-party textbook brand names anywhere in tracked repository files", () => {
