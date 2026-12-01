@@ -14435,7 +14435,101 @@
       "计算剩余积分得 -(1/2)x cos(2x) + (1/4)sin(2x) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "按“反对幂三指”确定谁留作 u、谁放进 dv",
+        "text": "x 求导一次就变成常数 1，而 sin 2x 塞进微分里变成 −(1/2)d(cos 2x) 后复杂度不增反降。",
+        "formula": "u=x,\\quad dv=\\sin 2x\\,dx"
+      },
+      {
+        "change": "写出分部公式 u v − ∫ v du，特别盯紧两个负号",
+        "text": "v = −(1/2)cos 2x 自带负号，公式里又有 −∫ v du 的减号，所以后面积分号前要翻成加号。",
+        "formula": "\\begin{gathered}-\\frac12 x\\cos 2x\\\\[4pt]+\\frac12\\int\\cos 2x\\,dx\\end{gathered}"
+      },
+      {
+        "change": "算出剩余的 +(1/2)∫ cos 2x dx",
+        "text": "cos 2x 积分成 (1/2)sin 2x，再乘外边的 1/2 变成 +(1/4)sin 2x + C。",
+        "formula": "-\\frac12 x\\cos 2x+\\frac14\\sin 2x+C"
+      }
+    ],
+    "teaching": {
+      "target": "用分部积分把一次幂 x 求导降次消掉，同时死盯住 v = −(1/2)cos 2x 带来的两次变号。",
+      "prerequisites": [
+        "记住分部积分公式 ∫ u dv = u v − ∫ v du",
+        "会凑微分 sin 2x dx = −(1/2) d(cos 2x) 与 cos 2x dx = (1/2) d(sin 2x)"
+      ],
+      "strategy": "ibp-x-sin2x",
+      "solution": "\\begin{gathered}\\int x\\sin 2x\\,dx\\\\[4pt]=-\\frac12 x\\cos 2x+\\frac12\\int\\cos 2x\\,dx\\\\[4pt]=-\\frac12 x\\cos 2x+\\frac14\\sin 2x+C\\end{gathered}",
+      "solutionExplanation": "令 u = x、dv = sin 2x dx（v = −(1/2)cos 2x），由分部公式得 −(1/2)x cos 2x + (1/2)∫ cos 2x dx = −(1/2)x cos 2x + (1/4)sin 2x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-1-1",
+          "goal": "第一步：选 x 做 u，把 sin 2x dx 塞进 dv = −(1/2) d(cos 2x)",
+          "plain": "乘号左边是 x，右边是 sin 2x。如果把 x 积分进 d 里，它会升成 x²/2 越积越胖；反过来把 x 留着当 u，它求导一刀就砍成 1！",
+          "formula": "\\int x\\sin 2x\\,dx=-\\frac12\\int x\\,d(\\cos 2x)",
+          "detail": "口诀“反对幂三指”里，幂函数 x 排在三角函数 sin 2x 前面，优先留作 u。",
+          "check": {
+            "prompt": "做 ∫ x sin 2x dx 时，令 u = x 最直接的好处是什么？",
+            "choices": [
+              "x 求导后变成 1，能把剩余积分彻底变成纯三角积分",
+              "sin 2x 求导后会变成常数",
+              "可以避免出现 cos 2x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对，du = dx 直接消去了多项式因子 x，剩下来的 ∫ cos 2x dx 一秒就能积出。",
+              "三角函数无论怎么求导都在 sin 和 cos 之间打转，不会变成常数。",
+              "无论哪条路，sin 2x 积分都会变成与 cos 2x 相关的函数。"
+            ],
+            "prerequisite": "比较 x 和 sin 2x 谁求导后次数会降低归零。"
+          }
+        },
+        {
+          "id": "jc935-4-3-1-2",
+          "goal": "第二步：代入 u v − ∫ v du，守住第一项的负号和第二项的翻正",
+          "plain": "千万小心：v = −(1/2)cos 2x 本身带有负号！写进 u v 还是负的，写进 −∫ v du 时负负得正变加号，然后再次凑 d(2x) 又除一个 2 得 1/4。",
+          "formula": "\\begin{gathered}-\\frac12 x\\cos 2x+\\frac12\\int\\cos 2x\\,dx\\\\[4pt]=-\\frac12 x\\cos 2x+\\frac14\\sin 2x+C\\end{gathered}",
+          "detail": "求导验算：(−(1/2)x cos 2x + (1/4)sin 2x)′ = −(1/2)cos 2x + x sin 2x + (1/2)cos 2x = x sin 2x。",
+          "check": {
+            "prompt": "计算完最终结果后，sin 2x 前面的系数和符号应该是？",
+            "choices": [
+              "+1/2",
+              "+1/4",
+              "−1/4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "积分 cos 2x 时还会再掉出一个 1/2，相乘得到 1/4。",
+              "找对了！−∫(−1/2 cos 2x)dx = +(1/2)∫ cos 2x dx = +(1/4)sin 2x。",
+              "公式的减号撞上 v = −(1/2)cos 2x 的负号，已经负负得正了。"
+            ],
+            "prerequisite": "核对 −(−1/2)∫ cos 2x dx 的两重负号与二次凑微分系数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-1-3",
+          "goal": "第三步：换成 5x 频率练一遍两次除以 5 的分部缩放",
+          "plain": "记住套路之后，把 2x 换成 5x：第一次把 sin 5x 放进 dv 掉出一个 1/5，第二次积 cos 5x 又掉出一个 1/5，相乘变多少？",
+          "formula": "-\\frac12 x\\cos 2x+\\frac14\\sin 2x+C",
+          "detail": "以后遇到 ∫ x sin(kx) dx，直接心算前项 −(1/k)x cos(kx)、后项 +(1/k²)sin(kx)。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x sin 5x dx = −(1/5)x cos 5x + k sin 5x + C，求系数 k。（可填小数或分数）",
+            "answer": 0.04,
+            "signFeedback": "后项 −∫(−1/5 cos 5x)dx = +(1/5)∫ cos 5x dx = +(1/25)sin 5x，正负相消为正的 0.04。",
+            "remediation": "分部得 −(1/5)x cos 5x + (1/5)∫ cos 5x dx = −(1/5)x cos 5x + (1/25)sin 5x + C，故 k = 1/25 = 0.04。",
+            "solution": "\\begin{gathered}-\\frac15 x\\cos 5x+\\frac15\\int\\cos 5x\\,dx\\\\[4pt]=-\\frac15 x\\cos 5x+\\frac{1}{25}\\sin 5x+C\\\\[4pt]\\implies k=0.04\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sin",
+      "integral-cos",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-2",
@@ -14461,7 +14555,100 @@
       "约分化简为 (x + 1/2)ln(2x + 1) - ∫ 1 dx = (x + 1/2)ln(2x + 1) - x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "利用常数任意性巧选 v = x + 1/2，而不是直接用 v = x",
+        "text": "因为 dv = dx 时 v = x + C₀ 任选常数都成立，选 v = x + 1/2 = (2x+1)/2 能和 ln(2x+1) 的导数整除约分！",
+        "formula": "u=\\ln(2x+1),\\quad v=x+\\frac12"
+      },
+      {
+        "change": "代进分部公式并约去 2x + 1",
+        "text": "du = 2/(2x + 1) dx，乘上 v = (2x + 1)/2 之后，(2x + 1) 和 2 全都约光，只剩 1 dx。",
+        "formula": "\\left(x+\\frac12\\right)\\ln(2x+1)-\\int 1\\,dx"
+      },
+      {
+        "change": "积出最后简单的 ∫ 1 dx 并写上 + C",
+        "text": "注意把 (x + 1/2) 原封不动抄在 ln(2x + 1) 前面，后边减去 x 即可。",
+        "formula": "\\left(x+\\frac12\\right)\\ln(2x+1)-x+C"
+      }
+    ],
+    "teaching": {
+      "target": "在孤零零一个对数函数积分里用“1·f(x)”分部，更妙的是挑 v = x + 1/2 把求导后的分母 2x + 1 一步约光。",
+      "prerequisites": [
+        "知道 ∫ ln u du 这类“孤立反/对数函数”需把看不见的 1 dx 当作 dv",
+        "理解 v 可自由加上合适常数（v = x + c）来整除 du 的分母"
+      ],
+      "strategy": "ibp-ln-shifted-v",
+      "solution": "\\begin{gathered}v=x+\\frac12=\\frac{2x+1}{2}\\\\[4pt]I=\\left(x+\\frac12\\right)\\ln(2x+1)-\\int 1\\,dx\\\\[4pt]=\\left(x+\\frac12\\right)\\ln(2x+1)-x+C\\end{gathered}",
+      "solutionExplanation": "令 u = ln(2x+1)，巧取 v = x + 1/2，使 v·du = [(2x+1)/2]·[2/(2x+1)]dx = dx，从而直接得到 (x+1/2)ln(2x+1) − x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-2-1",
+          "goal": "第一步：把 1 dx 凑成 d(x + 1/2)，挑一个贴合分母 2x + 1 的 v",
+          "plain": "面对孤零零一个 ln(2x + 1)，我们请隐形因子 1 帮忙做分部：u = ln(2x + 1) 求导会冒出 2/(2x + 1)。既然 dv = dx，不如干脆把 v 写成 x + 1/2，让它的分子就是 2x + 1！",
+          "formula": "\\begin{gathered}du=\\frac{2}{2x+1}\\,dx,\\quad v=x+\\frac12\\\\[4pt]\\implies v\\,du=\\frac{2x+1}{2}\\cdot\\frac{2}{2x+1}\\,dx=dx\\end{gathered}",
+          "detail": "即使硬取 v = x 也能通过真假分式拆项算对，但配成 v = x + 1/2 直接一步零心算消元，完全省掉长除法！",
+          "check": {
+            "prompt": "取 v = x + 1/2 代替 v = x 后，分部公式中的 ∫ v du 会直接化成哪一项？",
+            "choices": [
+              "∫ 2x/(2x+1) dx",
+              "∫ 1 dx",
+              "∫ (2x+1) dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "2x/(2x+1) 是偷懒直接取 v = x 的结果；取 v = x + 1/2 后分子分母刚好整约。",
+              "对！[(2x+1)/2]·[2/(2x+1)] = 1，直接变成最简单的 ∫ 1 dx。",
+              "求导 ln(2x+1) 会给出分母 2x+1，与 (2x+1)/2 约掉之后不留多项式。"
+            ],
+            "prerequisite": "计算 (x + 1/2) · [2/(2x + 1)] 验证约分结果。"
+          }
+        },
+        {
+          "id": "jc935-4-3-2-2",
+          "goal": "第二步：完成 −∫ 1 dx = −x 并复核为什么不会出错",
+          "plain": "剩下的积分就是 −∫ 1 dx = −x！要是有人习惯写成 x ln(2x+1) − x + (1/2)ln(2x+1) − 1/2 + C 呢？常数 −1/2 吸收进 C，结果完全一致！",
+          "formula": "\\left(x+\\frac12\\right)\\ln(2x+1)-x+C",
+          "detail": "题目给定 2x + 1 > 0，保证了对数内严格为正、求导无间断点。",
+          "check": {
+            "prompt": "为什么同样都是 dv = dx，我们可以合法地用 v = x + 1/2 代替 v = x？",
+            "choices": [
+              "因为 x + 1/2 永远比 x 大 1/2 所以只能用 x + 1/2",
+              "只有当 2x + 1 > 0 时 d(x + 1/2) 才等于 dx",
+              "因为 d(x + 1/2) 同样等于 dx，v 加任意常数只是给结果多差一个常数，会并入 C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "无论取 v = x 还是 v = x + c 数学上都正确，选 x + 1/2 只是为了消去分母。",
+              "常数的导数永远是 0，和 2x + 1 是否大于零无关。",
+              "找对了！d(x + c) = dx 对任意常数 c 都成立，这是巧选原函数消分母的神器。"
+            ],
+            "prerequisite": "理解 v(x) 本身只要满足 v′(x) = 1 即可作为 dv = dx 的原函数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-2-3",
+          "goal": "第三步：把 2x + 1 换成 4x + 1，自己配出消分母常数 k",
+          "plain": "如果换作 ∫ ln(4x + 1) dx（4x + 1 > 0），你想让 v·4/(4x + 1) 刚好约掉变 1，该选 v = x + k 里的 k 是几？",
+          "formula": "\\left(x+\\frac12\\right)\\ln(2x+1)-x+C",
+          "detail": "一般化规律：∫ ln(ax + b) dx = (x + b/a)ln(ax + b) − x + C（ax + b > 0）。",
+          "transfer": {
+            "prompt": "迁移练习：在 4x + 1 > 0 上，若 ∫ ln(4x + 1) dx = (x + k)ln(4x + 1) − x + C，求常数 k。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "想让 4(x + k) = 4x + 1，只需 k = +1/4 = 0.25，注意前面是加号。",
+            "remediation": "取 v = x + 1/4 = (4x+1)/4，则 v du = [(4x+1)/4]·[4/(4x+1)]dx = dx，得 (x+1/4)ln(4x+1) − x + C，故 k = 0.25。",
+            "solution": "\\begin{gathered}v=x+\\frac14=\\frac{4x+1}{4}\\\\[4pt]\\implies\\left(x+\\frac14\\right)\\ln(4x+1)-x+C\\\\[4pt]\\implies k=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-log",
+      "diff-log",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-3",
@@ -14487,7 +14674,100 @@
       "积出根式得 x arccos x - √(1 - x²) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "令 u = arccos x，dv = dx，拆成 u v − ∫ v du",
+        "text": "记住 (arccos x)′ = −1/√(1 − x²) 有负号，塞进 −∫ v du 时负负得正变加号。",
+        "formula": "x\\arccos x+\\int\\frac{x}{\\sqrt{1-x^2}}\\,dx"
+      },
+      {
+        "change": "对剩下的 ∫ x/√(1 − x²) dx 凑成根号内 1 − x² 的微分",
+        "text": "因为 d(1 − x²) = −2x dx，所以 x dx = −(1/2) d(1 − x²)。",
+        "formula": "-\\frac12\\int(1-x^2)^{-\\frac12}\\,d(1-x^2)"
+      },
+      {
+        "change": "算出 u^(−1/2) 的积分 2√u 并整理符号",
+        "text": "−(1/2)·2√(1 − x²) = −√(1 − x²)，最后合写成 x arccos x − √(1 − x²) + C。",
+        "formula": "x\\arccos x-\\sqrt{1-x^2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "对孤立反三角 arccos x 用“1·dx”做分部后变成 √(1 − x²) 凑微分；务必看准 arccos x 求导带负号、arcsin x 求导带正号的正负区别。",
+      "prerequisites": [
+        "熟记 (arccos x)′ = −1/√(1 − x²) 与 (arcsin x)′ = +1/√(1 − x²)",
+        "会凑微分 x dx = −(1/2) d(1 − x²) 并计算 ∫ w^(−1/2) dw = 2√w"
+      ],
+      "strategy": "ibp-arccos-one-dx",
+      "solution": "\\begin{gathered}\\int\\arccos x\\,dx\\\\[4pt]=x\\arccos x+\\int\\frac{x\\,dx}{\\sqrt{1-x^2}}\\\\[4pt]=x\\arccos x-\\sqrt{1-x^2}+C\\end{gathered}",
+      "solutionExplanation": "令 u = arccos x、dv = dx，因 (arccos x)′ = −1/√(1−x²) 得 x arccos x + ∫ x/√(1−x²) dx；凑 d(1−x²) = −2x dx 积分即得 x arccos x − √(1−x²) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-3-1",
+          "goal": "第一步：设 u = arccos x、v = x 分部，牢记 (arccos x)′ 自带负号",
+          "plain": "反余弦函数求导会脱掉 arccos 变成 −1/√(1 − x²)。代进公式 u v − ∫ v du 时，这个减号遇上公式原本的减号，立刻翻转成 +∫ x/√(1 − x²) dx！",
+          "formula": "x\\arccos x+\\int\\frac{x\\,dx}{\\sqrt{1-x^2}}",
+          "detail": "和 ∫ arcsin x dx（中间是减号 −∫）刚好反过来，千万别背串两个公式的符号！",
+          "check": {
+            "prompt": "对 ∫ arccos x dx 用分部（u = arccos x, v = x）后，后半个积分号前面是正还是负？",
+            "choices": [
+              "负号：−∫ x/√(1 − x²) dx",
+              "变成 π/2 − x",
+              "正号：+∫ x/√(1 − x²) dx"
+            ],
+            "correct": 2,
+            "feedback": [
+              "这是 arcsin x 分部时的符号，arccos x 求导自带负号，必须翻成加号。",
+              "arccos x + arcsin x = π/2 虽然也能互推，但单靠这一步分部不会直接变成 π/2 − x。",
+              "对！因为 (arccos x)′ = −1/√(1 − x²)，公式里 −∫ x du 就变成 +∫ x/√(1 − x²) dx。"
+            ],
+            "prerequisite": "写出 du = −dx/√(1 − x²) 再代入 −∫ v du。"
+          }
+        },
+        {
+          "id": "jc935-4-3-3-2",
+          "goal": "第二步：凑出 d(1 − x²) 算根式，这里负号又回来了",
+          "plain": "刚翻正别高兴太早！算 +∫ x/√(1 − x²) dx 时，设 w = 1 − x²，dw = −2x dx 又吐出一个 −1/2！乘上 ∫w^(−1/2)dw = 2√w，结果又是负的 −√(1 − x²)！",
+          "formula": "\\begin{gathered}-\\frac12\\int(1-x^2)^{-\\frac12}\\,d(1-x^2)\\\\[4pt]=-\\sqrt{1-x^2}\\end{gathered}",
+          "detail": "求导验算：(x arccos x − √(1 − x²))′ = arccos x − x/√(1 − x²) + x/√(1 − x²) = arccos x，天衣无缝。",
+          "check": {
+            "prompt": "积分 +∫ x/√(1 − x²) dx 的最终结果应该是？",
+            "choices": [
+              "−√(1 − x²)",
+              "−(1/2)√(1 − x²)",
+              "+√(1 − x²)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！−(1/2) × 2√(1 − x²) = −√(1 − x²)。",
+              "∫ w^(−1/2) dw = 2√w 会把 2 和 1/2 约成 1，不留系数 1/2。",
+              "注意 d(1 − x²) = −2x dx，里面有个 −1/2，算完应该变成 −√(1 − x²)。"
+            ],
+            "prerequisite": "核对 −(1/2)∫ w^(−1/2) dw 的系数 −1/2 与积分因子 2。"
+          }
+        },
+        {
+          "id": "jc935-4-3-3-3",
+          "goal": "第三步：顺手拿下亲兄弟 ∫ arcsin x dx 的根式符号",
+          "plain": "利用 arccos x + arcsin x = π/2，或者自己按 u = arcsin x 走一遍分部，说出 ∫ arcsin x dx 里 √(1 − x²) 前面的系数 k！",
+          "formula": "x\\arccos x-\\sqrt{1-x^2}+C",
+          "detail": "正反对比记忆：∫ arccos x dx 末尾减 √(1−x²)，∫ arcsin x dx 末尾加 √(1−x²)。",
+          "transfer": {
+            "prompt": "迁移练习：在 (-1, 1) 内，若 ∫ arcsin x dx = x arcsin x + k√(1 − x²) + C，求常数 k。",
+            "answer": 1,
+            "signFeedback": "(arcsin x)′ = +1/√(1−x²)，故得到 x arcsin x − ∫ x/√(1−x²) dx = x arcsin x + √(1−x²) + C，k 为正 1。",
+            "remediation": "由 −∫ x/√(1−x²) dx = +(1/2)∫ (1−x²)^(−1/2) d(1−x²) = +√(1−x²)，故 k = 1。",
+            "solution": "\\begin{gathered}x\\arcsin x-\\int\\frac{x\\,dx}{\\sqrt{1-x^2}}\\\\[4pt]=x\\arcsin x+\\sqrt{1-x^2}+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-substitution",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-4",
@@ -14513,7 +14793,100 @@
       "算完剩余积分得 (1/2)x e^(2x) - (1/4)e^(2x) + C = (x/2 - 1/4)e^(2x) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 e^(2x) dx 凑成 (1/2)d(e^(2x))，把 x 留在微分外",
+        "text": "指数函数积分几乎自我复制，进 d 时除个 2 就搞定了。",
+        "formula": "\\int x e^{2x}\\,dx=\\frac12\\int x\\,d(e^{2x})"
+      },
+      {
+        "change": "应用分部公式并盯住外边的公因子 1/2",
+        "text": "分部后两项都要乘外边的 1/2：第一项是 (1/2)x e^(2x)，第二项是 −(1/2)∫ e^(2x) dx。",
+        "formula": "\\frac12 x e^{2x}-\\frac12\\int e^{2x}\\,dx"
+      },
+      {
+        "change": "积出最后一项 (1/2)·(1/2)e^(2x) = (1/4)e^(2x) 并提出 e^(2x)",
+        "text": "合并写成 (x/2 − 1/4)e^(2x) + C，也可以通分成 (2x − 1)e^(2x)/4 + C。",
+        "formula": "\\left(\\frac12 x-\\frac14\\right)e^{2x}+C"
+      }
+    ],
+    "teaching": {
+      "target": "用指数“进微分号不变形”的性质通过一次分部降去一次项 x，重点在于别把两次除以 2（变 1/4）算成 1/2。",
+      "prerequisites": [
+        "会写凑微分 e^(kx) dx = (1/k) d(e^(kx))",
+        "记得两次积 e^(2x) 会在常数项上产生 1/k²"
+      ],
+      "strategy": "ibp-x-exp2x",
+      "solution": "\\begin{gathered}\\int x e^{2x}\\,dx=\\frac12\\int x\\,d(e^{2x})\\\\[4pt]=\\frac12 x e^{2x}-\\frac12\\int e^{2x}\\,dx\\\\[4pt]=\\left(\\frac12 x-\\frac14\\right)e^{2x}+C\\end{gathered}",
+      "solutionExplanation": "先把 e^(2x) dx 凑作 (1/2)d(e^(2x))，分部得 (1/2)x e^(2x) − (1/2)∫ e^(2x) dx，再积出 −(1/4)e^(2x) 并提公因式得解。",
+      "steps": [
+        {
+          "id": "jc935-4-3-4-1",
+          "goal": "第一步：把 e^(2x) dx 写成 (1/2)d(e^(2x))，启动一次分部",
+          "plain": "x 求导变 1 就退休了，而 e^(2x) 塞进 d 里还是 e^(2x)，只是外面贴个缩小一半的标签 1/2。",
+          "formula": "\\frac12\\int x\\,d(e^{2x})=\\frac12 x e^{2x}-\\frac12\\int e^{2x}\\,dx",
+          "detail": "千万别反着把 x 凑进 d(x²/2)：那样 e^(2x) 求导不仅还在，幂次还涨成了 x²！",
+          "check": {
+            "prompt": "将 e^(2x) dx 放进微分做完第一轮分部公式后，剩下的待积分项是？",
+            "choices": [
+              "−(1/2)∫ e^(2x) dx",
+              "+(1/2)∫ e^(2x) dx",
+              "−∫ e^(2x) dx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！1/2 管着后面整个 (x e^(2x) − ∫ e^(2x) dx)，所以残余项是 −(1/2)∫ e^(2x) dx。",
+              "分部公式 u v − ∫ v du 中间是减号，v = e^(2x) 为正所以依然是减号。",
+              "凑进 d(e^(2x)) 时吐出的 1/2 是整个积分的公因子，第二项前必须乘着 1/2。"
+            ],
+            "prerequisite": "先提取公因子 1/2 再展开 ∫ x d(e^(2x)) = x e^(2x) − ∫ e^(2x) dx。"
+          }
+        },
+        {
+          "id": "jc935-4-3-4-2",
+          "goal": "第二步：算出 −(1/2)∫ e^(2x) dx = −(1/4)e^(2x) 并提取公因式",
+          "plain": "算末尾的 −(1/2)∫ e^(2x) dx 时，还要再把 e^(2x) 凑成 (1/2)d(e^(2x))，于是出现 (1/2)×(1/2) = 1/4！",
+          "formula": "\\frac12 x e^{2x}-\\frac14 e^{2x}+C=\\left(\\frac12 x-\\frac14\\right)e^{2x}+C",
+          "detail": "求导验算：(1/2)e^(2x) + (x − 1/2)e^(2x) = x e^(2x)，常数项 (1/2 − 1/2)e^(2x) 精确消零。",
+          "check": {
+            "prompt": "把结果写成 (a x + b)e^(2x) + C 时，常数项 b 等于多少？",
+            "choices": [
+              "−1/2",
+              "−1/4",
+              "+1/4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−1/2 是忘了对末尾剩余的 ∫ e^(2x) dx 再除以一次 2。",
+              "找对了！第一轮分部出了 −1/2，第二次积 e^(2x) 又除 2，所以 b = −1/4。",
+              "分部减去原函数后这一项是负的 −1/4。"
+            ],
+            "prerequisite": "计算 −(1/2)∫ e^(2x) dx 并注意两次除 2 与负号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-4-3",
+          "goal": "第三步：把指数速率换成 5，算常数项 k = −1/25",
+          "plain": "换成 ∫ x e^(5x) dx，记得 x 项系数是 1/5 = 0.2，那后面的常数项系数 k 要除两次 5，带什么符号、是多少？",
+          "formula": "\\left(\\frac12 x-\\frac14\\right)e^{2x}+C",
+          "detail": "通式：∫ x e^(ax) dx = (1/a)(x − 1/a)e^(ax) + C = (x/a − 1/a²)e^(ax) + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x e^(5x) dx = (0.2 x + k)e^(5x) + C，求常数 k。（可填小数或分数）",
+            "answer": -0.04,
+            "signFeedback": "由 (1/5)x e^(5x) − (1/5)∫ e^(5x) dx = (0.2x − 1/25)e^(5x) + C 可见 k 为负的 −0.04。",
+            "remediation": "(1/5)x e^(5x) − (1/5)·(1/5)e^(5x) + C = (0.2x − 0.04)e^(5x) + C，所以 k = −1/25 = −0.04。",
+            "solution": "\\begin{gathered}\\frac15 x e^{5x}-\\frac15\\int e^{5x}\\,dx\\\\[4pt]=\\left(0.2x-\\frac{1}{25}\\right)e^{5x}+C\\\\[4pt]\\implies k=-0.04\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-5",
@@ -14539,7 +14912,100 @@
       "积分得 (1/4)x⁴ ln x - (1/16)x⁴ + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "顺着“反对幂三指”留 ln x 为 u，把 x³ 升次进微分号",
+        "text": "对数排在幂函数前面：哪怕把 x³ 升成 x⁴/4，求导 ln x 给出的 1/x 也能把它砍回 x³！",
+        "formula": "u=\\ln x,\\quad dv=x^3\\,dx\\implies v=\\frac{x^4}{4}"
+      },
+      {
+        "change": "代进分部公式并约去 (x⁴/4)·(1/x)",
+        "text": "1/x 恰好消去一个 x，把 −∫ v du 还原回纯幂函数 −(1/4)∫ x³ dx。",
+        "formula": "\\frac14 x^4\\ln x-\\frac14\\int x^3\\,dx"
+      },
+      {
+        "change": "对 −(1/4)∫ x³ dx 再升次除 4 得 −(1/16)x⁴",
+        "text": "两次都出现除 4，4 × 4 = 16，别把 −1/16 误写回 −1/4。",
+        "formula": "\\frac14 x^4\\ln x-\\frac{1}{16}x^4+C"
+      }
+    ],
+    "teaching": {
+      "target": "在幂函数乘对数 ∫ x^n ln x dx 里“逆天改命”：忍住让幂函数先升次成 x^(n+1)/(n+1)，因为 (ln x)′ = 1/x 会立刻把多出的那一次砍回来。",
+      "prerequisites": [
+        "熟记选 u 优先级“反对幂三指”中“对在幂前”",
+        "会计算 (x^4/4) · (1/x) dx = (1/4) x^3 dx"
+      ],
+      "strategy": "ibp-x3-lnx",
+      "solution": "\\begin{gathered}\\int x^3\\ln x\\,dx=\\frac14\\int\\ln x\\,d(x^4)\\\\[4pt]=\\frac14 x^4\\ln x-\\frac14\\int x^3\\,dx\\\\[4pt]=\\frac14 x^4\\ln x-\\frac{1}{16}x^4+C\\end{gathered}",
+      "solutionExplanation": "令 u = ln x、dv = x³ dx（v = x⁴/4），分部得 (1/4)x⁴ ln x − (1/4)∫ x³ dx，算出幂积分即得 (1/4)x⁴ ln x − (1/16)x⁴ + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-5-1",
+          "goal": "第一步：把 x³ dx 凑成 d(x⁴)/4，把 ln x 留着求导",
+          "plain": "前面我们总把幂函数当 u，但这回它遇见了更“硬”的对数函数 ln x！对数极难积却一求导就变成 1/x，所以宁愿让 x³ 暂时长胖成 x⁴/4。",
+          "formula": "\\begin{gathered}u=\\ln x,\\quad v=\\frac{x^4}{4}\\\\[4pt]\\implies \\frac14 x^4\\ln x-\\frac14\\int x^4\\cdot\\frac1x\\,dx\\end{gathered}",
+          "detail": "x > 0 的定义域正好对应 ln x 的实数存在区间与 1/x 可导区。",
+          "check": {
+            "prompt": "做 ∫ x³ ln x dx 时，为什么要选 u = ln x 而不是选 u = x³？",
+            "choices": [
+              "因为 x³ 的导数比 ln x 复杂",
+              "因为 ln x 放进 dv 很难办，而留作 u 求导得 1/x 后能和 x⁴ 约成纯幂函数 ∫ x³ dx",
+              "因为 x⁴ 比 x³ 更简单"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x³ 导数并不复杂，真正决定谁当 u 的是“ln x 不适合先积分、一求导就变代数式 1/x”。",
+              "对！“对在幂前”就是这个道理：ln x 求导变成 1/x，瞬间消灭对数只留纯幂函数。",
+              "次数本身变高了，能消掉对数才是关键目的。"
+            ],
+            "prerequisite": "对照“反对幂三指”口诀确定对数优先做 u、幂函数做 dv。"
+          }
+        },
+        {
+          "id": "jc935-4-3-5-2",
+          "goal": "第二步：约出 ∫ x³ dx 后再次积分，算出 (1/4)×(1/4) = 1/16",
+          "plain": "x⁴ 乘 1/x 退回 x³，积完它又掉出一个 1/4，于是外面的 −1/4 乘 1/4 变成 −1/16 x⁴！",
+          "formula": "\\begin{gathered}\\frac14 x^4\\ln x-\\frac14\\cdot\\frac{x^4}{4}+C\\\\[4pt]=\\frac14 x^4\\ln x-\\frac{1}{16}x^4+C\\end{gathered}",
+          "detail": "求导验算：x³ ln x + (1/4)x³ − (1/4)x³ = x³ ln x，后面的 −(1/16)x⁴ 专门负责抵消 (x⁴/4)′ 里多出来的 (1/4)x³。",
+          "check": {
+            "prompt": "最终答案中纯四次项 x⁴ 前面的带符号系数是？",
+            "choices": [
+              "+1/16",
+              "−1/4",
+              "−1/16"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分部公式第二项是 −∫ v du，所以 x⁴ 项前面一定是减号。",
+              "记得还要再对 −(1/4)∫ x³ dx 积一次分，乘上 1/4 得 −1/16。",
+              "找对了！v = x⁴/4 出一个 1/4，末尾 ∫ x³ dx 又出一个 1/4，相乘加负号为 −1/16。"
+            ],
+            "prerequisite": "完成 −(1/4)∫ x³ dx 的计算，勿漏第二个分母 4。"
+          }
+        },
+        {
+          "id": "jc935-4-3-5-3",
+          "goal": "第三步：换成 ∫ x⁴ ln x dx，心算 1/(n+1)² 系数公式",
+          "plain": "换成 ∫ x⁴ ln x dx（x > 0），这里幂次升高成 x⁵，前后两次都会除以 5，纯 x⁵ 项的系数 k 等于几？",
+          "formula": "\\frac14 x^4\\ln x-\\frac{1}{16}x^4+C",
+          "detail": "通用捷径：∫ x^n ln x dx = x^(n+1)/(n+1) · ln x − x^(n+1)/(n+1)² + C（n ≠ −1）。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ x⁴ ln x dx = (1/5)x⁵ ln x + k x⁵ + C，求常数 k。（可填小数或分数）",
+            "answer": -0.04,
+            "signFeedback": "由 (1/5)x⁵ ln x − (1/5)∫ x⁴ dx = (1/5)x⁵ ln x − (1/25)x⁵ + C 可见 k 是负的 −0.04。",
+            "remediation": "令 u = ln x、v = x⁵/5，得 (1/5)x⁵ ln x − (1/25)x⁵ + C，故 k = −1/25 = −0.04。",
+            "solution": "\\begin{gathered}\\frac15 x^5\\ln x-\\frac15\\int x^4\\,dx\\\\[4pt]=\\frac15 x^5\\ln x-\\frac{1}{25}x^5+C\\\\[4pt]\\implies k=-0.04\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "diff-log",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-6",
@@ -14565,7 +15031,101 @@
       "移项得 5I = e^(2x)(2cos x + sin x)，故 I = e^(2x)(2cos x + sin x)/5 + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "记 I = ∫ e^(2x) cos x dx，把 cos x 凑成 d(sin x) 开始第一轮分部",
+        "text": "无论指数或三角怎么求导都不会变成 0，先令 u = e^(2x)、dv = cos x dx（v = sin x）算出一轮结果。",
+        "formula": "I=e^{2x}\\sin x-2\\int e^{2x}\\sin x\\,dx"
+      },
+      {
+        "change": "第二轮务必“保持同向”——再次把三角 sin x 放进 dv",
+        "text": "若反悔换把 e^(2x) 放进 dv，刚好退回一步把上一轮抵消成 0=0！坚持令 u = e^(2x)、dv = sin x dx = −d(cos x)。",
+        "formula": "I=e^{2x}\\sin x+2e^{2x}\\cos x-4I"
+      },
+      {
+        "change": "把右边的 −4I 移回左边合并成 5I = e^(2x)(2 cos x + sin x)",
+        "text": "两边同除以 5，再补上任意常数 C（积分过程中暂省的 C 这时统一加上）。",
+        "formula": "I=\\frac{e^{2x}(2\\cos x+\\sin x)}{5}+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“指数乘三角”两只不死鸟的破局法：连续两次沿着同一个方向做分部让原积分 I 重现，再当成一次方程移项解出 I。",
+      "prerequisites": [
+        "明白二次分部时若调转 u 和 dv 的选择方向会倒退回原点 0 = 0",
+        "记住在解出 I 前可先省写常数 C，最后除完系数时统一补上 + C"
+      ],
+      "strategy": "ibp-cyclic-e2x-cosx",
+      "solution": "\\begin{gathered}I=e^{2x}\\sin x-2\\int e^{2x}\\sin x\\,dx\\\\[4pt]=e^{2x}\\sin x+2e^{2x}\\cos x-4I\\\\[4pt]\\implies 5I=e^{2x}(2\\cos x+\\sin x)\\\\[4pt]\\implies I=\\frac{e^{2x}(2\\cos x+\\sin x)}{5}+C\\end{gathered}",
+      "solutionExplanation": "记原积分为 I，连做两次均将三角函数放入 dv（先 sin x 再 −cos x），得到 I = e^(2x)(sin x + 2 cos x) − 4I，移项解得 5I 即出结果。",
+      "steps": [
+        {
+          "id": "jc935-4-3-6-1",
+          "goal": "第一步：两次分部必须“一条路走到黑”，同向把三角放入 dv",
+          "plain": "指数 e^(2x) 和三角 cos x 谁都不肯降次归零！记原式 = I，第一轮选 u = e^(2x)、dv = cos x dx，剩下 −2∫ e^(2x) sin x dx。第二轮必须继续把 e^(2x) 留作 u、sin x dx 放进 dv，千万不能反手把 e^(2x) 凑进微分，否则马上自我抵消回 I = I！",
+          "formula": "\\begin{gathered}I=e^{2x}\\sin x-2\\int e^{2x}\\sin x\\,dx\\\\[4pt]\\text{再令 }dv=\\sin x\\,dx=-d(\\cos x)\\\\[4pt]\\implies I=e^{2x}\\sin x-2(-e^{2x}\\cos x+2I)\\end{gathered}",
+          "detail": "第二轮外边本就有个因子 −2，乘上括号里的 −e^(2x)cos x + 2I，变出 +2e^(2x)cos x 和 −4I。",
+          "check": {
+            "prompt": "第二轮分部时，如果失手改成把 e^(2x) 放进 dv、sin x 留作 u，会发生什么？",
+            "choices": [
+              "会算出 e^(4x)",
+              "能提前一步得出结果",
+              "只是把第一轮分部的步子原路拆了回去，最后只得到废话 I = I"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分部不会让指数函数的指数翻倍成 4x。",
+              "正好相反！往反方向积分一次就相当于把上一步撤回，白跑一趟。",
+              "对，这就好比先左拐再原路倒车，刚好抵消成恒等式 0 = 0，解不出 I。"
+            ],
+            "prerequisite": "理解循环分部为什么必须连续两轮保持同一个选 u 原则。"
+          }
+        },
+        {
+          "id": "jc935-4-3-6-2",
+          "goal": "第二步：整理符号看清是 −4I，移项成 5I 后除以 5",
+          "plain": "盯紧第二轮展开的负号：外面 −2 乘里边 +2I（因 −∫ v du 遇上 v = −cos x 翻成 +2I），合起来恰是 −4I！移到左端和 I 合并成 5I，除以 5 再添 + C。",
+          "formula": "\\begin{gathered}I=e^{2x}\\sin x+2e^{2x}\\cos x-4I\\\\[4pt]\\implies 5I=e^{2x}(2\\cos x+\\sin x)\\\\[4pt]\\implies I=\\frac{e^{2x}(2\\cos x+\\sin x)}{5}+C\\end{gathered}",
+          "detail": "记忆小规律：对于 e^(ax) cos(bx)，分母永远是系数平方和 a² + b²；这里 2² + 1² = 5！",
+          "check": {
+            "prompt": "两轮分部展开之后，等号右端出现几倍的 I（带符号）？",
+            "choices": [
+              "−4I",
+              "−2I",
+              "+4I"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！第一轮留 −2，第二轮里 +2I，相乘是 −4I，移项才能加出 5I。",
+              "每次求导 e^(2x) 都会出来一个因子 2，两次相乘是 2×2 = 4。",
+              "若是 +4I 移项会变成 −3I，但实际每求导 e^(2x) 出 2、两轮积 cos 再转回 cos 出负号，必定是 −4I。"
+            ],
+            "prerequisite": "展开 −2[−e^(2x)cos x + 2∫ e^(2x)cos x dx] 核对符号与系数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-6-3",
+          "goal": "第三步：用 e^(3x) cos x 检验“a² + b²”分母定则",
+          "plain": "把 2x 换成 3x（a = 3, b = 1），同样两次把三角塞进 dv 会吐出 −9I 移回左边，看看最后分母上的整数 k 等于多少？",
+          "formula": "\\frac{e^{2x}(2\\cos x+\\sin x)}{5}+C",
+          "detail": "通式：∫ e^(ax) cos(bx) dx = e^(ax)(a cos bx + b sin bx)/(a² + b²) + C，考试用它一秒验算！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(3x) cos x dx = e^(3x)(3 cos x + sin x)/k + C，求分母 k。",
+            "answer": 10,
+            "signFeedback": "两轮同向分部会出现 −9I，移项变成 (1 + 9)I = 10I，所以分母 k = 3² + 1² = 10。",
+            "remediation": "I = e^(3x)sin x − 3∫ e^(3x)sin x dx = e^(3x)sin x + 3e^(3x)cos x − 9I ⇒ 10I = e^(3x)(3 cos x + sin x)，故 k = 10。",
+            "solution": "\\begin{gathered}I=e^{3x}\\sin x+3e^{3x}\\cos x-9I\\\\[4pt]\\implies 10I=e^{3x}(3\\cos x+\\sin x)\\\\[4pt]\\implies k=10\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-cos",
+      "integral-sin",
+      "diff-exp",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-7",
@@ -14591,7 +15151,101 @@
       "移项合并得 (13/9)I = -e^(-3x)(3sin 2x + 2cos 2x)/9，故原式 = -e^(-3x)(3sin 2x + 2cos 2x)/13 + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "这回把指数凑进 dv：e^(−3x) dx = −(1/3)d(e^(−3x))，连续两轮一致",
+        "text": "不论是把指数一直放 dv 还是把三角一直放 dv，只要两轮选法一致都会在两步后回到 I。",
+        "formula": "I=-\\frac13 e^{-3x}\\sin 2x+\\frac23\\int e^{-3x}\\cos 2x\\,dx"
+      },
+      {
+        "change": "第二轮仍把 e^(−3x) dx 凑进微分 −(1/3)d(e^(−3x))",
+        "text": "(cos 2x)′ = −2 sin 2x 又带出负号，外面 +(2/3)·(−1/3) = −2/9，再乘 (−1)·(−2) 给出 −(4/9)I。",
+        "formula": "I=-\\frac13 e^{-3x}\\sin 2x-\\frac29 e^{-3x}\\cos 2x-\\frac49 I"
+      },
+      {
+        "change": "移项合并 (1 + 4/9)I = (13/9)I，再消去两边分母 9",
+        "text": "右端提公因式 −e^(−3x)/9 · (3 sin 2x + 2 cos 2x)，两边乘 9/13 即得结果。",
+        "formula": "-\\frac{e^{-3x}(3\\sin 2x+2\\cos 2x)}{13}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在带双边系数的循环分部 ∫ e^(−3x) sin 2x dx 中，把两轮得到的分数系数通分后移项解 (13/9)I = …，最终分母恰是 (−3)² + 2² = 13。",
+      "prerequisites": [
+        "熟悉 (sin 2x)′ = 2 cos 2x、(cos 2x)′ = −2 sin 2x",
+        "掌握循环分部解方程时的分数移项与通分"
+      ],
+      "strategy": "ibp-cyclic-exp-neg3x-sin2x",
+      "solution": "\\begin{gathered}I=-\\frac13 e^{-3x}\\sin 2x\\\\[4pt]-\\frac29 e^{-3x}\\cos 2x-\\frac49 I\\\\[4pt]\\frac{13}{9}I=-\\frac{e^{-3x}}{9}\\cdot\\\\[4pt](3\\sin 2x+2\\cos 2x)\\\\[4pt]\\implies I=-\\frac{e^{-3x}}{13}\\\\[4pt]\\cdot(3\\sin 2x+2\\cos 2x)+C\\end{gathered}",
+      "solutionExplanation": "两轮均凑 d(e^(−3x)) = −3e^(−3x) dx 得到 I = −(1/3)e^(−3x)sin 2x − (2/9)e^(−3x)cos 2x − (4/9)I，移项化成 (13/9)I 即消去 9 得 −e^(−3x)(3 sin 2x + 2 cos 2x)/13 + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-7-1",
+          "goal": "第一步：两轮都把 e^(−3x) 塞进 d 里，理清三次变号后右端得 −(4/9)I",
+          "plain": "记原式 = I。第一轮 e^(−3x) dx = −(1/3)d(e^(−3x))，因公式减号翻正得到 +(2/3)∫ e^(−3x)cos 2x dx；第二轮再次凑 −(1/3)d(e^(−3x))，并把 cos 2x 求导变 −2 sin 2x，注意三处负号：+(2/3) × (−1/3) × (−1) × (−2) = −4/9！",
+          "formula": "\\begin{gathered}I=-\\frac13 e^{-3x}\\sin 2x+\\frac23\\int e^{-3x}\\cos 2x\\,dx\\\\[4pt]=-\\frac13 e^{-3x}\\sin 2x-\\frac29 e^{-3x}\\cos 2x-\\frac49 I\\end{gathered}",
+          "detail": "负号多容易看花眼时，直接在第一项和括号内分别核对一次：最后必须一定是减号 −(b/a)² I。",
+          "check": {
+            "prompt": "把两轮分部展开完毕后，右端含 I 的项应该是多少？",
+            "choices": [
+              "−(4/9)I",
+              "−(2/9)I",
+              "+(4/9)I"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！每次求导三角出 2、每次凑指数出 −1/3，合起来系数绝对值是 (2/3)² = 4/9，符号为负。",
+              "cos 2x 求导时还有一个因子 2，2×2 = 4，分母是 3×3 = 9。",
+              "无论指数乘正弦还是余弦，第二轮积回自身前一定是减号 −(b/a)² I，这样移项才能相加成 (a²+b²)/a²。"
+            ],
+            "prerequisite": "逐层追踪 +(2/3)·[−(1/3)e^(−3x)cos 2x − (2/3)I] 的系数乘法。"
+          }
+        },
+        {
+          "id": "jc935-4-3-7-2",
+          "goal": "第二步：合并 1 + 4/9 = 13/9，看 9 如何与右端分母漂亮抵消",
+          "plain": "右端第一项 −1/3 = −3/9，第二项 −2/9，提走公因子 −e^(−3x)/9，里边刚好剩 3 sin 2x + 2 cos 2x；左端 I + (4/9)I = (13/9)I，两边分母 9 一拍两散！",
+          "formula": "\\begin{gathered}\\frac{13}{9}I=-\\frac{e^{-3x}(3\\sin 2x+2\\cos 2x)}{9}\\\\[4pt]\\implies I=-\\frac{e^{-3x}(3\\sin 2x+2\\cos 2x)}{13}+C\\end{gathered}",
+          "detail": "检查正负：−(3 sin 2x + 2 cos 2x) 与 (−3) sin 2x − 2 cos 2x 完全一样，对应通式 (a sin bx − b cos bx)/(a² + b²)。",
+          "check": {
+            "prompt": "为什么 (13/9)I 的分母 9 会从最终答案里消失，只留下 13？",
+            "choices": [
+              "写漏了，实际分子应再乘 9",
+              "右端每项通分后的分母也正好是 9，两边同乘 9 就全消掉了",
+              "因为 9 是 3 的平方，求导被约掉了"
+            ],
+            "correct": 1,
+            "feedback": [
+              "如果再乘 9 就大了 9 倍，求导回去可不对。",
+              "找对了！左端 (13/9)I 与右端通分出来的 1/9 刚好同分母抵消，分母干净留下 3² + 2² = 13。",
+              "是两端方程同乘 9 消去了分母，不是因为求导。"
+            ],
+            "prerequisite": "把右端 −1/3 与 −2/9 统一通分成 −3/9 与 −2/9 再移项。"
+          }
+        },
+        {
+          "id": "jc935-4-3-7-3",
+          "goal": "第三步：改作 e^(−x) sin 2x 验证 (−1)² + 2² 的分母定则",
+          "plain": "把 −3x 换成 −x（a = −1, b = 2），照着两轮分部或平方和定则，心算最终答案分母上的正整数 k。",
+          "formula": "-\\frac{e^{-3x}(3\\sin 2x+2\\cos 2x)}{13}+C",
+          "detail": "记住套路 ∫ e^(ax) sin bx dx = e^(ax)(a sin bx − b cos bx)/(a² + b²) + C，正负号看第一项 e^(ax) 求导减掉的 b cos bx。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(−x) sin 2x dx = −e^(−x)(sin 2x + 2 cos 2x)/k + C，求正整数 k。",
+            "answer": 5,
+            "signFeedback": "两轮分部会出现 −4I，移项成 5I = −e^(−x)(sin 2x + 2 cos 2x)，因此 k = (−1)² + 2² = 5。",
+            "remediation": "I = −e^(−x)sin 2x + 2∫ e^(−x)cos 2x dx = −e^(−x)sin 2x − 2e^(−x)cos 2x − 4I ⇒ 5I = −e^(−x)(sin 2x + 2 cos 2x)，故 k = 5。",
+            "solution": "\\begin{gathered}I=-e^{-x}(\\sin 2x+2\\cos 2x)-4I\\\\[4pt]\\implies 5I=-e^{-x}(\\sin 2x+2\\cos 2x)\\\\[4pt]\\implies k=5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "diff-sin",
+      "diff-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-8",
@@ -14617,7 +15271,101 @@
       "算出第二项并化简得 3x sin(x/3) + 9cos(x/3) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先做凑微分 cos(x/3) dx = 3 d(sin(x/3))，除掉 1/3 等于乘 3",
+        "text": "内层系数是分数 1/3 时，进微分号前面要乘以倒数 3。",
+        "formula": "3\\int x\\,d\\!\\left(\\sin\\frac{x}{3}\\right)"
+      },
+      {
+        "change": "套用分部公式并记住公因子 3 乘在外面",
+        "text": "先得 3x sin(x/3) − 3∫ sin(x/3) dx，第一项已经是最终的一半了。",
+        "formula": "3x\\sin\\frac{x}{3}-3\\int\\sin\\frac{x}{3}\\,dx"
+      },
+      {
+        "change": "积出 sin(x/3) 又吐出一个 (−3 cos(x/3))，3 × 3 = 9",
+        "text": "注意负负得正：−3 · (−3 cos(x/3)) = +9 cos(x/3)。",
+        "formula": "3x\\sin\\frac{x}{3}+9\\cos\\frac{x}{3}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在分数角 x/3 的分部积分里习惯用“倒数乘法”——每次把 cos(x/3) 或 sin(x/3) 积分都会乘一次 3，两轮合出 +9 cos(x/3)。",
+      "prerequisites": [
+        "知道 ∫ cos(x/3) dx = 3 sin(x/3) 与 ∫ sin(x/3) dx = −3 cos(x/3)",
+        "分部时留意第二项自带减号和 sin 积分自带负号会负负得正"
+      ],
+      "strategy": "ibp-x-cos-x-over-3",
+      "solution": "\\begin{gathered}\\int x\\cos\\frac{x}{3}\\,dx\\\\[4pt]=3\\int x\\,d\\!\\left(\\sin\\frac{x}{3}\\right)\\\\[4pt]=3x\\sin\\frac{x}{3}-3\\int\\sin\\frac{x}{3}\\,dx\\\\[4pt]=3x\\sin\\frac{x}{3}+9\\cos\\frac{x}{3}+C\\end{gathered}",
+      "solutionExplanation": "凑 cos(x/3) dx = 3 d(sin(x/3))，分部得 3x sin(x/3) − 3∫ sin(x/3) dx，再积 −3 cos(x/3) 乘外侧 −3 即得 3x sin(x/3) + 9 cos(x/3) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-8-1",
+          "goal": "第一步：把 cos(x/3) dx 写成 3 d(sin(x/3))，别误除以 3",
+          "plain": "求导 cos(x/3) 才乘 1/3；做积分要反着除以 1/3，也就是前面放一个大写的 3！所以第一轮先把 x 留作 u，cos 凑进去得 3∫ x d(sin(x/3))。",
+          "formula": "\\begin{gathered}\\cos\\frac{x}{3}\\,dx=3\\,d\\!\\left(\\sin\\frac{x}{3}\\right)\\\\[4pt]\\implies I=3x\\sin\\frac{x}{3}-3\\int\\sin\\frac{x}{3}\\,dx\\end{gathered}",
+          "detail": "检查导数：d(3 sin(x/3)) = 3·cos(x/3)·(1/3)dx = cos(x/3)dx。",
+          "check": {
+            "prompt": "把 cos(x/3) dx 凑成 sin(x/3) 的微分时，前面应该乘什么常数？",
+            "choices": [
+              "1/3",
+              "3",
+              "−3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "1/3 是求导才掉出来的因子；积分塞进 d 时必须乘 3 去约掉 d(sin(x/3)) 里的 1/3。",
+              "对！除以分数 1/3 就是乘以 3。",
+              "(sin u)′ = +cos u，所以正弦进出都没有负号。"
+            ],
+            "prerequisite": "计算 d(sin(x/3)) = (1/3)cos(x/3) dx 并反解 cos(x/3) dx。"
+          }
+        },
+        {
+          "id": "jc935-4-3-8-2",
+          "goal": "第二步：积出 −3∫ sin(x/3) dx，看准负负得正变 +9 cos(x/3)",
+          "plain": "后边剩下 −3∫ sin(x/3) dx。再积一次 sin(x/3) 会得 −3 cos(x/3)，又来一次乘 3，又带一个负号！于是 (−3) × (−3) = +9！",
+          "formula": "\\begin{gathered}3x\\sin\\frac{x}{3}-3\\left(-3\\cos\\frac{x}{3}\\right)+C\\\\[4pt]=3x\\sin\\frac{x}{3}+9\\cos\\frac{x}{3}+C\\end{gathered}",
+          "detail": "求导复查：3 sin(x/3) + x cos(x/3) − 3 sin(x/3) = x cos(x/3)。",
+          "check": {
+            "prompt": "最终结果中 cos(x/3) 前面的带符号系数是？",
+            "choices": [
+              "−9",
+              "+3",
+              "+9"
+            ],
+            "correct": 2,
+            "feedback": [
+              "sin 积分自带负号 (−cos)，撞上分部公式的减号会翻转成正号。",
+              "第二轮还要再把 sin(x/3) 积分乘一次 3，所以得 9 而不是 3。",
+              "找对了！第二项两个负号抵消得正号，系数 3 × 3 = 9。"
+            ],
+            "prerequisite": "计算 −3 · ∫ sin(x/3) dx 的两重乘法与变号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-8-3",
+          "goal": "第三步：把 3 换成 4，心算 cos(x/4) 前的系数 4²",
+          "plain": "同理换成 ∫ x cos(x/4) dx，前面每一轮各吐出一个 4，最终 cos(x/4) 前面的正整数系数 k 是多少？",
+          "formula": "3x\\sin\\frac{x}{3}+9\\cos\\frac{x}{3}+C",
+          "detail": "一般化记忆：∫ x cos(x/a) dx = a x sin(x/a) + a² cos(x/a) + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x cos(x/4) dx = 4x sin(x/4) + k cos(x/4) + C，求正整数 k。",
+            "answer": 16,
+            "signFeedback": "两轮各自乘 4 并且负负得正，因此 k = +4² = 16。",
+            "remediation": "4x sin(x/4) − 4∫ sin(x/4) dx = 4x sin(x/4) + 16 cos(x/4) + C，故 k = 16。",
+            "solution": "\\begin{gathered}4x\\sin\\frac{x}{4}-4\\int\\sin\\frac{x}{4}\\,dx\\\\[4pt]=4x\\sin\\frac{x}{4}+16\\cos\\frac{x}{4}+C\\implies k=16\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-cos",
+      "integral-sin",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-9",
@@ -14643,7 +15391,100 @@
       "积分得 (1/4)(x⁴ - 1)arctan x - (1/12)x³ + (1/4)x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "选 u = arctan x，巧妙取 v = (x⁴ − 1)/4 而不用 v = x⁴/4",
+        "text": "因为 arctan x 求导是 1/(1 + x²)，给 x⁴ 补上常数 −1 变成平方差 (x⁴ − 1) 就能跟 (1 + x²) 整除约光！",
+        "formula": "u=\\arctan x,\\quad v=\\frac{x^4-1}{4}"
+      },
+      {
+        "change": "代入分部公式并用平方差把 (x⁴ − 1)/(1 + x²) 约成 x² − 1",
+        "text": "x⁴ − 1 = (x² − 1)(x² + 1)，约去分母后连多项式长除法都省了。",
+        "formula": "\\frac14(x^4-1)\\arctan x-\\frac14\\int(x^2-1)\\,dx"
+      },
+      {
+        "change": "积出 −(1/4)(x³/3 − x) 整理符号",
+        "text": "注意减号乘进 −x 时要变成 +(1/4)x！",
+        "formula": "\\frac14(x^4-1)\\arctan x-\\frac{1}{12}x^3+\\frac14 x+C"
+      }
+    ],
+    "teaching": {
+      "target": "遇上 ∫ x³ arctan x dx，借分部积分“v 可加减任意常数”的特权，故意选 v = (x⁴ − 1)/4 让后面被积式整除 (1 + x²)。",
+      "prerequisites": [
+        "记住 (arctan x)′ = 1/(1 + x²) 以及平方差分解 x⁴ − 1 = (x² − 1)(x² + 1)",
+        "理解选 v = (x⁴ − 1)/4 与 v = x⁴/4 同样满足 dv = x³ dx"
+      ],
+      "strategy": "ibp-x3-arctan-trick",
+      "solution": "\\begin{gathered}v=\\frac{x^4-1}{4}\\\\[4pt]I=\\frac14(x^4-1)\\arctan x\\\\[4pt]-\\frac14\\int(x^2-1)\\,dx\\\\[4pt]=\\frac14(x^4-1)\\arctan x\\\\[4pt]-\\frac{1}{12}x^3+\\frac14 x+C\\end{gathered}",
+      "solutionExplanation": "取 u = arctan x、v = (x⁴ − 1)/4，利用 (x⁴ − 1)/(1 + x²) = x² − 1 整除约分，积分 −(1/4)∫(x²−1)dx 即得最终多项式。",
+      "steps": [
+        {
+          "id": "jc935-4-3-9-1",
+          "goal": "第一步：故意选 v = (x⁴ − 1)/4，用平方差提前埋伏约分 1 + x²",
+          "plain": "如果按老办法取 v = x⁴/4，后面就要算 x⁴/(1 + x²)，还得做添 1 减 1 的假分式拆分；既然 dv = x³ dx 允许我们给 v 任选一个常数尾巴，干脆直接写成 (x⁴ − 1)/4！因为 x⁴ − 1 = (x² + 1)(x² − 1) 正好包含分母 1 + x²！",
+          "formula": "\\frac{x^4-1}{1+x^2}=\\frac{(x^2-1)(x^2+1)}{1+x^2}=x^2-1",
+          "detail": "如果选错成 v = (x⁴ + 1)/4 就不能被 1 + x² 整除；口诀记：偶数个奇次方差 (x²)^2 − 1 才拆得出 (x² + 1)。",
+          "check": {
+            "prompt": "做 ∫ x³ arctan x dx 时，下列哪一个原函数 v 既满足 dv = x³ dx 又能直接整除掉 1 + x²？",
+            "choices": [
+              "v = (x⁴ − 4)/4",
+              "v = (x⁴ + 1)/4",
+              "v = (x⁴ − 1)/4"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x⁴ − 4 = (x² − 2)(x² + 2)，还是消不掉 1 + x²。",
+              "x⁴ + 1 代入 x² = −1 得 2 ≠ 0，没法约掉 1 + x²。",
+              "对！x⁴ − 1 = (x² − 1)(x² + 1)，能跟 arctan 求导出来的分母 1 + x² 瞬间约掉！"
+            ],
+            "prerequisite": "令 x² = −1 检查分子多项式哪一个会变成 0。"
+          }
+        },
+        {
+          "id": "jc935-4-3-9-2",
+          "goal": "第二步：积出 −(1/4)∫(x² − 1) dx，盯住结尾的 +(1/4)x 别写成减号",
+          "plain": "约分后只剩超好算的 −(1/4)∫(x² − 1) dx。乘开括号时注意：外头有个减号，里边也是 −1，所以一次项是 +(1/4)x！",
+          "formula": "\\begin{gathered}-\\frac14\\left(\\frac{x^3}{3}-x\\right)=-\\frac{1}{12}x^3+\\frac14 x\\end{gathered}",
+          "detail": "若是当初用 v = x⁴/4 算出来的是 (1/4)x⁴ arctan x − (1/12)x³ + (1/4)x − (1/4)arctan x + C，合并 arctan x 一模一样。",
+          "check": {
+            "prompt": "积分完 −(1/4)∫(x² − 1) dx 后，末尾 x 的一次项系数应该是？",
+            "choices": [
+              "+1/4",
+              "+1",
+              "−1/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！−(1/4) × (−x) = +(1/4)x。",
+              "外边的系数 1/4 同样要乘进括号里的第二项 −x。",
+              "−(1/4) · (−x) 两个负号相乘变成了正号 +1/4。"
+            ],
+            "prerequisite": "展开 −(1/4)(x³/3 − x) 核对正负号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-9-3",
+          "goal": "第三步：用同构经典题 ∫ x arctan x dx 练一遍常数配凑 v = (x²+1)/2",
+          "plain": "换成最常考的 ∫ x arctan x dx，这回 v 取 (x² + 1)/2 就能一步约掉 1 + x²！算完 −∫ v du 后常数项一次项 x 的系数 k 是几？",
+          "formula": "\\frac14(x^4-1)\\arctan x-\\frac{1}{12}x^3+\\frac14 x+C",
+          "detail": "一奇一偶对照记：x arctan x 补 +1（v=(x²+1)/2）；x³ arctan x 补 −1（v=(x⁴−1)/4）。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x arctan x dx = (1/2)(x² + 1)arctan x + k x + C，求系数 k。（可填小数或分数）",
+            "answer": -0.5,
+            "signFeedback": "由 (1/2)(x² + 1)arctan x − (1/2)∫ 1 dx = (1/2)(x² + 1)arctan x − (1/2)x + C 可知 k 为负的 −0.5。",
+            "remediation": "令 u = arctan x、v = (x²+1)/2，得 (1/2)(x²+1)arctan x − (1/2)∫ dx = (1/2)(x²+1)arctan x − (1/2)x + C，所以 k = −0.5。",
+            "solution": "\\begin{gathered}v=\\frac{x^2+1}{2}\\\\[4pt]I=\\frac12(x^2+1)\\arctan x-\\frac12\\int 1\\,dx\\\\[4pt]\\implies k=-\\frac12=-0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "diff-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-10",
@@ -14669,7 +15510,101 @@
       "结合 ∫ cot x dx = ln|sin x| + C 与 ∫ x dx = x²/2，得 -x cot x + ln|sin x| - x²/2 + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先用恒等式 cot²x = csc²x − 1 把原式拆开，变出好积分的 csc²x",
+        "text": "cot²x 本身塞不进微分里，但换成 csc²x − 1 后，x·csc²x 恰好能写成 −x d(cot x)！",
+        "formula": "\\int x\\cot^2 x\\,dx=\\int x\\csc^2 x\\,dx-\\int x\\,dx"
+      },
+      {
+        "change": "对 ∫ x csc²x dx 凑 −d(cot x) 做分部积分",
+        "text": "记住 (cot x)′ = −csc²x，所以分部得到 −x cot x + ∫ cot x dx。",
+        "formula": "-x\\cot x+\\int\\cot x\\,dx-\\frac{x^2}{2}"
+      },
+      {
+        "change": "代回基本公式 ∫ cot x dx = ln|sin x| + C",
+        "text": "不要忘了后边的 −x²/2 与题干条件 sin x ≠ 0 带来的绝对值 |sin x|。",
+        "formula": "-x\\cot x+\\ln|\\sin x|-\\frac12 x^2+C"
+      }
+    ],
+    "teaching": {
+      "target": "面对 x cot²x 这种“不适合直接进 dv 的三角平方”，先用 cot²x = csc²x − 1 化成可凑微分的 csc²x，分部之后再用 ∫ cot x dx = ln|sin x| 收官。",
+      "prerequisites": [
+        "熟记三角平方关系 cot²x = csc²x − 1 与 d(cot x) = −csc²x dx",
+        "记住常用公式 ∫ cot x dx = ln|sin x| + C 与 ∫ tan x dx = −ln|cos x| + C"
+      ],
+      "strategy": "ibp-x-cot-squared",
+      "solution": "\\begin{gathered}\\int x(\\csc^2 x-1)\\,dx\\\\[4pt]=-x\\cot x+\\int\\cot x\\,dx-\\frac{x^2}{2}\\\\[4pt]=-x\\cot x+\\ln|\\sin x|-\\frac12 x^2+C\\end{gathered}",
+      "solutionExplanation": "先将 cot²x 拆为 csc²x − 1；前项写为 −∫ x d(cot x) 分部出 −x cot x + ln|sin x|，后项 −∫ x dx 得 −x²/2。",
+      "steps": [
+        {
+          "id": "jc935-4-3-10-1",
+          "goal": "第一步：先把 cot²x 换成 csc²x − 1，给分部造一个好用的 dv",
+          "plain": "看见 x cot²x 先卡壳？原因很简单：你背得出谁求导等于 cot²x 吗？没有现成的！但 csc²x 是现成导数 (−cot x)′，所以立刻用 cot²x = csc²x − 1 拆开再分部。",
+          "formula": "\\int x\\cot^2 x\\,dx=-\\int x\\,d(\\cot x)-\\int x\\,dx",
+          "detail": "题干条件 sin x ≠ 0 保证分母与对数都有意义。",
+          "check": {
+            "prompt": "拆开后，第一项 ∫ x csc²x dx 可以直接写成什么微分准备分部？",
+            "choices": [
+              "−∫ x d(cot x)",
+              "−∫ x d(csc x)",
+              "∫ x d(cot x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！因为 d(cot x) = −csc²x dx，所以 ∫ x csc²x dx = −∫ x d(cot x)。",
+              "d(csc x) = −csc x cot x dx，出现的是 csc·cot 而不是 csc²。",
+              "(cot x)′ = −csc²x 带负号，凑成 d(cot x) 外面一定要补负号。"
+            ],
+            "prerequisite": "对照基本导数表 (cot x)′ = −csc²x。"
+          }
+        },
+        {
+          "id": "jc935-4-3-10-2",
+          "goal": "第二步：完成分部 −x cot x + ∫ cot x dx，算准 ∫ cot x dx = ln|sin x|",
+          "plain": "−∫ x d(cot x) 分部变成 −x cot x + ∫ cot x dx（负负得正！）。而 ∫ cot x dx = ∫ (cos x / sin x) dx = ∫ d(sin x)/sin x = +ln|sin x|！别和 tan x 的负号搞混了！",
+          "formula": "\\begin{gathered}\\int\\cot x\\,dx=\\int\\frac{d(\\sin x)}{\\sin x}=\\ln|\\sin x|+C\\\\[4pt]\\implies I=-x\\cot x+\\ln|\\sin x|-\\frac12 x^2+C\\end{gathered}",
+          "detail": "(sin x)′ = +cos x 没负号，因此 ∫ cot x dx = +ln|sin x|；(cos x)′ = −sin x 有负号，因此 ∫ tan x dx = −ln|cos x|。",
+          "check": {
+            "prompt": "在这一题的最终答案中，对数项 ln|sin x| 前面的符号是？",
+            "choices": [
+              "负号 −ln|sin x|",
+              "正号 +ln|sin x|",
+              "没有对数项，会变成 csc x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "别与 ∫ tan x dx = −ln|cos x| 记混！(sin x)′ = +cos x 且 −(−∫ cot x dx) 也是正的，两处都是正号。",
+              "找对了！−(−∫ cot x dx) = +∫ cos x/sin x dx = +ln|sin x|。",
+              "∫ cot x dx 的原函数必定带对数 ln|sin x|。"
+            ],
+            "prerequisite": "先算 −∫ x d(cot x) 中的符号翻转，再用 cos x dx = d(sin x) 积分。"
+          }
+        },
+        {
+          "id": "jc935-4-3-10-3",
+          "goal": "第三步：用对偶题 ∫ 2x tan²x dx 练一次拆项减 −∫ 2x dx",
+          "plain": "换成 ∫ 2x tan²x dx（cos x ≠ 0），同样先拆成 2x(sec²x − 1) 分别积分，求出最后 x² 前面的带符号系数 k！",
+          "formula": "-x\\cot x+\\ln|\\sin x|-\\frac12 x^2+C",
+          "detail": "两兄弟都遵循“平方变割方减一、分部消掉 x、尾部留下幂次积分”。",
+          "transfer": {
+            "prompt": "迁移练习：在 cos x ≠ 0 上，若 ∫ 2x tan²x dx = 2x tan x + 2 ln|cos x| + k x² + C，求常数 k。",
+            "answer": -1,
+            "signFeedback": "由 2x(sec²x − 1) 拆出 −∫ 2x dx = −x²，所以 x² 前的系数 k 为负整数 −1。",
+            "remediation": "2∫ x sec²x dx − ∫ 2x dx = 2x tan x − 2∫ tan x dx − x² = 2x tan x + 2 ln|cos x| − x² + C，故 k = −1。",
+            "solution": "\\begin{gathered}2\\int x(\\sec^2 x-1)\\,dx\\\\[4pt]=2x\\tan x+2\\ln|\\cos x|-x^2+C\\\\[4pt]\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-csc-squared",
+      "integral-cot",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-11",
@@ -14695,7 +15630,100 @@
       "代回整理得 -(x² - 2)cos x + 2x sin x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "第一轮分部：把 sin x dx 放进 −d(cos x)，x² 求导降一次变成 2x",
+        "text": "二次多项式需要连做两轮分部才能把 x² → 2x → 2 → 0 彻底清零。",
+        "formula": "-x^2\\cos x+2\\int x\\cos x\\,dx"
+      },
+      {
+        "change": "第二轮对 2∫ x cos x dx 把 cos x 放进 d(sin x)",
+        "text": "注意外边的系数 2 要乘进这一整段结果 (x sin x − ∫ sin x dx) 里！",
+        "formula": "2(x\\sin x-\\int\\sin x\\,dx)=2x\\sin x+2\\cos x"
+      },
+      {
+        "change": "把两个 cos x 项 (−x² cos x 与 +2 cos x) 合并提取",
+        "text": "合并写为 −(x² − 2)cos x + 2x sin x + C，表格分部能更直观地一口气看出这三项。",
+        "formula": "-(x^2-2)\\cos x+2x\\sin x+C"
+      }
+    ],
+    "teaching": {
+      "target": "通过两次分部（或表格分部法：左边反复求导 x²→2x→2→0，右边反复积分 sin x→−cos x→−sin x→cos x，正负交错斜乘）一笔写出 ∫ x² sin x dx。",
+      "prerequisites": [
+        "知道二次多项式乘三角/指数必须做两次分部积分",
+        "了解表格分部法则“左导右积、正负号交替斜着乘”的核对方式"
+      ],
+      "strategy": "ibp-tabular-x2-sinx",
+      "solution": "\\begin{gathered}\\int x^2\\sin x\\,dx\\\\[4pt]=-x^2\\cos x+2(x\\sin x+\\cos x)+C\\\\[4pt]=-(x^2-2)\\cos x+2x\\sin x+C\\end{gathered}",
+      "solutionExplanation": "第一轮得 −x² cos x + 2∫ x cos x dx，第二轮积出 2x sin x + 2 cos x，合并 cos x 项即得 −(x² − 2)cos x + 2x sin x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-11-1",
+          "goal": "第一步：连做两轮分部，把 x² 降到 2x 再消成常数",
+          "plain": "第一轮留 x²、把 sin x dx = −d(cos x) 凑进微分，吐出 −x² cos x + 2∫ x cos x dx。还没完！乘着 +2 的尾巴 ∫ x cos x dx 再把 cos x 塞进 d(sin x)，变成 x sin x − ∫ sin x dx。",
+          "formula": "\\begin{gathered}-x^2\\cos x+2\\int x\\cos x\\,dx\\\\[4pt]=-x^2\\cos x+2(x\\sin x-\\int\\sin x\\,dx)\\end{gathered}",
+          "detail": "最容易错的是外边系数 2 忘了同时乘在 −∫ sin x dx 前面，漏写这一步常数项会错成 1。",
+          "check": {
+            "prompt": "用表格法（左列求导：x²→2x→2，右列积分：sin x→−cos x→−sin x→cos x）斜乘加减，第二项为什么是 +2x sin x？",
+            "choices": [
+              "表格法每一行都取正号",
+              "表头正负号序列第二行是 −，乘上左列 2x 与右列 −sin x，负负得正",
+              "因为左列是 +2x、右列直接积出 +sin x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分部表格的符号必须按 +, −, +, − 交替变化。",
+              "对！第一行 +(x²)(−cos x) = −x² cos x；第二行 −(2x)(−sin x) = +2x sin x；第三行 +(2)(cos x) = +2 cos x！",
+              "right 栏从 −cos x 再积一次是 −sin x 不是 +sin x。"
+            ],
+            "prerequisite": "写出表格三行（求导：x², 2x, 2；积分：−cos x, −sin x, cos x）并依次添 +, −, +。"
+          }
+        },
+        {
+          "id": "jc935-4-3-11-2",
+          "goal": "第二步：整理 −x² cos x + 2 cos x = −(x² − 2)cos x",
+          "plain": "把带 cos x 的第一项与最后一项并在一起提公因式，写的时候留心负号提取：−x² + 2 提出负号里面变成 −(x² − 2)！",
+          "formula": "\\begin{gathered}-x^2\\cos x+2x\\sin x+2\\cos x+C\\\\[4pt]=-(x^2-2)\\cos x+2x\\sin x+C\\end{gathered}",
+          "detail": "快速验导：(−x² + 2)′cos x + (−x² + 2)(−sin x) + 2 sin x + 2x cos x = x² sin x，正弦一次项精确相消！",
+          "check": {
+            "prompt": "把 −x² cos x + 2 cos x 提成 −(x² + a)cos x 的形式，常数 a 等于？",
+            "choices": [
+              "−1",
+              "+2",
+              "−2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "第二轮里外边的 2 要乘进来，常数是 2 不是 1。",
+              "若写 −(x² + 2)cos x 展开就是 −x² cos x − 2 cos x，符号跟 +2 cos x 相反。",
+              "找对了！−(x² − 2)cos x 展开正好是 −x² cos x + 2 cos x。"
+            ],
+            "prerequisite": "把 −x² + 2 改写成 −(x² − 2) 检查展开结果。"
+          }
+        },
+        {
+          "id": "jc935-4-3-11-3",
+          "goal": "第三步：用对偶题 ∫ x² cos x dx 练一遍表格法符号交替",
+          "plain": "换成 ∫ x² cos x dx（左列：x², 2x, 2；右列积分：sin x, −cos x, −sin x），斜着做 +, −, + 相乘合并，求出 sin x 括号里的系数 k。",
+          "formula": "-(x^2-2)\\cos x+2x\\sin x+C",
+          "detail": "二次多项式配正/余弦时，正负号看一眼“最高次求导归零项”的表格法总是一次写对。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x² cos x dx = (x² + k)sin x + 2x cos x + C，求常数 k。",
+            "answer": -2,
+            "signFeedback": "表格第三行 +(2)(−sin x) 给出 −2 sin x，与 x² sin x 合并为 (x² − 2)sin x，所以 k = −2。",
+            "remediation": "x² sin x − 2∫ x sin x dx = x² sin x + 2x cos x − 2∫ cos x dx = (x² − 2)sin x + 2x cos x + C，故 k = −2。",
+            "solution": "\\begin{gathered}x^2\\sin x-2(-x\\cos x+\\sin x)+C\\\\[4pt]=(x^2-2)\\sin x+2x\\cos x+C\\\\[4pt]\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sin",
+      "integral-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-12",
@@ -14721,7 +15749,100 @@
       "算出剩余积分得 -(1/3)t e^(-3t) - (1/9)e^(-3t) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "注意自变量是 t，把指数 e^(−3t) dt 凑成 −(1/3)d(e^(−3t))",
+        "text": "衰减指数的系数是负的 −3，往微分里凑时一定要在前面配 −1/3。",
+        "formula": "\\int t e^{-3t}\\,dt=-\\frac13\\int t\\,d(e^{-3t})"
+      },
+      {
+        "change": "代进分部公式 u v − ∫ v du，看住两个负号变正",
+        "text": "第一项是 −(1/3)t e^(−3t)，第二项 −(1/3) 乘 (−∫) 翻成 +(1/3)∫ e^(−3t) dt。",
+        "formula": "-\\frac13 t e^{-3t}+\\frac13\\int e^{-3t}\\,dt"
+      },
+      {
+        "change": "再对 ∫ e^(−3t) dt 凑 −(1/3)d(e^(−3t)) 积分",
+        "text": "+(1/3) × (−1/3) = −1/9，所以最终两项全带着负号。",
+        "formula": "-\\frac13 t e^{-3t}-\\frac19 e^{-3t}+C"
+      }
+    ],
+    "teaching": {
+      "target": "对拉普拉斯变换常客 ∫ t e^(−st) dt 做一次分部：与正指数不同，e^(−3t) 的两轮积分让两项同时保持负号。",
+      "prerequisites": [
+        "记住 ∫ e^(−at) dt = −(1/a)e^(−at) + C，别漏了 −3 带来的负号",
+        "保持积分变量为 t（不要顺手写成 x）"
+      ],
+      "strategy": "ibp-t-exp-neg3t",
+      "solution": "\\begin{gathered}\\int t e^{-3t}\\,dt=-\\frac13\\int t\\,d(e^{-3t})\\\\[4pt]=-\\frac13 t e^{-3t}+\\frac13\\int e^{-3t}\\,dt\\\\[4pt]=-\\frac13 t e^{-3t}-\\frac19 e^{-3t}+C\\end{gathered}",
+      "solutionExplanation": "先将 e^(−3t) dt 凑作 −(1/3)d(e^(−3t))，分部得 −(1/3)t e^(−3t) + (1/3)∫ e^(−3t) dt，再积分得 −(1/3)t e^(−3t) − (1/9)e^(−3t) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-12-1",
+          "goal": "第一步：把 e^(−3t) dt 放进 −(1/3)d(e^(−3t)) 启动分部",
+          "plain": "t 求导变 1 最省事，所以 t 留作 u。而指数头顶有个 −3，因此 e^(−3t) dt 塞进微分必须配个倒数 −1/3！",
+          "formula": "-\\frac13\\int t\\,d(e^{-3t})=-\\frac13 t e^{-3t}+\\frac13\\int e^{-3t}\\,dt",
+          "detail": "从工程直观来说，这是计算概率指数分布期望（均值 1/3）和拉普拉斯变换的核心积分。",
+          "check": {
+            "prompt": "把 e^(−3t) dt 凑成 −(1/3)d(e^(−3t)) 并完成第一次分部拆开后，残余积分项是？",
+            "choices": [
+              "+(1/9)∫ e^(−3t) dt",
+              "−(1/3)∫ e^(−3t) dt",
+              "+(1/3)∫ e^(−3t) dt"
+            ],
+            "correct": 2,
+            "feedback": [
+              "1/9 要等到把剩下的 ∫ e^(−3t) dt 真正积完之后才会出现。",
+              "外头的 −1/3 遇上分部公式里面的减号 (−∫ v du) 会负负得正，变 +(1/3)∫。",
+              "对！这步先翻转成了 +(1/3)∫ e^(−3t) dt，别急着变回负。"
+            ],
+            "prerequisite": "先提 −1/3 在外展开 [t e^(−3t) − ∫ e^(−3t) dt]。"
+          }
+        },
+        {
+          "id": "jc935-4-3-12-2",
+          "goal": "第二步：算 +(1/3)∫ e^(−3t) dt = −(1/9)e^(−3t)，两项全为负",
+          "plain": "现在单独积 +(1/3)∫ e^(−3t) dt，再次把 e^(−3t) 凑出 −1/3，正的 1/3 乘负的 1/3，又变回减号 −(1/9)e^(−3t)！注意最后结果两个系数都是负的，千万别把第二项误记成正号。",
+          "formula": "-\\frac13 t e^{-3t}-\\frac19 e^{-3t}+C",
+          "detail": "直观自检：t > 0 时被积函数 t e^(−3t) > 0 严格递增，这里 −(t/3 + 1/9)e^(−3t) 随 t 增大而绝对值减小（向 0 抬升），确实单调递增！",
+          "check": {
+            "prompt": "为什么最终答案 −(1/3)t e^(−3t) − (1/9)e^(−3t) + C 中第二项也是负号？",
+            "choices": [
+              "因为分部公式得 +(1/3)∫ e^(−3t) dt 后，对 e^(−3t) 积分还会乘出一个 −1/3",
+              "因为 t 是负数",
+              "因为二次求导 e^(−3t) 要再乘 (−3)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！第一项带个负号、第二项积出来的负号和分部减号共出现三次负号，结果仍为负。",
+              "这个不定积分对任意实数 t ∈ ℝ 都成立，和 t 正负无关。",
+              "做的是积分不是求导，第二次乘出来的系数是倒数 −1/3。"
+            ],
+            "prerequisite": "计算 (+1/3) · (−1/3)e^(−3t) 的乘积与符号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-12-3",
+          "goal": "第三步：把指数速率换成 −2，计算常数项系数 −1/4",
+          "plain": "换成 ∫ t e^(−2t) dt，算出第一项 −(1/2)t e^(−2t) 之后，后面的 e^(−2t) 项前系数 k 是正还是负，绝对值是多少？",
+          "formula": "-\\frac13 t e^{-3t}-\\frac19 e^{-3t}+C",
+          "detail": "记忆通式：∫ t e^(−at) dt = −(a t + 1)e^(−at)/a² + C，括号内外两项永远同号（全负）。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ t e^(−2t) dt = −(1/2)t e^(−2t) + k e^(−2t) + C，求系数 k。（可填小数或分数）",
+            "answer": -0.25,
+            "signFeedback": "由 −(1/2)t e^(−2t) + (1/2)∫ e^(−2t) dt = −(1/2)t e^(−2t) − (1/4)e^(−2t) + C 可知 k 为负的 −0.25。",
+            "remediation": "两次除 −2 后，第一项为 −(1/2)t e^(−2t)，第二项 −(1/2)² e^(−2t) = −(1/4)e^(−2t)，故 k = −0.25。",
+            "solution": "\\begin{gathered}-\\frac12 t e^{-2t}+\\frac12\\int e^{-2t}\\,dt\\\\[4pt]=-\\frac12 t e^{-2t}-\\frac14 e^{-2t}+C\\\\[4pt]\\implies k=-0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-13",
@@ -14747,7 +15868,100 @@
       "代回并将多余常数吸收进 C，得 (x + 1)ln²(x + 1) - 2(x + 1)ln(x + 1) + 2x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 dx 写成 d(x + 1)，让 v = x + 1 正好整除 ln(x + 1) 的导数分母",
+        "text": "这和第 4-3-2 题同一个技巧：选用平移原函数 v = x + 1，第一次分部后分母 x + 1 马上消失！",
+        "formula": "\\begin{gathered}\\int\\ln^2(x+1)\\,d(x+1)\\\\[4pt]=(x+1)\\ln^2(x+1)-2\\int\\ln(x+1)\\,d(x+1)\\end{gathered}"
+      },
+      {
+        "change": "对降阶后剩下的 ∫ ln(x + 1) d(x + 1) 再做一次同样套路的分部",
+        "text": "记住 (x+1)ln(x+1) − (x+1) 整个都要乘外面的系数 −2。",
+        "formula": "-2\\bigl[(x+1)\\ln(x+1)-(x+1)\\bigr]"
+      },
+      {
+        "change": "展开并将多余常数 +2 吸收到任意常数 C 里",
+        "text": "把常数 2 留给 C 后，尾巴上刚好剩下简洁的 +2x + C。",
+        "formula": "\\begin{gathered}(x+1)\\ln^2(x+1)\\\\[4pt]-2(x+1)\\ln(x+1)+2x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在平移对数幂 ∫ ln²(x + 1) dx 里“将 dx 写成 d(x + 1)”，连做两轮递推就把 ln 的二次幂一路降到常数。",
+      "prerequisites": [
+        "会算 d(x + 1) = dx，将整体视角放到 w = x + 1 的积分上",
+        "能用链式法则计算 [ln²(x + 1)]′ = 2 ln(x + 1)/(x + 1)"
+      ],
+      "strategy": "ibp-ln-squared-shift",
+      "solution": "\\begin{gathered}I=\\int\\ln^2(x+1)\\,d(x+1)\\\\[4pt]=(x+1)\\ln^2(x+1)\\\\[4pt]-2\\int\\ln(x+1)\\,dx\\\\[4pt]=(x+1)\\ln^2(x+1)\\\\[4pt]-2(x+1)\\ln(x+1)\\\\[4pt]+2x+C\\end{gathered}",
+      "solutionExplanation": "把 dx 改作 d(x + 1) 消去两轮分部出现的分母 (x + 1)，第一轮降出 −2∫ ln(x+1) dx，第二轮展开并把常数 2 吸收进 C 得最终式。",
+      "steps": [
+        {
+          "id": "jc935-4-3-13-1",
+          "goal": "第一步：把 dx 换成 d(x + 1)，把分部变成对整体 w = x + 1 积 ln²w",
+          "plain": "如果老老实实用 v = x，分母 1/(x + 1) 会跟分子上的 x 打架拆出一堆假分式。高明一招：直接把 dx 写成 d(x + 1)！于是 u = ln²(x + 1) 求导出来的 1/(x + 1) 被 v = x + 1 一秒约光！",
+          "formula": "\\begin{gathered}\\bigl[\\ln^2(x+1)\\bigr]'=\\frac{2\\ln(x+1)}{x+1}\\\\[4pt]\\implies I=(x+1)\\ln^2(x+1)-2\\int\\ln(x+1)\\,dx\\end{gathered}",
+          "detail": "千万别忘链式法则给 ln² 求导掉出来的幂指数 2。",
+          "check": {
+            "prompt": "写为 ∫ ln²(x+1) d(x+1) 做第一轮分部时，新积分号 ∫ ln(x+1) dx 前的系数和符号是？",
+            "choices": [
+              "−2",
+              "+2",
+              "−1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！分部公式出减号，ln² 求导掉出 2，合起来是 −2∫ ln(x+1) dx。",
+              "公式是 u v − ∫ v du，ln 在第一象限增大的导数为正，所以依然保留减号 −2。",
+              "给 ln²w 求导时别忘了外层平方会掉出一个系数 2：2 ln w / w。"
+            ],
+            "prerequisite": "计算 (x + 1) · [ln²(x + 1)]′ 看清系数 2 与约分。"
+          }
+        },
+        {
+          "id": "jc935-4-3-13-2",
+          "goal": "第二步：用 ∫ ln w dw = w ln w − w + C 降到底，合并常数 2 进 C",
+          "plain": "剩下的 ∫ ln(x+1) d(x+1) 直接出 (x+1)ln(x+1) − (x+1)！注意外面的 −2 乘进 −(x+1) 变成 +2x + 2，其中纯常数 +2 毫无压力地被任意常数 C 吸收掉。",
+          "formula": "\\begin{gathered}(x+1)\\ln^2(x+1)-2(x+1)\\ln(x+1)\\\\[4pt]+2(x+1)+C_1=\\cdots+2x+C\\end{gathered}",
+          "detail": "验算导数时记住保留 (x+1)ln(x+1) 的括号，求导后各 ln 项刚好逐层抵消！",
+          "check": {
+            "prompt": "展开 −2[(x + 1)ln(x + 1) − (x + 1)] + C₁ 并吸收多余常数进 C 后，最后一次项是多少？",
+            "choices": [
+              "−2x",
+              "+2x",
+              "+x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−2 乘 −(x + 1) 负负得正，最后一次项应该是 +2x。",
+              "找对了！−2 × [−(x + 1)] = +2x + 2，常数 +2 并进 C 里，留下干净的 +2x。",
+              "因为第一轮 [ln²]′ 乘出因子 2，这里一次项也必须有 2 倍变 +2x。"
+            ],
+            "prerequisite": "仔细乘开 −2 · [−(x + 1)] 的符号和倍数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-13-3",
+          "goal": "第三步：改作 3∫ ln²(x + 2) dx，练习整体系数倍增",
+          "plain": "换成 3∫ ln²(x + 2) dx（x > −2），照着刚才的式子把 x + 1 换成 x + 2 并且整体乘 3，最后尾巴上是 +kx + C，求出 k！",
+          "formula": "\\begin{gathered}(x+1)\\ln^2(x+1)\\\\[4pt]-2(x+1)\\ln(x+1)+2x+C\\end{gathered}",
+          "detail": "平移 dx = d(x + c) 是处理一切 ln^k(x + c) 不定积分的标准起手式。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > −2 上，若 ∫ 3 ln²(x + 2) dx = 3(x + 2)ln²(x + 2) − 6(x + 2)ln(x + 2) + k x + C，求常数 k。",
+            "answer": 6,
+            "signFeedback": "由 3[(x+2)ln²(x+2) − 2(x+2)ln(x+2) + 2(x+2)] 展开可见最后一项为 +6x，k 是正数 6。",
+            "remediation": "3∫ ln²(x+2) d(x+2) = 3(x+2)ln²(x+2) − 6(x+2)ln(x+2) + 6(x+2) + C₁，故 k = 6。",
+            "solution": "\\begin{gathered}3\\bigl[(w\\ln^2 w-2w\\ln w+2w)\\bigr]_{w=x+2}\\\\[4pt]=\\cdots+6x+C\\implies k=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-log",
+      "diff-log",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-14",
@@ -14773,7 +15987,101 @@
       "计算末项得 -(1/8)x cos(4x) + (1/32)sin(4x) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先别急着对三个乘在一起的因子分部！用 sin 4x = 2 sin 2x cos 2x 二倍角合体",
+        "text": "一旦把 sin 2x cos 2x 合写成 (1/2)sin 4x，原本三因子的棘手积分瞬间退化成标准的 (1/2)∫ x sin 4x dx！",
+        "formula": "\\int x\\sin 2x\\cos 2x\\,dx=\\frac12\\int x\\sin 4x\\,dx"
+      },
+      {
+        "change": "凑微分 sin 4x dx = −(1/4) d(cos 4x)，前面系数变成 −1/8",
+        "text": "外边 1/2 乘里面的 −1/4 得 −1/8，先分部出一项 −(1/8)x cos 4x。",
+        "formula": "-\\frac18\\int x\\,d(\\cos 4x)=-\\frac18 x\\cos 4x+\\frac18\\int\\cos 4x\\,dx"
+      },
+      {
+        "change": "积出最后一项 (1/8)·(1/4)sin 4x = (1/32)sin 4x",
+        "text": "分母 8 乘 4 得 32，记住负负得正给出加号 +(1/32)sin 4x + C。",
+        "formula": "-\\frac18 x\\cos 4x+\\frac{1}{32}\\sin 4x+C"
+      }
+    ],
+    "teaching": {
+      "target": "遇上三个因子相乘的 ∫ x sin(ax)cos(ax) dx，先用二倍角合体成单项三角，再按一次幂乘三角一轮分部解决。",
+      "prerequisites": [
+        "熟记二倍角 sin(2θ) = 2 sin θ cos θ 并会逆向缩角",
+        "会做 ∫ x sin(kx) dx 的分部积分且不漏外部缩放因子 1/2"
+      ],
+      "strategy": "ibp-double-angle-x-sin4x",
+      "solution": "\\begin{gathered}I=\\frac12\\int x\\sin 4x\\,dx\\\\[4pt]=-\\frac18\\int x\\,d(\\cos 4x)\\\\[4pt]=-\\frac18 x\\cos 4x+\\frac18\\int\\cos 4x\\,dx\\\\[4pt]=-\\frac18 x\\cos 4x+\\frac{1}{32}\\sin 4x+C\\end{gathered}",
+      "solutionExplanation": "先利用 sin 2x cos 2x = (1/2)sin 4x 化为 (1/2)∫ x sin 4x dx，再凑 −(1/4)d(cos 4x) 一次分部，积分即得 −(1/8)x cos 4x + (1/32)sin 4x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-14-1",
+          "goal": "第一步：先用二倍角把 sin 2x cos 2x 合体成 (1/2)sin 4x",
+          "plain": "乘号串着 x、sin 2x、cos 2x 三个函数，硬拿去分部连 dv 都要先用换元才能积，自找麻烦！不如先念口诀 sin 2θ = 2 sin θ cos θ：令 θ = 2x，两个三角啪一下变成 (1/2)sin 4x！",
+          "formula": "x\\sin 2x\\cos 2x=\\frac12 x\\sin 4x",
+          "detail": "先把三角乘积化简成单个三角函数，是做这类题的第一定律。",
+          "check": {
+            "prompt": "用二倍角公式化简 ∫ x sin 2x cos 2x dx，它会直接变成？",
+            "choices": [
+              "2∫ x sin 4x dx",
+              "(1/2)∫ x sin 4x dx",
+              "(1/4)∫ x sin 4x dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "2 sin 2x cos 2x = sin 4x，所以不带 2 时要乘 1/2，不是乘 2。",
+              "对！二倍角逆用永远要记得添一个 1/2 在前面。",
+              "角度从 2x 翻倍到 4x 时外面还不需要乘两次 1/2，目前只是二倍角的 1/2。"
+            ],
+            "prerequisite": "把 2 sin(2x)cos(2x) = sin(4x) 两边同除以 2。"
+          }
+        },
+        {
+          "id": "jc935-4-3-14-2",
+          "goal": "第二步：注意外层公因子 1/2 与两次除 4：得到 −1/8 与 +1/32",
+          "plain": "带着外边 1/2 分部：凑 d(cos 4x) 出 (−1/4)，乘 1/2 变成 −(1/8)x cos 4x + (1/8)∫ cos 4x dx；末项 cos 4x 积分再除以 4，分母 8 × 4 = 32，得出 +(1/32)sin 4x！",
+          "formula": "-\\frac18 x\\cos 4x+\\frac{1}{32}\\sin 4x+C",
+          "detail": "快速检错：对 (−1/8)x cos 4x + (1/32)sin 4x 求导，(1/8)cos 4x − (1/8)cos 4x 精确归零只留 (1/2)x sin 4x。",
+          "check": {
+            "prompt": "为什么答案结尾 sin 4x 前面的分母是 32，而不是 16 或 8？",
+            "choices": [
+              "因为 sin 4x 求导会出两次 4",
+              "写错了，本来是 1/16",
+              "二倍角带来 1/2，随后两次积分 4x 又各自带来两个 1/4，1/2 × 1/4 × 1/4 = 1/32"
+            ],
+            "correct": 2,
+            "feedback": [
+              "做的是积分掉出的 1/4，而且还乘上了外边的二倍角因子 1/2。",
+              "如果不带外边的 1/2（即 ∫ x sin 4x dx）分母才是 16，本题前面有 1/2，所以是 32。",
+              "找对了！外边二倍角的 1/2 管到底，两次积分 sin/cos(4x) 各出 1/4，相乘正是 1/32。"
+            ],
+            "prerequisite": "把 (1/2) · [−(1/4)x cos 4x + (1/16)sin 4x] 乘开核对分母。"
+          }
+        },
+        {
+          "id": "jc935-4-3-14-3",
+          "goal": "第三步：用最简原型 ∫ x sin x cos x dx 核算系数 k",
+          "plain": "换成 ∫ x sin x cos x dx：二倍角变成 (1/2)∫ x sin 2x dx，接着一轮分部得出 −(1/4)x cos 2x + k sin 2x + C，算算 k！",
+          "formula": "-\\frac18 x\\cos 4x+\\frac{1}{32}\\sin 4x+C",
+          "detail": "记住步骤顺序：先二倍角合并三角，再一轮分部，千万不要硬着头皮对三个乘积用分部。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x sin x cos x dx = −(1/4)x cos 2x + k sin 2x + C，求常数 k。（可填小数或分数）",
+            "answer": 0.125,
+            "signFeedback": "由 (1/2)[−(1/2)x cos 2x + (1/2)∫ cos 2x dx] 可知最后一项为 +(1/8)sin 2x = +0.125 sin 2x。",
+            "remediation": "(1/2)∫ x sin 2x dx = −(1/4)x cos 2x + (1/4)∫ cos 2x dx = −(1/4)x cos 2x + (1/8)sin 2x + C，故 k = 1/8 = 0.125。",
+            "solution": "\\begin{gathered}\\frac12\\int x\\sin 2x\\,dx=-\\frac14 x\\cos 2x+\\frac14\\int\\cos 2x\\,dx\\\\[4pt]=-\\frac14 x\\cos 2x+\\frac18\\sin 2x+C\\implies k=0.125\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-sin",
+      "integral-cos",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-15",
@@ -14799,7 +16107,101 @@
       "代回整理得 x³/6 - (1/2)x² sin x - x cos x + sin x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先用降幂公式 sin²(x/2) = (1 − cos x)/2 消灭三角平方",
+        "text": "原本角是 x/2 的平方，降幂之后角变整了变成 cos x！原式立刻拆出 x³/6 与 −(1/2)∫ x² cos x dx。",
+        "formula": "\\frac12\\int x^2(1-\\cos x)\\,dx=\\frac{x^3}{6}-\\frac12\\int x^2\\cos x\\,dx"
+      },
+      {
+        "change": "专注算透核心分部 ∫ x² cos x dx（连做两轮或用表格法）",
+        "text": "第一轮得 x² sin x − 2∫ x sin x dx；第二轮得 x² sin x + 2x cos x − 2 sin x。",
+        "formula": "\\int x^2\\cos x\\,dx=(x^2-2)\\sin x+2x\\cos x"
+      },
+      {
+        "change": "别忘了把前面带着负号的 −1/2 乘进上面三项的每一项",
+        "text": "−(1/2) 乘进去后，原来三项 (+, +, −) 全反转减半：−(1/2)x² sin x − x cos x + sin x。",
+        "formula": "\\frac16 x^3-\\frac12 x^2\\sin x-x\\cos x+\\sin x+C"
+      }
+    ],
+    "teaching": {
+      "target": "先靠半角降幂 sin²(x/2) = (1 − cos x)/2 一举退掉二次幂与半角，再拆成多项式 + ∫ x² cos x dx，最后小心外层因子 −1/2 整体反号折半。",
+      "prerequisites": [
+        "熟记降幂公式 sin²(θ) = (1 − cos 2θ)/2 与 cos²(θ) = (1 + cos 2θ)/2",
+        "会用二次分部或表格法计算 ∫ x² cos x dx 并在最后整体乘 −1/2"
+      ],
+      "strategy": "ibp-half-angle-x2-sin2",
+      "solution": "\\begin{gathered}I=\\frac{x^3}{6}-\\frac12\\int x^2\\cos x\\,dx\\\\[4pt]\\int x^2\\cos x\\,dx\\\\[4pt]=x^2\\sin x+2x\\cos x\\\\[4pt]-2\\sin x\\\\[4pt]\\implies I=\\frac16 x^3-\\frac12 x^2\\sin x\\\\[4pt]-x\\cos x+\\sin x+C\\end{gathered}",
+      "solutionExplanation": "用 sin²(x/2) = (1 − cos x)/2 拆出 x³/6 − (1/2)∫ x² cos x dx；二次分部算出 ∫ x² cos x dx = x² sin x + 2x cos x − 2 sin x 后乘上 −1/2 并代入即可。",
+      "steps": [
+        {
+          "id": "jc935-4-3-15-1",
+          "goal": "第一步：先降幂变成 (1 − cos x)/2，拆掉平方又顺手把 x/2 变整角 x",
+          "plain": "看见 x² sin²(x/2) 先别硬分部！sin² 没办法一次放进 dv，立刻降幂变成 (1 − cos x)/2。半角 x/2 乘以 2 恰好变成干净的 x，原式立刻裂出 (1/2)∫ x² dx − (1/2)∫ x² cos x dx！",
+          "formula": "\\begin{gathered}x^2\\sin^2\\frac{x}{2}=\\frac12 x^2(1-\\cos x)\\\\[4pt]\\implies I=\\frac{x^3}{6}-\\frac12\\int x^2\\cos x\\,dx\\end{gathered}",
+          "detail": "前一项 (1/2)·(x³/3) = x³/6 一秒算完，接下来只需盯准后一项里的积分。",
+          "check": {
+            "prompt": "把 x² sin²(x/2) 降幂展开后再拆成两部分积分，纯幂次那一项的积分结果是？",
+            "choices": [
+              "x³/2",
+              "x³/3",
+              "x³/6"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x² 积分分母要变成 x³/3，再乘 1/2 才是 x³/6。",
+              "降幂公式前面带着公共因子 1/2，还要乘在 x³/3 上变成 x³/6。",
+              "对！(1/2)∫ x² dx = (1/2)(x³/3) = x³/6。"
+            ],
+            "prerequisite": "应用 sin²(x/2) = (1 − cos x)/2 并算出 (1/2)∫ x² dx。"
+          }
+        },
+        {
+          "id": "jc935-4-3-15-2",
+          "goal": "第二步：算出 ∫ x² cos x dx 后，切记用 −1/2 逐项翻号并减半",
+          "plain": "用表格法秒算 ∫ x² cos x dx = x² sin x + 2x cos x − 2 sin x。此时千万留神：这三项外面挂着 −1/2 呢！乘进去后系数全部减半、正负全部颠倒：−(1/2)x² sin x − x cos x + sin x！",
+          "formula": "\\begin{gathered}\\frac{x^3}{6}-\\frac12\\bigl(x^2\\sin x+2x\\cos x-2\\sin x\\bigr)+C\\\\[4pt]=\\frac16 x^3-\\frac12 x^2\\sin x-x\\cos x+\\sin x+C\\end{gathered}",
+          "detail": "求导自查：x³/6 求导出 x²/2，(−x²/2 sin x)′ 中的 x sin x 和 (−x cos x)′ 互抵，只留 −x²/2 cos x。",
+          "check": {
+            "prompt": "把 −(1/2) 乘进去整理完所有项后，单独那项 sin x（不含 x 的因子）前的系数是？",
+            "choices": [
+              "+1",
+              "−1",
+              "−2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！−(1/2) × (−2 sin x) = +1 · sin x，负负得正且系数约成 +1！",
+              "里面的尾巴 −2 sin x 带负号，乘上外面的 −1/2 必须翻成正号 +1。",
+              "−2 是还没乘外面 −1/2 时里面的尾巴 −2 sin x。"
+            ],
+            "prerequisite": "计算 −(1/2) · (−2 sin x) 的符号与数值。"
+          }
+        },
+        {
+          "id": "jc935-4-3-15-3",
+          "goal": "第三步：把 sin²(x/2) 换成 cos²(x/2) 练一遍加号分支",
+          "plain": "换成 ∫ x² cos²(x/2) dx：这回降幂公式是 (1 + cos x)/2，外边是 +1/2 而不是 −1/2，尾巴上单独那个 sin x 的系数 k 是正 1 还是负 1？",
+          "formula": "\\frac16 x^3-\\frac12 x^2\\sin x-x\\cos x+\\sin x+C",
+          "detail": "相加互检：sin²(x/2) + cos²(x/2) = 1，所以两题结果相加必定只剩下 ∫ x² dx = x³/3 + C！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ x² cos²(x/2) dx = (1/6)x³ + (1/2)x² sin x + x cos x + k sin x + C，求常数 k。",
+            "answer": -1,
+            "signFeedback": "由 (1+cos x)/2 给出 +(1/2)∫ x² cos x dx，里面 −2 sin x 乘 +(1/2) 保持负号为 −1。",
+            "remediation": "∫ x² cos²(x/2) dx = x³/6 + (1/2)(x² sin x + 2x cos x − 2 sin x) + C，可见末尾得 −sin x，故 k = −1。",
+            "solution": "\\begin{gathered}\\frac{x^3}{6}+\\frac12(x^2\\sin x+2x\\cos x-2\\sin x)+C\\\\[4pt]=\\cdots-\\sin x+C\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "integral-cos",
+      "integral-sin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-16",
@@ -14825,7 +16227,100 @@
       "积分得 (1/2)(x² - 4)ln(x + 2) - x²/4 + x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "取 u = ln(x + 2)，巧配 v = (x² − 4)/2 让平方差整除 (x + 2)",
+        "text": "x dx 积分本来是 x²/2，利用常数自由度补一个 −4/2，写成 (x² − 4)/2，刚好能拆出 (x − 2)(x + 2) 约去对数导数的分母！",
+        "formula": "u=\\ln(x+2),\\quad v=\\frac{x^2-4}{2}"
+      },
+      {
+        "change": "约分化简 −∫ v du 里被积函数为 x − 2",
+        "text": "分母 x + 2 直接不见了，省下假分式除法的麻烦！",
+        "formula": "\\frac12(x^2-4)\\ln(x+2)-\\frac12\\int(x-2)\\,dx"
+      },
+      {
+        "change": "算完 −(1/2)(x²/2 − 2x) 并拆开符号",
+        "text": "第二项是 −(1/4)x²，第三项两个负号撞在一起变成 +(1/2)·2x = +x！",
+        "formula": "\\begin{gathered}\\frac12(x^2-4)\\ln(x+2)\\\\[4pt]-\\frac14 x^2+x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "对 ∫ x ln(x + a) dx 用“v 凑平方差”技巧：选 v = (x² − a²)/2，瞬间约去 du 里的分母 (x + a) 化作纯多项式。",
+      "prerequisites": [
+        "明白 dv = x dx 时选取 v = (x² − 4)/2 同样合法，结果仅与选 x²/2 差一个常数",
+        "熟练拆解平方差 (x² − 4)/(x + 2) = x − 2"
+      ],
+      "strategy": "ibp-x-ln-xplus2-trick",
+      "solution": "\\begin{gathered}v=\\frac{x^2-4}{2}\\\\[4pt]x^2-4=(x-2)(x+2)\\\\[4pt]I=\\frac12(x^2-4)\\ln(x+2)\\\\[4pt]-\\frac12\\int(x-2)\\,dx\\\\[4pt]=\\frac12(x^2-4)\\ln(x+2)\\\\[4pt]-\\frac14 x^2+x+C\\end{gathered}",
+      "solutionExplanation": "令 u = ln(x+2)、v = (x² − 4)/2，借平方差把 (x²−4)/(x+2) 化简成 x − 2 后积分，展开即得 (1/2)(x²−4)ln(x+2) − x²/4 + x + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-16-1",
+          "goal": "第一步：选 v = (x² − 4)/2，使分部后的真分式一刀约整",
+          "plain": "要是按习惯选 v = x²/2，分部后就会面对假分式 x²/(x + 2)，还得费事添项做除法。聪明办法：在 x² 上顺手减去 2² = 4！这样 v = (x² − 4)/2，乘上 1/(x + 2) 后利用平方差直接约成 (x − 2)！",
+          "formula": "\\begin{gathered}\\frac{x^2-4}{2}\\cdot\\frac{1}{x+2}\\\\[4pt]=\\frac{(x-2)(x+2)}{2(x+2)}=\\frac{x-2}{2}\\end{gathered}",
+          "detail": "题干 x > −2 确保分母 x + 2 > 0 且 ln(x + 2) 有意义。",
+          "check": {
+            "prompt": "做 ∫ x ln(x + 2) dx 时，为了约掉 ln(x + 2) 求导带来的分母 (x + 2)，v 选哪个最顺手？",
+            "choices": [
+              "(x² − 4)/2",
+              "(x² − 2)/2",
+              "(x² + 4)/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！x² − 4 = (x − 2)(x + 2)，直接把分母 x + 2 干净约没了。",
+              "x² − 2 代入 x = −2 不等于 0，不能整除 x + 2。",
+              "x² + 4 在实数域不能因式分解，消不掉分母 x + 2。"
+            ],
+            "prerequisite": "令 x = −2 检验分子多项式 x² + c 在 x = −2 处必须为零。"
+          }
+        },
+        {
+          "id": "jc935-4-3-16-2",
+          "goal": "第二步：完成 −(1/2)∫(x − 2) dx 积分，小心 +x 的正号",
+          "plain": "现在只需积 −(1/2)∫(x − 2) dx！注意外边有一个负号 −1/2，括号里还有个减 2：两个负号抵消再加上 (1/2)×2 = 1，所以一次项是干净的 +x！",
+          "formula": "\\begin{gathered}-\\frac12\\left(\\frac{x^2}{2}-2x\\right)+C=-\\frac14 x^2+x+C\\\\[4pt]\\implies I=\\frac12(x^2-4)\\ln(x+2)-\\frac14 x^2+x+C\\end{gathered}",
+          "detail": "求导验算：x ln(x+2) + (x−2)/2 − x/2 + 1 = x ln(x+2) − 1 + 1 = x ln(x+2)，尾巴常数完美抵消。",
+          "check": {
+            "prompt": "化简完成之后，末尾纯多项式部分 −x²/4 + k x 中的一次项是？",
+            "choices": [
+              "−x",
+              "+x",
+              "+2x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "−(1/2) 乘进去括号内的 −2x，负负得正，应当变成 +x。",
+              "找对了！−(1/2) × (−2x) = +x，系数和正负号全准。",
+              "不要忘了外层括号外还有因子 1/2，(1/2) × 2x = x。"
+            ],
+            "prerequisite": "仔细乘开 −(1/2) · ∫(x − 2) dx 的常数倍数与符号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-16-3",
+          "goal": "第三步：换用 ln(x + 3) 练习配 v = (x² − 9)/2 的系数",
+          "plain": "换成 ∫ x ln(x + 3) dx（x > −3），先配上 v = (x² − 9)/2 约成 x − 3，再算一算最后一次项 +k x 里的系数 k！",
+          "formula": "\\begin{gathered}\\frac12(x^2-4)\\ln(x+2)\\\\[4pt]-\\frac14 x^2+x+C\\end{gathered}",
+          "detail": "规律总结：算 ∫ x ln(x + a) dx 时，末项一次系数恰好永远等于 +a/2。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > −3 上，若 ∫ x ln(x + 3) dx = (1/2)(x² − 9)ln(x + 3) − (1/4)x² + k x + C，求常数 k。（可填小数或分数）",
+            "answer": 1.5,
+            "signFeedback": "由 −(1/2)∫(x − 3) dx = −(1/4)x² + (3/2)x + C 可知 k 为正的 +1.5。",
+            "remediation": "取 v = (x²−9)/2 得 (1/2)(x²−9)ln(x+3) − (1/2)∫(x−3)dx = ⋯ − (1/4)x² + (3/2)x + C，故 k = 1.5。",
+            "solution": "\\begin{gathered}v=\\frac{x^2-9}{2}\\implies-\\frac12\\int(x-3)\\,dx\\\\[4pt]=-\\frac14 x^2+\\frac32 x+C\\implies k=1.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "diff-log",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-17",
@@ -14851,7 +16346,101 @@
       "合并 sin(3x) 项：(2/3 - 2/27) = 16/27，得 (x²/3 + 16/27)sin(3x) + (2/9)x cos(3x) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把 cos 3x dx 凑成 (1/3)d(sin 3x)，u 取多项式整体 x² + 2",
+        "text": "不用把 x² + 2 拆成两题！整块留作 u，求导一次变成 2x，再求导一次变常数 2。",
+        "formula": "\\frac13(x^2+2)\\sin 3x-\\frac23\\int x\\sin 3x\\,dx"
+      },
+      {
+        "change": "对 −(2/3)∫ x sin 3x dx 再做第二轮分部积分",
+        "text": "sin 3x dx = −(1/3)d(cos 3x)，外头 (−2/3) 乘 (−1/3) = +(2/9)，先出 +(2/9)x cos 3x − (2/9)∫ cos 3x dx。",
+        "formula": "\\frac29 x\\cos 3x-\\frac29\\int\\cos 3x\\,dx"
+      },
+      {
+        "change": "积出 −(2/27)sin 3x 并与首项里的 +(2/3)sin 3x 通分合并",
+        "text": "(x²+2)/3 的常数部分是 2/3 = 18/27，减去 2/27 等于 16/27！",
+        "formula": "\\begin{gathered}\\left(\\frac13 x^2+\\frac{16}{27}\\right)\\sin 3x\\\\[4pt]+\\frac29 x\\cos 3x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "计算 ∫(x² + 2)cos 3x dx 时用整体多项式做两轮分部（或表格法），并在收尾合并同类三角项时通分 2/3 − 2/27 = 16/27。",
+      "prerequisites": [
+        "会用表格分部法：左导 (x² + 2) → 2x → 2 → 0；右积 cos 3x → (1/3)sin 3x → −(1/9)cos 3x → −(1/27)sin 3x",
+        "细心把正负号 +, −, + 对齐并把含 sin 3x 两项相加化简"
+      ],
+      "strategy": "ibp-poly2-cos3x-tabular",
+      "solution": "\\begin{gathered}I=\\frac13(x^2+2)\\sin 3x\\\\[4pt]-\\frac23\\int x\\sin 3x\\,dx\\\\[4pt]=\\frac13(x^2+2)\\sin 3x\\\\[4pt]+\\frac29 x\\cos 3x-\\frac{2}{27}\\sin 3x\\\\[4pt]=\\left(\\frac13 x^2+\\frac{16}{27}\\right)\\sin 3x\\\\[4pt]+\\frac29 x\\cos 3x+C\\end{gathered}",
+      "solutionExplanation": "两次把三角部分积进微分号（每次除 3）或用表格法斜乘，得 (1/3)(x²+2)sin 3x + (2/9)x cos 3x − (2/27)sin 3x + C；合并 sin 3x 项即出 16/27。",
+      "steps": [
+        {
+          "id": "jc935-4-3-17-1",
+          "goal": "第一步：表格法（左导右积）一口气写出三项展开式",
+          "plain": "多项式整体是 x² + 2，左列连求三次导归零：x² + 2 → 2x → 2；右列连积三次 cos 3x（每次都多除一个 3！）：+(1/3)sin 3x → −(1/9)cos 3x → −(1/27)sin 3x。按照 +, −, + 交错斜乘就出全部三项！",
+          "formula": "\\begin{gathered}+(x^2+2)\\cdot\\frac13\\sin 3x-(2x)\\cdot\\left(-\\frac19\\cos 3x\\right)\\\\[4pt]+2\\cdot\\left(-\\frac{1}{27}\\sin 3x\\right)+C\\end{gathered}",
+          "detail": "用传统两步分部推也能得到完全一样的这三项，表格法能帮你一眼把三倍缩分母核对明白。",
+          "check": {
+            "prompt": "用表格法求 ∫(x² + 2)cos 3x dx 时，第三行 +(2)·(右列第三次积分) 给出的是哪一项？",
+            "choices": [
+              "+(2/27)sin 3x",
+              "−(2/27)sin 3x",
+              "−(2/9)cos 3x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "cos 3x 连积三次的符号序列是：+(1/3)sin 3x → −(1/9)cos 3x → −(1/27)sin 3x，第三行正号乘它得 −(2/27)sin 3x。",
+              "对！左列第三次求导是 2，右列第三次积分是 −(1/27)sin 3x，合起来给出 −(2/27)sin 3x。",
+              "−(2/9)cos 3x 少积了一次，而且表格第二行是 2x 乘 −(1/9)cos 3x 并配上负号，变成 +(2/9)x cos 3x。"
+            ],
+            "prerequisite": "逐次算出 ∫ cos 3x dx → ∫ (1/3)sin 3x dx → ∫ −(1/9)cos 3x dx 的系数和符号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-17-2",
+          "goal": "第二步：合并第一项拆出的 +2/3 与第三项 −2/27 得 16/27",
+          "plain": "第一项 (x²+2)/3 sin 3x 展开有个常数系数 +(2/3)sin 3x，正好和末尾那个 −(2/27)sin 3x 是同类项！通分计算：18/27 − 2/27 = 16/27。",
+          "formula": "\\begin{gathered}\\left(\\frac13 x^2+\\frac23-\\frac{2}{27}\\right)\\sin 3x\\\\[4pt]=\\left(\\frac13 x^2+\\frac{16}{27}\\right)\\sin 3x\\end{gathered}",
+          "detail": "快速验导：[(1/3 x² + 16/27)sin 3x + (2/9 x cos 3x)]′ 展开后 x·cos 与 x·sin 全部约平，剩 (x²+2)cos 3x。",
+          "check": {
+            "prompt": "合并同类项后，sin 3x 括号里的常数分母和分子分别是？",
+            "choices": [
+              "20/27",
+              "18/27",
+              "16/27"
+            ],
+            "correct": 2,
+            "feedback": [
+              "末尾那一项是减号 −2/27，不是加号。",
+              "18/27 是 2/3 通分之后还没减去尾巴 −2/27 的结果。",
+              "找对了！2/3 − 2/27 = (18 − 2)/27 = 16/27。"
+            ],
+            "prerequisite": "通分计算 2/3 − 2/27。"
+          }
+        },
+        {
+          "id": "jc935-4-3-17-3",
+          "goal": "第三步：换作 ∫(x² + 1)cos 2x dx 合并求出括号内常数 k",
+          "plain": "把题目简化成 ∫(x² + 1)cos 2x dx，连积三次 cos 2x（每次除以 2！），看看 +(1/2)sin 2x 减去最后的 −(2/8)sin 2x 后常数 k 是多少！",
+          "formula": "\\begin{gathered}\\left(\\frac13 x^2+\\frac{16}{27}\\right)\\sin 3x\\\\[4pt]+\\frac29 x\\cos 3x+C\\end{gathered}",
+          "detail": "记住表格收尾一定要检查有无同类三角项可合并化简。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫(x² + 1)cos 2x dx = (0.5 x² + k)sin 2x + 0.5 x cos 2x + C，求常数 k。（可填小数或分数）",
+            "answer": 0.25,
+            "signFeedback": "首项常数 1/2 减去第三项 2·(1/8) = 1/4，得到 +1/4 = +0.25。",
+            "remediation": "表格展开得 (1/2)(x²+1)sin 2x + (1/2)x cos 2x − (1/4)sin 2x + C；合并常数 1/2 − 1/4 = 0.25，故 k = 0.25。",
+            "solution": "\\begin{gathered}\\frac12(x^2+1)\\sin 2x+\\frac12 x\\cos 2x-\\frac14\\sin 2x+C\\\\[4pt]k=\\frac12-\\frac14=0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-cos",
+      "integral-sin",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-18",
@@ -14877,7 +16466,100 @@
       "通分并回代 t = ln x，得 -(4ln³x + 6ln²x + 6ln x + 3)/(8x²) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "换元 t = ln x（x = e^t, dx = e^t dt）把对数与分母统统化成指数",
+        "text": "直接用 x^(−3) 对 ln³x 连做三次分部虽然也能算，但每次分部算 x^(−2) 分数极易漏符号；换 t = ln x 立刻化成干净的 ∫ t³ e^(−2t) dt！",
+        "formula": "t=\\ln x\\implies\\int\\frac{\\ln^3 x}{x^3}\\,dx=\\int t^3 e^{-2t}\\,dt"
+      },
+      {
+        "change": "对 ∫ t³ e^(−2t) dt 用表格分部一路导完三次（t³→3t²→6t→6）",
+        "text": "右边对 e^(−2t) 连积四次 (−1/2, +1/4, −1/8, +1/16)，再配合 +, −, +, −，四项全部自带负号。",
+        "formula": "-e^{-2t}\\left(\\frac{t^3}{2}+\\frac{3t^2}{4}+\\frac{3t}{4}+\\frac38\\right)+C"
+      },
+      {
+        "change": "通分母为 8，并把 e^(−2t) = x^(−2) 与 t = ln x 换回",
+        "text": "四项分子通成 4t³ + 6t² + 6t + 3，分母写回 8x² 即可。",
+        "formula": "-\\frac{4\\ln^3 x+6\\ln^2 x+6\\ln x+3}{8x^2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "面对高次对数配幂分母 ∫ (ln³x / x³) dx，先设 t = ln x 瞬间降服结构转成 ∫ t³ e^(−2t) dt，再用表格分部一口气写出 4 项结果。",
+      "prerequisites": [
+        "会用换元 t = ln x，尤其不要漏算 dx = e^t dt 与原本分母 e^(3t) 约分剩 e^(−2t)",
+        "熟练掌握三次多项式乘指数的表格分部法"
+      ],
+      "strategy": "sub-then-tabular-ln3-over-x3",
+      "solution": "\\begin{gathered}t=\\ln x,\\;I=\\int t^3 e^{-2t}\\,dt\\\\[4pt]=-e^{-2t}\\left(\\frac{t^3}{2}+\\frac{3t^2}{4}\\right)\\\\[4pt]-e^{-2t}\\left(\\frac{3t}{4}+\\frac38\\right)+C\\\\[4pt]=-\\frac{4\\ln^3 x+6\\ln^2 x}{8x^2}\\\\[4pt]-\\frac{6\\ln x+3}{8x^2}+C\\end{gathered}",
+      "solutionExplanation": "令 t = ln x（dx = e^t dt）与 1/x³ = e^(−3t) 相消成 ∫ t³ e^(−2t) dt；表格分部 4 行并通分 8、回代 t = ln x 与 e^(−2t) = 1/x² 即得解。",
+      "steps": [
+        {
+          "id": "jc935-4-3-18-1",
+          "goal": "第一步：设 t = ln x 变形，重点注意 dx = e^t dt 约掉一次 1/x",
+          "plain": "别被 ln³x/x³ 的三次方吓到！令 t = ln x（x = e^t, dx = e^t dt），分母 x³ = e^(3t) 和分子 dx 里的 e^t 约掉一个，指数瞬间变为 e^(−2t)！整个积分摇身变作纯粹的多项式乘指数：∫ t³ e^(−2t) dt。",
+          "formula": "\\int\\frac{t^3}{e^{3t}}\\cdot e^t\\,dt=\\int t^3 e^{-2t}\\,dt",
+          "detail": "如果不习惯直接算 e^(3t)，先写 dx/x = dt 也一样：剩下的 1/x² 直接变成 e^(−2t)。",
+          "check": {
+            "prompt": "令 t = ln x（x > 0）把 ∫ (ln³x / x³) dx 换元完毕后，指数函数 e 的幂次变成？",
+            "choices": [
+              "e^(2t)",
+              "e^(−3t)",
+              "e^(−2t)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x² 在分母上，写成指数必须带负号 e^(−2t)。",
+              "忘了 dx/x = dt 消耗掉了一个分母上的 x，所以分母只剩下 x² = e^(2t)。",
+              "对！dx/x = dt，余下 1/x² 换成指数正是 e^(−2t)。"
+            ],
+            "prerequisite": "拆分 (1/x³)dx = (1/x²)·(dx/x) = e^(−2t) dt。"
+          }
+        },
+        {
+          "id": "jc935-4-3-18-2",
+          "goal": "第二步：对 ∫ t³ e^(−2t) dt 四行表格连积并通分，四项全负",
+          "plain": "左列求导：t³ → 3t² → 6t → 6；右列连积 e^(−2t)：−1/2 → +1/4 → −1/8 → +1/16。用 +, −, +, − 一配对，居然四项全都是负号！抽出 −e^(−2t)/8 通分，6×(−1/8) 变 3/4 = 6/8，6×(+1/16) 变 3/8！",
+          "formula": "\\begin{gathered}-\\left(\\frac12 t^3+\\frac34 t^2+\\frac34 t+\\frac38\\right)e^{-2t}+C\\\\[4pt]=-\\frac{4\\ln^3 x+6\\ln^2 x+6\\ln x+3}{8x^2}+C\\end{gathered}",
+          "detail": "检查通分系数：4/8=1/2，6/8=3/4，6/8=3/4，3/8=3/8。",
+          "check": {
+            "prompt": "表格法算出 −e^(−2t)(t³/2 + 3t²/4 + 3t/4 + 3/8) 再通分成总分母 8x²，常数尾巴（不带 ln x 那项）的数字是？",
+            "choices": [
+              "3",
+              "6",
+              "1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！6/16 约分正是 3/8，放在总分母 8 上分子刚好是 3。",
+              "6/16 约掉因子 2 是 3/8，如果分母写 16 分子才是 6。",
+              "左列最后一行的常数是 t³ 的三阶导 6，右列第四次积分是 1/16，6/16 = 3/8。"
+            ],
+            "prerequisite": "计算左列 3 阶导 (t³)‴ = 6 乘以右列第 4 次积分系数 1/16。"
+          }
+        },
+        {
+          "id": "jc935-4-3-18-3",
+          "goal": "第三步：缩降一次幂用 ∫ (ln²x / x²) dx 独立练一遍换元表格法",
+          "plain": "换成 ∫ (ln²x / x²) dx（x > 0）：设 t = ln x，因为 dx/x = dt 吞掉一个 x，这回指数是简单得多的一倍 e^(−t)！表格一列求导 t² → 2t → 2，求出末尾常数 k。",
+          "formula": "-\\frac{4\\ln^3 x+6\\ln^2 x+6\\ln x+3}{8x^2}+C",
+          "detail": "每次碰见 (ln^k x / x^m) dx 且 m ≠ 1，先把 dx/x = dt 抓出来降幂准没错。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ (ln²x / x²) dx = −(ln²x + 2 ln x + k)/x + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "换元得 ∫ t² e^(−t) dt = −e^(−t)(t² + 2t + 2) + C，括号最末常数项是 +2（总负号提在外面）。",
+            "remediation": "令 t = ln x 得 ∫ t² e^(−t) dt = −(t² + 2t + 2)e^(−t) + C = −(ln²x + 2 ln x + 2)/x + C，故 k = 2。",
+            "solution": "\\begin{gathered}t=\\ln x\\implies\\int t^2 e^{-t}\\,dt\\\\[4pt]=-e^{-t}(t^2+2t+2)+C\\\\[4pt]=-\\frac{\\ln^2 x+2\\ln x+2}{x}+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-exp",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-19",
@@ -14903,7 +16585,100 @@
       "回代 u = x^(1/3) 得 (3/4)e^(2∛x)(2x^(2/3) - 2x^(1/3) + 1) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先设 u = ∛x 消灭指数上的分数幂，反解 x = u³ 与 dx = 3u² du",
+        "text": "指数上挂着根式时绝对无法直接分部，先整体代换 u = x^(1/3) 立刻化为标准多项式乘指数 3∫ u² e^(2u) du。",
+        "formula": "u=\\sqrt[3]{x},\\;x=u^3\\implies I=3\\int u^2 e^{2u}\\,du"
+      },
+      {
+        "change": "对 3∫ u² e^(2u) du 用表格分部（左导：u²→2u→2；右积：e^(2u)/2→e^(2u)/4→e^(2u)/8）",
+        "text": "正负交错后提出 (3/4)e^(2u)，括号内恰是整系数多项式 (2u² − 2u + 1)。",
+        "formula": "\\begin{gathered}3e^{2u}\\left(\\frac{u^2}{2}-\\frac{2u}{4}+\\frac{2}{8}\\right)+C\\\\[4pt]=\\frac34 e^{2u}(2u^2-2u+1)+C\\end{gathered}"
+      },
+      {
+        "change": "回代 u = x^(1/3)（或 ∛x）写成最终答案",
+        "text": "2u² − 2u + 1 变成 2x^(2/3) − 2x^(1/3) + 1，别丢了前面缩放出的 3/4。",
+        "formula": "\\begin{gathered}\\frac34 e^{2\\sqrt[3]{x}}\\\\[4pt]\\cdot\\left(2x^{2/3}-2x^{1/3}+1\\right)+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在指数挂根号的 ∫ e^(2∛x) dx 里遵循“先去根号代换、再做表格分部”两段式流水线，把难堪的三次根号转成 3∫ u² e^(2u) du。",
+      "prerequisites": [
+        "会由 u = ∛x 先立方再微分算出 dx = 3u² du",
+        "掌握 ∫ u² e^(au) du 的表格分部法与系数通分整理"
+      ],
+      "strategy": "radical-sub-then-ibp-cbrt",
+      "solution": "\\begin{gathered}u=\\sqrt[3]{x},\\;dx=3u^2\\,du\\\\[4pt]I=3\\int u^2 e^{2u}\\,du\\\\[4pt]=\\frac34 e^{2u}(2u^2-2u+1)+C\\\\[4pt]=\\frac34 e^{2\\sqrt[3]{x}}\\\\[4pt]\\cdot\\left(2x^{2/3}-2x^{1/3}+1\\right)+C\\end{gathered}",
+      "solutionExplanation": "先令 u = ∛x 使 x = u³、dx = 3u² du 化出 3∫ u² e^(2u) du；再用表格分部算得 (3/4)e^(2u)(2u² − 2u + 1) + C，最后回代 u = x^(1/3)。",
+      "steps": [
+        {
+          "id": "jc935-4-3-19-1",
+          "goal": "第一步：整块设 u = ∛x，靠立方微分 x = u³ 换成 3∫ u² e^(2u) du",
+          "plain": "指数头上顶着 2∛x，看起来无从下手？整块设 u = ∛x！两边一立方变成 x = u³，立刻求出 dx = 3u² du，原题干净俐落地变成熟悉无比的 3∫ u² e^(2u) du。",
+          "formula": "\\begin{gathered}u=\\sqrt[3]{x}\\implies x=u^3,\\;dx=3u^2\\,du\\\\[4pt]\\implies I=3\\int u^2 e^{2u}\\,du\\end{gathered}",
+          "detail": "先两边去根号（三次方）再微分求 dx，比直接求 d(x^(1/3)) 再反解快得多也不容易写漏系数 3。",
+          "check": {
+            "prompt": "令 u = ∛x 换元之后，∫ e^(2∛x) dx 会变成哪一个关于 u 的积分？",
+            "choices": [
+              "3∫ u² e^(2u) du",
+              "(1/3)∫ u² e^(2u) du",
+              "∫ u² e^(2u) du"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！x = u³ ⇒ dx = 3u² du，前面必须乘上系数 3。",
+              "dx 等于 3u² du，不是除以 3。",
+              "u³ 求导会多出来因子 3：dx = 3u² du。"
+            ],
+            "prerequisite": "对 x = u³ 求微分得 dx = 3u² du 再代入。"
+          }
+        },
+        {
+          "id": "jc935-4-3-19-2",
+          "goal": "第二步：表格法计算 3∫ u² e^(2u) du 并约分提取 3/4",
+          "plain": "丢掉常数 3 先算 ∫ u² e^(2u) du（左导：u² → 2u → 2；右积：e^(2u)/2 → e^(2u)/4 → e^(2u)/8），交错正负得 e^(2u)(u²/2 − u/2 + 1/4)。再乘外头的 3 并抽出分母 4，整整数数地变成 (3/4)e^(2u)(2u² − 2u + 1)！",
+          "formula": "\\begin{gathered}3e^{2u}\\left(\\frac{u^2}{2}-\\frac{u}{2}+\\frac14\\right)+C\\\\[4pt]=\\frac34 e^{2u}(2u^2-2u+1)+C\\end{gathered}",
+          "detail": "回代后写成 x^(2/3) 和 x^(1/3) 或 ∛(x²) 和 ∛x 都等价。",
+          "check": {
+            "prompt": "整理系数写为 (3/4)e^(2∛x)·(a x^(2/3) + b x^(1/3) + c) + C 时，中间一次项 b 的值是多少？",
+            "choices": [
+              "−1",
+              "−2",
+              "+2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "别忘了前面提走公因子 1/4 后，原本的 −1/2 要写成 −2/4，所以括号内是 −2。",
+              "找对了！u²/2 − u/2 + 1/4 提出 1/4 后变成 (2u² − 2u + 1)/4，中间是 −2。",
+              "表格第二行用减号，括号内中间项必须是负的 −2。"
+            ],
+            "prerequisite": "提取 1/4 把 (u²/2 − u/2 + 1/4) 化为整数系数多项式。"
+          }
+        },
+        {
+          "id": "jc935-4-3-19-3",
+          "goal": "第三步：去掉指数系数 2 试试 ∫ e^(∛x) dx 的括号常数",
+          "plain": "换成 ∫ e^(∛x) dx（这回右列积 e^u 一路全是 1 不需要除 2！），同样换 u = ∛x 后得 3e^(∛x)(u² − 2u + k) + C，算算末尾常数 k！",
+          "formula": "\\begin{gathered}\\frac34 e^{2\\sqrt[3]{x}}\\\\[4pt]\\cdot\\left(2x^{2/3}-2x^{1/3}+1\\right)+C\\end{gathered}",
+          "detail": "这类换元 + 多项式指数分部的两步组合在考研大题里非常高频。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(∛x) dx = 3 e^(∛x)(x^(2/3) − 2x^(1/3) + k) + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "由 3∫ u² e^u du = 3e^u(u² − 2u + 2) + C 可见括号末尾常数是正整数 +2。",
+            "remediation": "令 u = ∛x 得 3∫ u² e^u du = 3e^u(u² − 2u + 2) + C = 3e^(∛x)(x^(2/3) − 2x^(1/3) + 2) + C，故 k = 2。",
+            "solution": "\\begin{gathered}u=\\sqrt[3]{x}\\implies 3\\int u^2 e^u\\,du\\\\[4pt]=3e^u(u^2-2u+2)+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-exp",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-20",
@@ -14929,7 +16704,102 @@
       "解得 I = e^u(sin u - cos u)/2 + C，回代得 x(sin ln x - cos ln x)/2 + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "换元 u = ln x 把套在正弦里面的 ln x 变成普通的 e^u sin u",
+        "text": "由 x = e^u 得 dx = e^u du，原题瞬间化为我们最拿手的“指数乘三角”循环分部 I = ∫ e^u sin u du！",
+        "formula": "u=\\ln x\\implies x=e^u,\\;I=\\int e^u\\sin u\\,du"
+      },
+      {
+        "change": "对 I = ∫ e^u sin u du 沿同一方向连做两次分部积分",
+        "text": "保持把 e^u 放进 dv = d(e^u)：第一轮出 e^u sin u − ∫ e^u cos u du，第二轮减号进括号变成 −e^u cos u − I。",
+        "formula": "I=e^u\\sin u-e^u\\cos u-I"
+      },
+      {
+        "change": "移项合并 2I = e^u(sin u − cos u)，除以 2 后换回 x 与 ln x",
+        "text": "因为 u = ln x、e^u = x，所以换回去立马变成 x(sin ln x − cos ln x)/2 + C。",
+        "formula": "\\frac{x(\\sin\\ln x-\\cos\\ln x)}{2}+C"
+      }
+    ],
+    "teaching": {
+      "target": "遇上 ∫ sin(ln x) dx 这种“三角套对数”题，借换元 u = ln x 变成经典的循环积分 ∫ e^u sin u du，两轮分部解出 2I 后回代。",
+      "prerequisites": [
+        "能把 u = ln x 反写成 x = e^u, dx = e^u du（无需再硬做 1·dx 分部）",
+        "熟练计算循环分部 ∫ e^u sin u du = e^u(sin u − cos u)/2 + C"
+      ],
+      "strategy": "sub-u-lnx-cyclic-sin",
+      "solution": "\\begin{gathered}u=\\ln x,\\;I=\\int e^u\\sin u\\,du\\\\[4pt]=e^u\\sin u-e^u\\cos u-I\\\\[4pt]\\implies I=\\frac{x(\\sin\\ln x-\\cos\\ln x)}{2}+C\\end{gathered}",
+      "solutionExplanation": "设 u = ln x（dx = e^u du）得循环积分 I = ∫ e^u sin u du；连做两次分部得 2I = e^u(sin u − cos u)，除以 2 并回代 e^u = x、u = ln x。",
+      "steps": [
+        {
+          "id": "jc935-4-3-20-1",
+          "goal": "第一步：令 u = ln x 放出 e^u，化为标准循环积分 ∫ e^u sin u du",
+          "plain": "sin 里面卡着一个 ln x，直接分部也可以（1·sin(ln x)），但写着 1/x 和 x 绕来绕去很容易乱！只要令 u = ln x（x = e^u, dx = e^u du），ln x 就脱身变成了光洁的 sin u，只添了一个指数搭档 e^u！",
+          "formula": "u=\\ln x\\implies x=e^u,\\;dx=e^u\\,du\\implies I=\\int e^u\\sin u\\,du",
+          "detail": "x > 0 保证 u = ln x 为实数全轴一一映射。",
+          "check": {
+            "prompt": "作代换 u = ln x（x > 0）后，∫ sin(ln x) dx 化成的标准积分是？",
+            "choices": [
+              "∫ sin u du",
+              "∫ e^u sin u du",
+              "∫ e^(−u) sin u du"
+            ],
+            "correct": 1,
+            "feedback": [
+              "dx 换元后必须变成 e^u du，不能漏掉雅可比因子 e^u。",
+              "对！x = e^u ⇒ dx = e^u du，瞬间化为最经典的循环分部积分 ∫ e^u sin u du。",
+              "x = e^u 的导数是 +e^u，指数应为 +u 而不是 −u。"
+            ],
+            "prerequisite": "由 u = ln x 反解出 x = e^u 并求微分 dx = e^u du。"
+          }
+        },
+        {
+          "id": "jc935-4-3-20-2",
+          "goal": "第二步：两次把 e^u 放进 d(e^u)，移项出 2I = e^u(sin u − cos u)",
+          "plain": "记 I = ∫ sin u d(e^u) = e^u sin u − ∫ e^u cos u du。第二轮继续凑 d(e^u)：因为 (cos u)′ = −sin u 跟减号负负得正，所以减括号里面变 +∫ e^u sin u du，外面减去整个括号就又冒出 −I！",
+          "formula": "\\begin{gathered}I=e^u\\sin u-\\left(e^u\\cos u+I\\right)\\\\[4pt]\\implies 2I=e^u(\\sin u-\\cos u)\\\\[4pt]\\implies I=\\frac{x(\\sin\\ln x-\\cos\\ln x)}{2}+C\\end{gathered}",
+          "detail": "求导验算极爽：[x(sin ln x − cos ln x)/2]′ = (sin ln x − cos ln x)/2 + (cos ln x + sin ln x)/2 = sin(ln x)！",
+          "check": {
+            "prompt": "把 u = ln x 回代写完答案，括号里是 sin(ln x) − cos(ln x) 还是反过来？",
+            "choices": [
+              "sin(ln x) + cos(ln x)",
+              "cos(ln x) − sin(ln x)",
+              "sin(ln x) − cos(ln x)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "只有算 ∫ cos(ln x) dx 时括号里才会出现加号！",
+              "第一轮留下的是正的 e^u sin u，第二轮减括号才变出 −e^u cos u，不能弄反。",
+              "找对了！第一项正的是 sin(ln x)，减去第二项 cos(ln x)。"
+            ],
+            "prerequisite": "检查第一次分部 u v = (sin u)·e^u 的正负号。"
+          }
+        },
+        {
+          "id": "jc935-4-3-20-3",
+          "goal": "第三步：利用亲兄弟 ∫ cos(ln x) dx 确认括号加减号规律",
+          "plain": "换成 ∫ cos(ln x) dx（x > 0）：或者重走一遍 ∫ e^u cos u du，或者用上面的导数验算法心算一下，括号里 sin(ln x) 前面的系数 k 是正 1 还是负 1？",
+          "formula": "\\frac{x(\\sin\\ln x-\\cos\\ln x)}{2}+C",
+          "detail": "用通用公式对照验算最稳：∫ e^u cos u du = e^u(cos u + sin u)/2 + C，两者加减号一目了然。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ cos(ln x) dx = x(cos ln x + k sin ln x)/2 + C，求常数 k。",
+            "answer": 1,
+            "signFeedback": "因 ∫ e^u cos u du = e^u cos u + ∫ e^u sin u du = e^u(cos u + sin u) − I，故 sin ln x 前系数 k = +1。",
+            "remediation": "I = ∫ e^u cos u du = e^u cos u + e^u sin u − I ⇒ I = e^u(cos u + sin u)/2 + C，所以 k = 1。",
+            "solution": "\\begin{gathered}\\int e^u\\cos u\\,du=\\frac{e^u(\\cos u+\\sin u)}{2}+C\\\\[4pt]=\\frac{x(\\cos\\ln x+\\sin\\ln x)}{2}+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-exp",
+      "diff-sin",
+      "diff-cos",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-21",
@@ -14955,7 +16825,100 @@
       "积出末项得 x(arccos x)² - 2√(1 - x²)arccos x - 2x + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "第一次分部把 (arccos x)² 当 u、1 dx 当 dv",
+        "text": "对 (arccos x)² 求导时既要降次成 2 arccos x，又要乘内层导数 −1/√(1 − x²)，负号和 −∫ 抵消成正的 +2。",
+        "formula": "x(\\arccos x)^2+2\\int\\frac{x\\arccos x}{\\sqrt{1-x^2}}\\,dx"
+      },
+      {
+        "change": "第二次的关键：把 x dx/√(1 − x²) 直接凑成 −d(√(1 − x²))！",
+        "text": "算过 d(√(1 − x²)) = −x dx/√(1 − x²) 后，上面第二项瞬间改写为 −2∫ arccos x d(√(1 − x²))，彻底不用换元就能分部！",
+        "formula": "x(\\arccos x)^2-2\\int\\arccos x\\,d(\\sqrt{1-x^2})"
+      },
+      {
+        "change": "第二轮分部让 arccos x 求导与 √(1 − x²) 相消成纯常数积分",
+        "text": "记住 (arccos x)′ = −1/√(1−x²)，−2 乘 −∫ √(1−x²)·(−1/√(1−x²))dx 算出 −2∫ dx = −2x！",
+        "formula": "\\begin{gathered}x(\\arccos x)^2-2\\sqrt{1-x^2}\\arccos x\\\\[4pt]-2x+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在“两次嵌套反三角” ∫ (arccos x)² dx 里，第二轮巧妙把 x/√(1−x²) dx 凑进 d(√(1−x²)) 做分部，让 arccos 求导后与根式刚好抵消成常数 −2x。",
+      "prerequisites": [
+        "掌握链式法则 [(arccos x)²]′ = −2 arccos x / √(1 − x²)",
+        "熟记微分变形 d(√(1 − x²)) = −x dx / √(1 − x²)"
+      ],
+      "strategy": "ibp-arccos-squared-nested",
+      "solution": "\\begin{gathered}I=x(\\arccos x)^2\\\\[4pt]+2\\int\\frac{x\\arccos x}{\\sqrt{1-x^2}}\\,dx\\\\[4pt]=x(\\arccos x)^2\\\\[4pt]-2\\sqrt{1-x^2}\\arccos x-2x+C\\end{gathered}",
+      "solutionExplanation": "先令 u = (arccos x)²、dv = dx 分出 +2∫ x arccos x/√(1−x²) dx；接着把 x dx/√(1−x²) 凑作 −d(√(1−x²)) 再分部，(arccos x)′ 恰好消掉根号并留下 −2∫ dx = −2x。",
+      "steps": [
+        {
+          "id": "jc935-4-3-21-1",
+          "goal": "第一步：首次分部降去平方，再把 x/√(1−x²) dx 凑进 d(√(1−x²))",
+          "plain": "第一轮选 u = (arccos x)²、v = x，求导把平方降成 2 arccos x · (−1/√(1−x²))，翻正得 +2∫ [x arccos x/√(1−x²)] dx。接着千万别再换三角代换了！看准 x dx/√(1−x²) 正好就是 −d(√(1−x²))！",
+          "formula": "\\begin{gathered}d\\!\\left(\\sqrt{1-x^2}\\right)=-\\frac{x\\,dx}{\\sqrt{1-x^2}}\\\\[4pt]\\implies I=x(\\arccos x)^2-2\\int\\arccos x\\,d\\!\\left(\\sqrt{1-x^2}\\right)\\end{gathered}",
+          "detail": "一旦写成了 −2∫ arccos x d(√(1 − x²))，下一行就只需把 arccos x 留作 u 求导！",
+          "check": {
+            "prompt": "把第一轮得到的 +2∫ [x arccos x / √(1 − x²)] dx 凑成 −2∫ arccos x d(√(1 − x²)) 的依据是？",
+            "choices": [
+              "d(√(1 − x²)) = −2x dx / √(1 − x²)",
+              "d(√(1 − x²)) = +x dx / √(1 − x²)",
+              "d(√(1 − x²)) = −x dx / √(1 − x²)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分母本身带一个因子 2，已经把 −2x 里的 2 约掉了。",
+              "根号里面的 −x² 求导有负号，并且根式导数的 1/2 和 2x 约掉了 2。",
+              "对！1−x² 求导的 −2x 和根号求导分母上的 2 约分，正好得 −x dx / √(1 − x²)。"
+            ],
+            "prerequisite": "算出 (√(1 − x²))′ = (−2x)/(2√(1 − x²)) = −x/√(1 − x²)。"
+          }
+        },
+        {
+          "id": "jc935-4-3-21-2",
+          "goal": "第二步：第二轮分部消光根号！连续三道负号必须算死它：得 −2x",
+          "plain": "这一步的符号堪称整节头号陷阱！把 −2∫ arccos x d(√(1−x²)) 分部：先写出 −2[ √(1−x²) arccos x − ∫ √(1−x²)·(−1/√(1−x²)) dx ]。看清楚中括号里就有两重减号变成 +∫ dx，再被中括号外的 −2 一乘，尾巴就是实打实的 −2x！",
+          "formula": "\\begin{gathered}-2\\left(\\sqrt{1-x^2}\\arccos x+\\int 1\\,dx\\right)+C\\\\[4pt]\\implies I=x(\\arccos x)^2-2\\sqrt{1-x^2}\\arccos x-2x+C\\end{gathered}",
+          "detail": "求导验算最靠谱：x(arccos x)² 导数 +2x arccos x/(−√)，中间 (−2√(1−x²)arccos x)′ 消去根式后正好剩 +2，与末尾 (−2x)′ = −2 彻底相消！",
+          "check": {
+            "prompt": "全部算完之后，末尾不带反三角函数的一次项（+ k x）的系数 k 是正 2 还是负 2？",
+            "choices": [
+              "−2",
+              "−1",
+              "+2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！中括号内出 +∫ dx，乘以外层 −2 确定变成 −2x。",
+              "首次分部平方求导出来的因子 2 始终跟着最后一项，系数绝对值是 2。",
+              "若写 +2x，求导时 (−2√(1−x²) arccos x)′ 已经吐出 +2 了，相加变 +4 消不掉！（arcsin² 也是 −2x 呢）"
+            ],
+            "prerequisite": "展开 −2[ √(1−x²)arccos x − ∫ √(1−x²) d(arccos x) ] 仔细数负号个数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-21-3",
+          "goal": "第三步：对比验证 ∫ (arcsin x)² dx 的三次符号变化",
+          "plain": "换成 ∫ (arcsin x)² dx（|x| < 1）：首次分部前是减号（因 arcsin′ 正），凑 −d(√(1−x²)) 后外面变 +2∫ arcsin x d(√(1−x²))，括号里依然 −∫ (+1)dx，算算它末尾的一次项 +k x 系数 k 是几？",
+          "formula": "\\begin{gathered}x(\\arccos x)^2-2\\sqrt{1-x^2}\\arccos x\\\\[4pt]-2x+C\\end{gathered}",
+          "detail": "奇妙对照：无论 arccos² 还是 arcsin²，末尾那个一次项永远一模一样都是 −2x！只有中间根号项一负一正。",
+          "transfer": {
+            "prompt": "迁移练习：在 (-1, 1) 内，若 ∫ (arcsin x)² dx = x(arcsin x)² + 2√(1 − x²)arcsin x + k x + C，求常数 k。",
+            "answer": -2,
+            "signFeedback": "由 +2[√(1−x²)arcsin x − ∫ 1 dx] = +2√(1−x²)arcsin x − 2x 可见末尾一次项 k 同样是 −2。",
+            "remediation": "x(arcsin x)² − 2∫ [x arcsin x/√(1−x²)]dx = x(arcsin x)² + 2∫ arcsin x d(√(1−x²)) = x(arcsin x)² + 2√(1−x²)arcsin x − 2x + C，故 k = −2。",
+            "solution": "\\begin{gathered}x(\\arcsin x)^2+2\\int\\arcsin x\\,d(\\sqrt{1-x^2})\\\\[4pt]=x(\\arcsin x)^2+2\\sqrt{1-x^2}\\arcsin x-2x+C\\\\[4pt]\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-substitution",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-22",
@@ -14981,7 +16944,101 @@
       "代回整理得 (1/4)e^(2x) + (1/8)e^(2x)(cos 2x + sin 2x) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先用降幂公式 cos²x = (1 + cos 2x)/2 拆掉三角平方",
+        "text": "原本 e^(2x) cos²x 没法直接循环分部，降幂后拆成 (1/2)∫ e^(2x) dx 与 (1/2)∫ e^(2x) cos 2x dx！",
+        "formula": "\\frac12\\int e^{2x}\\,dx+\\frac12\\int e^{2x}\\cos 2x\\,dx"
+      },
+      {
+        "change": "前一项秒出 (1/4)e^(2x)；后一项 J = ∫ e^(2x) cos 2x dx 循环分部",
+        "text": "对 J（a = 2, b = 2）做两次同向分部，因 a = b = 2，移项出现 (1 + 1)J = 2J 特别整齐！",
+        "formula": "J=\\frac{e^{2x}(\\cos 2x+\\sin 2x)}{4}"
+      },
+      {
+        "change": "别忘了 J 前面还有因子 1/2，合并得最终结果",
+        "text": "(1/2)·J = (1/8)e^(2x)(cos 2x + sin 2x)，拼上第一项 (1/4)e^(2x) 即完。",
+        "formula": "\\begin{gathered}\\frac14 e^{2x}\\\\[4pt]+\\frac18 e^{2x}(\\cos 2x+\\sin 2x)+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在指数乘三角平方 ∫ e^(2x) cos²x dx 里，用 cos²x = (1 + cos 2x)/2 一次降幂把“平方”变回“一倍三角”，再套用对称循环分部 ∫ e^(2x) cos 2x dx。",
+      "prerequisites": [
+        "会用降幂 cos²x = (1 + cos 2x)/2 拆分被积函数",
+        "熟练做 ∫ e^(ax) cos bx dx 在 a = b 时的对称循环分部"
+      ],
+      "strategy": "ibp-half-angle-e2x-cos2x",
+      "solution": "\\begin{gathered}I=\\frac14 e^{2x}+\\frac12\\int e^{2x}\\cos 2x\\,dx\\\\[4pt]\\int e^{2x}\\cos 2x\\,dx\\\\[4pt]=\\frac{e^{2x}(\\cos 2x+\\sin 2x)}{4}\\\\[4pt]\\implies I=\\frac14 e^{2x}\\\\[4pt]+\\frac18 e^{2x}(\\cos 2x+\\sin 2x)+C\\end{gathered}",
+      "solutionExplanation": "降幂将原式拆为 (1/4)e^(2x) + (1/2)∫ e^(2x) cos 2x dx；两次循环分部求得后面那段积分是 e^(2x)(cos 2x + sin 2x)/4，乘 1/2 合写得解。",
+      "steps": [
+        {
+          "id": "jc935-4-3-22-1",
+          "goal": "第一步：降幂变 cos²x = (1 + cos 2x)/2，把前半部分直接积出来",
+          "plain": "指数乘了 cos²x，做两轮分部也没法直接复原！赶紧先降幂：cos²x = (1 + cos 2x)/2。一半直接变成 (1/2)∫ e^(2x) dx = (1/4)e^(2x)，另一半变成了整整齐齐的 (1/2)∫ e^(2x) cos 2x dx！",
+          "formula": "\\begin{gathered}\\frac12\\int e^{2x}\\,dx+\\frac12\\int e^{2x}\\cos 2x\\,dx\\\\[4pt]=\\frac14 e^{2x}+\\frac12 J\\end{gathered}",
+          "detail": "前一项 1/2 × 1/2 = 1/4，记后面的核心循环积分为 J。",
+          "check": {
+            "prompt": "用降幂公式拆分之后，需要循环分部计算的核心积分 J = ∫ e^(2x) cos 2x dx，它的原函数系数分母是（不带外侧 1/2 时）？",
+            "choices": [
+              "4",
+              "8",
+              "2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！记 J = ∫ e^(2x) cos 2x dx = (1/2)e^(2x)sin 2x + (1/2)e^(2x)cos 2x − J ⇒ 2J = e^(2x)(sin 2x+cos 2x)/2 ⇒ J = e^(2x)(cos 2x+sin 2x)/4！",
+              "乘上外面降幂带来的 1/2 后整体分母才是 8，单算 J 本身的分母是 4。",
+              "由 J = (e^(2x)sin 2x + e^(2x)cos 2x)/2 − J 得到 2J，再除以 2 得出的是分母 4。"
+            ],
+            "prerequisite": "对齐 a = 2, b = 2 计算 a/(a²+b²) = 2/8 = 1/4。"
+          }
+        },
+        {
+          "id": "jc935-4-3-22-2",
+          "goal": "第二步：代入 J 前面还有因子 1/2，总分母落在 8 上",
+          "plain": "算出 J = e^(2x)(cos 2x + sin 2x)/4 之后，千万别忘了它外面一直站着降幂留下的因子 1/2！乘上去变 1/8，跟前边的 (1/4)e^(2x) 拼成完美答案。",
+          "formula": "\\frac14 e^{2x}+\\frac18 e^{2x}(\\cos 2x+\\sin 2x)+C",
+          "detail": "求导自查：(1/2)e^(2x) + (1/4)e^(2x)(cos 2x + sin 2x + cos 2x − sin 2x) = (1/2)e^(2x)(1 + cos 2x) = e^(2x) cos²x。",
+          "check": {
+            "prompt": "最后合起来写出 (1/4)e^(2x) + k e^(2x)(cos 2x + sin 2x) + C 时，前面的系数 k 是？",
+            "choices": [
+              "1/4",
+              "1/8",
+              "−1/8"
+            ],
+            "correct": 1,
+            "feedback": [
+              "1/4 是还没乘外面降幂因子 1/2 的结果，(1/2) × (1/4) = 1/8。",
+              "找对了！降幂出了 1/2、J 本身带 1/4，相乘正得 +1/8。",
+              "cos²x 降幂是 (1 + cos 2x)/2，全是正号没有负号。"
+            ],
+            "prerequisite": "把 (1/2) 乘上 J = e^(2x)(cos 2x + sin 2x)/4。"
+          }
+        },
+        {
+          "id": "jc935-4-3-22-3",
+          "goal": "第三步：用正弦兄弟 ∫ e^(2x) sin²x dx 练一遍减号切换",
+          "plain": "换成 ∫ e^(2x) sin²x dx：降幂变成 (1 − cos 2x)/2，注意前边 (1/4)e^(2x) 依然是正，后面减去 (1/2)J 前的符号 k 变成什么？",
+          "formula": "\\begin{gathered}\\frac14 e^{2x}\\\\[4pt]+\\frac18 e^{2x}(\\cos 2x+\\sin 2x)+C\\end{gathered}",
+          "detail": "两题相加恰好等于 ∫ e^(2x)(cos²x + sin²x)dx = (1/2)e^(2x) + C（正好 1/4 + 1/4 = 1/2、+1/8 与 −1/8 抵消！）。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ e^(2x) sin²x dx = (1/4)e^(2x) + k e^(2x)(cos 2x + sin 2x) + C，求系数 k。（可填小数或分数）",
+            "answer": -0.125,
+            "signFeedback": "因 sin²x = (1 − cos 2x)/2 中间是减号，故 k 为负的 −1/8 = −0.125。",
+            "remediation": "(1/2)∫ e^(2x)(1 − cos 2x)dx = (1/4)e^(2x) − (1/8)e^(2x)(cos 2x + sin 2x) + C，故 k = −0.125。",
+            "solution": "\\begin{gathered}\\frac12\\int e^{2x}(1-\\cos 2x)\\,dx\\\\[4pt]=\\frac14 e^{2x}-\\frac18 e^{2x}(\\cos 2x+\\sin 2x)+C\\\\[4pt]\\implies k=-0.125\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-cos",
+      "integral-sin",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-23",
@@ -15007,7 +17064,100 @@
       "合并整理得 (x³/27)(9ln²x - 6ln x + 2) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "第一轮选 u = ln²x，把 x² dx 升成 d(x³/3)，求导对数后约去一个 x",
+        "text": "这叫“对数降幂两轮流”：每一次分部让 ln 的次方从 2 降成 1，再从 1 降成 0。",
+        "formula": "\\frac13 x^3\\ln^2 x-\\frac23\\int x^2\\ln x\\,dx"
+      },
+      {
+        "change": "对 −(2/3)∫ x² ln x dx 做第二轮分部，仍留 ln x 做 u、dv = x² dx",
+        "text": "里头算得 ∫ x² ln x dx = (1/3)x³ ln x − (1/9)x³，注意外头的 −2/3 要乘进这两项！",
+        "formula": "\\begin{gathered}-\\frac23\\left(\\frac13 x^3\\ln x-\\frac19 x^3\\right)\\\\[4pt]=-\\frac29 x^3\\ln x+\\frac{2}{27}x^3\\end{gathered}"
+      },
+      {
+        "change": "提出公因式 x³/27 整理出简洁多项式形式",
+        "text": "1/3 = 9/27，−2/9 = −6/27，最后 +2/27。",
+        "formula": "\\frac{x^3}{27}\\left(9\\ln^2 x-6\\ln x+2\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "在幂函数乘对数幂 ∫ x² ln²x dx 里，始终让对数留作 u 求导（一次次把 ln²→2 ln→0）、幂函数进 dv 升成 x³/3，两轮递推后通分提出 x³/27。",
+      "prerequisites": [
+        "记住同向把 x^n 放进 dv = d(x^(n+1)/(n+1))，对数求导的 1/x 会把次方重新降回 x^n",
+        "会计算两层 1/3 的乘积以及通分整理成 (x³/27)(…)"
+      ],
+      "strategy": "ibp-x2-ln2-two-rounds",
+      "solution": "\\begin{gathered}I=\\frac13 x^3\\ln^2 x-\\frac23\\int x^2\\ln x\\,dx\\\\[4pt]\\int x^2\\ln x\\,dx=\\frac13 x^3\\ln x-\\frac19 x^3\\\\[4pt]\\implies I=\\frac{x^3}{27}\\\\[4pt]\\cdot\\left(9\\ln^2 x-6\\ln x+2\\right)+C\\end{gathered}",
+      "solutionExplanation": "每次将 x² dx 凑作 d(x³/3) 同时把 ln 的幂次求导降一阶，连做两轮后得 (1/3)x³ ln²x − (2/9)x³ ln x + (2/27)x³ + C，提公因式 x³/27 即得解。",
+      "steps": [
+        {
+          "id": "jc935-4-3-23-1",
+          "goal": "第一步：两轮都选“x² 进微分号”，不要中途给对数平方用换元搞混（直接降次也很快）",
+          "plain": "第一轮设 u = ln²x、v = x³/3，ln²x 求导得 2 ln x/x，和 x³/3 约出一个 x²，给出 (1/3)x³ ln²x − (2/3)∫ x² ln x dx。你看，ln 的平方降成一次方啦！",
+          "formula": "\\begin{gathered}\\frac13 x^3\\ln^2 x-\\frac23\\int x^2\\ln x\\,dx\\\\[4pt]\\text{内层：}\\int x^2\\ln x\\,dx=\\frac13 x^3\\ln x-\\frac19 x^3\\end{gathered}",
+          "detail": "x > 0 保证 ln x 与所有对数项均有定义。",
+          "check": {
+            "prompt": "第一轮分部后，降阶剩下的积分 −(2/3)∫ x² ln x dx 里的 −2/3 是怎么来的？",
+            "choices": [
+              "因为 x² 求导得 2x",
+              "2 是 (ln²x)′ 掉出来的指数，1/3 来自 ∫ x² dx = x³/3，加上公式的负号",
+              "只是从 2/3 直接抄了题目系数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x² 是升次积分成 x³/3，没有对它求导。",
+              "对！(x³/3)·(2 ln x/x) 把 x 约掉后，系数留成 (2/3) 且分部公式带来负号。",
+              "这题目里原本没有 2/3，完全是由 x² 的原函数 1/3 和 ln² 的导数系数 2 碰出来的。"
+            ],
+            "prerequisite": "计算 (x³/3) · (2 ln x / x) 检查残留变量与系数。"
+          }
+        },
+        {
+          "id": "jc935-4-3-23-2",
+          "goal": "第二步：乘进 −2/3 并提取 x³/27，注意符号正负正交错 (+9, −6, +2)",
+          "plain": "现在用外头的 −2/3 分别乘进 (1/3)x³ ln x 和 −(1/9)x³：前者得 −(2/9)x³ ln x，后者两个负号变正给出 +(2/27)x³！最后统一把分母 27 提到最外面。",
+          "formula": "\\frac{x^3}{27}\\left(9\\ln^2 x-6\\ln x+2\\right)+C",
+          "detail": "展开回查：(9/27) = 1/3、(−6/27) = −2/9、(2/27)，全部精确；三项符号呈正负正交错。",
+          "check": {
+            "prompt": "提走 x³/27 之后，括号里的三项系数依次分别是？",
+            "choices": [
+              "9, +6, −2",
+              "3, −2, +2",
+              "9, −6, +2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "第二轮里带 −(2/3) 进括号，会翻掉两次符号成 −6 ln x 和 +2。",
+              "分母已经从 3 扩成 27，前两项分子必须相应乘 9 和 3。",
+              "找对了！1/3 = 9/27，−2/9 = −6/27，+2/27 是最后负负得正的结果。"
+            ],
+            "prerequisite": "把 1/3、−2/9、+2/27 统一通分为 27 作分母。"
+          }
+        },
+        {
+          "id": "jc935-4-3-23-3",
+          "goal": "第三步：换作一次乘对数平方 ∫ x ln²x dx 算常数 k",
+          "plain": "降一阶换成 ∫ x ln²x dx（x > 0）：这回每次都是把 x 凑进 d(x²/2)，分母会一路除出 2 → 4 → 8（提取 x²/4 后是 2 ln²x − 2 ln x + k），算算末尾整数 k！",
+          "formula": "\\frac{x^3}{27}\\left(9\\ln^2 x-6\\ln x+2\\right)+C",
+          "detail": "记忆：对 ∫ x^(n−1) ln²x dx 而言，总分母恰好是 n³，括号内首尾两项恒正、中间项恒负。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ x ln²x dx = (x²/4)(2 ln²x − 2 ln x + k) + C，求正整数 k。",
+            "answer": 1,
+            "signFeedback": "由 (1/2)x² ln²x − ∫ x ln x dx = (1/2)x² ln²x − (1/2)x² ln x + (1/4)x² + C 提出 x²/4 得正 1。",
+            "remediation": "∫ x ln²x dx = (1/2)x² ln²x − [(1/2)x² ln x − (1/4)x²] + C = (x²/4)(2 ln²x − 2 ln x + 1) + C，故 k = 1。",
+            "solution": "\\begin{gathered}\\frac12 x^2\\ln^2 x-\\left(\\frac12 x^2\\ln x-\\frac14 x^2\\right)+C\\\\[4pt]=\\frac{x^2}{4}(2\\ln^2 x-2\\ln x+1)+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-power",
+      "diff-log",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-3-24",
@@ -15033,7 +17183,100 @@
       "回代 u = √(2x + 1) 得 (√(2x + 1) - 1)e^(√(2x + 1)) + C。"
     ],
     "errorLabel": "分部积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "令 u = √(2x + 1) ≥ 0 去根号，反解 x = (u² − 1)/2 并算 dx",
+        "text": "这题数字配得绝妙！2x + 1 = u² 两边同时求微分得 2 dx = 2u du，即 dx = u du 连个分母系数都没有！",
+        "formula": "u=\\sqrt{2x+1}\\implies 2x+1=u^2\\implies dx=u\\,du"
+      },
+      {
+        "change": "直接做全宇宙最干净的分部积分 ∫ u e^u du",
+        "text": "∫ u d(e^u) = u e^u − ∫ e^u du = (u − 1)e^u + C。",
+        "formula": "\\int u e^u\\,du=(u-1)e^u+C"
+      },
+      {
+        "change": "把 u = √(2x + 1) 代回结束战斗",
+        "text": "整道题只需一步换元加一次最简分部，写回根号式就彻底完成！",
+        "formula": "\\left(\\sqrt{2x+1}-1\\right)e^{\\sqrt{2x+1}}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在 ∫ e^(√(2x + 1)) dx 里用 u = √(2x + 1) 去根号，借着系数 2 的默契抵消出 dx = u du，随后一笔秒杀 ∫ u e^u du = (u − 1)e^u + C。",
+      "prerequisites": [
+        "习惯“先平方 u² = 2x + 1 再两边微分 2u du = 2 dx”的快速去根号代换",
+        "熟记经典模板 ∫ u e^u du = (u − 1)e^u + C"
+      ],
+      "strategy": "radical-sub-exp-linear",
+      "solution": "\\begin{gathered}u=\\sqrt{2x+1},\\;dx=u\\,du\\\\[4pt]I=\\int u e^u\\,du=(u-1)e^u+C\\\\[4pt]=\\left(\\sqrt{2x+1}-1\\right)e^{\\sqrt{2x+1}}+C\\end{gathered}",
+      "solutionExplanation": "设 u = √(2x+1) ≥ 0，由 u² = 2x + 1 微分得 dx = u du，原式即化为 ∫ u e^u du = (u−1)e^u + C，回代得 (√(2x+1)−1)e^(√(2x+1)) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-3-24-1",
+          "goal": "第一步：令 u = √(2x + 1)，利用 2x + 1 = u² 微分出干净的 dx = u du",
+          "plain": "跟第 4-3-19 题一样，只要指数头顶是根号就先整个儿设成 u！这里 u² = 2x + 1 两端同时求微分得到 2u du = 2 dx，两边一约 2 居然刚好没系数，直接 dx = u du！",
+          "formula": "u=\\sqrt{2x+1}\\implies u^2=2x+1\\implies dx=u\\,du",
+          "detail": "若是没先平方去根号而是硬写 du = dx/√(2x+1)，一样能导出 dx = √(2x+1) du = u du。",
+          "check": {
+            "prompt": "设 u = √(2x + 1)（x ≥ −1/2）后，dx 替换成了什么？",
+            "choices": [
+              "(1/2)u du",
+              "2u du",
+              "u du"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2 和 2 在等式两端抵消成了 1，不是 1/2。",
+              "2x 微分产生 2 dx，和 u² 微分产生的 2u du 恰好互相约掉了 2。",
+              "对！2 dx = 2u du ⇒ dx = u du，于是原积分直接变 ∫ u e^u du。"
+            ],
+            "prerequisite": "对 u² = 2x + 1 两边求微分并约去公因子 2。"
+          }
+        },
+        {
+          "id": "jc935-4-3-24-2",
+          "goal": "第二步：一步分部算完 ∫ u e^u du = (u − 1)e^u，直接代回根号",
+          "plain": "∫ u e^u du 简直是微积分里最顺手的分部：e^u 求导积分都不变，一轮分部变成 u e^u − ∫ e^u du = (u − 1)e^u + C！最后把 u 换回 √(2x + 1) 就全剧终。",
+          "formula": "\\begin{gathered}\\int u\\,d(e^u)=u e^u-e^u+C\\\\[4pt]=\\left(\\sqrt{2x+1}-1\\right)e^{\\sqrt{2x+1}}+C\\end{gathered}",
+          "detail": "求导自查：1/√(2x+1) · e^u + (u−1)·e^u·1/u = e^u (1/u + 1 − 1/u) = e^(√(2x+1))。",
+          "check": {
+            "prompt": "对 √(2x + 1) 这一整项，如果忘掉 2x + 1 里的常数 2 导致换成 e^(√x)，答案里括号外面会出现因子几？",
+            "choices": [
+              "2",
+              "1/2",
+              "1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！题干里有 2x 正好和 2u du 约了 2，没 2 时 ∫ e^(√x) dx 外面会多一个 2。",
+              "dx = 2u du 带来的是乘法因子 2，不是 1/2。",
+              "如果根号里面只有 x（无 2），x = u² 微分出 dx = 2u du，外面必须多乘一个 2！"
+            ],
+            "prerequisite": "比较 x = (u² − 1)/2 的微分与 x = u² 的微分的系数差别。"
+          }
+        },
+        {
+          "id": "jc935-4-3-24-3",
+          "goal": "第三步：真的把 2x + 1 换成 √x，拿下一道同类迁移题",
+          "plain": "顺手把刚才思考的 ∫ e^(√x) dx（x ≥ 0）算出来：令 u = √x（dx = 2u du），求出括号外面的常数倍数 k！",
+          "formula": "\\left(\\sqrt{2x+1}-1\\right)e^{\\sqrt{2x+1}}+C",
+          "detail": "先代换再去根号再分部，是第 4 章中后期复合指数/对数题的核心工作流。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≥ 0 上，若 ∫ e^(√x) dx = k(√x − 1)e^(√x) + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "由 x = u² ⇒ dx = 2u du 可知 2∫ u e^u du = 2(u − 1)e^u + C，所以外面系数 k = 2。",
+            "remediation": "设 u = √x（dx = 2u du），得 2∫ u e^u du = 2(u − 1)e^u + C = 2(√x − 1)e^(√x) + C，故 k = 2。",
+            "solution": "\\begin{gathered}u=\\sqrt{x}\\implies dx=2u\\,du\\\\[4pt]2\\int u e^u\\,du=2(\\sqrt{x}-1)e^{\\sqrt{x}}+C\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-by-parts",
+      "integral-exp",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-1",
