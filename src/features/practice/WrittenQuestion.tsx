@@ -1,3 +1,4 @@
+import MathText from "../../components/MathText";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import PracticeFormulaReference from "./PracticeFormulaReference";
@@ -46,7 +47,7 @@ export default function WrittenQuestion({ problem, teaching: lesson }: { problem
       <small className="learning-note">{practiceDifficultyLabels[problem.difficulty ?? "basic"]} · {problem.kind}{problem.source && ` · ${problem.source}`}</small>
       <h2>{problem.title}</h2>
       {reference}
-      <p>{problem.prompt}</p>
+      <p><MathText notationOnly text={problem.prompt} /></p>
       <Formula value={problem.formula} />
       {problem.questionGraph && <ReferenceGraph graph={problem.questionGraph} />}
       <StuckButton key={problem.id} problemId={problem.id} />
@@ -81,10 +82,10 @@ export default function WrittenQuestion({ problem, teaching: lesson }: { problem
       {revealed && (
         <div className="answer-feedback">
           <h3>参考解析</h3>
-          <p>{problem.explanation}</p>
-          <ol>{problem.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          <p><MathText notationOnly text={problem.explanation} /></p>
+          <ol>{problem.steps.map((step) => <li key={step}><MathText notationOnly text={step} /></li>)}</ol>
           <Formula value={problem.solution} />
-          {problem.commonMistake && <p><strong>易错点</strong>{' '}{problem.commonMistake}</p>}
+          {problem.commonMistake && <p><strong>易错点</strong>{' '}<MathText notationOnly text={problem.commonMistake} /></p>}
           {problem.graph && <ReferenceGraph graph={problem.graph} />}
           {result === null && (
             <div className="learning-actions">

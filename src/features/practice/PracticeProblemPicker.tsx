@@ -4,9 +4,14 @@ import { Button, Sheet, Chip, ChipRow, TextInput } from "../../components/ui";
 
 const semanticTags = [...new Set(problemIndex.flatMap(({ theorems, techniques }) => [...(theorems ?? []), ...(techniques ?? [])]))];
 const kinds = ["数值题", ...writtenProblemKinds] as const;
+const attemptFilters = [
+  ["all", "全部作答状态"], ["attempted", "已做"], ["unattempted", "未做"],
+] as const;
+export type AttemptFilter = (typeof attemptFilters)[number][0];
 
 export default function PracticeProblemPicker({
   open, onClose, filters, onFilters, difficulty, onDifficulty, kind, onKind, results, selectedId, latest, onSelect,
+  attemptFilter, onAttemptFilter,
 }: {
   open: boolean;
   onClose: () => void;
@@ -19,6 +24,8 @@ export default function PracticeProblemPicker({
   results: ProblemIndexEntry[];
   selectedId?: string;
   latest: ReadonlyMap<string, boolean>;
+  attemptFilter: AttemptFilter;
+  onAttemptFilter: (value: AttemptFilter) => void;
   onSelect: (entry: ProblemIndexEntry) => void;
 }) {
   if (!open) return null;
@@ -34,6 +41,11 @@ export default function PracticeProblemPicker({
           <Chip selected={filters.onlyHints} onClick={() => set({ onlyHints: !filters.onlyHints })}>有逐步提示</Chip>
         </ChipRow>
         <p role="status">找到 {results.length} 道题</p>
+        <ChipRow label="按作答状态筛选">
+          {attemptFilters.map(([value, label]) => (
+            <Chip key={value} selected={attemptFilter === value} onClick={() => onAttemptFilter(value)}>{label}</Chip>
+          ))}
+        </ChipRow>
         <ChipRow label="按章节筛选">
           <Chip selected={!filters.chapter} onClick={() => set({ chapter: undefined })}>全部章节</Chip>
           {chapters.map(({ id, short }) => (
@@ -73,6 +85,7 @@ export default function PracticeProblemPicker({
                     onClick={() => onSelect(entry)}>
                     <strong>{correct === true ? "✓" : correct === false ? "✕" : "○"} 第 {problemNumberById.get(entry.id)} 题</strong>
                     <small>{practiceDifficultyLabels[entry.difficulty]} · {entry.title}</small>
+                    <small>{correct === true ? "已答对" : correct === false ? "已做待复习" : "未做"}</small>
                     {entry.source && filters.query && <small>{entry.source}</small>}
                   </Button>
                 );

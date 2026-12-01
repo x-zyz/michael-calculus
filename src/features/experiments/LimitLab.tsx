@@ -5,6 +5,7 @@ import {
   type ExperimentKind,
 } from "../../data/learning";
 import { Card, Select } from "../../components/ui";
+import MathText from "../../components/MathText";
 const fmt = (n: number, d = 6) => {
   const s = n.toFixed(d);
   return /^-0\.0+$/.test(s) ? s.slice(1) : s;
@@ -140,7 +141,7 @@ export function Experiment({
         >
           <option value="hole">可去间断：(x² − 1)/(x − 1)</option>
           <option value="sine">第一个重要极限：sin x / x（弧度）</option>
-          <option value="euler">第二个重要极限：(1 + x)^(1/x)</option>
+          <option value="euler">第二个重要极限</option>
           <option value="infinitesimal">等价无穷小：(1 − cos x) / x²</option>
           <option value="jump">跳跃间断：x &lt; 0 时为 0，否则为 1</option>
         </Select>
@@ -189,7 +190,7 @@ export function Experiment({
         </div>
       </div>
       <p>
-        {kind === "hole"
+        <MathText text={kind === "hole"
           ? "左右函数值都趋近 2，但原函数在 x = 1 未定义（空心点）。"
           : kind === "sine"
             ? "左右比值都趋近 1。x = 0 处原表达式未定义（空心点）。"
@@ -197,7 +198,7 @@ export function Experiment({
               ? "左右两侧的 (1 + x)^(1/x) 都趋近无理数 e ≈ 2.718282，x = 0 处原表达式未定义。"
               : kind === "infinitesimal"
                 ? "1 − cos x 与 x²/2 是等价无穷小，比值在 x → 0 时从两侧趋近 0.5。"
-                : "左极限为 0，右极限为 1，不相等，因此双侧极限不存在。实心点表示 f(0) = 1。"}
+                : "左极限为 0，右极限为 1，不相等，因此双侧极限不存在。实心点表示 f(0) = 1。"} />
       </p>
     </Card>
   );

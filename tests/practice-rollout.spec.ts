@@ -34,9 +34,11 @@ const chapterThree = Object.fromEntries(
     .filter((p) => (p.lessonId === "mvt" || p.lessonId === "lhopital") && teachingByProblem[p.id])
     .map((p) => [p.id, teachingByProblem[p.id]!]),
 );
-for (const problem of [...batch, ...problems.filter(({ id }) => expandedExamples.has(id) || Object.hasOwn(chapterThree, id))]) {
+for (const problem of [...batch, ...problems.filter(({ id, chapter, teaching }) =>
+  expandedExamples.has(id) || Object.hasOwn(chapterThree, id) || ((chapter === 4 || chapter === 5) && teaching))]) {
   const lesson = focusedPracticeLesson(problem)!;
-  test(problem.id + " completes the four-state flow", async ({ page, isMobile }) => {
+  const batchTag = problem.chapter === 4 || problem.chapter === 5 ? ` @ch0${problem.chapter}` : "";
+  test(problem.id + " completes the four-state flow" + batchTag, async ({ page, isMobile }) => {
     const desktopChapterThree = !isMobile && Object.hasOwn(chapterThree, problem.id);
     await page.setViewportSize(desktopChapterThree ? { width: 1280, height: 860 } : { width: 360, height: 740 });
     await page.goto("/#/practice?problem=" + problem.id);

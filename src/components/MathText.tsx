@@ -116,6 +116,7 @@ function findAtomRight(s: string, start: number): number {
         if (depth === 0) break;
       }
     } else {
+      if (s[i] === "-" || s[i] === "+") i++;
       while (i < n && /[a-zA-Z0-9]/.test(s[i])) i++;
     }
   }
@@ -134,7 +135,7 @@ function convertFractionsAndPowers(input: string): string {
     if (!num || !den) break;
     s = `${s.slice(0, leftStart)}\\frac{${num}}{${den}}${s.slice(rightEnd)}`;
   }
-  s = s.replace(/\^(\((?:[^()]|\([^()]*\))*\)|\\[a-zA-Z]+|[a-zA-Z0-9+-]+)/g, (_, exp: string) => {
+  s = s.replace(/\^(\((?:[^()]|\([^()]*\))*\)|[+-]?(?:\\[a-zA-Z]+|[0-9]+|[a-zA-Z]))/g, (_, exp: string) => {
     return `^{${stripOuterParens(exp)}}`;
   });
   return s;
@@ -172,7 +173,7 @@ export function asciiMathToLatex(raw: string): string {
     .replace(/∑/g, "\\sum ")
     .replace(/∂/g, "\\partial ");
   s = s.replace(
-    /\b(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|ln|log|exp|lim|max|min)\b/g,
+    /(?<!\\)\b(arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|ln|log|exp|lim|max|min)\b/g,
     "\\$1",
   );
   s = convertFractionsAndPowers(s);
@@ -183,6 +184,7 @@ function looksLikeMath(chunk: string): boolean {
   const t = chunk.trim();
   if (!t) return false;
   if (/^\d+(?:\.\d+)?%?$/.test(t)) return false;
+  if (/\\[a-zA-Z]+/.test(t)) return true;
   if (/[/*^=<>~√∫∑∂Δ→≠≤≥≈∞±·×−εδαβξθλωφ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿˣʸᵘ⁻⁺₀₁₂₃₄₅₆₇₈₉ₙₓ]/.test(t)) return true;
   if (/\b(?:sin|cos|tan|cot|ln|log|exp|lim|dx|dy|dt|du)\b/.test(t)) return true;
   if (/^[a-zA-Z](?:'{1,2})?\([a-zA-Z0-9,\s+-]+\)$/.test(t)) return true;
@@ -204,7 +206,8 @@ function renderInlineLatex(latex: string): string | null {
   }
 }
 
-export default function MathText({ text }: { text: string }) {
+export default function MathText({ text, notationOnly = false }: { text: string; notationOnly?: boolean }) {
+  if (notationOnly && !/[\^\\]/.test(text)) return <>{text}</>;
   const parts = text.split(/([\u4e00-\u9fff，。；：！？、“”‘’（）【】《》—…]+)/);
   return (
     <>
@@ -222,7 +225,11 @@ export default function MathText({ text }: { text: string }) {
         const latex = asciiMathToLatex(core);
         const html = renderInlineLatex(latex);
         if (!html) {
-          return <span key={idx}>{part}</span>;
+          // Keep simple powers readable even when another expression in the same span is incomplete.
+          const pieces = part.split(/(?<=[a-zA-Z0-9)\]])\^([+−-]?(?:\d+|[a-zA-Z])(?![a-zA-Z0-9]))/);
+          return <span key={idx}>{pieces.map((piece, i) =>
+            i % 2 === 1 ? <sup key={i}>{piece}</sup> : piece,
+          )}</span>;
         }
         return (
           <span key={idx}>

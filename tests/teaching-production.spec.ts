@@ -30,7 +30,14 @@ for (const [id, lesson] of Object.entries(chapterOneProductionTeaching)) {
         const checks = region.getByRole("group", { name: "理解检查" });
         const wrong = step.check.correct === 0 ? 1 : 0;
         await checks.getByRole("button", { name: step.check.choices[wrong], exact: true }).click();
-        await expect(checks.getByRole("status")).toHaveText(step.check.feedback[wrong]);
+        const feedback = checks.getByRole("status");
+        const expectedFeedback = step.check.feedback[wrong];
+        if (expectedFeedback.includes("^")) {
+          await expect(feedback).toContainText(expectedFeedback.split(/[a-zA-Z0-9]/, 1)[0].trim());
+          await expect(feedback.locator(".math-inline msup").first()).toHaveCount(1);
+        } else {
+          await expect(feedback).toHaveText(expectedFeedback);
+        }
         await expect(formula).toHaveCount(0);
         await checks.getByRole("button", { name: step.check.choices[step.check.correct], exact: true }).click();
       }

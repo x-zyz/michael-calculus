@@ -1,3 +1,4 @@
+import MathText from "../../components/MathText";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType } from "react";
 import Formula from "../../components/Formula";
 import { parseAnswer } from "../../data/learning";
@@ -58,7 +59,7 @@ export default function TeachingSession({ lesson, onProgress, locked, active, fo
 
   return (
     <section className={focused ? "practice-focus-guide" : "learning-tip"} aria-label="ELI5 教学步骤">
-      {index === 0 && !finished && lesson.target && <p>{lesson.target}</p>}
+      {index === 0 && !finished && lesson.target && <p><MathText notationOnly text={lesson.target} /></p>}
       {index === 0 && !finished && lesson.prerequisites && (
         <>
           <Button type="button" aria-expanded={prerequisitesOpen}
@@ -99,9 +100,9 @@ export default function TeachingSession({ lesson, onProgress, locked, active, fo
             <li key={item.id}>
               <Button type="button" aria-expanded={historyStep === i}
                 onClick={() => setHistoryStep(historyStep === i ? null : i)}>
-                第 {i + 1} 步 · {item.goal}
+                第 {i + 1} 步 · <MathText notationOnly text={item.goal} />
               </Button>
-              {historyStep === i && <><Formula value={item.formula} /><p>{presentation?.[item.id]?.plain ?? item.plain}</p></>}
+              {historyStep === i && <><Formula value={item.formula} /><p><MathText notationOnly text={presentation?.[item.id]?.plain ?? item.plain} /></p></>}
             </li>
           ))}
         </ol>
@@ -139,30 +140,30 @@ function Step({ step, onAttempt, onSkip, onTransfer, onAdvance, locked, last, fo
 
   return (
     <>
-      <h3>{step.goal}</h3>
-      <p>{presentation?.plain ?? step.plain}</p>
+      <h3><MathText notationOnly text={step.goal} /></h3>
+      <p><MathText notationOnly text={presentation?.plain ?? step.plain} /></p>
       {presentation?.referenceFormula && (
         <div aria-label="结构示意"><Formula value={presentation.referenceFormula} /></div>
       )}
       {check && (
         <div role="group" aria-label="理解检查">
-          {(!focused || !skipped) && <p>{check.prompt}</p>}
+          {(!focused || !skipped) && <p><MathText notationOnly text={check.prompt} /></p>}
           {(!focused || !checkFinished) && <>
             <div className="learning-actions">
               {check.choices.map((choice, i) => (
-                <Button key={choice} type="button" disabled={locked || checkFinished} aria-pressed={selected === i}
+                <Button key={choice} type="button" disabled={locked || checkFinished} aria-pressed={selected === i} aria-label={choice}
                   onClick={() => {
                     setSelected(i);
                     if (i !== check.correct) setMistakes(mistakes + 1);
                     onAttempt(i === check.correct);
                   }}>
-                  {choice}
+                  <MathText notationOnly text={choice} />
                 </Button>
               ))}
             </div>
           </>}
-          {selected !== null && (!focused || !skipped) && <p ref={checkFeedback} tabIndex={focused ? -1 : undefined} role="status">{check.feedback[selected]}</p>}
-          {!checkFinished && mistakes >= 2 && <p>{check.prerequisite}</p>}
+          {selected !== null && (!focused || !skipped) && <p ref={checkFeedback} tabIndex={focused ? -1 : undefined} role="status"><MathText notationOnly text={check.feedback[selected]} /></p>}
+          {!checkFinished && mistakes >= 2 && <p><MathText notationOnly text={check.prerequisite} /></p>}
           {!locked && !checkFinished && mistakes > 0 && RemediationForStep && <RemediationForStep stepId={step.id} />}
           {skipped && <p ref={checkFeedback} tabIndex={focused ? -1 : undefined} role="status">已跳过本步检查。</p>}
           {!locked && !checkFinished && <Button type="button" variant={focused ? "ghost" : undefined} onClick={() => {
@@ -184,7 +185,7 @@ function Step({ step, onAttempt, onSkip, onTransfer, onAdvance, locked, last, fo
           {step.detail && <Button type="button" aria-expanded={detailOpen} onClick={() => setDetailOpen(!detailOpen)}>
             {detailOpen ? "收起详细原理" : "查看详细原理"}
           </Button>}
-          {detailOpen && <p>{step.detail}</p>}
+          {detailOpen && <p><MathText notationOnly text={step.detail} /></p>}
           {!locked && <div className="learning-actions">
             <Button type="button" variant={focused ? "primary" : undefined} onClick={onAdvance}>{last ? finishLabel : "下一步"}</Button>
           </div>}
@@ -228,11 +229,11 @@ function TransferCheck({ transfer, locked, finished, focused, onResult }: {
     }}>
       <h4>迁移小题</h4>
       {(!focused || !finished) && <>
-        <label htmlFor={answerId}>{transfer.prompt}</label>
+        <label htmlFor={answerId}><MathText notationOnly text={transfer.prompt} /></label>
         {transfer.promptFormula && <div id={formulaId} aria-label="迁移题题面">
           <Formula value={transfer.promptFormula} />
         </div>}
-        <input id={answerId} aria-describedby={transfer.promptFormula ? formulaId : undefined}
+        <input id={answerId} aria-label={transfer.prompt} aria-describedby={transfer.promptFormula ? formulaId : undefined}
           value={answer} autoComplete="off" maxLength={64}
           disabled={locked || finished} onChange={(event) => setAnswer(event.target.value)} />
         <div className="learning-actions">
@@ -243,7 +244,7 @@ function TransferCheck({ transfer, locked, finished, focused, onResult }: {
           }}>跳过迁移题</Button>}
         </div>
       </>}
-      {feedback && <p ref={transferFeedback} tabIndex={focused ? -1 : undefined} role="status">{feedback}</p>}
+      {feedback && <p ref={transferFeedback} tabIndex={focused ? -1 : undefined} role="status"><MathText notationOnly text={feedback} /></p>}
       {solved && transfer.solution && <div aria-label="迁移题解式"><Formula value={transfer.solution} /></div>}
     </form>
   );
