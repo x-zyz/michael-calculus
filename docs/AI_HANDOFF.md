@@ -2,7 +2,15 @@
 
 本文件是 `main` 的权威交接。旧工作树先读 [AGENTS.md](../AGENTS.md)，再查阅 [main 上的本文件](https://github.com/x-zyz/michael-calculus/blob/main/docs/AI_HANDOFF.md)。接手任务时核对远程提交、工作树和未提交改动，保留其他 Agent 的工作树与分支。分支状态、版本与验证结果以 Git、源码及实际回读为准。
 
-## 当前发布基线 · v1.6.0
+## 当前发布基线 · v1.7.1
+
+- [v1.7.1](https://github.com/x-zyz/michael-calculus/releases/tag/v1.7.1) 发布提交为 `aac22e2aac6674444cd8bcb79d313d60b6fc3547`（[PR #22](https://github.com/x-zyz/michael-calculus/pull/22)，标签对象 `529250a2fde6d20ba04b53c6daab4450f3f12297`）。先前 `v1.7.0` 的 Android 发布已取消，保留原标签。v1.7.1 集成 [PR #21](https://github.com/x-zyz/michael-calculus/pull/21) 的题库和练习更新，以及 Android 上下系统栏随深浅主题切换的修复。
+- 题库校验为 1,693 题、993 组逐步提示、993 套 ELI5，KaTeX、Schema、引用和索引均通过。主线 [UI 回归](https://github.com/x-zyz/michael-calculus/actions/runs/46668566776) 通过 145 项 Vitest、842 项 Playwright（20 项按条件跳过）。[签名工作流](https://github.com/x-zyz/michael-calculus/actions/runs/46668628943) 的签名 APK 构建及 `lintRelease` 成功，MuMu 验证了调试包深色冷启动的上下边缘。
+- 正式 APK `com.michael.calculus` 1.7.1 / `versionCode 55`，8,132,277 字节，SHA-256 `e705d436d4acb864188aa0a0399cba42210b6fc87643a94ba1623baae4078056`。下载回验通过，固定证书 SHA-256 `8d7d3a0c3cccb6130ce83dc1d71c7c9721d4266c085f5a68f4b9df8027751706`。离线 PWA ZIP 为 5,123,208 字节，SHA-256 `d8c3ea7154e229babc8406366703b223647c6593d6e2c4f0359347d4adac4cfc`。
+- [Pages](https://x-zyz.github.io/michael-calculus/) 实测 `sw.js` 为 `michael-calculus-v1.7.1`，入口 `index-BZFCL1Rl.js` 和 `index-B7lIsrLS.css` 均返回 HTTP 200，SHA-256 与本地构建一致。对应 [Pages 部署](https://github.com/x-zyz/michael-calculus/actions/runs/46668566915) 成功。
+- ByteVirt 首次同步与[单独重试](https://github.com/x-zyz/michael-calculus/actions/runs/46673338567)均在连接已配置部署机 `141.11.138.234:22` 时超时，尚未确认应用内通道更新到 1.7.1。部署机 SSH 路径恢复后，可用 `gh workflow run bytevirt.yml --ref main -f release_tag=v1.7.1` 同步已经验签的正式包。最后确认的稳定版本为 v1.6.0 / 序列 53。
+
+## v1.6.0 发布记录
 
 - [v1.6.0](https://github.com/x-zyz/michael-calculus/releases/tag/v1.6.0) 的合并提交为 `2b1a6baa8a89a1214341c8bd63f1c9bf3d9da548`（[PR #19](https://github.com/x-zyz/michael-calculus/pull/19)，含 510 题去模板 ELI5 升级 `a472c7ed935a74641782e05ff2eb9ad1b40ef21f` 与发版提交 `307dd751ab3fe1ac3eeef6769963feec453346f6`；前置 [PR #18](https://github.com/x-zyz/michael-calculus/pull/18) 合并提交 `7f0e7207b8236fd78aba55ecea5229a43d450879` 已合入第三章剩余 97 题与 68 节课程重写 `21827ddd7bc463a438fa6a40a56af7b8bdb4c9f5`）。
 - **教学与题库里程碑（第 1–3 章 797/797 题 100% 定制 ELI5 覆盖）**：
