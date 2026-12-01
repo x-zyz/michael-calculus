@@ -17302,7 +17302,100 @@
       "合并真分式积分得 x³/3 + x² + 4x + 8ln|x - 2| + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先做假分式降次：给分子 x³ 借立方差拆出 (x − 2)",
+        "text": "x³ 的次数是 3，比分母 x − 2 的 1 次高。直接套 x³ − 8 = (x − 2)(x² + 2x + 4) 再加回 8，一步拆成整式加真分式。",
+        "formula": "\\frac{x^3}{x-2}=x^2+2x+4+\\frac{8}{x-2}"
+      },
+      {
+        "change": "整式部分按幂函数逐项积分",
+        "text": "∫(x² + 2x + 4) dx = x³/3 + x² + 4x。",
+        "formula": "\\int(x^2+2x+4)\\,dx=\\frac13 x^3+x^2+4x"
+      },
+      {
+        "change": "真分式部分 8/(x − 2) 积分并保留绝对值",
+        "text": "题干条件是 x ≠ 2，当 x < 2 时 x − 2 为负，所以必须写成 8 ln|x − 2| + C。",
+        "formula": "\\begin{gathered}\\frac13 x^3+x^2+4x\\\\[4pt]+8\\ln|x-2|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "遇到分子次数高于分母的“假有理分式”，先用长除法（或立方差添减项）拆出整式与真分式再积分。",
+      "prerequisites": [
+        "知道判断假分式：分子多项式次数 ≥ 分母次数时必须先降次",
+        "熟悉立方差 a³ − b³ = (a − b)(a² + ab + b²) 帮 x − 2 快速分解 x³ − 8"
+      ],
+      "strategy": "rational-improper-long-div",
+      "solution": "\\begin{gathered}\\frac{x^3}{x-2}=\\frac{x^3-8+8}{x-2}\\\\[4pt]=x^2+2x+4+\\frac{8}{x-2}\\\\[4pt]I=\\frac13 x^3+x^2+4x\\\\[4pt]+8\\ln|x-2|+C\\end{gathered}",
+      "solutionExplanation": "利用 x³ = (x³−8) + 8 = (x−2)(x²+2x+4) + 8 拆出多项式与真分式 8/(x−2)，逐项积分得 x³/3 + x² + 4x + 8 ln|x−2| + C。",
+      "steps": [
+        {
+          "id": "jc935-4-4-1-1",
+          "goal": "第一步：用 x³ = (x³ − 8) + 8 一秒降次，免去竖式长除",
+          "plain": "分子 3 次、分母 1 次，头重脚轻没办法直接积分。在分子里偷减一个 2³ = 8 再加上 8，立刻用立方差把 (x³ − 8) 除掉 (x − 2)，余数 8 直接暴露出来！",
+          "formula": "\\frac{x^3-8+8}{x-2}=x^2+2x+4+\\frac{8}{x-2}",
+          "detail": "若是分母一般的一次式或多次式，也可以直接列多项式长除法得到同样结果。",
+          "check": {
+            "prompt": "把假分式 x³/(x − 2) 化为多项式 + 余数/(x − 2) 后，真分式的常数余数分子是？",
+            "choices": [
+              "8",
+              "2",
+              "4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！把 x = 2 代入分子 x³ 得余数 2³ = 8，恰好就是真分式分子。",
+              "由余数定理，代入根 x = 2 到原分子 x³ 应得 2³ = 8，不是 2。",
+              "代入 x = 2 得到 2³ = 8，所以余数是 8 而不是 4。"
+            ],
+            "prerequisite": "记住除以 (x − a) 时的余数等于分子多项式在 x = a 处的取值。"
+          }
+        },
+        {
+          "id": "jc935-4-4-1-2",
+          "goal": "第二步：前边整式按幂函数积分，真分式 8/(x−2) 出对数带绝对值",
+          "plain": "拆开以后全是送分题！不过题干明确写 x ≠ 2 而不是 x > 2，所以在 x < 2 那一侧 x − 2 < 0，对数里必须紧紧套牢绝对值 |x − 2|。",
+          "formula": "\\begin{gathered}\\int\\left(x^2+2x+4+\\frac{8}{x-2}\\right)dx\\\\[4pt]=\\frac13 x^3+x^2+4x+8\\ln|x-2|+C\\end{gathered}",
+          "detail": "反向求导验算：(x²+2x+4)(x−2)+8 = x³ − 8 + 8 = x³，精确还原！",
+          "check": {
+            "prompt": "做有理假分式积分 ∫ P(x)/Q(x) dx 时，第一步永远最先检查什么？",
+            "choices": [
+              "直接设部分分式待定系数",
+              "比较分子 P(x) 和分母 Q(x) 的次数，次数更高或相等时先多项式降次",
+              "先把分母因式分解再直接写对数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "部分分式拆分只适用于真分式（分子次数严格低于分母），假分式必须先做除法！",
+              "找对了！“先降次变真分式，再按分母因式拆分”是有理函数积分的黄金顺序。",
+              "如果不先多项式降次，会漏掉整式积分那一大半（比如这里的 x³/3 + x² + 4x）。"
+            ],
+            "prerequisite": "牢记有理积分三步走第一拍：先化假分式为整式 + 真分式。"
+          }
+        },
+        {
+          "id": "jc935-4-4-1-3",
+          "goal": "第三步：把 (x − 2) 换成 (x − 3)，口算余数真分式系数 3³ = 27",
+          "plain": "同理算算 ∫ x³/(x − 3) dx（x ≠ 3）：代入 x = 3 得余数 27，算出 ln|x − 3| 前面的常数系数 k。",
+          "formula": "\\frac13 x^3+x^2+4x+8\\ln|x-2|+C",
+          "detail": "立方差拆分法对任何 ∫ x³/(x − a) dx 一概秒杀：余数永远是 a³。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 3 上，若 ∫ x³/(x − 3) dx = (1/3)x³ + (3/2)x² + 9x + k ln|x − 3| + C，求正整数 k。",
+            "answer": 27,
+            "signFeedback": "因 x³ − 27 = (x−3)(x²+3x+9)，多加回的常数 +27 留在了 +27/(x−3) 中，故 k = 27。",
+            "remediation": "x³/(x−3) = x² + 3x + 9 + 27/(x−3)，积分最后得 +27 ln|x−3| + C，所以 k = 27。",
+            "solution": "\\begin{gathered}\\frac{x^3}{x-3}=x^2+3x+9+\\frac{27}{x-3}\\\\[4pt]\\implies k=27\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-2",
@@ -17328,7 +17421,99 @@
       "求导验算确与被积函数一致。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "动笔因式分解分母之前，先求一次分母 x² − 5x + 4 的导数",
+        "text": "(x² − 5x + 4)′ = 2x − 5，刚好跟分子一模一样！根本不必费劲拆部分分式！",
+        "formula": "(x^2-5x+4)'=2x-5"
+      },
+      {
+        "change": "直接把 (2x − 5)dx 塞进 d(x² − 5x + 4) 凑成 ∫ du/u",
+        "text": "整题直接塌缩成对数导数原型 ∫ d(分母)/分母。",
+        "formula": "\\int\\frac{d(x^2-5x+4)}{x^2-5x+4}"
+      },
+      {
+        "change": "写下对数原函数，务必给 x² − 5x + 4 加上绝对值",
+        "text": "因为 x² − 5x + 4 = (x−1)(x−4) 在 (1, 4) 区间上取负值，绝对值必不可少。",
+        "formula": "\\ln|x^2-5x+4|+C"
+      }
+    ],
+    "teaching": {
+      "target": "在算有理分式前先养成瞄一眼“分母导数”的习惯——一旦分子恰是分母导数（或常数倍），跳过部分分式直接用 ∫ u′/u dx = ln|u| + C 一秒秒杀。",
+      "prerequisites": [
+        "记住公式 ∫ f′(x)/f(x) dx = ln|f(x)| + C",
+        "辨别二次多项式在有实根时会在两根之间取负值，因此对数必须带绝对值"
+      ],
+      "strategy": "rational-exact-log-derivative",
+      "solution": "\\begin{gathered}d(x^2-5x+4)=(2x-5)\\,dx\\\\[4pt]I=\\int\\frac{d(x^2-5x+4)}{x^2-5x+4}\\\\[4pt]=\\ln|x^2-5x+4|+C\\end{gathered}",
+      "solutionExplanation": "分母 x² − 5x + 4 的导数正好等于分子 2x − 5，直接凑微分套用 ∫ du/u = ln|u| + C 即得 ln|x² − 5x + 4| + C。",
+      "steps": [
+        {
+          "id": "jc935-4-4-2-1",
+          "goal": "第一步：先查分母导数！不要闷头十字相乘",
+          "plain": "看见 x² − 5x + 4 能十字相乘成 (x−1)(x−4)？先别急着动手拆！先看一眼分母导数：(x² − 5x + 4)′ = 2x − 5，简直就是把分子照抄了一遍！",
+          "formula": "\\frac{2x-5}{x^2-5x+4}\\,dx=\\frac{d(x^2-5x+4)}{x^2-5x+4}",
+          "detail": "即使先拆分式成 1/(x−1) + 1/(x−4) 也会算出 ln|x−1| + ln|x−4| = ln|x²−5x+4|，但先凑导数整整快十倍！",
+          "check": {
+            "prompt": "面对真分式 ∫ (2x − 5)/(x² − 5x + 4) dx，最省事的一步起手是？",
+            "choices": [
+              "先设 A/(x−1) + B/(x−4) 解方程组",
+              "认出分子恰好等于 (x² − 5x + 4)′，直接凑 d(x² − 5x + 4)",
+              "把分母配方写成 (x − 5/2)² − 9/4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "那虽然算得出来但兜了一大圈；有凑微分通道永远先走凑微分！",
+              "对！一眼看穿“分子等于分母导数”，一行结束战斗。",
+              "配方不仅多余，而且分子已经是导数，不配也不影响直接出对数。"
+            ],
+            "prerequisite": "拿到分式先在脑海里快速求一次分母导数对照分子。"
+          }
+        },
+        {
+          "id": "jc935-4-4-2-2",
+          "goal": "第二步：套 ∫ du/u = ln|u| + C，守住绝对值符号",
+          "plain": "一凑出来答案脱口而出。记得绝对值不能偷懒丢掉！因为在根 1 和 4 中间（例如 x = 2），x² − 5x + 4 = −2 是负数，不套绝对值 ln 就没法算。",
+          "formula": "\\ln|x^2-5x+4|+C",
+          "detail": "注意题干默认在分母非零（x ≠ 1, 4）各分支区间上成立。",
+          "check": {
+            "prompt": "这一题的结果 ln|x² − 5x + 4| + C 中的绝对值符号能不能省略成圆括号？",
+            "choices": [
+              "只在 x < 0 时才需要绝对值",
+              "可以，因为平方项导致它总大于零",
+              "不能，因为 1 < x < 4 时 x² − 5x + 4 取负值"
+            ],
+            "correct": 2,
+            "feedback": [
+              "恰恰是在两个正根 x = 1 与 x = 4 之间它才是负的！",
+              "当 1 < x < 4 时 (x−1)(x−4) < 0，不是所有二次式都恒正，要看判别式 Δ！",
+              "找对了！比如代 x = 2 得 4 − 10 + 4 = −2 < 0，所以绝对值绝对不能省。"
+            ],
+            "prerequisite": "代入测试点 x = 2 检验二次三项式正负。"
+          }
+        },
+        {
+          "id": "jc935-4-4-2-3",
+          "goal": "第三步：练一题分子是分母导数倍数的快速识别",
+          "plain": "看看 ∫ (6x − 12)/(x² − 4x + 3) dx：分母导数是 2x − 4，而分子刚好比它大三倍！直接写出 ln|x² − 4x + 3| 前面的倍数 k。",
+          "formula": "\\ln|x^2-5x+4|+C",
+          "detail": "无论相差 3 倍还是 −1/2 倍，只要分子了一次项和常数项跟分母导数成比例，一笔出对数。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ (6x − 12)/(x² − 4x + 3) dx = k ln|x² − 4x + 3| + C（x ≠ 1, 3），求正整数 k。",
+            "answer": 3,
+            "signFeedback": "(x²−4x+3)′ = 2x − 4，而 6x − 12 = 3(2x − 4)，所以提出正的 3 倍。",
+            "remediation": "6x − 12 = 3(2x − 4) = 3(x² − 4x + 3)′，故 ∫ 3 d(x²−4x+3)/(x²−4x+3) = 3 ln|x²−4x+3| + C，k = 3。",
+            "solution": "\\begin{gathered}6x-12=3(2x-4)\\\\[4pt]\\implies 3\\int\\frac{d(x^2-4x+3)}{x^2-4x+3}\\\\[4pt]=3\\ln|x^2-4x+3|+C\\implies k=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-log-derivative",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-3",
@@ -17354,7 +17539,100 @@
       "第二项套用反正切公式得 (1/3)arctan[(x + 1)/3]，合并并加 C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先查判别式并配方：x² + 2x + 10 = (x + 1)² + 9，不能分解实因式",
+        "text": "分母导数是 2x + 2，而分子是 x + 2；拿分子凑分母导数一半 (x + 1) 就能刚好余出常数 1。",
+        "formula": "\\frac{x+2}{x^2+2x+10}=\\frac{x+1}{x^2+2x+10}+\\frac{1}{(x+1)^2+3^2}"
+      },
+      {
+        "change": "前项凑成 (1/2)d(x² + 2x + 10) 积出对数",
+        "text": "因 x² + 2x + 10 = (x+1)² + 9 ≥ 9 > 0 恒正，ln 括号不用套绝对值。",
+        "formula": "\\frac12\\ln(x^2+2x+10)"
+      },
+      {
+        "change": "后项套 ∫ du/(u² + a²) = (1/a)arctan(u/a)（这里 a = 3）",
+        "text": "千万记得在 arctan((x+1)/3) 前乘上 1/a = 1/3！",
+        "formula": "\\begin{gathered}\\frac12\\ln(x^2+2x+10)\\\\[4pt]+\\frac13\\arctan\\frac{x+1}{3}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "不可约二次分母配一次分子的通用模板：拆成“分母导数倍数（出 ln）+ 剩余常数（配方出 arctan）”，永远别忘记 arctan 前的 1/a。",
+      "prerequisites": [
+        "理解 Δ < 0 的二次式配成 (x + h)² + a² 后恒大于零",
+        "牢记 ∫ dx/((x + h)² + a²) = (1/a)arctan((x + h)/a) + C"
+      ],
+      "strategy": "rational-irreducible-ln-arctan",
+      "solution": "\\begin{gathered}I=\\frac12\\int\\frac{2x+2}{x^2+2x+10}\\,dx\\\\[4pt]+\\int\\frac{dx}{(x+1)^2+3^2}\\\\[4pt]=\\frac12\\ln(x^2+2x+10)\\\\[4pt]+\\frac13\\arctan\\frac{x+1}{3}+C\\end{gathered}",
+      "solutionExplanation": "先把分子 x+2 拆为 (1/2)(2x+2) + 1，分母恒正配作 (x+1)² + 3²；前项得 (1/2)ln(x²+2x+10)，后项依 a = 3 得 (1/3)arctan((x+1)/3)。",
+      "steps": [
+        {
+          "id": "jc935-4-4-3-1",
+          "goal": "第一步：算出分母导数 2x + 2 并配方 (x + 1)² + 9，把分子 x + 2 劈成两半",
+          "plain": "x² + 2x + 10 配方是 (x + 1)² + 3²，说明它不能因式分解。看分子 x + 2，要先把含 x 的部分凑成分母导数 (2x + 2) 的一半即 x + 1，这样 +2 拆成 +1 + 1，一半走对数、一半走反正切！",
+          "formula": "\\begin{gathered}x+2=(x+1)+1\\\\[4pt]=\\frac12(2x+2)+1\\end{gathered}",
+          "detail": "这种“先配好导数中心再留常数”的拆法比待定系数省很多计算。",
+          "check": {
+            "prompt": "把分子 x + 2 拆成 k(2x + 2) + r 的形式匹配分母 x² + 2x + 10，常数余项 r 是？",
+            "choices": [
+              "−1",
+              "2",
+              "1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分子本来是 x + 2 而不是 x，剩下的常数是正的 +1。",
+              "(1/2)(2x + 2) = x + 1 已经消耗了分子里的 +1，剩余常数 r 只有 2 − 1 = 1。",
+              "对！(1/2)(2x + 2) + 1 = x + 1 + 1 = x + 2，精确匹配。"
+            ],
+            "prerequisite": "令 x + 2 = (x + 1) + r 心算 r = 1。"
+          }
+        },
+        {
+          "id": "jc935-4-4-3-2",
+          "goal": "第二步：前项得 (1/2)ln，后项对齐 a = 3 补齐 1/3 arctan",
+          "plain": "注意最后那个 9 是 3² 而不是 9²！套 ∫ du/(u² + a²) = (1/a)arctan(u/a) 时，系数是 1/3，括号里的分母也是 3。",
+          "formula": "\\begin{gathered}\\frac12\\ln(x^2+2x+10)\\\\[4pt]+\\frac13\\arctan\\frac{x+1}{3}+C\\end{gathered}",
+          "detail": "求导验算：(x+1)/(x²+2x+10) + (1/3)·(1/3)/[((x+1)/3)² + 1] = (x+2)/(x²+2x+10)。",
+          "check": {
+            "prompt": "计算 ∫ dx/[(x + 1)² + 9] 时，arctan((x + 1)/3) 前面的系数是？",
+            "choices": [
+              "1/3",
+              "3",
+              "1/9"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！因为 9 = 3² 即 a = 3，所以必须乘 1/a = 1/3。",
+              "是除以 a = 3 得出 1/3，不是直接乘 3。",
+              "9 是 a²，公式里的系数是 1/a 也就是 1/√9 = 1/3。"
+            ],
+            "prerequisite": "分清公式中 a² = 9 对应的参数 a = 3。"
+          }
+        },
+        {
+          "id": "jc935-4-4-3-3",
+          "goal": "第三步：换用 x² + 2x + 5 做一次独立配方拆项",
+          "plain": "把分母改成 x² + 2x + 5 = (x + 1)² + 2²，分子改成 x + 3（拆作 (x + 1) + 2），算一算最后 arctan((x + 1)/2) 前的系数 k！",
+          "formula": "\\begin{gathered}\\frac12\\ln(x^2+2x+10)\\\\[4pt]+\\frac13\\arctan\\frac{x+1}{3}+C\\end{gathered}",
+          "detail": "由于分子留下的常数刚好是 2，跟分母配方开方后的 a = 2 约成了整数 1！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ (x + 3)/(x² + 2x + 5) dx = (1/2)ln(x² + 2x + 5) + k arctan((x + 1)/2) + C，求正整数 k。",
+            "answer": 1,
+            "signFeedback": "分子拆出 (x + 1) + 2，后者 2·(1/2)arctan((x+1)/2) 的系数约分后刚好得 k = 1。",
+            "remediation": "x+3 = (x+1)+2，(x+1)²+4 中 a = 2，所以后项为 2·(1/2)arctan((x+1)/2) = arctan((x+1)/2)，k = 1。",
+            "solution": "\\begin{gathered}\\frac{x+3}{x^2+2x+5}=\\frac{x+1}{x^2+2x+5}+\\frac{2}{(x+1)^2+2^2}\\\\[4pt]\\implies k=2\\cdot\\frac12=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-log-derivative",
+      "integral-arctan",
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-4",
@@ -17380,7 +17658,100 @@
       "整理得 (1/4)ln|x| - (1/8)ln(x² + 4) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "在分子 1 上配出 [(x² + 4) − x²]/4 直接裂项",
+        "text": "不用设 A/x + (Bx + C)/(x² + 4) 解三元方程！观察到 (x² + 4) 与 x² 之差恰好等于常数 4，立刻写拆分。",
+        "formula": "\\frac{1}{x(x^2+4)}=\\frac14\\left(\\frac1x-\\frac{x}{x^2+4}\\right)"
+      },
+      {
+        "change": "第一项积出 (1/4)ln|x|；第二项分子 x dx 凑作 (1/2)d(x² + 4)",
+        "text": "注意第二项原本只带 1/4 系数，凑出 d(x² + 4) = 2x dx 时要再乘一次 1/2，变成 −1/8！",
+        "formula": "\\frac14\\int\\frac{dx}{x}-\\frac18\\int\\frac{d(x^2+4)}{x^2+4}"
+      },
+      {
+        "change": "合并结果，第一项带绝对值而第二项 x² + 4 > 0 不用绝对值",
+        "text": "得 (1/4)ln|x| − (1/8)ln(x² + 4) + C。",
+        "formula": "\\frac14\\ln|x|-\\frac18\\ln(x^2+4)+C"
+      }
+    ],
+    "teaching": {
+      "target": "在 1/[x(x² + a)] 型拆分中，直接把分子 1 写成 [(x² + a) − x²]/a 一键裂项，再留意 x/(x² + a) 凑 d(x² + a) 额外掉出的 1/2 倍。",
+      "prerequisites": [
+        "能口算 (x² + 4) − x² = 4 来快速裂项 1/[x(x² + 4)]",
+        "牢记 ∫ x/(x² + a) dx = (1/2)ln(x² + a) + C（系数自带 1/2）"
+      ],
+      "strategy": "rational-x-quadratic-split",
+      "solution": "\\begin{gathered}\\frac{1}{x(x^2+4)}\\\\[4pt]=\\frac14\\left(\\frac1x-\\frac{x}{x^2+4}\\right)\\\\[4pt]I=\\frac14\\ln|x|-\\frac18\\ln(x^2+4)+C\\end{gathered}",
+      "solutionExplanation": "将分子 1 改写为 [(x²+4) − x²]/4 实现免方程裂项 (1/4)[1/x − x/(x²+4)]，逐项积分且把第二项 x dx 凑为 (1/2)d(x²+4) 得 (1/4)ln|x| − (1/8)ln(x²+4) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-4-4-1",
+          "goal": "第一步：免解方程组！用 [(x² + 4) − x²]/4 一秒拆开 1/[x(x² + 4)]",
+          "plain": "遇上 1/[x(x² + 4)] 设待定系数太慢了！分母两边只差 4 个平方，拿 (x² + 4) 减掉 x² 正好是 4，反手除以 4 就能写回分子：一边把 x²+4 约剩 1/x，一边把 x² 约剩 x/(x²+4)！",
+          "formula": "\\begin{gathered}\\frac{1}{x(x^2+4)}=\\frac{(x^2+4)-x^2}{4x(x^2+4)}\\\\[4pt]=\\frac14\\left(\\frac1x-\\frac{x}{x^2+4}\\right)\\end{gathered}",
+          "detail": "也可先换元 t = x² 来积吗？试一下，用 x² = t 同样得 dt/(2t(t+4))，两路殊途同归都得 1/8！",
+          "check": {
+            "prompt": "把 1/[x(x² + 4)] 拆成 (1/4)[1/x + 分式] 的形式，括号第二项必须是？",
+            "choices": [
+              "−x/(x² + 4)",
+              "−1/(x² + 4)",
+              "+x/(x² + 4)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！1/x − x/(x²+4) = (x² + 4 − x²)/[x(x²+4)] = 4/[x(x²+4)]。",
+              "通分时第二项需要乘 x 才能去抵消掉第一项的 x²。",
+              "若加号通分，分子变成 (x²+4)+x² = 2x²+4 消不掉 x²。"
+            ],
+            "prerequisite": "将 [1/x − x/(x² + 4)] 通分还原成 4/[x(x² + 4)] 核对。"
+          }
+        },
+        {
+          "id": "jc935-4-4-4-2",
+          "goal": "第二步：前项得 1/4 ln|x|，后项 −(1/4)∫ x/(x²+4) dx 出因子 −1/8",
+          "plain": "注意第二项容易写错成 −(1/4)ln(x² + 4)！为啥要缩半变 −1/8？因为分母 x² + 4 求导出来的是 2x 而不是 x，分子缺了因子 2 必须乘个 1/2 补上。",
+          "formula": "\\begin{gathered}-\\frac14\\int\\frac{x\\,dx}{x^2+4}=-\\frac18\\int\\frac{d(x^2+4)}{x^2+4}\\\\[4pt]=-\\frac18\\ln(x^2+4)\\end{gathered}",
+          "detail": "求导自查：1/(4x) − (2x)/(8(x²+4)) = [(x²+4) − x²]/[4x(x²+4)] = 1/[x(x²+4)]。",
+          "check": {
+            "prompt": "为什么最终结果中 ln(x² + 4) 前面的系数是 −1/8 而不是 −1/4？",
+            "choices": [
+              "因为 1/x 和 1/(x² + 4) 需要通分相加",
+              "因为 d(x² + 4) = 2x dx，对 x/(x² + 4) 积分会再多出一个 1/2 乘上原本的 −1/4",
+              "因为 (x² + 4) 里有个常数 4，必须再除一遍 2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "两项各自独立积分完毕才合写答案，不是通分产生的 1/8。",
+              "找对了！裂项出了 −1/4，凑微分 x dx = (1/2)d(x² + 4) 又出了 1/2，相乘正好 −1/8。",
+              "那个常数 4 的 1/4 已经在第一步裂项用过，第二处 1/2 完全来自 (x²)′ = 2x。"
+            ],
+            "prerequisite": "计算 −(1/4) · ∫ [x/(x² + 4)] dx 时的二次凑微分系数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-4-3",
+          "goal": "第三步：把 4 换成 2（1/[x(x² + 2)]）算清楚 −1/4 的由来",
+          "plain": "换成 ∫ dx/[x(x² + 2)]（x ≠ 0）：第一步拆成 (1/2)[1/x − x/(x² + 2)]，积到 ln(x² + 2) 时前面的带符号系数 k 是多少？",
+          "formula": "\\frac14\\ln|x|-\\frac18\\ln(x^2+4)+C",
+          "detail": "一般化秒算：∫ dx/[x(x² + a)] = (1/a)ln|x| − [1/(2a)]ln(x² + a) + C。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0 上，若 ∫ dx/[x(x² + 2)] = (1/2)ln|x| + k ln(x² + 2) + C，求系数 k。（可填小数或分数）",
+            "answer": -0.25,
+            "signFeedback": "由 (1/2)[ln|x| − (1/2)ln(x²+2)] + C 可见第二项系数是负的 −1/4 = −0.25。",
+            "remediation": "1/[x(x²+2)] = (1/2)[1/x − x/(x²+2)]，积分得 (1/2)ln|x| − (1/4)ln(x²+2) + C，故 k = −0.25。",
+            "solution": "\\begin{gathered}\\frac{1}{x(x^2+2)}=\\frac12\\left(\\frac1x-\\frac{x}{x^2+2}\\right)\\\\[4pt]\\implies k=-\\frac12\\cdot\\frac12=-0.25\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-log-derivative",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-5",
@@ -17406,7 +17777,101 @@
       "逐项积分得 ln|x - 2| - (1/2)ln(x² + 2x + 4) - √3 arctan[(x + 1)/√3] + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先套立方差公式把 x³ − 8 分解成一个一次因子与一个不可约二次因子",
+        "text": "x³ − 8 = (x − 2)(x² + 2x + 4)；后面 x² + 2x + 4 判别式为负不能再分。",
+        "formula": "\\frac{12}{x^3-8}=\\frac{A}{x-2}+\\frac{Bx+D}{x^2+2x+4}"
+      },
+      {
+        "change": "用代入根 x = 2 秒求 A = 1，再比较常数与二次项系数定出 B = −1, D = −4",
+        "text": "x = 2 代入 12/(x² + 2x + 4) = 12/12 = 1；随后由 12 = (x²+2x+4) + (Bx+D)(x−2) 对比得出 B = −1, D = −4。",
+        "formula": "\\frac{12}{x^3-8}=\\frac{1}{x-2}-\\frac{x+4}{x^2+2x+4}"
+      },
+      {
+        "change": "把 −(x + 4)/(x² + 2x + 4) 拆为导数对数项 + 配方 arctan 项",
+        "text": "x + 4 = (1/2)(2x + 2) + 3，后者分母配方是 (x + 1)² + (√3)²，所以出 −(3/√3)arctan = −√3 arctan。",
+        "formula": "\\begin{gathered}\\ln|x-2|-\\frac12\\ln(x^2+2x+4)\\\\[4pt]-\\sqrt3\\arctan\\frac{x+1}{\\sqrt3}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握三次差分母 1/(x³ − a³) 的标准三件套打法：立方差分解 → 赋值与比系数拆分一次与二次项 → 二次分母拆出对数与反正切。",
+      "prerequisites": [
+        "记住立方差因式分解 a³ − b³ = (a − b)(a² + ab + b²)",
+        "熟悉混含一次和二次因式的待定系数求解与二次式配方积分"
+      ],
+      "strategy": "rational-diff-cubes-decomp",
+      "solution": "\\begin{gathered}\\frac{12}{x^3-8}=\\frac{1}{x-2}\\\\[4pt]-\\frac{x+4}{x^2+2x+4}\\\\[4pt]I=\\ln|x-2|-\\frac12\\ln(x^2+2x+4)\\\\[4pt]-\\sqrt3\\arctan\\frac{x+1}{\\sqrt3}+C\\end{gathered}",
+      "solutionExplanation": "先分解 x³−8 = (x−2)(x²+2x+4) 并算得分解式 1/(x−2) − (x+4)/(x²+2x+4)；把 x+4 拆成 (x+1) + 3 分别积分出对数与 −√3 arctan((x+1)/√3)。",
+      "steps": [
+        {
+          "id": "jc935-4-4-5-1",
+          "goal": "第一步：立方差分解后求待定系数：先卡 x=2 定 A=1，再比 x² 和常数项定 B、D",
+          "plain": "分子 12 是专门配好的数字！设 12/(x³−8) = A/(x−2) + (Bx+D)/(x²+2x+4)。用遮盖法令 x = 2 一眼得 A = 12/12 = 1；展开 12 = (x²+2x+4) + (Bx+D)(x−2)，看 x² 系数 1 + B = 0 得 B = −1，看常数项 4 − 2D = 12 得 D = −4！",
+          "formula": "\\begin{gathered}A=\\frac{12}{2^2+4+4}=1\\\\[4pt]\\implies \\frac{12}{x^3-8}=\\frac{1}{x-2}-\\frac{x+4}{x^2+2x+4}\\end{gathered}",
+          "detail": "不用展开所有项，瞄准 x² 最高次项和常数项两个最简单方程就能一秒钟解完。",
+          "check": {
+            "prompt": "把 12/(x³ − 8) 拆成 1/(x − 2) + (Bx + D)/(x² + 2x + 4) 后，(Bx + D) 的符号和式子是？",
+            "choices": [
+              "x + 4",
+              "−x − 4",
+              "−x + 4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x² 项需要跟 A=1 相消为 0，所以 B 必须是 −1 而不是 +1。",
+              "对！即 −(x + 4)，代入检验常数项 4 − 2(−4) = 12 正好相等。",
+              "代入检验 x²+2x+4 + (−x+4)(x−2) 的常数项为 4−8=−4 ≠ 12，所以 D 必为 −4。"
+            ],
+            "prerequisite": "在 12 = (x² + 2x + 4) + (Bx + D)(x − 2) 中分别比较 x² 系数和常数项。"
+          }
+        },
+        {
+          "id": "jc935-4-4-5-2",
+          "goal": "第二步：把 −(x+4)/(x²+2x+4) 再劈成 −(x+1)/(x²+2x+4) − 3/[(x+1)²+3]",
+          "plain": "别搞反外头的总负号！整个二次分式前面是 −(x+4)，拆分 x + 4 = (x + 1) + 3 后两块都带着负号：第一块给出 −(1/2)ln(x²+2x+4)，第二块 −3/[(x+1)²+(√3)²] 要除以 a = √3 得 −√3 arctan((x+1)/√3)！",
+          "formula": "\\begin{gathered}\\ln|x-2|-\\frac12\\ln(x^2+2x+4)\\\\[4pt]-\\sqrt3\\arctan\\frac{x+1}{\\sqrt3}+C\\end{gathered}",
+          "detail": "因 (x+1)² + 3 ≥ 3 > 0，中间那个二次式对数不必套绝对值。",
+          "check": {
+            "prompt": "第二部分积分 −∫ 3/[(x + 1)² + 3] dx 算完后，arctan((x + 1)/√3) 前面的系数是？",
+            "choices": [
+              "+√3",
+              "−3",
+              "−√3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "前面原本是 −(x + 4) 拆出来的 −3，所以 arctan 项必须保持负号。",
+              "别漏除参数 a = √3，系数应为 −3/√3 = −√3。",
+              "找对了！原本二次分式整体带负号 −3，除以 √3 正好约简成 −√3。"
+            ],
+            "prerequisite": "核对 −3 · ∫ du/(u² + (√3)²) 的正负号与 1/√3 倍数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-5-3",
+          "goal": "第三步：用最简原型 ∫ 3/(x³ − 1) dx 核对两个对数项系数的和 a + b",
+          "plain": "把 8 换成 1，算算 ∫ 3/(x³ − 1) dx（x ≠ 1）：由遮盖法算得 1/(x − 1) 系数 a = 1，比最高次 x² 系数立得二次部分拆出来 -(1/2)ln(x²+x+1)，求 a + b！",
+          "formula": "\\begin{gathered}\\ln|x-2|-\\frac12\\ln(x^2+2x+4)\\\\[4pt]-\\sqrt3\\arctan\\frac{x+1}{\\sqrt3}+C\\end{gathered}",
+          "detail": "规律：对一切 ∫ C/(x³ − r³) dx（无二次假分式），一次项系数 a 与二次对数系数 b 永远满足 a + 2b = 0。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 1 上，若 ∫ 3/(x³ − 1) dx = a ln|x − 1| + b ln(x² + x + 1) − √3 arctan((2x + 1)/√3) + C，求 a + b。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "由 3/(x³−1) = 1/(x−1) − (x+2)/(x²+x+1) 可得 a = +1，b = −1/2，因此 a + b = +0.5。",
+            "remediation": "x³−1=(x−1)(x²+x+1)，得 1/(x−1) − (x+2)/(x²+x+1)；积分后 a = 1, b = −1/2，故 a + b = 0.5。",
+            "solution": "\\begin{gathered}\\frac{3}{x^3-1}=\\frac{1}{x-1}-\\frac{x+2}{x^2+x+1}\\\\[4pt]\\implies a=1,\\;b=-\\frac12\\implies a+b=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-log-derivative",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-6",
@@ -17432,7 +17897,100 @@
       "合并两对数项为 (1/2)ln|x² - 1| - 3/(x - 1) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分母含有重因子 (x − 1)²，拆分必须同时包含 1/(x − 1) 与 1/(x − 1)² 两项",
+        "text": "重根 k 次因子要从 1 次到 k 次全写出来，别漏掉一次项 A₂/(x − 1)！",
+        "formula": "\\frac{x^2+2x+3}{(x-1)^2(x+1)}=\\frac{A}{x+1}+\\frac{B}{x-1}+\\frac{D}{(x-1)^2}"
+      },
+      {
+        "change": "先赋值 x = −1 和 x = 1 秒出 A 与 D，再代 x = 0（或比 x²）定出 B",
+        "text": "通分得 x²+2x+3 = A(x−1)² + B(x−1)(x+1) + D(x+1)：令 x=−1 得 4A=2 ⇒ A=1/2；令 x=1 得 2D=6 ⇒ D=3；比 x² 系数 A+B=1 ⇒ B=1/2。",
+        "formula": "\\frac{1}{2(x+1)}+\\frac{1}{2(x-1)}+\\frac{3}{(x-1)^2}"
+      },
+      {
+        "change": "逐项积分，注意 3/(x − 1)² 积成负的 −3/(x − 1)，最后合并两个对数",
+        "text": "(1/2)ln|x+1| + (1/2)ln|x−1| = (1/2)ln|x² − 1|，正巧呼应了题目里的 x ≠ ±1。",
+        "formula": "\\frac12\\ln|x^2-1|-\\frac{3}{x-1}+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握含重根因子的标准裂项格式（1/(x−r) 和 1/(x−r)² 一项都不能漏），再用“赋两根 + 比 x² 最高次”三秒配齐三个常数。",
+      "prerequisites": [
+        "记住重线性因子 (x − a)^m 在部分分式分解中需要展开为 1 次到 m 次共 m 项",
+        "熟练计算 ∫ dx/(x − 1)² = −1/(x − 1) + C（注意负号别忘）"
+      ],
+      "strategy": "rational-repeated-linear-factor",
+      "solution": "\\begin{gathered}\\frac{x^2+2x+3}{(x-1)^2(x+1)}=\\frac{1}{2(x+1)}\\\\[4pt]+\\frac{1}{2(x-1)}+\\frac{3}{(x-1)^2}\\\\[4pt]\\implies I=\\frac12\\ln|x^2-1|-\\frac{3}{x-1}+C\\end{gathered}",
+      "solutionExplanation": "按重因式规则设为 A/(x+1) + B/(x−1) + D/(x−1)²；依次代 x = −1、x = 1 与比较 x² 系数求得 A=1/2, D=3, B=1/2，逐项积分合并对数即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-6-1",
+          "goal": "第一步：摆对重根分解式，用两根代入加“比 x² 系数”秒定 A, B, D",
+          "plain": "分母有个平方因子 (x − 1)²！千万别偷懒只拆两项 A/(x+1) + D/(x−1)²，中间一次项 B/(x−1) 必须写齐！求系数也有快招：代 x=−1 立即得出 A = (1−2+3)/4 = 1/2；代 x=1 立即得出 D = 6/2 = 3；最后看分子 x² 的系数是 1 = A + B，瞬间出 B = 1 − 1/2 = 1/2！",
+          "formula": "\\begin{gathered}A=\\frac12,\\;D=3\\\\[4pt]A+B=1\\implies B=\\frac12\\end{gathered}",
+          "detail": "如果不想比最高次，随手代入最简单的 x = 0 也能一秒解出 B。",
+          "check": {
+            "prompt": "分解 (x² + 2x + 3)/[(x − 1)²(x + 1)] 时，为什么不能只写 A/(x + 1) + D/(x − 1)²？",
+            "choices": [
+              "因为 (x − 1)² 必须先用长除法降次",
+              "因为 x − 1 在分母永远不为零",
+              "缺少 B/(x − 1) 项的话，通分后只有 A 和 D 两个未知数，匹配不出三次多项式般独立的三个条件"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分子 2 次低于分母 3 次，本身已经是真分式了，不需要长除。",
+              "与是否非零无关，这是部分分式基本分解定理的要求。",
+              "对！二次分子 x² + 2x + 3 有三个自由系数（x²、x、常数），拆出来的部分分式也必须有三个待定常数 A, B, D 才能永远配平。"
+            ],
+            "prerequisite": "对齐 (x−1)² 重数为 2 决定了必须同时设置 (x−1) 与 (x−1)² 两项。"
+          }
+        },
+        {
+          "id": "jc935-4-4-6-2",
+          "goal": "第二步：3/(x − 1)² 积成负的 −3/(x − 1)，再把两个 1/2 对数并成 ln|x² − 1|",
+          "plain": "重根的 1/(x−1)² 积分是幂函数 (x−1)^(−2) 而不是 ln！指数加一变成 −1，吐出一个减号：−3/(x−1)。前面两项 (1/2)ln|x+1| + (1/2)ln|x−1| 相加合体变成 (1/2)ln|x² − 1|。",
+          "formula": "\\begin{gathered}\\frac12\\ln|x+1|+\\frac12\\ln|x-1|-\\frac{3}{x-1}+C\\\\[4pt]=\\frac12\\ln|x^2-1|-\\frac{3}{x-1}+C\\end{gathered}",
+          "detail": "对数相加变真数相乘：(x+1)(x−1) = x²−1，注意保留绝对值号覆盖 (−1, 1) 区间。",
+          "check": {
+            "prompt": "第三项 ∫ 3/(x − 1)² dx 积分完成后的结果和符号是？（不含常数 C）",
+            "choices": [
+              "−3/(x − 1)",
+              "+3/(x − 1)",
+              "+3 ln|x − 1|"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！∫ u^(−2) du = −u^(−1)，所以是 −3/(x − 1)。",
+              "(1/(x−1))′ = −1/(x−1)²，必须带负号才回得去 +3/(x−1)²。",
+              "只有一次倒数 1/(x − 1) 才出对数，平方分母属于幂函数 (x−1)^(−2)。"
+            ],
+            "prerequisite": "计算 ∫ 3 u^(−2) du = −3/u。"
+          }
+        },
+        {
+          "id": "jc935-4-4-6-3",
+          "goal": "第三步：微调分子为 x² + 1 再练一遍“赋值 + 比最高次”与反比例系数",
+          "plain": "把分子换成 x² + 1，照上面的速算流程走一遍：代 x = 1 定出 (x−1)² 的系数 D，别忘了积出倒数后还要变成 −D/(x − 1)，求出分母项的带符号系数 k！",
+          "formula": "\\frac12\\ln|x^2-1|-\\frac{3}{x-1}+C",
+          "detail": "熟练重根“两根代入 + 最高次比系数”后，一切三次单重混杂分式一分钟内轻松拿捏。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ ±1 上，若 ∫ (x² + 1)/[(x − 1)²(x + 1)] dx = (1/2)ln|x + 1| + (1/2)ln|x − 1| + k/(x − 1) + C，求常数 k。",
+            "answer": -1,
+            "signFeedback": "由 x = 1 代入 (x²+1)/(x+1) 得 D = 2/2 = +1，积分 +1/(x−1)² 后出现负号变 −1/(x−1)，故 k = −1。",
+            "remediation": "(x²+1)/[(x−1)²(x+1)] = 1/[2(x+1)] + 1/[2(x−1)] + 1/(x−1)²，积分得 ⋯ − 1/(x−1) + C，所以 k = −1。",
+            "solution": "\\begin{gathered}D=\\left.\\frac{x^2+1}{x+1}\\right|_{x=1}=1\\\\[4pt]\\implies\\int\\frac{1}{(x-1)^2}\\,dx=-\\frac{1}{x-1}\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-7",
@@ -17458,7 +18016,99 @@
       "逐项积分得 (1/2)ln|x - 1| - 2ln|x - 2| + (3/2)ln|x - 3| + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "面对三个不重一次因式 (x−1)(x−2)(x−3)，设三项拆分并用“遮盖法”",
+        "text": "求哪个因式上面的常数，就用手遮掉它，把它的零点代入分子和其余因式的乘积！",
+        "formula": "\\frac{x}{(x-1)(x-2)(x-3)}=\\frac{A}{x-1}+\\frac{B}{x-2}+\\frac{D}{x-3}"
+      },
+      {
+        "change": "依次代入 x = 1, x = 2, x = 3 心算 A, B, D",
+        "text": "x=1 得 1/[(−1)(−2)] = 1/2；x=2 得 2/[(1)(−1)] = −2；x=3 得 3/[(2)(1)] = 3/2。",
+        "formula": "\\frac{1}{2(x-1)}-\\frac{2}{x-2}+\\frac{3}{2(x-3)}"
+      },
+      {
+        "change": "逐项积分成三个带绝对值的自然对数",
+        "text": "验证系数和：1/2 − 2 + 3/2 = 0（因原分子 x 次低于 2 次方 x²）。",
+        "formula": "\\begin{gathered}\\frac12\\ln|x-1|-2\\ln|x-2|\\\\[4pt]+\\frac32\\ln|x-3|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "用“遮盖代入法（Heaviside 留数速算）”十秒拆完三个不重一次因子，并顺手利用 A + B + D = 0（x² 系数）防算错负号。",
+      "prerequisites": [
+        "掌握一次不重因式的“遮盖代入求系数”速算",
+        "会用通分后 x² 系数之和（这里应为 0）一键验算三个系数是否算错符号"
+      ],
+      "strategy": "rational-three-distinct-linear-coverup",
+      "solution": "\\begin{gathered}A=\\frac12,\\;B=-2,\\;D=\\frac32\\\\[4pt]I=\\frac12\\ln|x-1|-2\\ln|x-2|\\\\[4pt]+\\frac32\\ln|x-3|+C\\end{gathered}",
+      "solutionExplanation": "分别遮盖 (x−1), (x−2), (x−3) 并代入对应根 x = 1, 2, 3，心算得 A = 1/2, B = −2, D = 3/2，各自积出对数加绝对值即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-7-1",
+          "goal": "第一步：手遮分母代入根 x = 1, 2, 3，一口气读出 A=1/2, B=−2, D=3/2",
+          "plain": "列三元一次方程组得算两分钟，但遇到这种单次不重分母用“遮盖法”十秒就完事！算 A/(x−1)：盖住 (x−1) 代入 x = 1 到剩下的 x/[(x−2)(x−3)]，得 1/[(−1)(−2)] = 1/2！照同样法子代 x = 2 和 x = 3，立马吐出 −2 和 +3/2。",
+          "formula": "\\begin{gathered}A=\\frac{1}{(1-2)(1-3)}=\\frac12\\\\[4pt]B=\\frac{2}{(2-1)(2-3)}=-2,\\;D=\\frac{3}{(3-1)(3-2)}=\\frac32\\end{gathered}",
+          "detail": "一秒极速自检：三个系数之和 A + B + D = 1/2 − 2 + 3/2 = 0，恰等于原分子 x² 项的系数 0！",
+          "check": {
+            "prompt": "用遮盖法算中间项 (x − 2) 上的系数 B 时，正确的代入算式是？",
+            "choices": [
+              "2 / [(2 − 1)(2 − 3)] = −2",
+              "1 / [(2 − 1)(2 − 3)] = −1",
+              "2 / [(2 − 1)(2 + 3)] = 2/5"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！分子本来是个 x（不是 1），代入 x = 2 时分子必须也同时变成 2！",
+              "注意原题分子是 x 不是 1，代入 x = 2 时分子也要代入 2。",
+              "第三个因式原本是 (x − 3)，代入 2 算出来应该是 (2 − 3) = −1。"
+            ],
+            "prerequisite": "记住代入根 x = 2 时要把剩余部分里的分子 x 和分母其余因子同步替换。"
+          }
+        },
+        {
+          "id": "jc935-4-4-7-2",
+          "goal": "第二步：三个一次分式直接出 ln，用系数和检验绝对没错",
+          "plain": "拿到 A=1/2, B=−2, D=3/2 以后零难度收尾，写上各自的 ln|x − r| 再加上 + C。记得题设 x ≠ 1, 2, 3 覆盖四段区间，每个对数都需要绝对值。",
+          "formula": "\\begin{gathered}\\frac12\\ln|x-1|-2\\ln|x-2|\\\\[4pt]+\\frac32\\ln|x-3|+C\\end{gathered}",
+          "detail": "如果写习惯写成单个合并 ln|(x−1)^(1/2)(x−3)^(3/2)/(x−2)²| 也是等价的，但分项展开清晰得多。",
+          "check": {
+            "prompt": "如果拆解某真分式 P(x)/[(x−1)(x−2)(x−3)]（分子 P(x) 最高只有一次项）得三项系数 A, B, D，一定满足？",
+            "choices": [
+              "A + B + D = 1",
+              "A + B + D = 0",
+              "A · B · D = 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只有当分子含 1·x² 时 A + B + D 才会等于 1；分子不到 2 次时，x² 系数为 0。",
+              "找对了！因为通分之后 x² 项总系数就是 A + B + D，分子没有 x² 项说明 A + B + D = 0 永远成立！",
+              "系数乘积没有这种常数规律，检验用加法 A + B + D。"
+            ],
+            "prerequisite": "展开 A(x−2)(x−3) + B(x−1)(x−3) + D(x−1)(x−2) 中 x² 的系数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-7-3",
+          "goal": "第三步：换作分母 x(x−1)(x−2) 与分子 x + 1 独立遮盖一遍",
+          "plain": "换成 ∫ (x + 1)/[x(x − 1)(x − 2)] dx（x ≠ 0, 1, 2），用手盖住中间项 (x − 1) 并代入 x = 1（别忘了分子 x + 1 变成 2！），算出 ln|x − 1| 前面的带符号系数 b！",
+          "formula": "\\begin{gathered}\\frac12\\ln|x-1|-2\\ln|x-2|\\\\[4pt]+\\frac32\\ln|x-3|+C\\end{gathered}",
+          "detail": "三根遮盖法只需记住两句话：“分子也要代根、算完加总比最高次”。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0, 1, 2 上，若 ∫ (x + 1)/[x(x − 1)(x − 2)] dx = a ln|x| + b ln|x − 1| + c ln|x − 2| + C，求常数 b。",
+            "answer": -2,
+            "signFeedback": "令 x = 1 代入 (x+1)/[x(x−2)] = 2/[1·(−1)] = −2，所以 b 为负的 −2。",
+            "remediation": "b = (1+1)/[1·(1−2)] = −2（另 a = 1/2, c = 3/2，满足 a+b+c=0），故 b = −2。",
+            "solution": "\\begin{gathered}b=\\left.\\frac{x+1}{x(x-2)}\\right|_{x=1}=\\frac{2}{1\\cdot(-1)}=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-8",
@@ -17484,7 +18134,100 @@
       "逐项积分得 x³/3 + x² + 4x + 4ln|x| + 6ln|x - 2| - 2ln|x + 2| + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分子 5 次、分母 3 次：先用多项式长除降次成整式 + 真分式",
+        "text": "由 x⁵ = x²(x³ − 4x) + 4x³ 等递推可得商式 x² + 2x + 4，余式为 8x² + 16x − 16。",
+        "formula": "x^2+2x+4+\\frac{8x^2+16x-16}{x^3-4x}"
+      },
+      {
+        "change": "把分母分解为 x(x − 2)(x + 2)，用遮盖法拆余式真分式",
+        "text": "依次代入根 x = 0, x = 2, x = −2：得 4/x + 6/(x − 2) − 2/(x + 2)。",
+        "formula": "\\frac{4}{x}+\\frac{6}{x-2}-\\frac{2}{x+2}"
+      },
+      {
+        "change": "合写整式积分与三个对数积分并保留绝对值",
+        "text": "验算三对数系数和：4 + 6 − 2 = 8（恰等于余式 x² 项的系数 8！）。",
+        "formula": "\\begin{gathered}\\frac13 x^3+x^2+4x+4\\ln|x|\\\\[4pt]+6\\ln|x-2|-2\\ln|x+2|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在“高次假分式配三根分母”中完整演练标准流程：长除得商式 x² + 2x + 4 和二次余式 → 因式分解分母并用遮盖法拆真分式 → 一并积分。",
+      "prerequisites": [
+        "能做多项式长除法求 5 次除以 3 次多项式的商和余式",
+        "会分解 x³ − 4x = x(x − 2)(x + 2) 并用遮盖法验证 A + B + D = 余式二次系数"
+      ],
+      "strategy": "rational-high-degree-longdiv-coverup",
+      "solution": "\\begin{gathered}\\frac{x^5+2x^4-16}{x^3-4x}=x^2+2x+4\\\\[4pt]+\\frac{4}{x}+\\frac{6}{x-2}-\\frac{2}{x+2}\\\\[4pt]\\implies I=\\frac13 x^3+x^2+4x+4\\ln|x|\\\\[4pt]+6\\ln|x-2|-2\\ln|x+2|+C\\end{gathered}",
+      "solutionExplanation": "长除得商 x² + 2x + 4 与余式 8x² + 16x − 16；因 x³ − 4x = x(x−2)(x+2)，遮盖法代入 0, 2, −2 得 4/x + 6/(x−2) − 2/(x+2)，全部逐项积分即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-8-1",
+          "goal": "第一步：长除把 5 次分子拆出商 x² + 2x + 4 与余式 8x² + 16x − 16",
+          "plain": "分子 5 次、分母 3 次，先做长除：乘 x² 消掉 x⁵ 留 4x³，乘 2x 消掉 2x⁴ 留 8x²，最后乘 4 消掉 4x³ 留 +16x！剩在角落里的余式是 8x² + 16x − 16。",
+          "formula": "\\begin{gathered}(x^3-4x)(x^2+2x+4)\\\\[4pt]=x^5+2x^4-8x^2-16x\\end{gathered}",
+          "detail": "反向核对：用原分子 (x⁵ + 2x⁴ − 16) 减去刚乘出的多项式，正好余 8x² + 16x − 16！",
+          "check": {
+            "prompt": "把 (x⁵ + 2x⁴ − 16) 除以 (x³ − 4x) 之后，商式中的常数项等于？",
+            "choices": [
+              "+2",
+              "+4",
+              "−4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x²(x³ − 4x) 会留下 −4x³，必须由 +4·x³ 来跟它抵消成 0。",
+              "对！因为分子里没有 x³ 项，乘出来的 −4x³ 必须靠商式的 +4 抵消。",
+              "需要 +4x³ 才能抵消 −4x³，所以商的常数项是正 4。"
+            ],
+            "prerequisite": "逐次抵消 x⁵, 2x⁴, 4x³ 计算多项式长除。"
+          }
+        },
+        {
+          "id": "jc935-4-4-8-2",
+          "goal": "第二步：分解 x³ − 4x = x(x−2)(x+2) 并遮盖代入 0, 2, −2",
+          "plain": "余式真分式 (8x² + 16x − 16)/[x(x−2)(x+2)] 一眼就用遮盖法：代 x = 0 得 −16/(−4) = +4；代 x = 2 得 (32+32−16)/(2·4) = +6；代 x = −2 得 (32−32−16)/(−2·(−4)) = −2！检查 4 + 6 − 2 = 8 正是余式 x² 的系数！",
+          "formula": "\\begin{gathered}\\frac{8x^2+16x-16}{x(x-2)(x+2)}=\\frac{4}{x}+\\frac{6}{x-2}-\\frac{2}{x+2}\\\\[4pt]4+6+(-2)=8\\end{gathered}",
+          "detail": "余式系数和检查瞬间锁定三个对数系数无半点符号失误。",
+          "check": {
+            "prompt": "用遮盖法求出 ln|x + 2| 前面的系数时，令 x = −2 代入算得的值是？",
+            "choices": [
+              "−4",
+              "+2",
+              "−2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "−16 除以 8 等于 −2，而不是 −4。",
+              "分母留下 x(x − 2) 在 x = −2 时等于 (−2)(−4) = +8，分子是 −16，相除得 −2。",
+              "找对了！[8(4) + 16(−2) − 16]/[(−2)(−4)] = −16/8 = −2。"
+            ],
+            "prerequisite": "代入 x = −2 计算余式分子 8x² + 16x − 16 与分母 x(x − 2) 的比值。"
+          }
+        },
+        {
+          "id": "jc935-4-4-8-3",
+          "goal": "第三步：缩简化作 ∫ (x⁴ − 2)/(x³ − x) dx 独立降次拆项",
+          "plain": "试试一道紧凑版的假分式 ∫ (x⁴ − 2)/[x(x − 1)(x + 1)] dx（x ≠ 0, ±1）：先配出 x(x³ − x) = x⁴ − x² 降次得 x + (x² − 2)/(x³ − x)，再用遮盖法求出 ln|x| 前的系数 k！",
+          "formula": "\\begin{gathered}\\frac13 x^3+x^2+4x+4\\ln|x|\\\\[4pt]+6\\ln|x-2|-2\\ln|x+2|+C\\end{gathered}",
+          "detail": "遇上单项缺项高的假分式时，配凑 x(x³ − x) 比写竖式还要快得多。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0, ±1 上，若 ∫ (x⁴ − 2)/(x³ − x) dx = (1/2)x² + k ln|x| − (1/2)ln|x − 1| − (1/2)ln|x + 1| + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "由 (x²−2)/[x(x²−1)] 在 x = 0 代入得 (−2)/(−1) = +2，所以 k = +2。",
+            "remediation": "x⁴−2 = x(x³−x) + (x²−2)；余式真分式 (x²−2)/[x(x−1)(x+1)] = 2/x − 1/[2(x−1)] − 1/[2(x+1)]，故 k = 2。",
+            "solution": "\\begin{gathered}\\frac{x^4-2}{x^3-x}=x+\\frac{x^2-2}{x(x^2-1)}\\\\[4pt]\\implies k=\\left.\\frac{x^2-2}{x^2-1}\\right|_{x=0}=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-9",
@@ -17510,7 +18253,101 @@
       "逐项积分得 -2ln|x| + ln|x - 2| + (1/2)ln(x² + 4) - arctan(x/2) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先把 x² − 2x 因式分解成 x(x − 2)，识别分母是“两个一次 + 一个不可约二次”",
+        "text": "写出标准拆分 A/x + B/(x − 2) + (Dx + E)/(x² + 4)。",
+        "formula": "\\frac{16}{x(x-2)(x^2+4)}=\\frac{A}{x}+\\frac{B}{x-2}+\\frac{Dx+E}{x^2+4}"
+      },
+      {
+        "change": "用遮盖法秒算实根系数 A = −2 与 B = +1，再用比系数定出 D = 1, E = −2",
+        "text": "通分乘积 16 = −2(x−2)(x²+4) + x(x²+4) + (Dx+E)x(x−2)：比 x³ 系数 −2+1+D=0 ⇒ D=1，再代 x=1 定出 E=−2。",
+        "formula": "-\\frac{2}{x}+\\frac{1}{x-2}+\\frac{x-2}{x^2+4}"
+      },
+      {
+        "change": "最后把 (x − 2)/(x² + 4) 再劈成导数对数项 + 反正切项",
+        "text": "x/(x² + 4) 出 +(1/2)ln(x² + 4)；−2/(x² + 4) 除以 a = 2 恰好变成 −1 · arctan(x/2)。",
+        "formula": "\\begin{gathered}-2\\ln|x|+\\ln|x-2|\\\\[4pt]+\\frac12\\ln(x^2+4)-\\arctan\\frac{x}{2}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在“两个一次因式配一个不可约二次”的 4 个待定系数拆分里，先用遮盖法零耗时吃掉两个一次项，再靠比 x³ 系数与单点代入极速扫平剩下两个。",
+      "prerequisites": [
+        "能先顺手提取 x² − 2x = x(x − 2) 并遮盖求实根项系数",
+        "会用最高次 x³ 系数比较与简单点代入（如 x = 1）求解 Dx + E"
+      ],
+      "strategy": "rational-mixed-two-linear-quad",
+      "solution": "\\begin{gathered}\\frac{16}{x(x-2)(x^2+4)}\\\\[4pt]=-\\frac{2}{x}+\\frac{1}{x-2}+\\frac{x-2}{x^2+4}\\\\[4pt]\\implies I=-2\\ln|x|+\\ln|x-2|\\\\[4pt]+\\frac12\\ln(x^2+4)-\\arctan\\frac{x}{2}+C\\end{gathered}",
+      "solutionExplanation": "先拆 x² − 2x = x(x−2)，由遮盖法算得 −2/x + 1/(x−2)，再比较 x³ 与代点得 +(x−2)/(x²+4)；最后一项分拆积分即得全部四项。",
+      "steps": [
+        {
+          "id": "jc935-4-4-9-1",
+          "goal": "第一步：两实根用遮盖法秒杀 A = −2、B = 1，随后秒解 D = 1、E = −2",
+          "plain": "四个未知数也不用硬解四元方程！先遮盖：x = 0 得 16/[(−2)(4)] = −2；x = 2 得 16/[2·8] = +1。现在只剩 Dx + E 两个数：看最高次 x³ 系数，A + B + D = 0 ⇒ −2 + 1 + D = 0 ⇒ D = 1！最后随手代 x = 1 进原式：16/[1·(−1)·5] = −2/1 + 1/(−1) + (1+E)/5 ⇒ −16/5 = −3 + (1+E)/5 ⇒ 1+E = −1 ⇒ E = −2！",
+          "formula": "\\begin{gathered}A=-2,\\;B=1\\\\[4pt]A+B+D=0\\implies D=1\\\\[4pt]x=1\\implies E=-2\\end{gathered}",
+          "detail": "代 x = 1 比通分展开四次多项式要快五倍、准确率高一截！",
+          "check": {
+            "prompt": "用“先遮盖两实根，再比 x³ 系数 + 代 x = 1”求 Dx + E，这里的 D 一定满足？",
+            "choices": [
+              "A + B + D = 16",
+              "D = −E",
+              "A + B + D = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "常数 16 比较的是常数项（且被 x 乘积消除了其余项，实际只有 A·(−2)·4 = 16），不是 x³ 系数。",
+              "D 与 E 的值一般没有固定的相反数关系，需要代入点或比 x² 来求 E。",
+              "对！因为原式分子只有常数 16 没有 x³ 项，通分后 x³ 系数 A + B + D 必须等于 0。"
+            ],
+            "prerequisite": "查看 A(x−2)(x²+4) + B x(x²+4) + (Dx+E)x(x−2) 里三次项 x³ 的总系数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-9-2",
+          "goal": "第二步：把 (x − 2)/(x² + 4) 劈成 x/(x²+4) − 2/(x²+4)，算准 −arctan(x/2)",
+          "plain": "前面 −2 ln|x| + ln|x−2| 顺理成章，重点防错在尾巴 −2/(x² + 4)：这里分母是 x² + 2²（a = 2），所以积分是 −2 · (1/2)arctan(x/2) = −arctan(x/2)，系数正好约成 −1！",
+          "formula": "\\begin{gathered}\\int\\frac{x-2}{x^2+4}\\,dx\\\\[4pt]=\\frac12\\ln(x^2+4)-\\arctan\\frac{x}{2}+C\\end{gathered}",
+          "detail": "注意看清两处绝对值：x 与 x − 2 需加绝对值，x² + 4 ≥ 4 > 0 不用绝对值。",
+          "check": {
+            "prompt": "最终结果里 arctan(x/2) 前面的带符号系数是多少？",
+            "choices": [
+              "−1",
+              "−1/2",
+              "−2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！分子的 −2 与反正切公式掉出的 1/2 刚好约简为 −1。",
+              "分子上的常数 −2 与 1/2 相乘得到 −1，不是 −1/2。",
+              "别漏除 a = 2：−2∫ dx/(x² + 2²) = −2 · (1/2)arctan(x/2) = −arctan(x/2)。"
+            ],
+            "prerequisite": "计算 −∫ [2/(x² + 2²)] dx 并化简 −2 · (1/2)。"
+          }
+        },
+        {
+          "id": "jc935-4-4-9-3",
+          "goal": "第三步：换用单位半径 ∫ 2/[(x² + 1)(x² − x)] dx 走一遍全套配项",
+          "plain": "换成 ∫ 2/[(x² + 1)(x² − x)] dx（x ≠ 0, 1）：先做 x² − x = x(x − 1) 遮盖得 −2/x + 1/(x−1)，再用 A + B + D = 0 推得 +(x − 1)/(x² + 1)，算算最后 arctan x 前的系数 k！",
+          "formula": "\\begin{gathered}-2\\ln|x|+\\ln|x-2|\\\\[4pt]+\\frac12\\ln(x^2+4)-\\arctan\\frac{x}{2}+C\\end{gathered}",
+          "detail": "用复根 x = i（或 x² = −1）其实还能直接把 Dx + E 一步秒算出来，实数代 x = 1 也很稳。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ 0, 1 上，若 ∫ 2/[(x² + 1)(x² − x)] dx = −2 ln|x| + ln|x − 1| + (1/2)ln(x² + 1) + k arctan x + C，求常数 k。",
+            "answer": -1,
+            "signFeedback": "由 2/[x(x−1)(x²+1)] = −2/x + 1/(x−1) + (x−1)/(x²+1) 可见常数部分 −1/(x²+1) 积为 −arctan x，故 k = −1。",
+            "remediation": "x=0 得 A=−2，x=1 得 B=1；比 x³ 系数得 D=1，代 x=−1 得 E=−1，拆出 −1/(x²+1) 积为 −arctan x，故 k = −1。",
+            "solution": "\\begin{gathered}\\frac{2}{x(x-1)(x^2+1)}=-\\frac{2}{x}+\\frac{1}{x-1}+\\frac{x-1}{x^2+1}\\\\[4pt]\\implies k=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-log-derivative",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-10",
@@ -17536,7 +18373,100 @@
       "逐项积分得 (1/32)ln|(x - 2)/(x + 2)| - (1/16)arctan(x/2) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先用一次平方差把 x⁴ − 16 拆成 (x² − 4)(x² + 4)，像裂项一样直接劈开",
+        "text": "不用一步就拆成三四项解四元方程！(x² + 4) − (x² − 4) 刚好等于常数 8，所以先分成两个二次倒数之差最省事！",
+        "formula": "\\frac{1}{x^4-16}=\\frac18\\left(\\frac{1}{x^2-4}-\\frac{1}{x^2+4}\\right)"
+      },
+      {
+        "change": "左边 1/(x² − 4) 套 ∫ du/(u² − a²) = (1/2a)ln|(u−a)/(u+a)|",
+        "text": "这里 a = 2，故 1/(x² − 4) 积出 (1/4)ln|(x − 2)/(x + 2)|；右边 1/(x² + 4) 积出 (1/2)arctan(x/2)。",
+        "formula": "\\frac18\\left(\\frac14\\ln\\left|\\frac{x-2}{x+2}\\right|-\\frac12\\arctan\\frac{x}{2}\\right)+C"
+      },
+      {
+        "change": "把外边的 1/8 乘进去得最终精确系数",
+        "text": "8 × 4 = 32、8 × 2 = 16，务必保留 ln 里的绝对值并看清 arctan 前的减号。",
+        "formula": "\\begin{gathered}\\frac{1}{32}\\ln\\left|\\frac{x-2}{x+2}\\right|\\\\[4pt]-\\frac{1}{16}\\arctan\\frac{x}{2}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在 x⁴ − a⁴ 的有理积分里，先按整体平方差一分为二：1/[(x²−a²)(x²+a²)] = [1/(2a²)]·[1/(x²−a²) − 1/(x²+a²)]，一秒直接衔接两大基本积分公式。",
+      "prerequisites": [
+        "记住公式 ∫ dx/(x² − a²) = (1/(2a))ln|(x − a)/(x + a)| + C",
+        "能用平方差逆向凑分子 (x² + 4) − (x² − 4) = 8 一秒裂项"
+      ],
+      "strategy": "rational-x4-minus-16-split",
+      "solution": "\\begin{gathered}\\frac{1}{x^4-16}\\\\[4pt]=\\frac18\\left(\\frac{1}{x^2-4}-\\frac{1}{x^2+4}\\right)\\\\[4pt]I=\\frac{1}{32}\\ln\\left|\\frac{x-2}{x+2}\\right|\\\\[4pt]-\\frac{1}{16}\\arctan\\frac{x}{2}+C\\end{gathered}",
+      "solutionExplanation": "先将 1/(x⁴−16) 用 [(x²+4)−(x²−4)]/8 裂为 (1/8)[1/(x²−4) − 1/(x²+4)]，两项直接分别套对数差公式与反正切公式并展开系数。",
+      "steps": [
+        {
+          "id": "jc935-4-4-10-1",
+          "goal": "第一步：两步走先拆二次！把 1/[(x²−4)(x²+4)] 一步裂出 1/8 差式",
+          "plain": "别一上来就写 A/(x−2)+B/(x+2)+(Cx+D)/(x²+4) 解四个字母！注意到 (x² + 4) − (x² − 4) = 8 就是纯常数，直接写出 (1/8)[1/(x² − 4) − 1/(x² + 4)]，一秒打完收工的一半！",
+          "formula": "\\begin{gathered}\\frac{1}{x^4-16}=\\frac{(x^2+4)-(x^2-4)}{8(x^2-4)(x^2+4)}\\\\[4pt]=\\frac18\\left(\\frac{1}{x^2-4}-\\frac{1}{x^2+4}\\right)\\end{gathered}",
+          "detail": "如果写反了成 1/(x²+4) − 1/(x²−4) 就会掉出一个 −8，整体会反号，通分瞄一眼正负就行。",
+          "check": {
+            "prompt": "要让 1/(x⁴ − 16) = k[1/(x² − 4) − 1/(x² + 4)] 恒成立，常数系数 k 等于多少？",
+            "choices": [
+              "1/8",
+              "−1/8",
+              "1/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(x² + 4) − (x² − 4) = +8，乘以 1/8 正好精确还原 1。",
+              "正序相减给出正的 +8，因此外面系数 k 也是正的 +1/8。",
+              "通分后分子是 (x² + 4) − (x² − 4) = 8，需要除以 8 才能缩成 1。"
+            ],
+            "prerequisite": "通分计算 [1/(x² − 4) − 1/(x² + 4)] 核对分子常数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-10-2",
+          "goal": "第二步：1/(x²−4) 裂分母出 1/4（乘 1/8变 1/32），1/(x²+4) 出 1/2（乘 1/8 变 1/16）",
+          "plain": "套最熟的两个公式（a = 2）：左边得 1/(2·2) · ln|(x−2)/(x+2)|，右边得 −(1/2)arctan(x/2)。别忘了把外面一直守着的 1/8 分别乘进去：8 × 4 = 32，8 × 2 = 16！",
+          "formula": "\\frac{1}{32}\\ln\\left|\\frac{x-2}{x+2}\\right|-\\frac{1}{16}\\arctan\\frac{x}{2}+C",
+          "detail": "题干 x ≠ ±2 时 (x−2)/(x+2) 在 (−2, 2) 区间为负，所以必须留着绝对值。",
+          "check": {
+            "prompt": "把外边的 1/8 乘进两项之后，最终结果里对数项与 arctan 项的分母依次分别是？",
+            "choices": [
+              "16 和 16",
+              "32 和 16",
+              "16 和 8"
+            ],
+            "correct": 1,
+            "feedback": [
+              "1/(x² − 4) 本身是 (1/4)ln|...|（因 2a = 4），乘 1/8 是 1/32。",
+              "找对了！第一项 1/(8·4) = 1/32，第二项 1/(8·2) = 1/16。",
+              "两项都必须共同乘上第一步拆项出来的总因子 1/8。"
+            ],
+            "prerequisite": "算出 (1/8)·(1/4) 与 (1/8)·(1/2) 的各自乘积。"
+          }
+        },
+        {
+          "id": "jc935-4-4-10-3",
+          "goal": "第三步：缩回单位尺度 ∫ dx/(x⁴ − 1) 算准 arctan x 的系数",
+          "plain": "换成 ∫ dx/(x⁴ − 1)（x ≠ ±1），这回 (x² + 1) − (x² − 1) = 2，前面公因子是 1/2！算出最后 arctan x 前面的带符号系数 k！",
+          "formula": "\\frac{1}{32}\\ln\\left|\\frac{x-2}{x+2}\\right|-\\frac{1}{16}\\arctan\\frac{x}{2}+C",
+          "detail": "通用公式：∫ dx/(x⁴ − a⁴) = [1/(4a³)]ln|(x−a)/(x+a)| − [1/(2a³)]arctan(x/a) + C。",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ ±1 上，若 ∫ dx/(x⁴ − 1) = (1/4)ln|(x − 1)/(x + 1)| + k arctan x + C，求系数 k。（可填小数或分数）",
+            "answer": -0.5,
+            "signFeedback": "由 (1/2)[1/(x² − 1) − 1/(x² + 1)] 可见 1/(x² + 1) 前面是减号 −1/2。",
+            "remediation": "1/(x⁴−1) = (1/2)[1/(x²−1) − 1/(x²+1)]，积分得 (1/4)ln|(x−1)/(x+1)| − (1/2)arctan x + C，故 k = −0.5。",
+            "solution": "\\begin{gathered}\\frac{1}{x^4-1}=\\frac12\\left(\\frac{1}{x^2-1}-\\frac{1}{x^2+1}\\right)\\\\[4pt]\\implies k=-\\frac12=-0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-11",
@@ -17562,7 +18492,100 @@
       "逐项积分得 (1/2)ln(x² + 1) - (1/2)ln(x² - x + 1) + (1/√3)arctan[(2x - 1)/√3] + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "两个分母都是不可约二次因式，观察到 (x² + 1) − (x² − x + 1) 恰好等于单项 x",
+        "text": "两式相减消掉了 x² 和常数 1 只留 +x！先借着它把分子写成待定形式，或者用待定系数 Ax+B 与 Dx+E 求解。",
+        "formula": "\\frac{1}{(x^2+1)(x^2-x+1)}=\\frac{Ax+B}{x^2+1}+\\frac{Dx+E}{x^2-x+1}"
+      },
+      {
+        "change": "比系数迅速解得 A = 1, B = 0, D = −1, E = 1",
+        "text": "验证超级简单：x(x²−x+1) + (1−x)(x²+1) = (x³−x²+x) + (−x³+x²−x+1) = 1！",
+        "formula": "\\frac{x}{x^2+1}+\\frac{1-x}{x^2-x+1}"
+      },
+      {
+        "change": "第二项拆出导数一半 −(1/2)(2x−1) 与常数 +1/2 并配方成 (x−1/2)² + 3/4",
+        "text": "常数项 (1/2) 配上 a = √3/2 后变成 (1/2)·(2/√3)arctan = (1/√3)arctan((2x−1)/√3)。",
+        "formula": "\\begin{gathered}\\frac12\\ln(x^2+1)-\\frac12\\ln(x^2-x+1)\\\\[4pt]+\\frac{1}{\\sqrt3}\\arctan\\frac{2x-1}{\\sqrt3}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在双不可约二次分母 1/[(x²+1)(x²−x+1)] 里用 x(x²−x+1) 与 (1−x)(x²+1) 对消出常数 1，然后对 x²−x+1 配导数与半平方出 ln 和 arctan。",
+      "prerequisites": [
+        "会对两个不可约二次乘积设置 (Ax+B)/(x²+1) + (Dx+E)/(x²−x+1)",
+        "熟练对 x² − x + 1 配方为 (x − 1/2)² + (√3/2)² 并化简 arctan 自变量"
+      ],
+      "strategy": "rational-two-irreducible-quadratics",
+      "solution": "\\begin{gathered}\\frac{1}{(x^2+1)(x^2-x+1)}\\\\[4pt]=\\frac{x}{x^2+1}+\\frac{1-x}{x^2-x+1}\\\\[4pt]I=\\frac12\\ln(x^2+1)-\\frac12\\ln(x^2-x+1)\\\\[4pt]+\\frac{1}{\\sqrt3}\\arctan\\frac{2x-1}{\\sqrt3}+C\\end{gathered}",
+      "solutionExplanation": "由待定系数拆出 x/(x²+1) + (1−x)/(x²−x+1)；对前项得 (1/2)ln(x²+1)，对后项按导数 2x−1 与配方 (x−1/2)² + 3/4 拆项即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-11-1",
+          "goal": "第一步：妙解四个常数：先代 x=0 得 B+E=1，再靠消 x³、x² 瞬间定出 x 与 1 − x",
+          "plain": "看起来有四个未知数 A, B, D, E，其实秒解！甚至直接用“乘 x 试试”看：x(x²−x+1) = x³ − x² + x；想要让 x³ − x² + x 与另一个东西抵消得只剩常数 1，另一边只需 (1 − x)(x² + 1) = −x³ + x² − x + 1，两串相加咔嚓一下全抵成 1！",
+          "formula": "x(x^2-x+1)+(1-x)(x^2+1)=1",
+          "detail": "若是列方程比 x³, x², x¹, x⁰ 四次，结果也是完全一样的 A=1, B=0, D=−1, E=1。",
+          "check": {
+            "prompt": "把 1/[(x² + 1)(x² − x + 1)] 拆成部分分式后，正确的是？",
+            "choices": [
+              "1/(x² + 1) − 1/(x² − x + 1)",
+              "x/(x² + 1) + (1 − x)/(x² − x + 1)",
+              "−x/(x² + 1) + (1 + x)/(x² − x + 1)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "两个因子相减是 (x²+1)−(x²−x+1) = x 而不是常数 1，分子还留着 x 消不掉。",
+              "对！通分展开 x³−x²+x − x³+x²−x+1 = 1 精确恒等。",
+              "若写 −x/(x²+1)，x 项加起来变成 −2x 无法抵消。"
+            ],
+            "prerequisite": "通分检验哪一组分子能把三次、二次、一次项全部抵消只留常数 1。"
+          }
+        },
+        {
+          "id": "jc935-4-4-11-2",
+          "goal": "第二步：配好 (1 − x) = −(1/2)(2x − 1) + 1/2，注意分母配方中心有分数 1/2",
+          "plain": "x/(x²+1) 立得 +(1/2)ln(x²+1)。重点看后项 (1 − x)/(x² − x + 1)：分母导数是 2x − 1，因此先拿 −1/2 乘以 (2x − 1) 得 −x + 1/2，跟原分子 1 − x 一比恰好少了个 +1/2！配方出 (x − 1/2)² + (√3/2)²，套 arctan 时 (1/2) 除以 a = √3/2 把 2 约光只剩 1/√3！",
+          "formula": "\\begin{gathered}1-x=-\\frac12(2x-1)+\\frac12\\\\[4pt]\\frac{1/2}{(x-\\frac12)^2+(\\frac{\\sqrt3}{2})^2}\\\\[4pt]\\implies\\frac{1}{\\sqrt3}\\arctan\\frac{2x-1}{\\sqrt3}\\end{gathered}",
+          "detail": "繁分式化简：(x − 1/2)/(√3/2) 上下同乘 2 变成干净的 (2x − 1)/√3。",
+          "check": {
+            "prompt": "计算后半块常数的积分 ∫ (1/2)/[(x − 1/2)² + 3/4] dx，结果 arctan[(2x−1)/√3] 前面的系数是？",
+            "choices": [
+              "1/(2√3)",
+              "2/√3",
+              "1/√3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "公式里的 1/a 是 (2/√3)，不是 1/√3，所以没有多余的 1/2。",
+              "分子上的常数原本只有 1/2，乘上 1/a = 2/√3 时两个 2 约掉剩 1/√3。",
+              "找对了！(1/2) × (2/√3) = 1/√3，分子的 1/2 跟配方出来的 a = √3/2 的分母 2 刚好约掉了。"
+            ],
+            "prerequisite": "把 3/4 写成 (√3/2)² 确定 a = √3/2，再算 (1/2)·(1/a)。"
+          }
+        },
+        {
+          "id": "jc935-4-4-11-3",
+          "goal": "第三步：把 x² − x + 1 换成正号的 x² + x + 1，练一遍对称拆项",
+          "plain": "换成 ∫ dx/[(x² + 1)(x² + x + 1)]：同理只需配 −x(x²+x+1) + (1+x)(x²+1) = 1！看出这回 ln(x² + 1) 前面的带符号系数 a 是多少？",
+          "formula": "\\begin{gathered}\\frac12\\ln(x^2+1)-\\frac12\\ln(x^2-x+1)\\\\[4pt]+\\frac{1}{\\sqrt3}\\arctan\\frac{2x-1}{\\sqrt3}+C\\end{gathered}",
+          "detail": "加号换减号时只需心算替换 x → −x 就能立刻验证所有符号！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/[(x² + 1)(x² + x + 1)] = a ln(x² + 1) + b ln(x² + x + 1) + (1/√3)arctan((2x + 1)/√3) + C，求系数 a。（可填小数或分数）",
+            "answer": -0.5,
+            "signFeedback": "由 1/[(x²+1)(x²+x+1)] = −x/(x²+1) + (x+1)/(x²+x+1) 可知第一项为 −(1/2)ln(x²+1)，故 a = −0.5。",
+            "remediation": "−x(x²+x+1) + (x+1)(x²+1) = 1 ⇒ −∫ x/(x²+1) dx = −(1/2)ln(x²+1)，所以 a = −0.5。",
+            "solution": "\\begin{gathered}\\frac{1}{(x^2+1)(x^2+x+1)}=\\frac{-x}{x^2+1}+\\frac{x+1}{x^2+x+1}\\\\[4pt]\\implies a=-\\frac12=-0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-partial-fractions",
+      "integral-log-derivative",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-12",
@@ -17588,7 +18611,100 @@
       "相加得 (1/2)arctan(x/2) + 2/(x² + 4) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把分子完全平方 (x − 2)² 展开：x² − 4x + 4 恰好包含分母底式 (x² + 4)",
+        "text": "别用三角代换折腾了！一眼盯住 x² − 4x + 4 = (x² + 4) − 4x，分式瞬间拆开！",
+        "formula": "\\frac{(x-2)^2}{(x^2+4)^2}=\\frac{x^2+4-4x}{(x^2+4)^2}=\\frac{1}{x^2+4}-\\frac{4x}{(x^2+4)^2}"
+      },
+      {
+        "change": "第一项直接套 arctan 公式；第二项把 4x dx 凑进 2 d(x² + 4)",
+        "text": "第一项是 (1/2)arctan(x/2)；第二项变成 −2∫ d(x²+4)/(x²+4)² = −2∫ u^(−2) du。",
+        "formula": "\\frac12\\arctan\\frac{x}{2}-2\\int\\frac{d(x^2+4)}{(x^2+4)^2}"
+      },
+      {
+        "change": "注意 −2∫ u^(−2) du = +2/u 的负负得正",
+        "text": "不要忘了分母是二次方所以积分后翻出正号 +2/(x² + 4)。",
+        "formula": "\\frac12\\arctan\\frac{x}{2}+\\frac{2}{x^2+4}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在重二次分母 (x² + a²)² 上巧遇 (x − a)² 分子时，展开恰好凑出 (x² + a²) − 2ax，一举免掉麻烦的三角代换！",
+      "prerequisites": [
+        "能主动观察到 (x − 2)² = (x² + 4) − 4x 正好约去一次 (x² + 4)",
+        "熟练积分 −∫ 4x/(x² + 4)² dx = +2/(x² + 4)（记得负负得正且幂次变 −1）"
+      ],
+      "strategy": "rational-square-trick-over-quad2",
+      "solution": "\\begin{gathered}\\frac{(x-2)^2}{(x^2+4)^2}\\\\[4pt]=\\frac{1}{x^2+4}-\\frac{4x}{(x^2+4)^2}\\\\[4pt]I=\\frac12\\arctan\\frac{x}{2}+\\frac{2}{x^2+4}+C\\end{gathered}",
+      "solutionExplanation": "将分子展开改写为 (x²+4) − 4x 并拆分为 1/(x²+4) − 4x/(x²+4)²；前项直接出反正切，后项凑 d(x²+4) 按 u^(−2) 积分即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-12-1",
+          "goal": "第一步：展开 (x − 2)² 惊喜发现 x² + 4 正好约掉一层分母！",
+          "plain": "看到 (x² + 4)² 在分母千万别反射性直接用 x = 2 tan t！先花两秒展开一下分子 (x − 2)² = x² − 4x + 4，立刻惊喜发现 x² + 4 跟分母一模一样！约掉一次之后就只剩极简的两项。",
+          "formula": "\\frac{x^2+4-4x}{(x^2+4)^2}=\\frac{1}{x^2+4}-\\frac{4x}{(x^2+4)^2}",
+          "detail": "凡事“先化简展开分子、再考虑代换或递推”永远省最多计算量。",
+          "check": {
+            "prompt": "展开 (x − 2)² 并拆开 (x − 2)²/(x² + 4)² 后，剩下的第二项真分式是？",
+            "choices": [
+              "+4x/(x² + 4)²",
+              "−2x/(x² + 4)²",
+              "−4x/(x² + 4)²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "原分子是 (x − 2)² 不是 (x + 2)²，所以交叉项为负。",
+              "(x − 2)² 交叉项是 2·x·(−2) = −4x，不是 −2x。",
+              "对！(x − 2)² = (x² + 4) − 4x，分拆后第二项正是 −4x/(x² + 4)²。"
+            ],
+            "prerequisite": "展开 (x − 2)² = x² − 4x + 4 并把 x² + 4 合为一组。"
+          }
+        },
+        {
+          "id": "jc935-4-4-12-2",
+          "goal": "第二步：算准 −∫ 4x/(x² + 4)² dx = +2/(x² + 4)（谨防符号与系数误用 ln）",
+          "plain": "后项 −4x dx/(x²+4)² 里，分母带平方所以千万别手滑写成 ln(x²+4)！令 u = x² + 4，它化成 −2∫ u^(−2) du = −2·(−1/u) = +2/(x² + 4)！",
+          "formula": "-2\\int\\frac{d(x^2+4)}{(x^2+4)^2}=+\\frac{2}{x^2+4}",
+          "detail": "求导自查：(1/(x²+4))′ = −2x/(x²+4)²，再乘以 +2 刚好精准还原 −4x/(x²+4)²。",
+          "check": {
+            "prompt": "积分 −∫ 4x/(x² + 4)² dx 的结果应该是？（不含 C）",
+            "choices": [
+              "+2/(x² + 4)",
+              "−2 ln(x² + 4)",
+              "−2/(x² + 4)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！−2 · (−u^(−1)) = +2/(x² + 4)。",
+              "分母有平方 (x² + 4)² 不是一次幂，这是幂函数积分不是对数积分。",
+              "∫ u^(−2) du = −u^(−1) 会掉出负号，与前面的负号抵消后必须是正的 +2/(x²+4)。"
+            ],
+            "prerequisite": "算出 ∫ u^(−2) du = −1/u 再与系数 −2 相乘。"
+          }
+        },
+        {
+          "id": "jc935-4-4-12-3",
+          "goal": "第三步：用最简同款 ∫ (x − 1)²/(x² + 1)² dx 验证分式项系数",
+          "plain": "把 2 换成 1：展开 (x − 1)² = (x² + 1) − 2x，拆成 1/(x² + 1) − 2x/(x² + 1)² 积分，说出后面 1/(x² + 1) 前的系数 k。",
+          "formula": "\\frac12\\arctan\\frac{x}{2}+\\frac{2}{x^2+4}+C",
+          "detail": "通式记忆：∫ (x − a)²/(x² + a²)² dx = (1/(2a))arctan(x/a) + a/(x² + a²) + C。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ (x − 1)²/(x² + 1)² dx = arctan x + k/(x² + 1) + C，求常数 k。",
+            "answer": 1,
+            "signFeedback": "因 −∫ 2x/(x² + 1)² dx = −∫ d(x² + 1)/(x² + 1)² = +1/(x² + 1)，故 k = +1。",
+            "remediation": "(x−1)²/(x²+1)² = 1/(x²+1) − 2x/(x²+1)²，积分得 arctan x + 1/(x²+1) + C，所以 k = 1。",
+            "solution": "\\begin{gathered}\\frac{(x-1)^2}{(x^2+1)^2}=\\frac{1}{x^2+1}-\\frac{2x}{(x^2+1)^2}\\\\[4pt]\\implies I=\\arctan x+\\frac{1}{x^2+1}+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-arctan",
+      "integral-substitution",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-13",
@@ -17614,7 +18730,100 @@
       "合并得 2arctan u + (u + 1)/(u² + 1) + C，回代 u = x + 1 得 2arctan(x + 1) + (x + 2)/(x² + 2x + 2) + C。"
     ],
     "errorLabel": "部分分式分解",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "先配方再平移！x² + 2x + 2 = (x + 1)² + 1，令 u = x + 1 化简中心",
+        "text": "平移之后 x = u − 1，分子 x² + 2 换成 (u − 1)² + 2 = u² − 2u + 3，立刻规整成以 u² + 1 为底的分式。",
+        "formula": "\\begin{gathered}u=x+1,\\;x^2+2=(u-1)^2+2\\\\[4pt]\\implies\\frac{u^2-2u+3}{(u^2+1)^2}\\end{gathered}"
+      },
+      {
+        "change": "把分子拆出 (u² + 1) − 2u + 2，分成三项处理",
+        "text": "前两项 1/(u²+1) 出 arctan u，−2u/(u²+1)² 出 +1/(u²+1)；难点只在最后 2∫ du/(u²+1)²。",
+        "formula": "\\frac{1}{u^2+1}-\\frac{2u}{(u^2+1)^2}+\\frac{2}{(u^2+1)^2}"
+      },
+      {
+        "change": "对 1/(u² + 1)² 使用标准公式 u/[2(u² + 1)] + (1/2)arctan u 并乘 2 合并",
+        "text": "2 乘进后变出 u/(u²+1) + arctan u；拼上前面的 arctan u + 1/(u²+1)，得到 2 arctan u + (u+1)/(u²+1) 再回代 u = x + 1！",
+        "formula": "\\begin{gathered}2\\arctan(x+1)\\\\[4pt]+\\frac{x+2}{x^2+2x+2}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "遇上未居中的重二次分母 (x² + 2x + 2)²，先配方并平移 u = x + 1 化归到核心重二次型 (u² + 1)²，再拆分出可直接积分项与递推公式 1/(u²+1)²。",
+      "prerequisites": [
+        "能把平移 u = x + 1 同步替换分子 x² + 2 = (u − 1)² + 2",
+        "记住核心递推结论 ∫ du/(u² + 1)² = u/[2(u² + 1)] + (1/2)arctan u + C"
+      ],
+      "strategy": "rational-shifted-quad-squared",
+      "solution": "\\begin{gathered}u=x+1,\\;x^2+2=u^2-2u+3\\\\[4pt]I=\\int\\frac{du}{u^2+1}-\\int\\frac{2u\\,du}{(u^2+1)^2}\\\\[4pt]+\\int\\frac{2\\,du}{(u^2+1)^2}\\\\[4pt]=2\\arctan(x+1)+\\frac{x+2}{x^2+2x+2}+C\\end{gathered}",
+      "solutionExplanation": "令 u = x+1 把分母变 (u²+1)²、分子变 (u²+1) − 2u + 2；前两项得 arctan u + 1/(u²+1)，末项 2∫ du/(u²+1)² 得 u/(u²+1) + arctan u，相加并回代 u = x+1。",
+      "steps": [
+        {
+          "id": "jc935-4-4-13-1",
+          "goal": "第一步：平移 u = x + 1 把分母居中，再用 u² + 1 拆分子成三段",
+          "plain": "直接对 (x² + 2x + 2)² 拆项眼睛都要花！先配方 x² + 2x + 2 = (x + 1)² + 1，设 u = x + 1（于是 x = u − 1, dx = du）。分子瞬间写成 (u − 1)² + 2 = u² − 2u + 3 = (u² + 1) − 2u + 2，每块都能独立出手！",
+          "formula": "\\begin{gathered}(u-1)^2+2=(u^2+1)-2u+2\\\\[4pt]\\implies\\frac{1}{u^2+1}-\\frac{2u}{(u^2+1)^2}+\\frac{2}{(u^2+1)^2}\\end{gathered}",
+          "detail": "配出 u² + 1 来直接降掉一次分母比直接硬拆 u², u, 常数要简洁得多。",
+          "check": {
+            "prompt": "设 u = x + 1 后，原来的分子 x² + 2 替换成以 u² + 1 为基准的拆分，其剩余常数项是？",
+            "choices": [
+              "+2",
+              "+3",
+              "+1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！u² − 2u + 3 = (u² + 1) − 2u + 2，正巧给出三项式拆分。",
+              "总常数是 3，但其中 1 个并进了前面的 (u² + 1) 去消分母，剩余常数是 2。",
+              "(u − 1)² + 2 = u² − 2u + 3，提走 (u² + 1) 的 1 后，剩下的常数为 3 − 1 = +2。"
+            ],
+            "prerequisite": "展开 (u − 1)² + 2 并减去 (u² + 1) 看剩余一次和常数项。"
+          }
+        },
+        {
+          "id": "jc935-4-4-13-2",
+          "goal": "第二步：整合 2∫ du/(u²+1)² 并与前两项加总后回代 u = x + 1",
+          "plain": "牢记 ∫ du/(u²+1)² = u/[2(u²+1)] + (1/2)arctan u（可由 u = tan t 化 ∫ cos²t dt 或分部一次秒推！）。乘上外边常数 2 得 u/(u²+1) + arctan u；加上前两项的 arctan u + 1/(u²+1)，刚好汇出双倍 2 arctan u 与 (u+1)/(u²+1)！最后把 u = x + 1 代回就是 (x + 2)/(x² + 2x + 2)！",
+          "formula": "\\begin{gathered}\\arctan u+\\frac{1}{u^2+1}+\\left(\\frac{u}{u^2+1}+\\arctan u\\right)\\\\[4pt]=2\\arctan(x+1)+\\frac{x+2}{x^2+2x+2}+C\\end{gathered}",
+          "detail": "回代时别写漏了 +1：u + 1 = (x + 1) + 1 = x + 2！",
+          "check": {
+            "prompt": "把三个积分部分合起来并回代 u = x + 1，最终有理分式 (分子)/(x² + 2x + 2) 的分子是？",
+            "choices": [
+              "x + 1",
+              "x + 2",
+              "x − 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "u = x + 1，除了来自递推项的 +u 外，还有中间项 −∫ 2u/(u²+1)² du 积分来的 +1，所以分子是 u + 1 = x + 2！",
+              "找对了！1/(u²+1) + u/(u²+1) = (u+1)/(u²+1) = (x+2)/(x²+2x+2)。",
+              "u 的一次项来自正项 +u/(u²+1)，常数来自正项 +1/(u²+1)，全是加号。"
+            ],
+            "prerequisite": "合并 1/(u² + 1) 与 2 · u/[2(u² + 1)] 再代回 u = x + 1。"
+          }
+        },
+        {
+          "id": "jc935-4-4-13-3",
+          "goal": "第三步：练一题简单版本的平移重二次 ∫ (x² + 2x + 3)/(x² + 2x + 2)² dx",
+          "plain": "换成 ∫ (x² + 2x + 3)/(x² + 2x + 2)² dx（分子就是 (u² + 1) + 1 连一次项 −2u 都没有！），算出最终结果里 arctan(x + 1) 前面的小数或分数系数 k！",
+          "formula": "\\begin{gathered}2\\arctan(x+1)\\\\[4pt]+\\frac{x+2}{x^2+2x+2}+C\\end{gathered}",
+          "detail": "记忆递推 ∫ du/(u² + 1)² = u/[2(u²+1)] + (1/2)arctan u 会在大量重二次积分中帮你节省大量时间。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ (x² + 2x + 3)/(x² + 2x + 2)² dx = k arctan(x + 1) + (x + 1)/[2(x² + 2x + 2)] + C，求系数 k。（可填小数或分数）",
+            "answer": 1.5,
+            "signFeedback": "令 u = x+1，原式变为 ∫ [1/(u²+1) + 1/(u²+1)²] du = arctan u + (1/2)arctan u + ⋯，故 k = 1 + 0.5 = 1.5。",
+            "remediation": "x²+2x+3 = (x²+2x+2) + 1，设 u=x+1 得 ∫ [1/(u²+1) + 1/(u²+1)²]du = (3/2)arctan u + u/[2(u²+1)] + C，故 k = 1.5。",
+            "solution": "\\begin{gathered}\\frac{u^2+2}{(u^2+1)^2}=\\frac{1}{u^2+1}+\\frac{1}{(u^2+1)^2}\\\\[4pt]\\implies k=1+\\frac12=1.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-power",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-14",
@@ -17640,7 +18849,100 @@
       "回代 u = tan x 得 [1/(2√5)]arctan[(2tan x)/√5] + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "被积函数只含偶数次 cos²x，跳过万能公式，上下同除以 cos²x！",
+        "text": "遇上只有 sin²x、cos²x、sin x cos x 这类“偶对称”三角分式时，除 cos²x 会同时在分子变出 sec²x dx = d(tan x)！",
+        "formula": "\\int\\frac{\\sec^2 x\\,dx}{4\\sec^2 x+1}=\\int\\frac{d(\\tan x)}{4(1+\\tan^2 x)+1}"
+      },
+      {
+        "change": "令 u = tan x 整理分母为 4u² + 5 = (2u)² + (√5)²",
+        "text": "小心常数 4 要用 sec²x = 1 + tan²x 展开成 4 + 4 tan²x，加上原有的 1 变成 4 tan²x + 5！",
+        "formula": "\\int\\frac{du}{4u^2+5}=\\frac12\\int\\frac{d(2u)}{(2u)^2+(\\sqrt5)^2}"
+      },
+      {
+        "change": "套 arctan 公式（a = √5）并把 u = tan x 代回",
+        "text": "前面的 1/2 乘上 1/a = 1/√5 得 1/(2√5)。",
+        "formula": "\\frac{1}{2\\sqrt5}\\arctan\\left(\\frac{2\\tan x}{\\sqrt5}\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "识别三角分式里“全都是二次偶次项”的信号，跳过繁琐半角万能公式，上下同除 cos²x 一步化出 d(tan x) 与 arctan。",
+      "prerequisites": [
+        "判断标准：当 R(−sin x, −cos x) = R(sin x, cos x)（奇偶抵消全为偶次）时优先用 t = tan x",
+        "熟记 1/cos²x = sec²x = 1 + tan²x 与 d(tan x) = sec²x dx"
+      ],
+      "strategy": "trig-even-div-cos2-tan-sub",
+      "solution": "\\begin{gathered}\\int\\frac{\\sec^2 x\\,dx}{4(1+\\tan^2 x)+1}\\\\[4pt]=\\int\\frac{d(\\tan x)}{4\\tan^2 x+5}\\\\[4pt]=\\frac{1}{2\\sqrt5}\\arctan\\frac{2\\tan x}{\\sqrt5}+C\\end{gathered}",
+      "solutionExplanation": "由于分母只含偶次项 cos²x，分子分母同除以 cos²x 化为 ∫ d(tan x)/(4 tan²x + 5)，令 2 tan x 作整体套反正切公式即得 [1/(2√5)]arctan(2 tan x / √5) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-4-14-1",
+          "goal": "第一步：同除以 cos²x，记住分母里面的常数 4 也得乘上 1 + tan²x！",
+          "plain": "单看 1/(4 + cos²x) 想用万能代换 u = tan(x/2)？那会跑出讨厌的四次多项式！记住口诀：只要正余弦全都是平方偶次（或者乘积），上下同除以 cos²x！分子变 sec²x dx = d(tan x)；分母 4/cos²x + 1 = 4 sec²x + 1 = 4(1 + tan²x) + 1 = 4 tan²x + 5！",
+          "formula": "\\begin{gathered}4\\sec^2 x+1=4(1+\\tan^2 x)+1\\\\[4pt]=4\\tan^2 x+5\\end{gathered}",
+          "detail": "最常踩的坑就是把 4/cos²x 直接错当成 4 或者 4 tan²x，忘记 1/cos²x = 1 + tan²x 里那个 1。",
+          "check": {
+            "prompt": "分子分母同除 cos²x 并换成 u = tan x 后，分母 4 + cos²x 对应的 sec² 表达式会变成？",
+            "choices": [
+              "4u² + 1",
+              "4u² + 5",
+              "u² + 5"
+            ],
+            "correct": 1,
+            "feedback": [
+              "4/cos²x = 4 sec²x = 4 + 4u²，再加上原有的 +1，常数合起来是 5 而不是 1。",
+              "对！4(1 + tan²x) + 1 = 4 tan²x + 5，精确把 4 分配进去了。",
+              "4 也要乘到 sec²x = 1 + tan²x 里面的 tan²x 上，所以是 4u²。"
+            ],
+            "prerequisite": "计算 (4 + cos²x)/cos²x = 4(1 + tan²x) + 1。"
+          }
+        },
+        {
+          "id": "jc935-4-4-14-2",
+          "goal": "第二步：配出 d(2u) = 2 du，得 1/2 · 1/√5 arctan(2 tan x / √5)",
+          "plain": "得到 ∫ du/(4u² + 5) 后，把 4u² 看作 (2u)²，5 看作 (√5)²。要配成 ∫ d(w)/(w² + a²)（w = 2u），外面必须先乘 1/2，再在套公式时乘 1/a = 1/√5！",
+          "formula": "\\begin{gathered}\\frac12\\int\\frac{d(2u)}{(2u)^2+(\\sqrt5)^2}\\\\[4pt]=\\frac{1}{2\\sqrt5}\\arctan\\left(\\frac{2\\tan x}{\\sqrt5}\\right)+C\\end{gathered}",
+          "detail": "虽然 tan x 在 π/2 处无定义，但在每个连续子区间 (−π/2 + kπ, π/2 + kπ) 内都精确成立。",
+          "check": {
+            "prompt": "积分 ∫ d(tan x)/(4 tan²x + 5) 后，反正切函数外面的总常数系数是？",
+            "choices": [
+              "1/(4√5)",
+              "1/√5",
+              "1/(2√5)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "只有一次项 2u 进了微分，平方前的 4 开完根号是 2，不是 4。",
+              "4u² = (2u)² 需要凑 d(2u) 掉出因子 1/2，再乘 1/√5 才是总系数。",
+              "找对了！凑 d(2u) 出 1/2，参数 a = √5 出 1/√5，相乘正是 1/(2√5)。"
+            ],
+            "prerequisite": "将 4u² + 5 改写为 (2u)² + (√5)² 并做线性缩放积分。"
+          }
+        },
+        {
+          "id": "jc935-4-4-14-3",
+          "goal": "第三步：把位置反过来算 ∫ dx/(3 cos²x + 1)，练一遍谁带 1+tan²",
+          "plain": "换成 ∫ dx/(3 cos²x + 1)：这回 3 跟 cos²x 绑定而常数 1 在外！同除 cos²x 后变成 3 + sec²x = tan²x + 4，算出反正切外面的系数 k！",
+          "formula": "\\frac{1}{2\\sqrt5}\\arctan\\left(\\frac{2\\tan x}{\\sqrt5}\\right)+C",
+          "detail": "对比记：常数的那一项同除 cos²x 后会展开出 (1 + tan²x)，本来就有 cos²x 的那一项直接缩成纯常数！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(3 cos²x + 1) = k arctan((tan x)/2) + C（cos x ≠ 0），求系数 k。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "同除 cos²x 得 ∫ d(tan x)/(3 + 1 + tan²x) = ∫ d(tan x)/(tan²x + 2²)，直接套公式得 +(1/2)arctan(tan x/2)。",
+            "remediation": "上下同除 cos²x 得 ∫ sec²x dx/(3 + sec²x) = ∫ d(tan x)/(tan²x + 4) = (1/2)arctan(tan x/2) + C，故 k = 0.5。",
+            "solution": "\\begin{gathered}\\int\\frac{\\sec^2 x\\,dx}{3+\\sec^2 x}=\\int\\frac{d(\\tan x)}{\\tan^2 x+4}\\\\[4pt]=\\frac12\\arctan\\left(\\frac{\\tan x}{2}\\right)+C\\implies k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "diff-tan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-15",
@@ -17666,7 +18968,99 @@
       "回代 u = tan(x/2) 得 (1/2)arctan[(1/2)tan(x/2)] + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "分母是常数 + 一次余弦 5 + 3 cos x，直接请出万能代换 u = tan(x/2)",
+        "text": "记住万能替换三大件：sin x = 2u/(1+u²)、cos x = (1−u²)/(1+u²)、dx = 2 du/(1+u²)。",
+        "formula": "u=\\tan\\frac{x}{2},\\;\\cos x=\\frac{1-u^2}{1+u^2},\\;dx=\\frac{2\\,du}{1+u^2}"
+      },
+      {
+        "change": "代入并同乘 (1 + u²) 化简，常数部分约掉得极为干净的 1/(u² + 4)",
+        "text": "5(1 + u²) + 3(1 − u²) = 2u² + 8，跟分子的 2 约完刚好就是 u² + 4！",
+        "formula": "\\int\\frac{2\\,du}{5(1+u^2)+3(1-u^2)}=\\int\\frac{du}{u^2+4}"
+      },
+      {
+        "change": "套用反正切积分公式（a = 2）并回代 u = tan(x/2)",
+        "text": "1/(u² + 2²) 积成 (1/2)arctan(u/2) + C。",
+        "formula": "\\frac12\\arctan\\left(\\frac12\\tan\\frac{x}{2}\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "掌握一次三角分式的通解核武器——万能代换 u = tan(x/2)，把任意常数与 sin x / cos x 线性组合瞬间夷平为二次有理分式。",
+      "prerequisites": [
+        "熟记万能替换三公式：cos x = (1−u²)/(1+u²), sin x = 2u/(1+u²), dx = 2 du/(1+u²)",
+        "会算 1/(u² + a²) = (1/a)arctan(u/a) + C"
+      ],
+      "strategy": "trig-weierstrass-5plus3cos",
+      "solution": "\\begin{gathered}u=\\tan\\frac{x}{2},\\;dx=\\frac{2\\,du}{1+u^2}\\\\[4pt]I=\\int\\frac{2\\,du}{5(1+u^2)+3(1-u^2)}\\\\[4pt]=\\int\\frac{du}{u^2+4}\\\\[4pt]=\\frac12\\arctan\\left(\\frac12\\tan\\frac{x}{2}\\right)+C\\end{gathered}",
+      "solutionExplanation": "令万能代换 u = tan(x/2)，将 cos x = (1−u²)/(1+u²) 与 dx = 2 du/(1+u²) 代入后约简为 ∫ du/(u²+4)，直接积分并回代即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-15-1",
+          "goal": "第一步：请出万能公式 u = tan(x/2)，消掉繁分母 1 + u²",
+          "plain": "这里只有一次 cos x（不是偶次平方），同除 cos²x 救不了场，该上“万能代换” u = tan(x/2) 了！代入 cos x = (1−u²)/(1+u²) 和 dx = 2 du/(1+u²)，分子分母里原本带的 (1+u²) 会啪一声约掉，只剩下一个极其轻巧的二次多项式分母！",
+          "formula": "\\frac{2\\,du}{5(1+u^2)+3(1-u^2)}=\\frac{2\\,du}{2u^2+8}=\\frac{du}{u^2+4}",
+          "detail": "验证万能换元核心细节：dx 的 2 du/(1+u²) 千万别写丢分母前的因子 2。",
+          "check": {
+            "prompt": "把 cos x = (1−u²)/(1+u²) 和 dx = 2 du/(1+u²) 代入 dx/(5 + 3 cos x) 并消繁分式后，得到？",
+            "choices": [
+              "∫ du/(4u² + 1)",
+              "∫ 2 du/(u² + 4)",
+              "∫ du/(u² + 4)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "u² 项是 5 − 3 = 2 倍，常数项是 5 + 3 = 8，所以约 2 后是 u² + 4。",
+              "分母 5(1+u²) + 3(1−u²) = 2u² + 8 = 2(u² + 4)，与分子的 2 已经约掉了！",
+              "对！分子 dx 带来的 2 和分母整理出的 2(u² + 4) 正好抵消，只剩 du/(u² + 4)。"
+            ],
+            "prerequisite": "计算 5(1 + u²) + 3(1 − u²) 并与分子上的 2 约分。"
+          }
+        },
+        {
+          "id": "jc935-4-4-15-2",
+          "goal": "第二步：对 1/(u² + 4) 用 a = 2 套反正切并回代 tan(x/2)",
+          "plain": "化到 ∫ du/(u² + 2²) 就纯粹是送分了！注意有两个 1/2 别写错：一个在 arctan 外面，一个在 tan(x/2) 前面。",
+          "formula": "\\frac12\\arctan\\left(\\frac12\\tan\\frac{x}{2}\\right)+C",
+          "detail": "验证 x = 0 处导数：(1/2)·(1/2)·(1/2) = 1/8，正等于 1/(5 + 3 cos 0) = 1/8！",
+          "check": {
+            "prompt": "用导数在 x = 0 点快速检验 (1/2)arctan((1/2)tan(x/2)) 是否算对系数：它的导数在 x = 0 时是？",
+            "choices": [
+              "1/8",
+              "1/2",
+              "1/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！(1/2) × (1/2) × (1/2) = 1/8 = 1/(5 + 3)，连着检验了三处系数！",
+              "链式求导时三个 1/2 相乘，在考试里这招 x=0 代点验算超好用。",
+              "(tan(x/2))′ 在 0 处还有一个 1/2！三个 1/2 连乘得 1/8 而不是 1/4。"
+            ],
+            "prerequisite": "在 x = 0 处用链式法则口算 [(1/2)arctan((1/2)tan(x/2))]′。"
+          }
+        },
+        {
+          "id": "jc935-4-4-15-3",
+          "goal": "第三步：把加号换成减号算 ∫ dx/(5 − 3 cos x)，看看 u² 的系数反转",
+          "plain": "换成 ∫ dx/(5 − 3 cos x)：分母变成 5(1 + u²) − 3(1 − u²) = 8u² + 2 = 2(4u² + 1)！跟上面约掉 2 后只剩 1/(4u² + 1)，算算前面系数 k！",
+          "formula": "\\frac12\\arctan\\left(\\frac12\\tan\\frac{x}{2}\\right)+C",
+          "detail": "比较 5 + 3 cos x 与 5 − 3 cos x：一个把 tan(x/2) 除 2，一个把 tan(x/2) 乘 2，外边系数却都是 1/2！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(5 − 3 cos x) = k arctan(2 tan(x/2)) + C，求系数 k。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "由 ∫ du/(4u² + 1) = (1/2)∫ d(2u)/((2u)² + 1) = (1/2)arctan(2u) + C 可知 k = +0.5。",
+            "remediation": "u=tan(x/2) 得 ∫ 2 du/[5(1+u²) − 3(1−u²)] = ∫ du/(4u²+1) = (1/2)arctan(2 tan(x/2)) + C，故 k = 0.5。",
+            "solution": "\\begin{gathered}\\int\\frac{2\\,du}{8u^2+2}=\\int\\frac{du}{(2u)^2+1}\\\\[4pt]=\\frac12\\arctan\\left(2\\tan\\frac{x}{2}\\right)+C\\implies k=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-16",
@@ -17692,7 +19086,99 @@
       "回代 u = tan(x/2) 得 (2/3)arctan[(5tan(x/2) + 4)/3] + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用万能代换 u = tan(x/2) 把 sin x = 2u/(1 + u²) 塞进去化出整系数二次分母",
+        "text": "5(1 + u²) + 4·2u 整理成 5u² + 8u + 5，分子 dx 留着常数 2。",
+        "formula": "u=\\tan\\frac{x}{2}\\implies\\int\\frac{2\\,du}{5u^2+8u+5}"
+      },
+      {
+        "change": "提取首项系数 5，再给 u² + (8/5)u + 1 配方成完全平方",
+        "text": "8/5 的一半是 4/5，1 − (4/5)² = 9/25 = (3/5)² 刚好是正完全平方！",
+        "formula": "\\frac25\\int\\frac{du}{(u+4/5)^2+(3/5)^2}"
+      },
+      {
+        "change": "套用 (1/a)arctan[(u + 4/5)/a]，与 2/5 相乘并上下同乘 5 消繁分数",
+        "text": "(2/5)·(5/3) = 2/3，自变量 (u + 4/5)/(3/5) 乘 5 变 (5u + 4)/3。",
+        "formula": "\\frac23\\arctan\\frac{5\\tan(x/2)+4}{3}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在分母含一次正弦 ∫ dx/(5 + 4 sin x) 时先做万能代换，再对带非 1 首项系数的二次式 5u² + 8u + 5 先提 5 再配方、最后乘 5 消繁分母。",
+      "prerequisites": [
+        "熟记 sin x = 2u/(1 + u²) 与万能变换的二次整理",
+        "会提取二次项系数 5 后对分数一次项配方并化简繁分式"
+      ],
+      "strategy": "trig-weierstrass-5plus4sin",
+      "solution": "\\begin{gathered}u=\\tan\\frac{x}{2}\\\\[4pt]I=\\int\\frac{2\\,du}{5u^2+8u+5}\\\\[4pt]=\\frac25\\int\\frac{du}{(u+\\frac45)^2+(\\frac35)^2}\\\\[4pt]=\\frac23\\arctan\\frac{5\\tan(x/2)+4}{3}+C\\end{gathered}",
+      "solutionExplanation": "令 u = tan(x/2) 得 ∫ 2 du/(5u²+8u+5)；提 5 配方成 (2/5)∫ du/[(u+4/5)²+(3/5)²]，积分得 (2/5)·(5/3)arctan[(5u+4)/3] + C 即为所求。",
+      "steps": [
+        {
+          "id": "jc935-4-4-16-1",
+          "goal": "第一步：万能代换出 5u² + 8u + 5，提 5 配方成 (u + 4/5)² + (3/5)²",
+          "plain": "跟上题不同，正弦带来了中间一次项 8u！提走系数 5 把它拆成 (2/5)∫ du/(u² + (8/5)u + 1)。给 8/5 折半得 4/5：配出 (u + 4/5)² 后从 1 里减去 (4/5)² = 16/25，正巧剩下 9/25 = (3/5)²（勾股数 3, 4, 5！）。",
+          "formula": "5\\left[\\left(u+\\frac45\\right)^2+\\left(\\frac35\\right)^2\\right]=5u^2+8u+5",
+          "detail": "分母始终大于零（因为 |4 sin x| ≤ 4 < 5），全实轴处处连续有原函数。",
+          "check": {
+            "prompt": "对 5u² + 8u + 5 提 5 后完成配方 5[(u + h)² + a²]，参数 (h, a) 分别是？",
+            "choices": [
+              "h = 4/5, a = 3/5",
+              "h = 8/5, a = 3/5",
+              "h = 4/5, a = 9/25"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(8/5) 折半得 h = 4/5，剩余 1 − 16/25 = 9/25 = (3/5)² 所以 a = 3/5。",
+              "配方时要把一次项系数 (8/5) 除以 2 才是一半 4/5。",
+              "9/25 是 a² 而不是 a，开平方后 a = 3/5。"
+            ],
+            "prerequisite": "算出 1 − (4/5)² 并开根号定出 a。"
+          }
+        },
+        {
+          "id": "jc935-4-4-16-2",
+          "goal": "第二步：(2/5)·(1/a) 恰好约掉 5 变 2/3，arctan 括号上下乘 5 化整",
+          "plain": "现在套公式 (1/a)arctan((u + 4/5)/a)：外面是 (2/5) 乘以 1/(3/5) = (2/5)·(5/3) = 2/3！里面繁分式 (u + 4/5)/(3/5) 上下同乘 5 变 (5u + 4)/3，然后把 u = tan(x/2) 塞回去！",
+          "formula": "\\begin{gathered}\\frac25\\cdot\\frac53\\arctan\\frac{u+4/5}{3/5}+C\\\\[4pt]=\\frac23\\arctan\\frac{5\\tan(x/2)+4}{3}+C\\end{gathered}",
+          "detail": "也可验证导数在 x = 0：(2/3)·(5/2)/[1 + 16/9]·(1/3)？精确算出 (2/3)·(5/6)/(25/9) = (5/9)·(9/25) = 1/5 = 1/(5+4sin 0)！",
+          "check": {
+            "prompt": "把外层系数 2/5、配方来的 a = 3/5 相乘整理后，arctan 前的系数变成？",
+            "choices": [
+              "6/25",
+              "2/3",
+              "10/3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "是除以 a（即乘 5/3），不是乘 a（乘 3/5）。",
+              "找对了！(2/5) ÷ (3/5) = 2/3，分母上的两个 5 正好互相约掉！",
+              "别漏了原本就已经约去一次的分子常数 2/5 里的 /5，2/5 × 5/3 = 2/3。"
+            ],
+            "prerequisite": "计算 (2/5) · (1/(3/5)) 的分数除法。"
+          }
+        },
+        {
+          "id": "jc935-4-4-16-3",
+          "goal": "第三步：把 +4 sin x 换成 −4 sin x，算清分子一次常数项的变化",
+          "plain": "换成 ∫ dx/(5 − 4 sin x)：万能替换里 4·2u 变成负的 −8u，于是配方中心成了 (u − 4/5)² + (3/5)²，说出 arctan((5 tan(x/2) + k)/3) 里 k 的值！",
+          "formula": "\\frac23\\arctan\\frac{5\\tan(x/2)+4}{3}+C",
+          "detail": "在 x = ±π/2 附近看原式分段周期衔接时需要注意，但在每个区间 (−π, π) 内该闭式均精确。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(5 − 4 sin x) = (2/3)arctan[(5 tan(x/2) + k)/3] + C，求常数 k。",
+            "answer": -4,
+            "signFeedback": "因 −4 sin x 化出 5u² − 8u + 5 = 5[(u − 4/5)² + (3/5)²]，故通分后分子常数为 −4。",
+            "remediation": "令 u = tan(x/2) 得 ∫ 2 du/(5u² − 8u + 5) = (2/3)arctan[(5u − 4)/3] + C，所以 k = −4。",
+            "solution": "\\begin{gathered}\\int\\frac{2\\,du}{5u^2-8u+5}=\\frac23\\arctan\\frac{5\\tan(x/2)-4}{3}+C\\\\[4pt]\\implies k=-4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-17",
@@ -17718,7 +19204,99 @@
       "回代 u = tan(x/2) 得 -ln|1 - tan(x/2)| + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "照样用万能代换 u = tan(x/2)，代入分子分母准备消去 1 + u²",
+        "text": "神奇之处：常数 1 带来的 (1 + u²) 与 cos x 带来的 (1 − u²) 合起来刚好让 u² 消失！",
+        "formula": "u=\\tan\\frac{x}{2}\\implies\\int\\frac{2\\,du}{(1+u^2)-2u+(1-u^2)}"
+      },
+      {
+        "change": "化简分母并把 2 约光，变成一个一次倒数 ∫ du/(1 − u)",
+        "text": "(1 + u²) − 2u + (1 − u²) = 2 − 2u = 2(1 − u)，连配方和 arctan 都免了！",
+        "formula": "\\int\\frac{2\\,du}{2(1-u)}=\\int\\frac{du}{1-u}"
+      },
+      {
+        "change": "积 ∫ du/(1 − u) 时盯紧 −u 的负号",
+        "text": "凑成 −d(1 − u)/(1 − u) 得 −ln|1 − u| + C，最后回代 u = tan(x/2)。",
+        "formula": "-\\ln\\left|1-\\tan\\frac{x}{2}\\right|+C"
+      }
+    ],
+    "teaching": {
+      "target": "在分母含 1 + cos x − sin x 型的万能代换中，看穿 (1+u²) 与 (1−u²) 正好让二次项 u² 归零，分式退化成一次倒数直接出 ln。",
+      "prerequisites": [
+        "知道 1 + cos x = 2/(1 + u²)（消掉了 u²）使得整体退化成一次分式",
+        "小心计算 ∫ du/(1 − u) = −ln|1 − u| + C 别漏掉负号"
+      ],
+      "strategy": "trig-weierstrass-cancel-u2",
+      "solution": "\\begin{gathered}u=\\tan\\frac{x}{2},\\;dx=\\frac{2\\,du}{1+u^2}\\\\[4pt]I=\\int\\frac{2\\,du}{(1+u^2)-2u+(1-u^2)}\\\\[4pt]=\\int\\frac{du}{1-u}\\\\[4pt]=-\\ln\\left|1-\\tan\\frac{x}{2}\\right|+C\\end{gathered}",
+      "solutionExplanation": "作万能代换 u = tan(x/2) 后分母变成 2 − 2u，二次项恰好对消；约掉 2 化为 ∫ du/(1 − u) = −ln|1 − u| + C 并回代即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-17-1",
+          "goal": "第一步：万能代入后，发现 u² 与 −u² 正好相消化为一次分式",
+          "plain": "原本做好了要像上一题那样配二次平方的心理准备，结果一展开 1(1+u²) − 2u + 1(1−u²)，两个 u² 居然自己抵消成 0 了！分母直接只剩 2 − 2u，跟分子 2 一约只留 1/(1 − u)！",
+          "formula": "(1+u^2)-2u+(1-u^2)=2(1-u)\\implies I=\\int\\frac{du}{1-u}",
+          "detail": "本质是因为 1 + cos x = 2 cos²(x/2) 与 sin x = 2 sin(x/2)cos(x/2) 同约一个 2 cos²(x/2) 就是 1 − tan(x/2)。",
+          "check": {
+            "prompt": "用万能代换 u = tan(x/2) 化简 1/(1 − sin x + cos x) dx 之后，被积函数直接变成？",
+            "choices": [
+              "du / (1 + u²)",
+              "du / (1 − u)",
+              "du / (u − 1)²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "这是单独 1 dx 的转换；代入后 (1+u²) 抵消了 (−u²)，剩下 2(1 − u) 在分母。",
+              "对！(1+u²) − 2u + (1−u²) = 2 − 2u，约掉分子上的 2 恰是 du/(1 − u)。",
+              "约简后分母是一次式 1 − u 而不是平方。"
+            ],
+            "prerequisite": "合并 (1 + u²) − 2u + (1 − u²) 后消去公因子 2。"
+          }
+        },
+        {
+          "id": "jc935-4-4-17-2",
+          "goal": "第二步：算 ∫ du/(1 − u) 必须守住负号：得 −ln|1 − tan(x/2)|",
+          "plain": "可别在最后一毫米翻车！u 前面有个负号 1 − u，所以凑进 d(1 − u) = −du 必须吐出一个减号，加上绝对值写成 −ln|1 − tan(x/2)| + C。",
+          "formula": "\\begin{gathered}\\int\\frac{du}{1-u}=-\\int\\frac{d(1-u)}{1-u}\\\\[4pt]=-\\ln\\left|1-\\tan\\frac{x}{2}\\right|+C\\end{gathered}",
+          "detail": "求导验算在 x = 0：−(−(1/2))/1 = +1/2，确等于 1/(1 − 0 + 1) = 1/2！",
+          "check": {
+            "prompt": "积分完 ∫ du/(1 − u) 并回代 u = tan(x/2)，结果是正对数还是负对数？",
+            "choices": [
+              "arctan 型函数",
+              "正对数：+ln|1 − tan(x/2)|",
+              "负对数：−ln|1 − tan(x/2)|"
+            ],
+            "correct": 2,
+            "feedback": [
+              "二次项都消失了只剩一次分母 1 − u，答案必然是对数。",
+              "(ln|1 − u|)′ = −1/(1 − u) 带负号，不添减号求导会差个正负号。",
+              "找对了！d(1 − u) = −du 决定对数前面一定是负号 −ln|1 − tan(x/2)|。"
+            ],
+            "prerequisite": "计算 d(1 − u) = −du 判断积分结果的符号。"
+          }
+        },
+        {
+          "id": "jc935-4-4-17-3",
+          "goal": "第三步：把 −sin x 换成 +sin x（1 + sin x + cos x），核对符号翻转",
+          "plain": "如果换成 ∫ dx/(1 + sin x + cos x)：分母整理变成 (1 + u²) + 2u + (1 − u²) = 2(1 + u)，这回对数前面系数 k 变成正 1 还是负 1？",
+          "formula": "-\\ln\\left|1-\\tan\\frac{x}{2}\\right|+C",
+          "detail": "这类 1 ± sin x + cos x 退化成一次分式全靠 1 与 cos x 前系数相等消掉了 u²。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(1 + sin x + cos x) = k ln|1 + tan(x/2)| + C（1 + sin x + cos x ≠ 0），求常数 k。",
+            "answer": 1,
+            "signFeedback": "因分母变成 2(1 + u)，u 的系数为 +1，故 ∫ du/(1 + u) = +ln|1 + tan(x/2)| + C，k = 1。",
+            "remediation": "u = tan(x/2) 得 ∫ 2 du/[2(1 + u)] = ∫ du/(1 + u) = ln|1 + tan(x/2)| + C，故 k = 1。",
+            "solution": "\\begin{gathered}\\int\\frac{2\\,du}{(1+u^2)+2u+(1-u^2)}=\\int\\frac{du}{1+u}\\\\[4pt]=\\ln\\left|1+\\tan\\frac{x}{2}\\right|+C\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-18",
@@ -17744,7 +19322,99 @@
       "回代 u = tan(x/2) 得 2arctan(tan(x/2) + 2) + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "用万能代换 u = tan(x/2) 把 2 sin x + 2 cos x + 3 整理成 u 的二次式",
+        "text": "2(2u) + 2(1 − u²) + 3(1 + u²) = u² + 4u + 5，二次项系数居然刚好缩成清爽的 1！",
+        "formula": "u=\\tan\\frac{x}{2}\\implies\\int\\frac{2\\,du}{u^2+4u+5}"
+      },
+      {
+        "change": "对 u² + 4u + 5 配方成 (u + 2)² + 1",
+        "text": "4 的一半是 2，2² = 4，5 − 4 = 1，直接变成中心 −2、半径 1 的极简反正切！",
+        "formula": "\\int\\frac{2\\,du}{(u+2)^2+1}=2\\arctan(u+2)+C"
+      },
+      {
+        "change": "把 u = tan(x/2) 回代写入答案",
+        "text": "别忘了前面分子 dx 留下的常数倍数 2。",
+        "formula": "2\\arctan\\left(\\tan\\frac{x}{2}+2\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "在一般线性三角分式 1/(a sin x + b cos x + c) 中用万能代换打包为二次有理分式；当 (c − b) = 1 时首项系数恰好化 1，配方直出 arctan。",
+      "prerequisites": [
+        "能准确展开 2(2u) + 2(1 − u²) + 3(1 + u²) = u² + 4u + 5",
+        "会配方 (u + 2)² + 1 并直接积出 arctan(u + 2)"
+      ],
+      "strategy": "trig-weierstrass-general-linear",
+      "solution": "\\begin{gathered}u=\\tan\\frac{x}{2}\\\\[4pt]I=\\int\\frac{2\\,du}{4u+2(1-u^2)+3(1+u^2)}\\\\[4pt]=\\int\\frac{2\\,du}{(u+2)^2+1}\\\\[4pt]=2\\arctan\\left(\\tan\\frac{x}{2}+2\\right)+C\\end{gathered}",
+      "solutionExplanation": "令 u = tan(x/2) 并将三项代换合并得 ∫ 2 du/(u²+4u+5)；配方为 (u+2)² + 1 后积分即得 2 arctan(tan(x/2) + 2) + C。",
+      "steps": [
+        {
+          "id": "jc935-4-4-18-1",
+          "goal": "第一步：把三项合并成 u² + 4u + 5 并一眼配成 (u + 2)² + 1",
+          "plain": "遇上 2 sin x + 2 cos x + 3 这种三个词都凑齐的分母，无脑派万能公式上场就对了！记住系数配比：u² 前面是 3 − 2 = 1，u 前面是 2×2 = 4，常数是 2 + 3 = 5！整理成 u² + 4u + 5 后配方，立刻亮出干净的 (u + 2)² + 1。",
+          "formula": "4u+2(1-u^2)+3(1+u^2)=u^2+4u+5=(u+2)^2+1",
+          "detail": "因为 (2)² + (2)² = 8 < 3² = 9，这个三角分母全实轴永远大于 0，绝无间断。",
+          "check": {
+            "prompt": "把 2 sin x + 2 cos x + 3 按 u = tan(x/2) 替换展开（再乘 1 + u²）后，u² 项的系数是？",
+            "choices": [
+              "2 − 3 = −1",
+              "3 + 2 = 5",
+              "3 − 2 = 1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "常数项 3 带的是 +u²，cos x 项 2 带的才是 −u²，不能减反了。",
+              "cos x 分子是 1 − u²，所以 2 cos x 对 u² 贡献 −2，常数 3 对 u² 贡献 +3，合起来是 3 − 2 = 1。",
+              "对！3(1 + u²) + 2(1 − u²) 里 u² 系数恰是 3 − 2 = 1。"
+            ],
+            "prerequisite": "分别找出 3(1 + u²) 与 2(1 − u²) 中 u² 的带符号系数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-18-2",
+          "goal": "第二步：记得分子 dx 的 2 没被约掉，得出 2 arctan(tan(x/2) + 2)",
+          "plain": "配方后的分母首项系数是 1，所以分子里 dx = 2 du/(1+u²) 的常数 2 完好留了下来！不要在最简单一步把前面的 2 给漏掉。",
+          "formula": "\\int\\frac{2\\,du}{(u+2)^2+1}=2\\arctan\\left(\\tan\\frac{x}{2}+2\\right)+C",
+          "detail": "代 x = 0 自检导数：2·(1/2)/(1 + 2²) = 1/5，正等于 1/(2·0 + 2·1 + 3) = 1/5！",
+          "check": {
+            "prompt": "把 x = 0 代入验证导数等于 1/5 时，答案前面保留因数 2 的原因是？",
+            "choices": [
+              "因为万能公式 dx = 2 du/(1 + u²) 分子上有因子 2，而分母 u² + 4u + 5 没提取公因数 2 来约",
+              "因为 2 cos x 里有因子 2",
+              "因为 d(u + 2) = 2 du"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！之前题 15/17 分子上的 2 被分母偶数公因子约掉了，本题 3 − 2 = 1 与 5 都是奇数没法约，因此 2 原样留在了前面！",
+              "跟 2 cos x 无关，是 dx = 2 du/(1 + u²) 带来的因子 2。",
+              "d(u + 2) 就等于 1·du，不会掉出 2。"
+            ],
+            "prerequisite": "确认 dx = 2 du/(1 + u²) 的 2 在整个约简中是否与分母公因子抵消。"
+          }
+        },
+        {
+          "id": "jc935-4-4-18-3",
+          "goal": "第三步：把 +2 sin x 翻成 −2 sin x，判定配方括号里的常数 k",
+          "plain": "换成 ∫ dx/(−2 sin x + 2 cos x + 3)：u² 与常数 5 纹丝不动，只有中间一次项变 −4u！得出配方 (u + k)² + 1 里的常数 k。",
+          "formula": "2\\arctan\\left(\\tan\\frac{x}{2}+2\\right)+C",
+          "detail": "只要发现 c > √(a² + b²)，万能配方都会给出简洁的实 arctan 原函数。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫ dx/(−2 sin x + 2 cos x + 3) = 2 arctan(tan(x/2) + k) + C，求常数 k。",
+            "answer": -2,
+            "signFeedback": "−2 sin x 带来 −4u，使分母变 u² − 4u + 5 = (u − 2)² + 1，故 k = −2。",
+            "remediation": "u = tan(x/2) 得 ∫ 2 du/(−4u + 2(1−u²) + 3(1+u²)) = ∫ 2 du/(u² − 4u + 5) = 2 arctan(tan(x/2) − 2) + C，故 k = −2。",
+            "solution": "\\begin{gathered}\\int\\frac{2\\,du}{u^2-4u+5}=\\int\\frac{2\\,du}{(u-2)^2+1}\\\\[4pt]=2\\arctan\\left(\\tan\\frac{x}{2}-2\\right)+C\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-19",
@@ -17770,7 +19440,100 @@
       "回代 u = ∛(x - 1) 得 (3/2)∛[(x - 1)²] - 6∛(x - 1) + 12ln|∛(x - 1) + 2| + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把整个三次根号打包令 u = ∛(x − 1)，同时去根号得 x = u³ + 1, dx = 3u² du",
+        "text": "无论几重根式在分母，先用 u^n = ax + b 两边微分求出 dx = 3u² du 最稳当！",
+        "formula": "u=\\sqrt[3]{x-1}\\implies x-1=u^3,\\;dx=3u^2\\,du"
+      },
+      {
+        "change": "把假有理分式 u²/(u + 2) 长除或配项拆成 u − 2 + 4/(u + 2)",
+        "text": "加 4 减 4 一秒拆项：u² = (u² − 4) + 4 = (u − 2)(u + 2) + 4，比长除法更快！",
+        "formula": "3\\int\\frac{u^2}{u+2}\\,du=3\\int\\left(u-2+\\frac{4}{u+2}\\right)du"
+      },
+      {
+        "change": "逐项积分并乘进外面的 3，最后回代 u = ∛(x − 1) 并守住绝对值",
+        "text": "3·(u²/2 − 2u + 4 ln|u+2|) 给出 (3/2)u² − 6u + 12 ln|u+2|；注意题干允许 u < −2，绝对值必带。",
+        "formula": "\\begin{gathered}\\frac32\\sqrt[3]{(x-1)^2}-6\\sqrt[3]{x-1}\\\\[4pt]+12\\ln\\left|\\sqrt[3]{x-1}+2\\right|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "遇上线性三次根号分式 1/(a + ∛(x − 1))，整块设 u = ∛(x − 1) 令其化归为 3∫ u²/(u + a) du，再用“减 a² 加 a² 凑平方差”极速拆假分式。",
+      "prerequisites": [
+        "会通过立方 x − 1 = u³ 微分算出 dx = 3u² du",
+        "能利用平方差 u² = (u² − 4) + 4 快速拆出 u²/(u + 2) 的余数 4"
+      ],
+      "strategy": "radical-cbrt-denom-u-sub",
+      "solution": "\\begin{gathered}u=\\sqrt[3]{x-1},\\;dx=3u^2\\,du\\\\[4pt]I=3\\int\\left(u-2+\\frac{4}{u+2}\\right)du\\\\[4pt]=\\frac32\\sqrt[3]{(x-1)^2}-6\\sqrt[3]{x-1}\\\\[4pt]+12\\ln\\left|\\sqrt[3]{x-1}+2\\right|+C\\end{gathered}",
+      "solutionExplanation": "令 u = ∛(x−1) 使 dx = 3u² du 化出 3∫ u²/(u+2) du；拆为 3∫[u − 2 + 4/(u+2)]du 积分得 (3/2)u² − 6u + 12 ln|u+2| + C 再回代即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-19-1",
+          "goal": "第一步：设 u = ∛(x − 1) 并先立方微分出 3u² du，避开分数求导",
+          "plain": "看见 1/(2 + ∛(x − 1)) 先整个设 u = ∛(x − 1)。别直接对 (x−1)^(1/3) 硬求导！先把两边三次方：u³ = x − 1，然后微分得到 dx = 3u² du。原积分瞬间变身成纯洁的有理假分式 3∫ u²/(u + 2) du！",
+          "formula": "u^3=x-1\\implies dx=3u^2\\,du\\implies I=3\\int\\frac{u^2}{u+2}\\,du",
+          "detail": "题干只排除点 ∛(x−1) = −2（即 x = −7），立方根在全体实数均有定义。",
+          "check": {
+            "prompt": "令 u = ∛(x − 1) 化归后，原积分变作 u 的哪一个有理积分？",
+            "choices": [
+              "3∫ u²/(u + 2) du",
+              "(1/3)∫ u²/(u + 2) du",
+              "∫ u/(u + 2) du"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！dx = 3u² du，直接给出 3∫ u²/(u + 2) du。",
+              "系数 3 在 u³ 微分这边，没有跑到分母去，是乘 3 不是 1/3。",
+              "x = u³ + 1 微分出的 dx 是 3u² du，不仅要升成 u²，前面还要乘 3。"
+            ],
+            "prerequisite": "由 u³ = x − 1 微分求出 dx = 3u² du。"
+          }
+        },
+        {
+          "id": "jc935-4-4-19-2",
+          "goal": "第二步：用 u² = (u² − 4) + 4 拆出余数 4，乘外侧 3 得 12 ln|u + 2|",
+          "plain": "拆 u²/(u + 2) 也有速算技巧：给分子 u² 先减 4 再加 4，于是 (u²−4)/(u+2) = u − 2，剩下的真分式正是 4/(u + 2)！最后注意把公因子 3 分别乘到 3 项：3/2 u²、−6u、+12 ln|u + 2|（且当 x < −7 时 ∛(x−1) + 2 < 0，绝对值不能丢）！",
+          "formula": "\\begin{gathered}3\\int\\left(\\frac{u^2-4}{u+2}+\\frac{4}{u+2}\\right)du\\\\[4pt]=\\frac32 u^2-6u+12\\ln|u+2|+C\\end{gathered}",
+          "detail": "若用余数定理检验：u = −2 代入分子 u² 得 (−2)² = +4，确定余数为正 4 没毛病！",
+          "check": {
+            "prompt": "展开 3∫ u²/(u + 2) du 并积分完毕后，自然对数 ln|∛(x − 1) + 2| 前面的系数是？",
+            "choices": [
+              "4",
+              "12",
+              "−12"
+            ],
+            "correct": 1,
+            "feedback": [
+              "真分式 4/(u+2) 本身余数是 +4，别忘了再乘外边的公因子 3 得 +12！",
+              "找对了！余数 4 乘以外面 3u² 的系数 3，刚好得出 +12。",
+              "余数 (−2)² = +4 为正，所以对数项前面是正号 +12。"
+            ],
+            "prerequisite": "算完 3 · ∫ [u − 2 + 4/(u + 2)] du 核对 3 × 4 = 12。"
+          }
+        },
+        {
+          "id": "jc935-4-4-19-3",
+          "goal": "第三步：把分母常数 2 换成 1，手算 ∫ dx/[1 + ∛(x − 1)] 的对数系数 k",
+          "plain": "换成 ∫ dx/[1 + ∛(x − 1)]：同理得 3∫ u²/(u + 1) du，这回代入 u = −1 得余数 1，乘外面 3 之后求出 ln|∛(x − 1) + 1| 前的系数 k！",
+          "formula": "\\begin{gathered}\\frac32\\sqrt[3]{(x-1)^2}-6\\sqrt[3]{x-1}\\\\[4pt]+12\\ln\\left|\\sqrt[3]{x-1}+2\\right|+C\\end{gathered}",
+          "detail": "无论常数换成几，这类三次根式分母代换后的 3u²/(u + a) 永远按 3(u² − a² + a²)/(u + a) 一步分解。",
+          "transfer": {
+            "prompt": "迁移练习：在 ∛(x − 1) ≠ −1 上，若 ∫ dx/[1 + ∛(x − 1)] = (3/2)∛[(x − 1)²] − 3∛(x − 1) + k ln|∛(x − 1) + 1| + C，求正整数 k。",
+            "answer": 3,
+            "signFeedback": "由 3∫ u²/(u+1) du = 3∫[u − 1 + 1/(u+1)]du 可见最后对数项系数为 3 × 1 = +3。",
+            "remediation": "令 u = ∛(x−1) 得 3∫ [u − 1 + 1/(u+1)] du = (3/2)u² − 3u + 3 ln|u+1| + C，故 k = 3。",
+            "solution": "\\begin{gathered}3\\int\\frac{u^2}{u+1}\\,du=3\\int\\left(u-1+\\frac{1}{u+1}\\right)du\\\\[4pt]=\\frac32 u^2-3u+3\\ln|u+1|+C\\implies k=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-20",
@@ -17796,7 +19559,100 @@
       "回代 u = √x 得 (1/2)x² + (2/3)x√x + x + 4√x + 4ln|√x - 1| + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "设 u = √x（u > 0, x = u², dx = 2u du）化光全部平方根",
+        "text": "注意把分子上的 (√x)³ + 1 写成 u³ + 1，千万别漏乘 dx = 2u du 里的那个 u！",
+        "formula": "u=\\sqrt{x},\\;dx=2u\\,du\\implies I=2\\int\\frac{u(u^3+1)}{u-1}\\,du"
+      },
+      {
+        "change": "先做立方差与拆余项，把 u(u³ + 1)/(u − 1) 化为整式加真分式",
+        "text": "代入 u = 1 到分子 u(u³ + 1) 马上知道余数是 2；再逐次除得商为 u³ + u² + u + 2！",
+        "formula": "2\\int\\left(u^3+u^2+u+2+\\frac{2}{u-1}\\right)du"
+      },
+      {
+        "change": "积完五项再把 u = √x 全部代回（注意 u⁴ = x²、u³ = x√x、u² = x）",
+        "text": "2 乘进 1/4 u⁴ 得 x²/2、乘 1/3 u³ 得 (2/3)x√x、乘 1/2 u² 得 x、乘 2u 得 4√x、乘 2 ln|u−1| 得 4 ln|√x−1|。",
+        "formula": "\\begin{gathered}\\frac12 x^2+\\frac23 x\\sqrt{x}+x\\\\[4pt]+4\\sqrt{x}+4\\ln|\\sqrt{x}-1|+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在根式有理分式 [(√x)³ + 1]/(√x − 1) 中先作 u = √x 变有理分式，务必注意乘上雅可比因子 dx = 2u du 后再用“余数定理 + 降次”拆分。",
+      "prerequisites": [
+        "记住 u = √x 时 x = u² 且 dx = 2u du（极易漏乘 u！）",
+        "会计算 (u⁴ + u)/(u − 1) = u³ + u² + u + 2 + 2/(u − 1)"
+      ],
+      "strategy": "radical-sqrt-poly-fraction",
+      "solution": "\\begin{gathered}u=\\sqrt{x},\\;I=2\\int\\frac{u^4+u}{u-1}\\,du\\\\[4pt]=2\\int\\left(u^3+u^2+u+2+\\frac{2}{u-1}\\right)du\\\\[4pt]=\\frac12 x^2+\\frac23 x\\sqrt{x}+x\\\\[4pt]+4\\sqrt{x}+4\\ln|\\sqrt{x}-1|+C\\end{gathered}",
+      "solutionExplanation": "令 u = √x（dx = 2u du）化出 2∫(u⁴+u)/(u−1) du；分解 u⁴−1 与 u−1+2 得整式 u³+u²+u+2 加上 2/(u−1)，逐项积分回代 u = √x 即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-20-1",
+          "goal": "第一步：设 u = √x 记得乘回 2u du，再一口气拆完 (u⁴ + u)/(u − 1)",
+          "plain": "换成 u = √x 后 dx = 2u du 会多乘进一个 u！所以分子成了 u(u³ + 1) = u⁴ + u。怎么 3 秒拆开 (u⁴ + u)/(u − 1)？写成 [(u⁴ − 1) + (u − 1) + 2]/(u − 1)！前者 (u⁴ − 1)/(u−1) = u³ + u² + u + 1，加上中间的 1 就成商式 u³ + u² + u + 2，余数真好是 +2！",
+          "formula": "\\begin{gathered}\\frac{u^4+u}{u-1}=\\frac{(u^4-1)+(u-1)+2}{u-1}\\\\[4pt]=u^3+u^2+u+2+\\frac{2}{u-1}\\end{gathered}",
+          "detail": "代根验余数：令 u = 1 代入原分子 u⁴ + u 得 1 + 1 = 2，商的常数项是 +2、余数也是 +2！",
+          "check": {
+            "prompt": "把 u(u³ + 1)/(u − 1) 拆成整式和真分式 k/(u − 1) 后，分子真分式常数 k 等于多少？",
+            "choices": [
+              "1",
+              "2",
+              "4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "u⁴ + u 在根 u = 1 处的取值是 1⁴ + 1 = 2，不是 1。",
+              "对！由余数定理令 u = 1 代进 u⁴ + u 立得 k = 2（还没乘外面 dx=2u du 的 2）。",
+              "乘上积分号外的总因子 2 后最终 ln|√x−1| 前面的系数才是 4；分式内部余数本身是 2。"
+            ],
+            "prerequisite": "利用余数定理计算 (u⁴ + u) 在 u = 1 处的值。"
+          }
+        },
+        {
+          "id": "jc935-4-4-20-2",
+          "goal": "第二步：乘进外面的 2 积分五项，小心回代 u⁴ = x²、u³ = x√x 别写乱幂次",
+          "plain": "外面因子 2 别忘记一路乘到底：2·(1/4)u⁴ = (1/2)x²；2·(1/3)u³ = (2/3)x√x；2·(1/2)u² = x；2·(2u) = 4√x；以及 2·2 ln|u−1| = 4 ln|√x−1|！题设 x ≠ 1，所以必须留着 |√x − 1|。",
+          "formula": "\\begin{gathered}\\frac12 x^2+\\frac23 x\\sqrt{x}+x\\\\[4pt]+4\\sqrt{x}+4\\ln|\\sqrt{x}-1|+C\\end{gathered}",
+          "detail": "直观检查最高项：当 x 很大时原被积式接近 (√x)³/√x = x，它积分的首项恰是 x²/2！",
+          "check": {
+            "prompt": "回代之后最高次项 (1/2)x² 来自哪一项的积分？",
+            "choices": [
+              "2∫ u² du",
+              "∫ x dx",
+              "2∫ u³ du = (1/2)u⁴ = (1/2)x²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2∫ u² du 积出来是 (2/3)u³ = (2/3)x√x。",
+              "这里积出来的 x 项来自 2∫ u du = u² = x。",
+              "找对了！因为 √x = u 时 u⁴ = (√x)⁴ = x²，所以 2·(u⁴/4) = (1/2)x²。"
+            ],
+            "prerequisite": "将 u⁴ = (√x)⁴ 化简为 x²。"
+          }
+        },
+        {
+          "id": "jc935-4-4-20-3",
+          "goal": "第三步：降一次做成 ∫ (x + 1)/(√x − 1) dx 独立求对数系数",
+          "plain": "换成 ∫ (x + 1)/(√x − 1) dx（x > 0, x ≠ 1）：令 u = √x 变 2∫ (u³ + u)/(u − 1) du，这回同样代入 u = 1 定余数，并乘外面 dx 的因子 2，求出 ln|√x − 1| 前的系数 k！",
+          "formula": "\\begin{gathered}\\frac12 x^2+\\frac23 x\\sqrt{x}+x\\\\[4pt]+4\\sqrt{x}+4\\ln|\\sqrt{x}-1|+C\\end{gathered}",
+          "detail": "原题分子在 u = 1 处值恰好也是 1 + 1 = 2，可见无论几次方只需用余数定理一秒看穿对数系数。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 且 x ≠ 1 上，若 ∫ (x + 1)/(√x − 1) dx = (2/3)x√x + x + 4√x + k ln|√x − 1| + C，求正整数 k。",
+            "answer": 4,
+            "signFeedback": "令 u = √x 得 2∫ (u³+u)/(u−1) du = 2∫[u²+u+2 + 2/(u−1)]du，故对数项系数为 2 × 2 = 4。",
+            "remediation": "2∫ u(u²+1)/(u−1) du = 2∫[u²+u+2 + 2/(u−1)] du = (2/3)u³+u²+4u+4 ln|u−1|+C，故 k = 4。",
+            "solution": "\\begin{gathered}2\\int\\frac{u^3+u}{u-1}\\,du=2\\int\\left(u^2+u+2+\\frac{2}{u-1}\\right)du\\\\[4pt]=\\frac23 x\\sqrt{x}+x+4\\sqrt{x}+4\\ln|\\sqrt{x}-1|+C\\\\[4pt]\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-21",
@@ -17822,7 +19678,100 @@
       "回代 u = √(2x + 1) 并将 1/2 吸收进 C，得 x - 2√(2x + 1) + 2ln(√(2x + 1) + 1) + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "设 u = √(2x + 1) > 0 一次扫光上下两处根号，算出 dx = u du",
+        "text": "由 2x + 1 = u² 微分得 2 dx = 2u du ⇒ dx = u du！系数完美约成了 1。",
+        "formula": "u=\\sqrt{2x+1}>0,\\;dx=u\\,du\\implies\\int\\frac{u^2-u}{u+1}\\,du"
+      },
+      {
+        "change": "把假分式 (u² − u)/(u + 1) 拆为商式 (u − 2) 加上真分式 2/(u + 1)",
+        "text": "验证：(u − 2)(u + 1) + 2 = u² − u − 2 + 2 = u² − u，完全相等！",
+        "formula": "\\int\\left(u-2+\\frac{2}{u+1}\\right)du=\\frac{u^2}{2}-2u+2\\ln(u+1)+C_1"
+      },
+      {
+        "change": "回代 u² = 2x + 1 得 x + 1/2，并把常数 +1/2 吸收进任意常数 C",
+        "text": "因 u = √(2x+1) ≥ 0 故 u + 1 > 0 不必加绝对值；u²/2 = x + 1/2 合并 1/2 到 C 里直接写成 x。",
+        "formula": "x-2\\sqrt{2x+1}+2\\ln\\left(\\sqrt{2x+1}+1\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "对线性同根号分式 (√(2x+1) − 1)/(√(2x+1) + 1) 令 u = √(2x+1)，不仅消除所有根号且给出 dx = u du，回代后顺手把 u²/2 = x + 1/2 里的 1/2 吞进 C。",
+      "prerequisites": [
+        "会算 2x + 1 = u² 微分得 dx = u du",
+        "知道回代 u²/2 = x + 1/2 时可以把多出的常数 1/2 吸收到任意常数 C 中"
+      ],
+      "strategy": "radical-sqrt-linear-ratio",
+      "solution": "\\begin{gathered}u=\\sqrt{2x+1},\\;dx=u\\,du\\\\[4pt]I=\\int\\frac{u^2-u}{u+1}\\,du\\\\[4pt]=\\frac{u^2}{2}-2u+2\\ln(u+1)+C_1\\\\[4pt]=x-2\\sqrt{2x+1}\\\\[4pt]+2\\ln\\left(\\sqrt{2x+1}+1\\right)+C\\end{gathered}",
+      "solutionExplanation": "令 u = √(2x+1) 得 dx = u du，把原式变为 ∫ (u²−u)/(u+1) du = ∫ [u − 2 + 2/(u+1)]du；回代 u²/2 = x + 1/2 并把 1/2 吸收到 C 即得解。",
+      "steps": [
+        {
+          "id": "jc935-4-4-21-1",
+          "goal": "第一步：令 u = √(2x+1) 变 ∫ (u²−u)/(u+1) du 并拆出 u − 2 + 2/(u+1)",
+          "plain": "分子分母挤着同一个根号 √(2x + 1)！令它等于 u 后，dx = u du 连个系数都没有，分子顺手写成 u(u − 1) = u² − u。拿 (u² − u) 除以 (u + 1)：用 u = −1 代进分子得 (−1)² − (−1) = +2，立刻定下商是 u − 2、余数是 +2！",
+          "formula": "\\frac{u^2-u}{u+1}=\\frac{(u^2+u)-2(u+1)+2}{u+1}=u-2+\\frac{2}{u+1}",
+          "detail": "也可不用降次直接有理化分母吗？不如设 u = √(2x+1) 干净一步拆完。",
+          "check": {
+            "prompt": "用多项式拆分（或代 u = −1）化简 (u² − u)/(u + 1)，正确拆法是？",
+            "choices": [
+              "u − 1 + 1/(u + 1)",
+              "u + 2/(u + 1)",
+              "u − 2 + 2/(u + 1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "余数用 u = −1 代进分子 u² − u 应是 (−1)² − (−1) = 2，而不是 1。",
+              "u(u + 1) + 2 = u² + u + 2 ≠ u² − u，中间项符号写错了。",
+              "对！(u − 2)(u + 1) + 2 = u² − u − 2 + 2 = u² − u，精确相等。"
+            ],
+            "prerequisite": "通分验证 (u − 2)(u + 1) + 2 是否回到 u² − u。"
+          }
+        },
+        {
+          "id": "jc935-4-4-21-2",
+          "goal": "第二步：积完后回代 u²/2 = x + 1/2，常数 +1/2 自动吃进 C！",
+          "plain": "积分结果是 u²/2 − 2u + 2 ln(u + 1) + C₁。回代 u² = 2x + 1 时出现 (2x + 1)/2 = x + 1/2，那个 +1/2 是纯常数，直接丢进通用积分常数 C 里面，前面留着精练的 x 就行！另外 u > 0 保证 u + 1 > 1，圆括号就合法。",
+          "formula": "\\begin{gathered}\\frac{u^2}{2}-2u+2\\ln(u+1)+C_1\\\\[4pt]=x-2\\sqrt{2x+1}+2\\ln\\left(\\sqrt{2x+1}+1\\right)+C\\end{gathered}",
+          "detail": "即使保留 +(1/2) 写出来也是合法的原函数，在计算定积分牛顿-莱布尼茨求差时常会约掉。",
+          "check": {
+            "prompt": "回代后原本应出现 (2x + 1)/2，为什么标准答案只写出了 x 而不见了 1/2？",
+            "choices": [
+              "因为 1/2 被直接吸收进了任意常数 C 中",
+              "因为 x > −1/2 所以 1/2 等于 0",
+              "因为 u² = 2x，没有常数 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！不定积分可以自由加减任何常数，(1/2) + C₁ 直接并成新的任意常数 C。",
+              "常数 1/2 始终存在，是因为任意常数吸收了它才显得不见了。",
+              "u² = 2x + 1，是有常数 1 的。"
+            ],
+            "prerequisite": "理解不定积分原函数族允许任意加减固定常数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-21-3",
+          "goal": "第三步：换成更简单的 ∫ (√x − 1)/(√x + 1) dx 算系数 k",
+          "plain": "换成 ∫ (√x − 1)/(√x + 1) dx（x ≥ 0）：令 u = √x 得 dx = 2u du，注意外面有因子 2，拆开 (u² − u)/(u + 1) 积完别忘记乘回因子 2，求出 ln(√x + 1) 前面的系数 k！",
+          "formula": "\\begin{gathered}x-2\\sqrt{2x+1}\\\\[4pt]+2\\ln\\left(\\sqrt{2x+1}+1\\right)+C\\end{gathered}",
+          "detail": "相比原题 dx = u du，去掉 2x 的 2 后反而出了 dx = 2u du 多出两倍系数，一定要随手写 dx 的导数关系！",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≥ 0 上，若 ∫ (√x − 1)/(√x + 1) dx = x − 4√x + k ln(√x + 1) + C，求正整数 k。",
+            "answer": 4,
+            "signFeedback": "因 dx = 2u du 带来了因子 2，拆出来的 +2/(u+1) 乘以 2 得 +4 ln(√x + 1)，故 k = 4。",
+            "remediation": "令 u = √x（dx = 2u du）得 2∫ [u − 2 + 2/(u+1)]du = u² − 4u + 4 ln(u+1) + C = x − 4√x + 4 ln(√x+1) + C，k = 4。",
+            "solution": "\\begin{gathered}u=\\sqrt{x}\\implies 2\\int\\frac{u^2-u}{u+1}\\,du\\\\[4pt]=x-4\\sqrt{x}+4\\ln(\\sqrt{x}+1)+C\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-22",
@@ -17848,7 +19797,100 @@
       "回代 u = ∜x 得 2√x - 8∜x + 16ln(∜x + 2) + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "同时出现 √x (x^(1/2)) 与 ∜x (x^(1/4))，取最小公倍数 4 令 u = ∜x！",
+        "text": "2 和 4 的最小公倍数是 4，于是 x = u⁴、√x = u²、∜x = u，上下全变成整幂！",
+        "formula": "u=\\sqrt[4]{x}>0\\implies x=u^4,\\;dx=4u^3\\,du"
+      },
+      {
+        "change": "代入并约去分子分母公因子 u（因 u = ∜x > 0），化为 4∫ u²/(u + 2) du",
+        "text": "4u³/(u² + 2u) 分子分母同除一个 u 立刻化简成 4u²/(u + 2)！接着再减 4 加 4 拆项！",
+        "formula": "\\int\\frac{4u^3}{u^2+2u}\\,du=4\\int\\left(u-2+\\frac{4}{u+2}\\right)du"
+      },
+      {
+        "change": "积出 2u² − 8u + 16 ln(u + 2) 并回代 u = ∜x（注意 u² = √x）",
+        "text": "4 × 4 = 16，x > 0 保证 ∜x + 2 > 2 > 0，绝对值可略。",
+        "formula": "2\\sqrt{x}-8\\sqrt[4]{x}+16\\ln\\left(\\sqrt[4]{x}+2\\right)+C"
+      }
+    ],
+    "teaching": {
+      "target": "在“多种不同次方根混在一起”的根式积分里，取各根指数的最小公倍数 N 做 u = x^(1/N) 代换，一举同时甩掉所有根号。",
+      "prerequisites": [
+        "遇到 x^(1/2) 和 x^(1/4) 混用时能立刻想到取分母最小公倍数 4 令 x = u^4",
+        "会先约掉分子分母公因子 u 再拆假分式 u²/(u + 2)"
+      ],
+      "strategy": "radical-lcm-4th-root-u",
+      "solution": "\\begin{gathered}u=\\sqrt[4]{x},\\;dx=4u^3\\,du\\\\[4pt]I=4\\int\\frac{u^2}{u+2}\\,du\\\\[4pt]=4\\int\\left(u-2+\\frac{4}{u+2}\\right)du\\\\[4pt]=2\\sqrt{x}-8\\sqrt[4]{x}\\\\[4pt]+16\\ln\\left(\\sqrt[4]{x}+2\\right)+C\\end{gathered}",
+      "solutionExplanation": "按 2 与 4 的最小公倍数令 u = ∜x（x = u⁴, dx = 4u³ du），约去 u 后得 4∫ u²/(u+2) du；按 u² = u²−4+4 拆项积分并回代 u² = √x 即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-22-1",
+          "goal": "第一步：选最小公倍数 4 令 x = u⁴，把混合根号统统化成整数次幂并约去 u",
+          "plain": "底下一边是平方根、一边是四次根，怎么同时干掉？看指数分母 2 和 4 的最小公倍数是 4！于是令 u = ∜x（那么 √x = u²，x = u⁴，dx = 4u³ du）。代进去以后先别急着拆，分子 u³ 与分母 (u² + 2u) 先各砍掉一个 u，瞬间减成超爽的 4u²/(u + 2)！",
+          "formula": "\\frac{4u^3\\,du}{u^2+2u}=\\frac{4u^2\\,du}{u+2}=4\\left(u-2+\\frac{4}{u+2}\\right)du",
+          "detail": "以后碰见 √x 配 ∛x，同样用 2 和 3 的最小公倍数 6 令 x = u⁶！",
+          "check": {
+            "prompt": "做 ∫ dx/(√x + 2∜x) 时，为了同时去掉 √x 和 ∜x 的根号，最佳换元是？",
+            "choices": [
+              "u = ∜x（即 x = u⁴）",
+              "u = x²",
+              "u = √x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！取 2 与 4 的最小公倍数 4，让 √x = u²、∜x = u 全变整次幂。",
+              "往反方向升幂只会让根号次数变得更大。",
+              "若取 u = √x，∜x 依然是 √u 还有根号，没化干净！"
+            ],
+            "prerequisite": "寻找分数幂 1/2 与 1/4 分母的最小公倍数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-22-2",
+          "goal": "第二步：乘进外头 4u³ 带来的因子 4，回代 u² = √x 且注意 4×4 = 16",
+          "plain": "跟第 19 题长得超像（不过那题前面是 3，这题 x=u⁴ 导出的 dx 前面是 4！）：把 4 乘进 u²/2 − 2u + 4 ln(u+2) 里，算出 2u² − 8u + 16 ln(u + 2)。最后记住 u² = (∜x)² = √x！",
+          "formula": "\\begin{gathered}4\\left(\\frac{u^2}{2}-2u+4\\ln(u+2)\\right)+C\\\\[4pt]=2\\sqrt{x}-8\\sqrt[4]{x}+16\\ln\\left(\\sqrt[4]{x}+2\\right)+C\\end{gathered}",
+          "detail": "题设 x > 0 所以 ∜x + 2 > 2 恒正，不用加绝对值；若写成 |∜x + 2| 也成立。",
+          "check": {
+            "prompt": "把外面的公因子 4 乘进去积分完后，对数 ln(∜x + 2) 前面的常数系数是？",
+            "choices": [
+              "8",
+              "16",
+              "4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "8 是中间 −8∜x 一次项前的系数（4 × (−2) = −8）。",
+              "找对了！外侧的 4 与真分式余数 4 相乘等于 +16。",
+              "u²/(u+2) 拆出的余数是 4，再乘外头 dx = 4u³ du 的系数 4 得 16。"
+            ],
+            "prerequisite": "计算 4 · ∫ [u − 2 + 4/(u + 2)] du 中第三项的常数倍。"
+          }
+        },
+        {
+          "id": "jc935-4-4-22-3",
+          "goal": "第三步：把 2∜x 简化成 ∜x，算算 ∫ dx/(√x + ∜x) 的对数系数 k",
+          "plain": "换成 ∫ dx/(√x + ∜x)（x > 0）：同样令 u = ∜x 化出 4∫ u²/(u + 1) du，代入 u = −1 看真分式余数是 1，乘上 4 得到 ln(∜x + 1) 前面的系数 k！",
+          "formula": "\\begin{gathered}2\\sqrt{x}-8\\sqrt[4]{x}\\\\[4pt]+16\\ln\\left(\\sqrt[4]{x}+2\\right)+C\\end{gathered}",
+          "detail": "记忆：4u²/(u + a) 积分的对数系数永远是 4a²（a=2 得 16，a=1 得 4）。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上，若 ∫ dx/(√x + ∜x) = 2√x − 4∜x + k ln(∜x + 1) + C，求正整数 k。",
+            "answer": 4,
+            "signFeedback": "由 4∫ u²/(u+1) du = 4∫[u − 1 + 1/(u+1)]du 可见最后系数为 4 × 1 = 4。",
+            "remediation": "令 u = ∜x（dx = 4u³ du）得 4∫ u²/(u+1) du = 2u² − 4u + 4 ln(u+1) + C = 2√x − 4∜x + 4 ln(∜x+1) + C，故 k = 4。",
+            "solution": "\\begin{gathered}u=\\sqrt[4]{x}\\implies 4\\int\\left(u-1+\\frac{1}{u+1}\\right)du\\\\[4pt]=2\\sqrt{x}-4\\sqrt[4]{x}+4\\ln(\\sqrt[4]{x}+1)+C\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-23",
@@ -17874,7 +19916,101 @@
       "回代 u = √[(1 + x)/(1 - x)] 并上下同乘 √(1 - x)，得 ln|(√(1 + x) - √(1 - x))/(√(1 + x) + √(1 - x))| + 2arctan√[(1 + x)/(1 - x)] + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "把整个分式根号设为 u = √[(1 + x)/(1 − x)] > 0，反解 x 关于 u² 的表达",
+        "text": "平方得 u²(1 − x) = 1 + x ⇒ x = (u² − 1)/(u² + 1)，再对其求微分得 dx = 4u/(u² + 1)² du。",
+        "formula": "u=\\sqrt{\\frac{1+x}{1-x}}\\implies x=\\frac{u^2-1}{u^2+1},\\;dx=\\frac{4u\\,du}{(u^2+1)^2}"
+      },
+      {
+        "change": "代回原式约去 (u² + 1)，再用 (u² − 1)+(u² + 1) 或加减分解出 2/(u² − 1) + 2/(u² + 1)",
+        "text": "4u²/[(u² − 1)(u² + 1)] 的分子 4u² = 2(u² + 1) + 2(u² − 1)！一秒裂开直接出对数和反正切！",
+        "formula": "\\int\\frac{4u^2\\,du}{(u^2-1)(u^2+1)}=\\int\\left(\\frac{2}{u^2-1}+\\frac{2}{u^2+1}\\right)du"
+      },
+      {
+        "change": "积分并给对数真数上下同乘 √(1 − x) 化去嵌套繁根式",
+        "text": "ln|(u − 1)/(u + 1)| 上下同乘 √(1 − x) 变身 ln|(√(1+x) − √(1−x))/(√(1+x) + √(1−x))|，优雅至极。",
+        "formula": "\\begin{gathered}\\ln\\left|\\frac{\\sqrt{1+x}-\\sqrt{1-x}}{\\sqrt{1+x}+\\sqrt{1-x}}\\right|\\\\[4pt]+2\\arctan\\sqrt{\\frac{1+x}{1-x}}+C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在分式根号 ∫ √[(1+x)/(1−x)] · dx/x 中令整只分式根号等于 u，将所有东西都变成偶对称的 u² 有理式，并用 4u² = 2(u²+1)+2(u²−1) 秒拆成对数与反正切。",
+      "prerequisites": [
+        "会由 (1 + x)/(1 − x) = u² 用分式反解 x = (u² − 1)/(u² + 1) 并求导得 dx = 4u/(u² + 1)² du",
+        "看懂 4u² = 2(u² + 1) + 2(u² − 1) 与 (u−1)/(u+1) 分子分母同乘 √(1−x) 的化简"
+      ],
+      "strategy": "radical-fraction-sub-arctan-ln",
+      "solution": "\\begin{gathered}u=\\sqrt{\\frac{1+x}{1-x}},\\;x=\\frac{u^2-1}{u^2+1}\\\\[4pt]I=\\int\\left(\\frac{2}{u^2-1}+\\frac{2}{u^2+1}\\right)du\\\\[4pt]=\\ln\\left|\\frac{\\sqrt{1+x}-\\sqrt{1-x}}{\\sqrt{1+x}+\\sqrt{1-x}}\\right|\\\\[4pt]+2\\arctan\\sqrt{\\frac{1+x}{1-x}}+C\\end{gathered}",
+      "solutionExplanation": "令 u = √[(1+x)/(1−x)] 反解 x = (u²−1)/(u²+1) 与 dx = 4u/(u²+1)² du，代入约出 4u²/[(u²−1)(u²+1)] = 2/(u²−1) + 2/(u²+1)，积分后对第一项有理整理即得。",
+      "steps": [
+        {
+          "id": "jc935-4-4-23-1",
+          "goal": "第一步：整块设 u = √[(1+x)/(1−x)]，求出 dx/x 化成 4u/[(u²−1)(u²+1)]",
+          "plain": "遇上 √[(ax+b)/(cx+d)] 这种分式开方，万试万灵的一招就是把整只根号设为 u！这里 u²(1−x) = 1+x 算出 x = (u²−1)/(u²+1)。求导算出 dx = 4u/(u²+1)² du 后再除以 x，(u²+1) 约掉一个，直接变出 4u²/[(u²−1)(u²+1)]！",
+          "formula": "\\begin{gathered}dx=\\frac{4u\\,du}{(u^2+1)^2}\\\\[4pt]\\implies u\\frac{dx}{x}=\\frac{4u^2\\,du}{(u^2-1)(u^2+1)}\\end{gathered}",
+          "detail": "题干 0 < |x| < 1 保证了根号下严格为正且 x ≠ 0（u ≠ 1）。",
+          "check": {
+            "prompt": "把 x = (u² − 1)/(u² + 1) 对 u 求导（用商的求导法）算出 dx 等于？",
+            "choices": [
+              "2u/(u² + 1)² du",
+              "4u/(u² + 1)² du",
+              "−4u/(u² + 1)² du"
+            ],
+            "correct": 1,
+            "feedback": [
+              "[2u(u²+1) − (u²−1)2u]/(u²+1)² = 2u[(u²+1) − (u²−1)] = 2u·2 = 4u，分子是 4u 不是 2u！",
+              "对！因为 (u²+1) − (u²−1) = +2，乘外面的 2u 恰得 +4u/(u² + 1)² du。",
+              "x = (u²−1)/(u²+1) 随 u > 0 单调递增，导数一定是正的。"
+            ],
+            "prerequisite": "计算 [(u² − 1)/(u² + 1)]′ = 4u/(u² + 1)²。"
+          }
+        },
+        {
+          "id": "jc935-4-4-23-2",
+          "goal": "第二步：用 4u² = 2(u²+1) + 2(u²−1) 极速拆分，积分后再同乘 √(1 − x)",
+          "plain": "仔细盯住 4u² = 2(u² + 1) + 2(u² − 1)：除以 (u² − 1)(u² + 1) 瞬间一分为二变 2/(u² − 1) + 2/(u² + 1)！2∫ du/(u² − 1) = 2·(1/2)ln|(u−1)/(u+1)| 正好约去 2 系数；后者 2∫ du/(u² + 1) = 2 arctan u！回代 u 后，对数上下乘 √(1 − x) 就变成清爽的分式！",
+          "formula": "\\begin{gathered}\\frac{u-1}{u+1}=\\frac{\\sqrt{\\frac{1+x}{1-x}}-1}{\\sqrt{\\frac{1+x}{1-x}}+1}\\\\[4pt]=\\frac{\\sqrt{1+x}-\\sqrt{1-x}}{\\sqrt{1+x}+\\sqrt{1-x}}\\\\[4pt]I=\\ln\\left|\\frac{\\sqrt{1+x}-\\sqrt{1-x}}{\\sqrt{1+x}+\\sqrt{1-x}}\\right|\\\\[4pt]+2\\arctan\\sqrt{\\frac{1+x}{1-x}}+C\\end{gathered}",
+          "detail": "若是再给第一个对数有理化分母写成 ln|(1 − √(1−x²))/|x|| 也可以，与题目最终标准形式完全等价。",
+          "check": {
+            "prompt": "拆开 4u²/[(u² − 1)(u² + 1)] = 2/(u² − 1) + 2/(u² + 1) 并积分后，两部分前面的系数依次分别是？",
+            "choices": [
+              "1 和 1",
+              "2 和 2",
+              "1 和 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2∫ du/(u² + 1) = 2 arctan u 的系数 2 没有东西可约，必须保留。",
+              "∫ 2/(u² − 1) du = 2·(1/2)ln|(u−1)/(u+1)| 要乘回公式的 1/2，约掉 2 后系数只有 1。",
+              "找对了！第一项 2 × (1/2) = 1，第二项保留系数 +2。"
+            ],
+            "prerequisite": "分别对 2/(u² − 1) 与 2/(u² + 1) 积分核对各自前面的系数。"
+          }
+        },
+        {
+          "id": "jc935-4-4-23-3",
+          "goal": "第三步：上下颠倒换成 ∫ √[(1 − x)/(1 + x)] · dx/x，验证正负号竟没变！",
+          "plain": "换成 ∫ √[(1 − x)/(1 + x)] · dx/x（0 < |x| < 1）：设 v = √[(1 − x)/(1 + x)]，这时 x = −(v²−1)/(v²+1)，你猜怎么着？dx 和 x 同时多出负号，做除法 dx/x 时两个负号又互相约掉了！算算末尾 arctan√[(1−x)/(1+x)] 前的系数 k！",
+          "formula": "\\begin{gathered}\\ln\\left|\\frac{\\sqrt{1+x}-\\sqrt{1-x}}{\\sqrt{1+x}+\\sqrt{1-x}}\\right|\\\\[4pt]+2\\arctan\\sqrt{\\frac{1+x}{1-x}}+C\\end{gathered}",
+          "detail": "从对称性看，做 x → −x 替换使 dx/x 不变而把 √[(1+x)/(1−x)] 翻成 √[(1−x)/(1+x)]，因此解的结构完全不变！",
+          "transfer": {
+            "prompt": "迁移练习：在 0 < |x| < 1 上，若 ∫ √[(1 − x)/(1 + x)] · (dx/x) = ln|(√(1−x) − √(1+x))/(√(1−x) + √(1+x))| + k arctan√[(1−x)/(1+x)] + C，求正整数 k。",
+            "answer": 2,
+            "signFeedback": "由 x = (1−v²)/(1+v²) 得 dx = −4v dv/(1+v²)²，而 dx/x 里两个负号抵消，积分依然得 +2 arctan v。",
+            "remediation": "令 v = √[(1−x)/(1+x)] 得 v·dx/x = 4v²/[(v²−1)(v²+1)] dv，与原题同形，故系数仍为 k = 2。",
+            "solution": "\\begin{gathered}v=\\sqrt{\\frac{1-x}{1+x}}\\implies v\\frac{dx}{x}=\\frac{4v^2\\,dv}{(v^2-1)(v^2+1)}\\\\[4pt]\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-arctan",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-4-24",
@@ -17900,7 +20036,98 @@
       "代入约分得 ∫ -(3/4) du = -(3/4)u + C = -(3/4)∛[(x + 2)/(x - 2)] + C。"
     ],
     "errorLabel": "换元积分法",
-    "chapter": 4
+    "chapter": 4,
+    "guidedHints": [
+      {
+        "change": "看清两个因子幂次之和 (2/3) + (4/3) = 2 是整数！把 (x − 2) 与 (x + 2) 分出来",
+        "text": "遇到 (ax+b)^p (cx+d)^q 且 p + q = −2 这种“有理幂指数和为负整数”题，抽出 1/[(x+2)(x−2)] 后，把剩下的凑成同一底数商的根式！",
+        "formula": "\\frac{1}{\\sqrt[3]{(x+2)^2(x-2)^4}}=\\frac{1}{x^2-4}\\sqrt[3]{\\frac{x+2}{x-2}}"
+      },
+      {
+        "change": "关键一步：整块设 u = ∛[(x + 2)/(x − 2)]，反解出 x 关于 u³ 的式子并微分",
+        "text": "由 u³ = (x + 2)/(x − 2) 反解 x = 2(u³ + 1)/(u³ − 1)，再顺手算出 x² − 4 与 dx 关于 u 的有理式。",
+        "formula": "u=\\sqrt[3]{\\frac{x+2}{x-2}}\\implies x=\\frac{2(u^3+1)}{u^3-1}"
+      },
+      {
+        "change": "把 x² − 4 与 dx 一起代入约分，不可思议地消成常数 −3/4！",
+        "text": "分子 dx = −12u²/(u³−1)² du、分母 x²−4 = 16u³/(u³−1)²，相除再乘 u 恰好是 −(3/4)du！",
+        "formula": "-\\frac34\\sqrt[3]{\\frac{x+2}{x-2}}+C"
+      }
+    ],
+    "teaching": {
+      "target": "在二项微分式里遇上分母两个一次因式的分数幂之和恰为整数 2 时，抽出一份 1/(x² − 4) 并令 u = ∛[(x+2)/(x−2)]，复杂因子会奇迹般全部约掉化作纯常数积分！",
+      "prerequisites": [
+        "能准确做幂指数改写：1/[(x+2)^(2/3)(x−2)^(4/3)] = [(x+2)/(x−2)]^(1/3) / [(x+2)(x−2)]",
+        "能由 u³ = (x+2)/(x−2) 正确解出 x 与计算 x² − 4 及 dx"
+      ],
+      "strategy": "binomial-rational-sub-cbrt-ratio",
+      "solution": "\\begin{gathered}\\frac{1}{(x+2)^{\\frac23}(x-2)^{\\frac43}}\\\\[4pt]=\\frac{1}{x^2-4}\\sqrt[3]{\\frac{x+2}{x-2}}\\\\[4pt]u=\\sqrt[3]{\\frac{x+2}{x-2}},\\;x=\\frac{2(u^3+1)}{u^3-1}\\\\[4pt]\\frac{u\\,dx}{x^2-4}=-\\frac34\\,du\\\\[4pt]\\implies I=-\\frac34\\sqrt[3]{\\frac{x+2}{x-2}}+C\\end{gathered}",
+      "solutionExplanation": "利用 2/3 + 4/3 = 2 把分母拆出 x² − 4，令 u = ∛[(x+2)/(x−2)] 反解 x = 2(u³+1)/(u³−1)；计算 dx = −12u²/(u³−1)² du 与 x²−4 = 16u³/(u³−1)²，代入相约后仅留 ∫ (−3/4)du。",
+      "steps": [
+        {
+          "id": "jc935-4-4-24-1",
+          "goal": "第一步：核对幂次拆成 [1/(x² − 4)] · ∛[(x+2)/(x−2)]（为什么分子里反而是 x+2？）",
+          "plain": "小心指数拆配别写反上下！我们要抽出分母 1/[(x+2)(x−2)]，也就是拿掉 (x+2)¹(x−2)¹。原来分母有 (x+2)^(2/3) 和 (x−2)^(4/3)：拿出 1 个 (x+2) 欠了 1/3 次方于是翻到分子上成 ∛(x+2)；拿出 1 个 (x−2) 刚好分母还留 (x−2)^(1/3)！所以整块成了 [1/(x²−4)] · ∛[(x+2)/(x−2)]！",
+          "formula": "\\begin{gathered}\\frac{1}{(x+2)^{\\frac23}(x-2)^{\\frac43}}\\\\[4pt]=\\frac{(x+2)^{\\frac13}}{(x+2)(x-2)^{\\frac43}}\\\\[4pt]=\\frac{1}{x^2-4}\\sqrt[3]{\\frac{x+2}{x-2}}\\end{gathered}",
+          "detail": "或者把 (x−2)² 直接抽成 1/(x−2)² 乘以 [(x−2)/(x+2)]^(2/3) 也一样能消元，而这种配 x²−4 的方式对称极了！",
+          "check": {
+            "prompt": "把 1 / [(x + 2)^(2/3) · (x − 2)^(4/3)] 抽出 1/(x² − 4) 后，外面剩下的三次根号是？",
+            "choices": [
+              "∛[(x + 2)²/(x − 2)]",
+              "∛[(x − 2)/(x + 2)]",
+              "∛[(x + 2)/(x − 2)]"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分子和分母各差一个 1/3 次，不是 2/3 次。",
+              "原分母里 (x−2) 的次方更重（4/3 > 1），抽走 (x−2)¹ 后它应当留在分母的 ∛ 底下。",
+              "对！(x+2)^(1/3) / [(x+2)(x−2) · (x−2)^(1/3)] = [1/(x²−4)] · ∛[(x+2)/(x−2)]，次方一分不差。"
+            ],
+            "prerequisite": "分别计算分母两个底数指数 2/3 − 1 = −1/3 与 4/3 − 1 = +1/3。"
+          }
+        },
+        {
+          "id": "jc935-4-4-24-2",
+          "goal": "第二步：设 u = ∛[(x+2)/(x−2)] 反解并约分：所有 u³, (u³−1)² 啪地全约空，净剩 −3/4！",
+          "plain": "最舒畅的约分来了！u³(x − 2) = x + 2 算得 x = 2(u³ + 1)/(u³ − 1)。算一下差值和平方差：x² − 4 = (x−2)(x+2) 分子化简出 16u³/(u³−1)²；求导算 dx 出 −12u²/(u³−1)² du。两式一除再乘上原本的 u：u³ 和 (u³−1)² 全军覆没，只剩 −12/16 = −3/4！",
+          "formula": "\\begin{gathered}\\frac{u\\cdot dx}{x^2-4}=u\\cdot\\frac{-12u^2/(u^3-1)^2}{16u^3/(u^3-1)^2}\\,du\\\\[4pt]=-\\frac34\\,du\\\\[4pt]\\implies I=-\\frac34\\sqrt[3]{\\frac{x+2}{x-2}}+C\\end{gathered}",
+          "detail": "导数倒推极稳：[−3/4·((x+2)/(x−2))^(1/3)]′ = −1/4·((x+2)/(x−2))^(−2/3)·[−4/(x−2)²] = +1/[(x+2)^(2/3)(x−2)^(4/3)]！",
+          "check": {
+            "prompt": "由 16u³/(u³ − 1)² 和 −12u²/(u³ − 1)² du 相约积分并回代后，答案前面的数字倍数（带符号）是？",
+            "choices": [
+              "−3/4",
+              "−4/3",
+              "+3/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！−12/16 = −3/4，负号保证导数里抵消 [−4/(x−2)²] 变回正的被积函数。",
+              "是分子 dx 的 12 除以分母 x²−4 的 16，得 −12/16 = −3/4 而不是 −4/3。",
+              "(x+2)/(x−2) 随 x > 2 单调递减（导数为 −4/(x−2)²），而原被积式永远为正，所以答案前必须带负号 −3/4！"
+            ],
+            "prerequisite": "计算 (−12u²)/(16u³) · u 并用 ((x+2)/(x−2))′ < 0 验证符号。"
+          }
+        },
+        {
+          "id": "jc935-4-4-24-3",
+          "goal": "第三步：缩掉 2 换成 ∫ dx / ∛[(x + 1)²(x − 1)⁴]，算出新常数系数 k",
+          "plain": "把 ±2 换成 ±1：同样 u = ∛[(x+1)/(x−1)] 反解 x = (u³+1)/(u³−1)（少了因子 2），看看此时系数变成原来的两倍还是不变，求 k！",
+          "formula": "-\\frac34\\sqrt[3]{\\frac{x+2}{x-2}}+C",
+          "detail": "也可不用解 x，直接靠 d[(x+1)/(x−1)] = −2 dx/(x−1)² 一步凑微分秒算：∫ [(x−1)/(x+1)]^(2/3) · [−1/2 d((x+1)/(x−1))] = −(3/2)[(x+1)/(x−1)]^(1/3)！",
+          "transfer": {
+            "prompt": "迁移练习：在 x ≠ ±1 上，若 ∫ dx / ∛[(x + 1)²(x − 1)⁴] = k ∛[(x + 1)/(x − 1)] + C，求系数 k。（可填小数或分数）",
+            "answer": -1.5,
+            "signFeedback": "由 [(x+1)/(x−1)]′ = −2/(x−1)² 可知凑微分会给出 (−3/2)，即 k = −1.5。",
+            "remediation": "设 u = ∛[(x+1)/(x−1)]，得 x = (u³+1)/(u³−1)，x²−1 = 4u³/(u³−1)²，dx = −6u²/(u³−1)² du ⇒ −(3/2)u + C，故 k = −1.5。",
+            "solution": "\\begin{gathered}u=\\sqrt[3]{\\frac{x+1}{x-1}},\\;x=\\frac{u^3+1}{u^3-1}\\\\[4pt]\\frac{u\\,dx}{x^2-1}=-\\frac64\\,du\\implies I=-\\frac32 u+C\\\\[4pt]\\implies k=-1.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-substitution",
+      "integral-family"
+    ]
   },
   {
     "id": "jc935-4-5-1",
