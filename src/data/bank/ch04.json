@@ -14102,7 +14102,7 @@
         "知道常数 −(1/2)ln 2 可以吸收进任意常数 C"
       ],
       "strategy": "trig-companion-pair-sub",
-      "solution": "\\begin{gathered}x=2\\sin t\\\\[4pt]I_1=\\int\\frac{\\cos t}{\\sin t+\\cos t}\\,dt\\\\[4pt]I_1+I_2=t,\\;I_1-I_2=\\ln|\\sin t+\\cos t|\\\\[4pt]I_1=\\frac12\\arcsin\\frac{x}{2}\\\\[4pt]+\\frac12\\ln\\left|x+\\sqrt{4-x^2}\\right|+C\\end{gathered}",
+      "solution": "\\begin{gathered}x=2\\sin t\\\\[4pt]I_1=\\int\\frac{\\cos t}{\\sin t+\\cos t}\\,dt\\\\[4pt]I_1+I_2=t\\\\[4pt]I_1-I_2=\\ln|\\sin t+\\cos t|\\\\[4pt]I_1=\\frac12\\arcsin\\frac{x}{2}\\\\[4pt]+\\frac12\\ln\\left|x+\\sqrt{4-x^2}\\right|+C\\end{gathered}",
       "solutionExplanation": "令 x = 2 sin t 得 I1 = ∫cos t/(sin t+cos t) dt，构造 I2 = ∫sin t/(sin t+cos t) dt 得 I1+I2=t、I1−I2=ln|sin t+cos t|，相加取半再把常数 −(1/2)ln 2 并入 C 即得。",
       "steps": [
         {
@@ -16736,7 +16736,7 @@
           "id": "jc935-4-3-20-1",
           "goal": "第一步：令 u = ln x 放出 e^u，化为标准循环积分 ∫ e^u sin u du",
           "plain": "sin 里面卡着一个 ln x，直接分部也可以（1·sin(ln x)），但写着 1/x 和 x 绕来绕去很容易乱！只要令 u = ln x（x = e^u, dx = e^u du），ln x 就脱身变成了光洁的 sin u，只添了一个指数搭档 e^u！",
-          "formula": "u=\\ln x\\implies x=e^u,\\;dx=e^u\\,du\\implies I=\\int e^u\\sin u\\,du",
+          "formula": "\\begin{gathered}u=\\ln x\\implies x=e^u\\\\[4pt]dx=e^u\\,du\\implies I=\\int e^u\\sin u\\,du\\end{gathered}",
           "detail": "x > 0 保证 u = ln x 为实数全轴一一映射。",
           "check": {
             "prompt": "作代换 u = ln x（x > 0）后，∫ sin(ln x) dx 化成的标准积分是？",
