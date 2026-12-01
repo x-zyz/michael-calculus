@@ -479,7 +479,7 @@ export const formulas: FormulaDefinition[] = [
     R`\int_0^1\frac{dx}{x^p}=\frac{1}{1-p}`, R`=\frac{1}{1-p}`,
     "p < 1 时收敛并取该值，p ≥ 1 时发散。"),
   f("improper-comparison", 5, "improper-integrals", "反常积分", "反常积分比较判别",
-    R`0\le f(x)\le g(x)\Longrightarrow\int_a^\infty f(x)\,dx\le\int_a^\infty g(x)\,dx`, R`\Longrightarrow\int_a^\infty f(x)\,dx\le\int_a^\infty g(x)\,dx`,
+    R`\begin{gathered}0\le f(x)\le g(x)\\[4pt]\Longrightarrow\int_a^\infty f(x)\,dx\le\int_a^\infty g(x)\,dx\end{gathered}`, R`\int_a^\infty g(x)\,dx`,
     "f、g 在有限子区间可积。当右侧积分收敛时左侧也收敛。若比较式仅在远处成立，可从该处开始比较。"),
   f("improper-limit-comparison", 5, "improper-integrals", "反常积分", "反常积分极限比较判别",
     R`\lim_{x\to\infty}\frac{f(x)}{g(x)}=L\in(0,\infty)`, R`=L\in(0,\infty)`,
