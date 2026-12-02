@@ -2,7 +2,15 @@
 
 本文件是 `main` 的权威交接。旧工作树先读 [AGENTS.md](../AGENTS.md)，再查阅 [main 上的本文件](https://github.com/x-zyz/michael-calculus/blob/main/docs/AI_HANDOFF.md)。接手任务时核对远程提交、工作树和未提交改动，保留其他 Agent 的工作树与分支。分支状态、版本与验证结果以 Git、源码及实际回读为准。
 
-## 当前发布基线 · v1.7.1
+## 当前发布基线 · v1.8.1
+
+- [正式版 v1.8.1](https://github.com/x-zyz/michael-calculus/releases/tag/v1.8.1) 来源提交 `0b7dececc12af57ec804a7a9452e5a89e1b21551`（[PR #29](https://github.com/x-zyz/michael-calculus/pull/29)，标签对象 `4b98e88f60aa6d67708e26a7823440b391ecb411`）。[PR #28](https://github.com/x-zyz/michael-calculus/pull/28) 集成 [PR #27](https://github.com/x-zyz/michael-calculus/pull/27) 和 Antigravity 的第四章章末 45 道 `53d8897`、第五章核心 34 道 `5a79250`。v1.8.0 保留原标签，其 Android Release 因旧补救测试样本失效未发布。
+- 题库共 1,693 道，1,072 组逐步提示和 1,072 套 ELI5。第四章 241/241 道、第五章核心 34 道已覆盖。79 道新增题均通过 360×740 下四状态和公式检查。主线 152 项 Vitest、5 项签名与备份校验通过，[签名发布](https://github.com/x-zyz/michael-calculus/actions/runs/46786184860) 的 1,004 项 Playwright、Android 签名构建和 Lint 通过（20 项浏览器测试按条件跳过）。本地额外通过 6 项 PWA 离线和升级回归。
+- APK `com.michael.calculus` 1.8.1 / `versionCode 57`，8,272,793 字节，SHA-256 `8493dea67bce9d9b126b17cfd0470a7c02def454dc4bc6cd24b7d3b1f95ab54f`。独立验包固定证书 SHA-256 `8d7d3a0c3cccb6130ce83dc1d71c7c9721d4266c085f5a68f4b9df8027751706`。离线 ZIP 为 5,264,016 字节，SHA-256 `182e3a9cbf842e2c88b9101bc63827a08f64b9a131cf196597bc6301b634d191`。
+- [应用内稳定清单](https://update.0979019203.top/calculus/stable/android/latest.json) 已经通过 Tailscale 部署到 VPS，实测 HTTP 200，版本 1.8.1 / build 57 / 序列 57。公网 APK HTTP 200，哈希与 Release 一致。[Pages](https://x-zyz.github.io/michael-calculus/) 的 `sw.js` 为 `michael-calculus-v1.8.1`，入口 `index--rr_9LEu.js` 和 `index-BESEBkpm.css` 返回 HTTP 200，哈希与本地构建一致。Android 真机覆盖安装仍待验证。
+- 导航为首页、课程、练习、公式，原图像入口已并入课程实验。此次也修复连续切题跳动和公式模式叠字，统一了浮动选项卡玻璃效果。
+
+## v1.7.1 发布记录
 
 - [v1.7.1](https://github.com/x-zyz/michael-calculus/releases/tag/v1.7.1) 发布提交为 `aac22e2aac6674444cd8bcb79d313d60b6fc3547`（[PR #22](https://github.com/x-zyz/michael-calculus/pull/22)，标签对象 `529250a2fde6d20ba04b53c6daab4450f3f12297`）。先前 `v1.7.0` 的 Android 发布已取消，保留原标签。v1.7.1 集成 [PR #21](https://github.com/x-zyz/michael-calculus/pull/21) 的题库和练习更新，以及 Android 上下系统栏随深浅主题切换的修复。
 - 题库校验为 1,693 题、993 组逐步提示、993 套 ELI5，KaTeX、Schema、引用和索引均通过。主线 [UI 回归](https://github.com/x-zyz/michael-calculus/actions/runs/46668566776) 通过 145 项 Vitest、842 项 Playwright（20 项按条件跳过）。[签名工作流](https://github.com/x-zyz/michael-calculus/actions/runs/46668628943) 的签名 APK 构建及 `lintRelease` 成功，MuMu 验证了调试包深色冷启动的上下边缘。
