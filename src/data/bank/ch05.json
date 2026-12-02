@@ -7684,7 +7684,97 @@
       "当 x = π/6 时，y'(π/6) = cos(π/6) = √3/2。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "求变上限积分对上限 x 的导数：直接将积分号里变量 t 替换为上限 x",
+        "text": "套用微积分基本定理 d/dx ∫₀ˣ f(t)dt = f(x)，不用先算出原函数 sin x 再求导！",
+        "formula": "\\frac{dy}{dx}=\\cos x"
+      },
+      {
+        "change": "依次将 x = 0 与 x = π/6 代入导函数 dy/dx = cos x",
+        "text": "千万盯住是 cos x（不是 sin x）：在 0 处 cos 0 = 1，在 π/6 处 cos(π/6) = √3/2！",
+        "formula": "\\begin{gathered}y'(0)=\\cos 0=1,\\quad y'\\!\\left(\\frac{\\pi}{6}\\right)\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\end{gathered}"
+      },
+      {
+        "change": "也可先积出显式函数 y = sin x 再求导验证：dy/dx = (sin x)′ = cos x",
+        "text": "两路验证结果一模一样。",
+        "formula": "y=\\sin x\\implies y'=\\cos x"
+      }
+    ],
+    "teaching": {
+      "target": "实操微积分基本定理最直接的形态：已知连续函数 cos t 的变上限积分 y = ∫₀ˣ cos t dt，不用先积再导、直接一步剥去积分号把 t 换成 x 得 y′ = cos x，代入 0 与 π/6 算出 1 与 √3/2。",
+      "prerequisites": [
+        "记住若 f 在 [a, b] 连续，则 (∫ₐˣ f(t)dt)′ = f(x)",
+        "背熟特殊角三角值 cos 0 = 1、cos(π/6) = √3/2（切莫与 sin 记反）"
+      ],
+      "strategy": "ftc-basic-int-cos-t-at-0-and-pi6",
+      "solution": "\\begin{gathered}\\frac{dy}{dx}=\\cos x\\\\[4pt]y'(0)=1,\\\\[4pt]y'\\!\\left(\\frac{\\pi}{6}\\right)\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\end{gathered}",
+      "solutionExplanation": "因 cos t 连续，由微积分基本定理直接得 dy/dx = cos x，分别代入 x = 0 和 π/6 计算即得 1 和 √3/2。",
+      "steps": [
+        {
+          "id": "jc935-5-2-1-1",
+          "goal": "第一步：剥掉积分号得 y′(x) = cos x（警惕不要误对 cos 再求导成 −sin x）",
+          "plain": "遇见变上限积分求导，最常见的新手毛病就是顺手把被积函数再求一次导——打住！积分号跟求导互为逆运算，两者正好相互抵消！对 ∫₀ˣ cos t dt 求导就是还原出 cos x 本尊（千万别写成 −sin x！）！至于下限 0，不管写 ∫₀ˣ 还是 ∫₁₀₀ˣ，常数下限对导数一点影响都没有，照样得 cos x。",
+          "formula": "\\frac{d}{dx}\\int_0^x\\cos t\\,dt=\\cos x",
+          "detail": "若是下限换成未知数而写成 ∫ₓ⁰ cos t dt，得先反转上下限变出负号 −cos x。",
+          "check": {
+            "prompt": "计算 y = ∫₀ˣ cos t dt 的一阶导数 dy/dx 时，下列哪种做法才是正确且最不易出错的？",
+            "choices": [
+              "用积分与求导互逆：直接将被积变量 t 换为上限 x，得 dy/dx = cos x",
+              "对 cos x 求一次导，得 dy/dx = −sin x",
+              "直接写出 ∫₀ˣ cos t dt = sin x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "微积分基本定理直接把 ∫ₐˣ 的求导抵消掉，原原本本吐出被积函数 cos x。",
+              "那是把原函数 y 误认作 cos x 本身才多求了一次导。",
+              "题目要求的是导数 dy/dx，不是要求原函数 y(x) = sin x。"
+            ],
+            "prerequisite": "叙述微积分基本定理 (∫ₐˣ f(t)dt)′ = f(x) 的直接应用。"
+          }
+        },
+        {
+          "id": "jc935-5-2-1-2",
+          "goal": "第二步：代入 x = 0 与 x = π/6，准确读取 cos 0 = 1 与 cos(π/6) = √3/2",
+          "plain": "得到 y′(x) = cos x 后，代点就像查表：x = 0 时 cos 0 = 1（在起点 0 处积分面积恰好以斜率 1 往上涨！）；x = π/6（30 度）时 cos(π/6) = √3/2 ≈ 0.866（比 0 处稍缓一些）。提醒一句：x = π/6 时 sin(π/6) = 1/2 而 cos(π/6) = √3/2，别搞混啦！",
+          "formula": "\\cos 0=1,\\quad \\cos\\frac{\\pi}{6}=\\frac{\\sqrt{3}}{2}",
+          "detail": "顺手写实显式函数验算：y(x) = sin x 显然有 y(0)=0、y′(x)=cos x，完全无误。",
+          "check": {
+            "prompt": "把 x = 0 与 x = π/6 代入导函数 y′(x) = cos x 时，常见的三角函数数值误填通常是哪一个？",
+            "choices": [
+              "错把 cos(π/6) 算成大于 1",
+              "因为下限是 0 导致 y′(0) 恒等于 0",
+              "错把 y′(0) 记为 0、或错把 cos(π/6) 当成了 sin(π/6) = 1/2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "余弦值恒小于等于 1。",
+              "下限决定的是积分值 y(0) = 0，而导数值 y′(0) 取决于被积函数在 0 处的高度 cos 0 = 1。",
+              "cos 0 恰是最高点 1（不同于 sin 0 = 0），且 cos 30° = √3/2 > 1/2 = sin 30°。"
+            ],
+            "prerequisite": "区分 y(0) = 0 与导数 y′(0) = cos 0 = 1，核对 cos(π/6) = √3/2。"
+          }
+        },
+        {
+          "id": "jc935-5-2-1-3",
+          "goal": "第三步：同法求变上限函数 z(x) = ∫₀ˣ (2 cos t + 3)dt 在 x = π/3 处的导数 z′(π/3) = 4",
+          "plain": "把被积函数稍微加胖一点：设 z(x) = ∫₀ˣ (2 cos t + 3)dt，直接一步剥开积分号写出 z′(x)，再把 x = π/3 代进去算出整洁常数！",
+          "formula": "\\begin{gathered}z'(x)=2\\cos x+3\\\\[4pt]\\implies z'\\!\\left(\\frac{\\pi}{3}\\right)=?\\end{gathered}",
+          "detail": "cos(π/3) = 1/2，所以 z′(π/3) = 2×(1/2) + 3 = 1 + 3 = 4！",
+          "transfer": {
+            "prompt": "迁移练习：设 z(x) = ∫₀ˣ (2 cos t + 3)dt，求导数值 z′(π/3)。",
+            "answer": 4,
+            "signFeedback": "由 z′(x) = 2 cos x + 3，代入 cos(π/3) = 1/2 得 2×(1/2) + 3 = 4。",
+            "remediation": "套变上限求导公式得 z′(x) = 2 cos x + 3，代 x = π/3 得 2·(1/2) + 3 = 4。",
+            "solution": "\\begin{gathered}z'(x)=2\\cos x+3\\\\[4pt]\\implies z'\\!\\left(\\frac{\\pi}{3}\\right)\\\\[4pt]=2\\cdot\\frac12+3=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative"
+    ]
   },
   {
     "id": "jc935-5-2-2",
@@ -7710,7 +7800,98 @@
       "化简得 dy/dx = 2 tan t（cos t ≠ 0）。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "方程是参数 t 表达的两个变上限积分：分别对参数 t 求导得 x′(t) 与 y′(t)",
+        "text": "不用把积分积成 sin t 与 2(1 − cos t)，微积分基本定理一口气吐出速度分量！",
+        "formula": "x'(t)=\\cos t,\\quad y'(t)=2\\sin t"
+      },
+      {
+        "change": "套用第 2 章参数方程求导公式 dy/dx = y′(t) / x′(t)（条件已保 cos t ≠ 0）",
+        "text": "务必留神谁在上谁在下：y 的导数 2 sin t 放分子，x 的导数 cos t 放分母！",
+        "formula": "\\begin{gathered}\\frac{dy}{dx}=\\frac{y'(t)}{x'(t)}\\\\[4pt]=\\frac{2\\sin t}{\\cos t}\\end{gathered}"
+      },
+      {
+        "change": "化简商式 sin t / cos t = tan t，得出 dy/dx = 2 tan t",
+        "text": "若是大意颠倒写成 (1/2)cot t，代个小角度 t → 0⁺ 一看 y 升慢 x 跑快立刻会戳穿错误！",
+        "formula": "\\frac{dy}{dx}=2\\tan t"
+      }
+    ],
+    "teaching": {
+      "target": "把“变上限积分求导”嫁接到“参数方程求切线斜率”：两路坐标分别对参数 t 剥掉积分号得 dx/dt = cos t 与 dy/dt = 2 sin t，直接作比 y′/x′ = 2 tan t。",
+      "prerequisites": [
+        "记住微积分基本定理能直接把参数积分变成速度 dx/dt 和 dy/dt",
+        "牢记参数求导比是 (dy/dt)/(dx/dt)，切莫上下颠倒"
+      ],
+      "strategy": "parametric-integral-2tan-t",
+      "solution": "\\begin{gathered}\\frac{dx}{dt}=\\cos t,\\\\[4pt]\\frac{dy}{dt}=2\\sin t\\\\[4pt]\\frac{dy}{dx}\\\\[4pt]=\\frac{dy/dt}{dx/dt}\\\\[4pt]=\\frac{2\\sin t}{\\cos t}=2\\tan t\\end{gathered}",
+      "solutionExplanation": "对 t 应用变上限积分求导得 dx/dt = cos t, dy/dt = 2 sin t，代入参数方程求导公式 dy/dx = (dy/dt)/(dx/dt) 即得 2 tan t。",
+      "steps": [
+        {
+          "id": "jc935-5-2-2-1",
+          "goal": "第一步：不硬算积分直接求速度分量 x′(t) = cos t, y′(t) = 2 sin t，并盯死 y′/x′ 顺序",
+          "plain": "跟前道核心题 p191 思路全通：坐标系里的 x 和 y 都各自用 ∫₀ᵗ 藏了起来！直接拿参数 t 求导，两个积分号瞬间消失——横向速度 dx/dt = cos t，竖向速度 dy/dt = 2 sin t！接着写斜率永远记住“Δy 比 Δx”，所以 2 sin t 当分子、cos t 当分母，约出 2 tan t！",
+          "formula": "\\begin{gathered}\\frac{dy}{dx}=\\frac{2\\sin t}{\\cos t}=2\\tan t\\\\[4pt](\\cos t\\neq 0)\\end{gathered}",
+          "detail": "为什么题干偏加一句 cos t ≠ 0？正因为 dx/dt = cos t 站在分母上，不允许除以 0（垂直切线处另外讨论）！",
+          "check": {
+            "prompt": "求本题参数积分方程组的切线斜率 dy/dx 时，下列推导最直接且符合条件“cos t ≠ 0”的是？",
+            "choices": [
+              "先算 dx/dt 与 dy/dt，再用 (dx/dt)/(dy/dt) = (1/2)cot t",
+              "先算 dx/dt = cos t 与 dy/dt = 2 sin t，再相除得 dy/dx = (2 sin t)/cos t = 2 tan t",
+              "直接用被积函数积分后的 sin t 乘 2(1 − cos t)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分子分母倒置算出来的是 dx/dy 而不是切线斜率 dy/dx。",
+              "完全正确！y′ 在上、x′ 在下，且 cos t ≠ 0 保证分母 dx/dt 不为零。",
+              "dy/dx 来自两导数相除而不是原积分表达式相乘。"
+            ],
+            "prerequisite": "分别对 x(t), y(t) 求导并用 y′(t)/x′(t) 化简。"
+          }
+        },
+        {
+          "id": "jc935-5-2-2-2",
+          "goal": "第二步：用显式消参 y = 2 − 2√(1 − x²) 与 t = 0 处切线验证 2 tan t 绝对准确",
+          "plain": "想彻底踏实？把实际轨迹算出来对一对：x = sin t、y = 2(1 − cos t)。在 t = 0 附近，x ≈ t、y ≈ t²，所以 y = 2(1 − √(1 − x²)) ≈ x²，斜率 dy/dx ≈ 2x ≈ 2t！看我们的公式 2 tan t 在 t → 0 时正趋近 2t！完全一致！（顺便看出若是颠倒写成 (1/2)cot t 在 0 处就发散成无穷大，当场穿帮！）",
+          "formula": "\\begin{gathered}t\\to 0:\\;y\\approx x^2\\\\[4pt]\\implies\\frac{dy}{dx}\\approx 2t\\approx 2\\tan t\\end{gathered}",
+          "detail": "小角度趋近检验法能瞬间踢飞一切分子分母颠倒的错误结果。",
+          "check": {
+            "prompt": "用 t = 0 处“x = sin t ≈ t, y = 2(1 − cos t) ≈ t²（故切线水平，斜率为 0）”快速检测备选公式，如何立刻看出 2 tan t 对而 (1/2)cot t 错？",
+            "choices": [
+              "当 t = 0 时 2 tan 0 = 0 符合水平切线，而 cot 0 = ∞ 荒谬发散",
+              "当 t = 0 时两者全都等于 2",
+              "因为 t = 0 时 x′(0) = 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "一点就透！t = 0 处 y(t) 有极小值（水平切线 dy/dx = 0），只有 2 tan 0 = 0 匹配真实切线。",
+              "cot 0 无意义发散，与水平切线明显矛盾。",
+              "t = 0 时 x′(0) = cos 0 = 1 ≠ 0、y′(0) = 2 sin 0 = 0，因此分母正常而分子为 0。"
+            ],
+            "prerequisite": "代入 t = 0 比较 2 tan 0 与 (1/2)cot 0 的极限行为。"
+          }
+        },
+        {
+          "id": "jc935-5-2-2-3",
+          "goal": "第三步：在斜角时刻 t = π/4 处算出切线斜率 dy/dx = 2",
+          "plain": "沿用本题刚推导出的斜率表达式 dy/dx = 2 tan t：把时刻 t = π/4 代进去，算出该时刻曲线上对应点的切线斜率数值！",
+          "formula": "\\begin{gathered}\\left.\\frac{dy}{dx}\\right|_{t=\\pi/4}\\\\[4pt]=2\\tan\\frac{\\pi}{4}=?\\end{gathered}",
+          "detail": "tan(π/4) = 1，故 2 × 1 = 2！",
+          "transfer": {
+            "prompt": "迁移练习：承接本题方程 x = ∫₀ᵗ cos u du，y = ∫₀ᵗ 2 sin u du，求 t = π/4 处的切线斜率 dy/dx。",
+            "answer": 2,
+            "signFeedback": "由 dy/dx = 2 tan t 代入 t = π/4 得 2×1 = 2。",
+            "remediation": "由前步得 dy/dx = 2 tan t，代入 t = π/4（tan(π/4) = 1）得斜率为 2。",
+            "solution": "\\begin{gathered}\\left.\\frac{dy}{dx}\\right|_{t=\\pi/4}\\\\[4pt]=2\\tan\\frac{\\pi}{4}=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "parametric"
+    ]
   },
   {
     "id": "jc935-5-2-3",
@@ -7736,7 +7917,98 @@
       "解得 dy/dx = −e^(−2y) sin x。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "这是一个包含变上限积分 ∫₀ʸ e^(2t)dt 的隐函数方程：方程左右两边同时对 x 求导",
+        "text": "关键在于第一项的积分上限是关于 x 的未知函数 y(x)，千万记住链式法则！",
+        "formula": "\\begin{gathered}\\frac{d}{dx}\\int_0^y e^{2t}\\,dt\\\\[4pt]+\\frac{d}{dx}\\int_0^x\\sin t\\,dt=0\\end{gathered}"
+      },
+      {
+        "change": "把第一项按复合上限求导：代上限 t = y 进被积函数 e^(2t) 得 e^(2y)，再乘以内层导数 dy/dx",
+        "text": "第二项是普通对 x 变限，直接变成 sin x；右边常数 0 求导还是 0。",
+        "formula": "e^{2y}\\frac{dy}{dx}+\\sin x=0"
+      },
+      {
+        "change": "移项并两边除以 e^(2y)（写为负指数 e^(−2y)）：得出 dy/dx = −e^(−2y)sin x",
+        "text": "切忌忘记加负号，或者忘乘链式导数 dy/dx！",
+        "formula": "\\frac{dy}{dx}=-e^{-2y}\\sin x"
+      }
+    ],
+    "teaching": {
+      "target": "打通“变上限积分求导 + 隐函数链式求导”合体技：对方程 ∫₀ʸ e^(2t)dt + ∫₀ˣ sin t dt = 0 两边同对 x 求导，给上限 y 补乘上内层导数 dy/dx 导出 e^(2y)·y′ + sin x = 0，解得 y′ = −e^(−2y) sin x。",
+      "prerequisites": [
+        "知道当积分上限为隐函数 y(x) 时，d/dx ∫₀ʸ f(t)dt = f(y)·(dy/dx)",
+        "熟练做隐函数求导后的移项整理（且 e^(2y) > 0 恒非零可放心相除）"
+      ],
+      "strategy": "implicit-ftc-exp2t-sint",
+      "solution": "\\begin{gathered}e^{2y}\\frac{dy}{dx}+\\sin x=0\\\\[4pt]\\implies\\frac{dy}{dx}\\\\[4pt]=-e^{-2y}\\sin x\\end{gathered}",
+      "solutionExplanation": "方程两边对 x 求导，左端第一项因上限 y 依赖 x 而乘上 dy/dx 得 e^(2y)(dy/dx)，第二项直接得 sin x，移项整理即得 dy/dx = −e^(−2y)sin x。",
+      "steps": [
+        {
+          "id": "jc935-5-2-3-1",
+          "goal": "第一步：方程两边同对 x 求导，给上限 y 补足链式因子 y′（拒绝错写成裸 e^(2y)）",
+          "plain": "别被积号吓到——其实不用把 ∫₀ʸ e^(2t)dt 积成 (e^(2y)−1)/2 再求导！记住核心：y 是藏起来的关于 x 的函数 y(x)，因此第一项对 x 求导是把外层 ∫₀^u e^(2t)dt 对 u 求导得出 e^(2y)，再紧跟着乘上内层 y 对 x 的导数 dy/dx！第二项本来上限就是 x，干脆地得出 +sin x = 0！",
+          "formula": "\\begin{gathered}\\frac{d}{dx}\\int_0^{y(x)}e^{2t}\\,dt\\\\[4pt]=e^{2y}\\frac{dy}{dx}\\end{gathered}",
+          "detail": "如果先把原函数写出来核实：[(e^(2y)−1)/2 + (1 − cos x)]′ = e^(2y)·y′ + sin x = 0 —— 一字不差！而且哪怕里面的积分算不出原函数（如 e^(t²)），这套变上限隐函数求导法依然通杀！",
+          "check": {
+            "prompt": "对方程 ∫₀ʸ e^(2t)dt + ∫₀ˣ sin t dt = 0 两边同时关于自变量 x 求导，第一项按复合变限求导法则准确写出什么？",
+            "choices": [
+              "e^(2y)（无需乘 dy/dx）",
+              "2e^(2y)·(dy/dx)（把指数里的 2 也当作外导因子乘出来）",
+              "e^(2y)·(dy/dx)（先将 t 换作上限 y，再补乘上限导数 y′）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "丢掉了 dy/dx 就连未知数导数本身都消没了，无法求解隐函数导数！",
+              "积分求导直接吐出被积函数 e^(2t) 在上限的值，并不额外对 e^(2y) 求导多乘 2。",
+              "完全正确！外层导数是 e^(2y)，内层上限函数 y(x) 对 x 求导贡献关键的 dy/dx。"
+            ],
+            "prerequisite": "应用复合上限微积分基本定理对 ∫₀^{y(x)} f(t)dt 关于 x 求导。"
+          }
+        },
+        {
+          "id": "jc935-5-2-3-2",
+          "goal": "第二步：移项变负号、写成指数负幂 −e^(−2y) sin x，核实正负定性",
+          "plain": "得到 e^(2y)·(dy/dx) + sin x = 0 之后就纯是移项小学算术啦：把 +sin x 搬到等号右边变成 −sin x，再除以永远大于零的系数 e^(2y)（即乘以 e^(−2y)），立刻得出 dy/dx = −e^(−2y)sin x！别忘记移项带出来的那个负号！",
+          "formula": "\\begin{gathered}e^{2y}\\frac{dy}{dx}=-\\sin x\\\\[4pt]\\implies\\frac{dy}{dx}=-e^{-2y}\\sin x\\end{gathered}",
+          "detail": "看直觉也很合理：当 x ∈ (0, π) 时 sin x > 0，第二块 ∫₀ˣ sin t dt 在一直往上涨，为了保持总和永远为 0，y 必须往下降，因此 dy/dx < 0 必带负号！",
+          "check": {
+            "prompt": "从 e^(2y)·(dy/dx) + sin x = 0 解出 dy/dx = −e^(−2y)sin x 时，为什么可以不加分母非零限制而放心除以 e^(2y)，且结果为什么带负号？",
+            "choices": [
+              "因为 e^(2y) 仅当 y = 0 时才非零",
+              "因 e^(2y) 恒正（绝不等于 0），移项 +sin x 过等号后变为负的 −sin x",
+              "因为 sin x 求导产生负号"
+            ],
+            "correct": 1,
+            "feedback": [
+              "e^(2y) 对全体实数 y 恒严格大于 0。",
+              "找对了！指数函数 e^(2y) 严格 > 0，分母恒非零，且从积分和恒为 0 移项必然诞生负号。",
+              "这里对 ∫₀ˣ sin t dt 求导得到的是正的 +sin x（不求 sin 的导数），负号完全源自移项解方程。"
+            ],
+            "prerequisite": "说明指数项恒正保可除性及方程移项符号变化。"
+          }
+        },
+        {
+          "id": "jc935-5-2-3-3",
+          "goal": "第三步：在特值点 (x, y) = (π/2, 0) 处代值算出切线斜率 −1",
+          "plain": "代入本隐函数方程上的一点 (x, y) = (π/2, 0)（注意当 x = 0, y = 0 也在上头；若把右侧换作某常数使 (π/2, 0) 满足同一微分关系 e^(2y)y′ + sin x = 0），利用刚刚解出的 dy/dx = −e^(−2y) sin x 算出这一点的斜率值！",
+          "formula": "\\begin{gathered}\\left.\\frac{dy}{dx}\\right|_{(x,y)=(\\pi/2,0)}\\\\[4pt]=-e^0\\sin\\frac{\\pi}{2}=?\\end{gathered}",
+          "detail": "e⁰ = 1，sin(π/2) = 1，负号加上去正好得 −1！",
+          "transfer": {
+            "prompt": "迁移练习：若隐函数满足微分关系 e^(2y)(dy/dx) + sin x = 0（即 dy/dx = −e^(−2y)sin x），求点 (x, y) = (π/2, 0) 处的切线斜率 dy/dx。",
+            "answer": -1,
+            "signFeedback": "因 −e^(−2·0)·sin(π/2) = −1×1 = −1（注意前面的负号）。",
+            "remediation": "在 dy/dx = −e^(−2y) sin x 中代入 x = π/2, y = 0，得 −e⁰·sin(π/2) = −1。",
+            "solution": "\\begin{gathered}\\left.\\frac{dy}{dx}\\right|_{(\\pi/2,0)}\\\\[4pt]=-e^0\\sin\\frac{\\pi}{2}=-1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-4",
@@ -7762,7 +8034,98 @@
       "当 x < 1 时 I'(x) < 0，当 x > 1 时 I'(x) > 0，故 x = 1 是唯一极值点（极小值点）。"
     ],
     "errorLabel": "单调性与极值判别",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "求极值先求一阶导 I′(x)：直接用微积分基本定理，不用也不可能把 ∫ e^(−t²)dt 算出来！",
+        "text": "这函数没有初等原函数，专门就是考你直接利用 I′(x) = (x − 1)e^(−x²) 判断极值！",
+        "formula": "I'(x)=(x-1)e^{-x^2}"
+      },
+      {
+        "change": "找驻点 I′(x) = 0：因指数因子 e^(−x²) > 0 恒为正，唯一驻点由一次因子 x − 1 = 0 决定",
+        "text": "得唯一驻点 x = 1，而且导数的正负符号完全只看 (x − 1) 的正负！",
+        "formula": "e^{-x^2}>0\\implies I'(x)=0\\iff x=1"
+      },
+      {
+        "change": "套用第 3 章一阶导判别法检验左右变号：x < 1 时 I′ < 0（降）、x > 1 时 I′ > 0（升）",
+        "text": "左降右升的 V 谷底必然是极小值点（而且还是全局唯一最小值点）。",
+        "formula": "I'\\!:\\;-\\xrightarrow{x=1}+\\implies\\text{min at }x=1"
+      }
+    ],
+    "teaching": {
+      "target": "攻克“无初等原函数也能轻松找极值”经典题型：对 I(x) = ∫₀ˣ (t − 1)e^(−t²)dt 直接剥积号得 I′(x) = (x − 1)e^(−x²)，利用恒正高斯因子 e^(−x²) > 0 锁定唯一变号点 x = 1 为左降右升极小值点。",
+      "prerequisites": [
+        "明白不依赖显式积分一样能用基本定理求导判断单调与极值",
+        "掌握一阶导数判别法：f′ 在驻点左侧为负、右侧为正 ⇒ 极小值点"
+      ],
+      "strategy": "ftc-extrema-gauss-xminus1-min",
+      "solution": "\\begin{gathered}I'(x)=(x-1)e^{-x^2}=0\\\\[4pt]\\implies x=1\\\\[4pt]I'(x)<0\\;(x<1),\\\\[4pt]I'(x)>0\\;(x>1)\\\\[4pt]\\implies\\text{unique local min at }x=1\\end{gathered}",
+      "solutionExplanation": "求导得 I′(x) = (x − 1)e^(−x²)；因 e^(−x²) 恒正，得唯一驻点 x = 1，且其左侧导负递减、右侧导正递增，故 x = 1 是唯一极小值点。",
+      "steps": [
+        {
+          "id": "jc935-5-2-4-1",
+          "goal": "第一步：剥去积分号求一阶导 I′(x) = (x − 1)e^(−x²)，靠 e^(−x²) 恒正瞬间定位 x = 1",
+          "plain": "一看被积函数里带了个 e^(−t²)，学过高等数学都知道这玩意儿积不出初等函数！命题老师就是要考验你别闷头去积它——求极值只需要知道导数 I′(x) 长啥样就行！微积分基本定理一挥手：I′(x) = (x − 1)e^(−x²)！因为正态分布因子 e^(−x²) 永远严格大于 0，所以这坨乘积是正还是负、在哪里等于 0，百分之百只看前面的 (x − 1)！唯一驻点毫无疑问就是 x = 1！",
+          "formula": "\\begin{gathered}I'(x)=(x-1)e^{-x^2},\\quad e^{-x^2}>0\\\\[4pt]\\implies I'(x)=0\\iff x=1\\end{gathered}",
+          "detail": "千万别画蛇添足把 (x − 1)e^(−x²) 再拿去求导，那是算二阶导 I″（一阶驻点必须先把导数自身设为 0！）。",
+          "check": {
+            "prompt": "对于无法写出初等原函数的变上限函数 I(x) = ∫₀ˣ (t − 1)e^(−t²)dt，为什么能一步锁定 x = 1 是唯一驻点？",
+            "choices": [
+              "由基本定理直接得 I′(x) = (x − 1)e^(−x²)，且恒有 e^(−x²) > 0 故零点仅 x = 1",
+              "因为 t = 0 处积分等于 0",
+              "因为 (t − 1)e^(−t²) 是偶函数"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！一阶导直接由基本定理得出，恒正指数项自动屏蔽，唯有 (x − 1) 贡献零点 x = 1。",
+              "I(0) = 0 是原函数在 0 处的取值，跟极值点所需的导数零点 I′(x) = 0 是两码事！",
+              "含有奇次因子 (t − 1) 后函数并非偶函数。"
+            ],
+            "prerequisite": "求出 I′(x) 并解释为何 e^(−x²) > 0 决定零点与符号只看 (x − 1)。"
+          }
+        },
+        {
+          "id": "jc935-5-2-4-2",
+          "goal": "第二步：检查 x = 1 左右符号从“负”变“正”，稳断“极小值点”（非极大值）",
+          "plain": "找到 x = 1 之后，题目还追问到底是极大还是极小！当 x < 1 时 (x − 1) < 0 ⇒ 导数 I′(x) < 0，函数一直往低处掉；跨过 x = 1 进入 x > 1 时 (x − 1) > 0 ⇒ 导数 I′(x) > 0，函数开始回升爬高！先降后升画成一个低谷，所以 x = 1 铁定是极小值点（也是全实轴上唯一极值点）！",
+          "formula": "\\begin{gathered}I'(x)\\!:\\;-\\xrightarrow{x=1}+\\\\[4pt]\\implies\\text{local minimum at }x=1\\end{gathered}",
+          "detail": "你也能用二阶导顺便复查一次：I″(1) = e⁻¹ + (1−1)(⋯) = 1/e > 0（二阶导正 ⇒ 凹朝上极小值），双保险！",
+          "check": {
+            "prompt": "在驻点 x = 1 处判断 I(x) 是极大值点还是极小值点，以及其左右的严格单调方向是？",
+            "choices": [
+              "x < 1 时递增、x > 1 时递减（导数先正后负），故 x = 1 为极大值点",
+              "x < 1 时递减、x > 1 时递增（导数先负后正），故 x = 1 为极小值点",
+              "左右导数都为正，故 x = 1 不是极值点"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x = 0 代入得 I′(0) = −1 < 0，所以左侧是减而不是增！",
+              "找对了！由于 e^(−x²) > 0，I′(x) 符号与 (x − 1) 一致：左负降、右正升，恰在底部 x = 1 取到极小值。",
+              "一次因子 (x − 1) 穿过 x = 1 时明显从负翻成正。"
+            ],
+            "prerequisite": "分析 (x − 1)e^(−x²) 在 x < 1 与 x > 1 两测的符号变化。"
+          }
+        },
+        {
+          "id": "jc935-5-2-4-3",
+          "goal": "第三步：改算平移版 J(x) = ∫₀ˣ (t − 4)e^(−t²)dt，直接指出它的唯一极小值点 x = 4",
+          "plain": "同样不可显式积分、同样的高斯函数：把被积式里的 (t − 1) 平移换成 (t − 4)，求 J(x) = ∫₀ˣ (t − 4)e^(−t²)dt 在实轴上取得唯一极小值的横坐标 x！",
+          "formula": "J'(x)=(x-4)e^{-x^2}=0\\implies x=?",
+          "detail": "唯一变号点搬到 x = 4，左负右正，唯一极小值点正是 4！",
+          "transfer": {
+            "prompt": "迁移练习：设 J(x) = ∫₀ˣ (t − 4)e^(−t²)dt（x ∈ R），求 J(x) 取得极小值时的唯一横坐标 x。",
+            "answer": 4,
+            "signFeedback": "由 J′(x) = (x − 4)e^(−x²) = 0 得唯一变号点 x = 4（左负右正极小）。",
+            "remediation": "求导得 J′(x) = (x − 4)e^(−x²)；因 e^(−x²) > 0，x < 4 时 J′ < 0，x > 4 时 J′ > 0，故在 x = 4 取得极小值。",
+            "solution": "J'(x)=(x-4)e^{-x^2}=0\\implies x=4"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "first-extrema"
+    ]
   },
   {
     "id": "jc935-5-2-5-1",
@@ -7788,7 +8151,98 @@
       "相乘得导数为 3x²√(1 + x⁶)。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "识别“复合上限 φ(x) = x³”变限积分求导：套用公式 [∫₀^{φ(x)} f(t)dt]′ = f(φ(x))·φ′(x)",
+        "text": "千万盯住两部分都不能算错：一部分是把 t 全部替换成 x³，另一部分是乘外层导数 (x³)′ = 3x²！",
+        "formula": "\\begin{gathered}\\frac{d}{dx}\\int_0^{\\varphi(x)}f(t)\\,dt\\\\[4pt]=f(\\varphi(x))\\varphi'(x)\\end{gathered}"
+      },
+      {
+        "change": "算准代换 (x³)² = x⁶（指数相乘而不是相加 x⁵！）",
+        "text": "很多同学代 t² 的时候把 (x³)² 错写成 x⁵ 或直接留成 x³——记住幂的乘方指数相乘 3×2 = 6。",
+        "formula": "\\begin{gathered}f(x^3)=\\sqrt{1+(x^3)^2}=\\sqrt{1+x^6},\\\\[4pt](x^3)'=3x^2\\end{gathered}"
+      },
+      {
+        "change": "把两部分乘在一起写成习惯顺序：3x² √(1 + x⁶)",
+        "text": "前面多出 3x² 乘在根号前面。",
+        "formula": "3x^2\\sqrt{1+x^6}"
+      }
+    ],
+    "teaching": {
+      "target": "专治复合上限积分求导的两大常见出错点：对 ∫₀^(x³) √(1 + t²)dt 求导时，一要把 t² 稳稳升次成 (x³)² = x⁶（不是 x⁵ 也不是 x³），二绝不能漏乘上限导数 (x³)′ = 3x²！",
+      "prerequisites": [
+        "记住复合变上限求导公式 [∫ₐ^{u(x)} f(t)dt]′ = f(u(x))·u′(x)",
+        "遵守指数幂规则 (x³)² = x^(3×2) = x⁶（不误加成 x⁵）"
+      ],
+      "strategy": "ftc-chain-upper-x3-sqrt",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\int_0^{x^3}\\sqrt{1+t^2}\\,dt\\\\[4pt]=\\sqrt{1+(x^3)^2}\\cdot(x^3)'\\\\[4pt]=3x^2\\sqrt{1+x^6}\\end{gathered}",
+      "solutionExplanation": "令 φ(x) = x³，由微积分基本定理与链式法则，将 t 替换为 x³ 得 √(1 + (x³)²) = √(1 + x⁶)，再乘上限导数 (x³)′ = 3x²，即得 3x²√(1 + x⁶)。",
+      "steps": [
+        {
+          "id": "jc935-5-2-5-1-1",
+          "goal": "第一步：严格代入 t = x³ 得 √(1 + x⁶)，拆穿“忘平方”与“算成 x⁵”陷阱",
+          "plain": "先把大框架摊出来：[∫₀^{φ(x)} f(t)dt]′ = f(φ(x))·φ′(x)。这里被积函数是 f(t) = √(1 + t²)，上限是 φ(x) = x³！往 f(t) 里替换时，把 t 整体塞上括号变成 (x³)² —— 依据幂的乘方“指数相乘”，3×2 = 6，所以根号下一定是 1 + x⁶！（小心别在心里顺成 x³⁺² = x⁵，更别忘掉平方写成 1 + x³！）",
+          "formula": "f(x^3)=\\sqrt{1+(x^3)^2}=\\sqrt{1+x^6}",
+          "detail": "从量纲或特值一眼验证：当 x = 2 时上限跑在 x³ = 8 处，被积式高度当然是 √(1 + 8²) = √(1 + 2⁶) = √65！",
+          "check": {
+            "prompt": "把上限 x³ 代入被积函数 f(t) = √(1 + t²) 时，正确的表达式与常见指数错误分别是？",
+            "choices": [
+              "正确为 √(1 + x⁵)；常见错是 1 + x⁶",
+              "正确为 √(1 + x⁶)；常见错是写成 √(1 + x³)（忘平方）或 √(1 + x⁵)（指数误相加）",
+              "正确为 √(1 + 3x²)；对 t 先求导再代入"
+            ],
+            "correct": 1,
+            "feedback": [
+              "恰反了！(x³)² = x^(3·2) = x⁶，指数相乘才是 6，相加写成 5 才是典型错法。",
+              "对！括号带入 (x³)² 指数相乘等于 x⁶，漏掉平方或把 3+2 误算成 5 都会翻车。",
+              "微积分基本定理只直接替换上限进被积函数，不要另外去对 √(1+t²) 求导！"
+            ],
+            "prerequisite": "按幂的乘方法则化简 √(1 + (x³)²) 并在 x = 2 处验证数值 √65。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-1-2",
+          "goal": "第二步：补乘上限导数 (x³)′ = 3x²，用低阶多项式换元验证正确系数",
+          "plain": "替好 f(x³) = √(1 + x⁶) 才只做了半题——别把链式因子忘了！因为上限 φ(x) = x³ 随 x 加速往前窜（速度 φ′(x) = 3x²），必须外乘 3x²！最终完整答案 3x²√(1 + x⁶)！拿小一点的模型验证原理绝对错不了：要是被积函数换成简单的 t⁰ = 1，∫₀^(x³) 1 dt = x³，求导正是 1·3x² = 3x²！",
+          "formula": "\\sqrt{1+x^6}\\cdot(x^3)'=3x^2\\sqrt{1+x^6}",
+          "detail": "在 x = 0 处上界暂时静止（3·0² = 0），导数等于 0 也符合实际增长停滞的现象。",
+          "check": {
+            "prompt": "用特例检查“如果忘了乘 (x³)′ = 3x² 只写 √(1 + x⁶)”有多离谱：若在 x = 0 处对比真实导数 0 与漏乘结果，会发生什么？",
+            "choices": [
+              "漏乘依然算出 0，不影响 x = 0",
+              "漏乘会算出无穷大",
+              "真实导数在 x = 0 处应为 0（因上限 x³ 在 0 处斜率为 0），而漏乘会错算出 1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "漏乘结果 √(1+0) = 1 而不是 0，恰能靠 x = 0 特值一眼揭发漏掉链式因子！",
+              "√(1+0) 等于有限常数 1。",
+              "找对了！因 x = 0 附近 x³ 极其平缓，积分值 ≈ x³ → 0 变化率也是 0；而 √(1+0) = 1 错得一目了然！"
+            ],
+            "prerequisite": "计算正确式 3x²√(1+x⁶) 与漏乘式 √(1+x⁶) 在 x = 0 的值。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-1-3",
+          "goal": "第三步：代具体数练一把 g(x) = ∫₀^(x³) √(8 + t²)dt，算得 x = 1 处导数 g′(1) = 9",
+          "plain": "换成恰巧能开出整数平方根的被积函数 g(x) = ∫₀^(x³) √(8 + t²)dt：一并把“代 x³”和“乘 3x²”做齐，算出 x = 1 处导数值 g′(1)！",
+          "formula": "g'(x)=3x^2\\sqrt{8+x^6}\\implies g'(1)=?",
+          "detail": "x = 1 时 3(1)²·√(8 + 1) = 3×3 = 9！",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) = ∫₀^(x³) √(8 + t²)dt，求一阶导数值 g′(1)。",
+            "answer": 9,
+            "signFeedback": "由 g′(x) = 3x²√(8 + x⁶) 代入 x = 1 得 3×√9 = 9。",
+            "remediation": "套复合上限求导公式得 g′(x) = √(8 + (x³)²)·(3x²) = 3x²√(8 + x⁶)，代入 x = 1 得 3×3 = 9。",
+            "solution": "g'(x)=3x^2\\sqrt{8+x^6}\\implies g'(1)=3\\sqrt{9}=9"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-5-2",
@@ -7814,7 +8268,99 @@
       "第二项求导得 1/√(4+x⁴)，相减得 2x/√(4+x⁸) − 1/√(4+x⁴)。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "上下限同时含 x（下限 x，上限 x²）：先过中间常数 0 拆成两个标准变上限积分相减",
+        "text": "拆法为 ∫ₓ^{x²} = ∫₀^{x²} − ∫₀ˣ（也等价直接背双变限求导公式 f(b)b′ − f(a)a′）。",
+        "formula": "\\begin{gathered}\\int_x^{x^2}\\frac{dt}{\\sqrt{4+t^4}}\\\\[4pt]=\\int_0^{x^2}\\frac{dt}{\\sqrt{4+t^4}}\\\\[4pt]-\\int_0^x\\frac{dt}{\\sqrt{4+t^4}}\\end{gathered}"
+      },
+      {
+        "change": "第一项把上限 x² 代入 4 + t⁴ 变 4 + x⁸，同时补乘外导 2x",
+        "text": "看清幂指数：(x²)⁴ = x⁸！务必乘在分子上得出 2x/√(4 + x⁸)。",
+        "formula": "\\begin{gathered}\\frac{d}{dx}\\int_0^{x^2}\\frac{dt}{\\sqrt{4+t^4}}\\\\[4pt]=\\frac{2x}{\\sqrt{4+x^8}}\\end{gathered}"
+      },
+      {
+        "change": "减去第二项导数 1/√(4 + x⁴)（注意下限前带着减号！）",
+        "text": "写完整两分式之差：2x/√(4 + x⁸) − 1/√(4 + x⁴)。",
+        "formula": "\\frac{2x}{\\sqrt{4+x^8}}-\\frac{1}{\\sqrt{4+x^4}}"
+      }
+    ],
+    "teaching": {
+      "target": "精算四次方根式下的双变限积分求导 d/dx ∫ₓ^(x²) dt/√(4 + t⁴)：紧盯“(x²)⁴ = x⁸、上限乘 2x、下限前面有负号”三大细节，直接写出 2x/√(4 + x⁸) − 1/√(4 + x⁴)。",
+      "prerequisites": [
+        "能把双变限积分按 0 拆成“上限变限 − 下限变限”，保准下限前负号不丢",
+        "认真算幂的乘方 (x²)⁴ = x⁸ 与分子链式系数 (x²)′ = 2x"
+      ],
+      "strategy": "ftc-both-bounds-sqrt4-t4",
+      "solution": "\\begin{gathered}\\frac{d}{dx}\\left(\\int_0^{x^2}-\\int_0^x\\right)\\frac{dt}{\\sqrt{4+t^4}}\\\\[4pt]=\\frac{2x}{\\sqrt{4+x^8}}\\\\[4pt]-\\frac{1}{\\sqrt{4+x^4}}\\end{gathered}",
+      "solutionExplanation": "拆成 ∫₀^{x²} − ∫₀ˣ 后分别求导：第一项代 t = x² 并乘 (x²)′ = 2x 得 2x/√(4+x⁸)；第二项得 1/√(4+x⁴)，相减即得结果。",
+      "steps": [
+        {
+          "id": "jc935-5-2-5-2-1",
+          "goal": "第一步：拆分成 ∫₀^{x²} − ∫₀ˣ，盯死上限指数 (x²)⁴ = x⁸ 与分子因子 2x",
+          "plain": "跟前道 5-1 相同思路但更考验眼力：上限是 x²，可被积函数分母里藏着 t⁴！将 t 整体换进 x² 时，(x²)⁴ 是 2 乘 4 等于 x⁸（而不是 x⁶）！再乘上 (x²)′ = 2x，第一块给出 2x/√(4 + x⁸)。别忙收手——下限 x 也跟着在往右缩减区间，因此一定要减去第二项导数 1/√(4 + x⁴)！",
+          "formula": "\\begin{gathered}\\frac{d}{dx}\\int_x^{x^2}\\frac{dt}{\\sqrt{4+t^4}}\\\\[4pt]=\\frac{2x}{\\sqrt{4+x^8}}-\\frac{1}{\\sqrt{4+x^4}}\\end{gathered}",
+          "detail": "若是把两块之间的减号写错成加号，或者分母写成 √(4 + x⁶) 都是考场典型惜败扣分点。",
+          "check": {
+            "prompt": "计算 d/dx ∫ₓ^(x²) dt/√(4 + t⁴) 时，第一项中分母根号下的 x 最高幂次以及前后两项间的运算符号分别是？",
+            "choices": [
+              "根号下为 4 + x⁶；前后两项用减号相减",
+              "根号下为 4 + x⁸；前后两项用加号相加",
+              "根号下为 4 + x⁸；前后两项用减号相减（上限贡献减下限贡献）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "幂的乘方指数相乘 2×4 = 8，而不是相加 2+4 = 6。",
+              "下限随 x 增大时是裁去左边面积，必须按“上限导数 − 下限导数”取减号。",
+              "对！(x²)⁴ = x⁸，且区间右端扩张减左端收缩故用减号连接。"
+            ],
+            "prerequisite": "计算 (x²)⁴ 并由区间可加性 ∫ₓ^(x²) = ∫₀^(x²) − ∫₀ˣ 说明减号来源。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-2-2",
+          "goal": "第二步：在交汇点 x = 1 抽查导数符号（正值 +1/√5）理解双界竞赛",
+          "plain": "看一个直观抓手验证减号与 2x 全对：当 x = 1 时上下限刚好短暂撞在同一位置 1（此时积分值 = 0），可是向右跨出一刹那谁跑得快？上界 x² 速度是 2(1) = 2，下界 x 速度只有 1！所以净区间正以速度 2 − 1 = 1 扩张，总斜率必然等于 (2 − 1)/√5 = +1/√5 > 0！看公式代 x = 1 恰就是 2/√5 − 1/√5 = +1/√5！",
+          "formula": "\\begin{gathered}x=1:\\;\\frac{2}{\\sqrt{4+1}}-\\frac{1}{\\sqrt{4+1}}\\\\[4pt]=\\frac{1}{\\sqrt{5}}>0\\end{gathered}",
+          "detail": "只要遇到上下限交于 x₀（即 a(x₀)=b(x₀)），必有净斜率 = (b′(x₀)−a′(x₀))f(a(x₀))，一眼验算公式最管用。",
+          "check": {
+            "prompt": "用上下限重逢点 x = 1 处的物理意义检查结果 2x/√(4+x⁸) − 1/√(4+x⁴)，当 x = 1 时两项恰好相等为 1/√5 的倍数——之所以得正值 +1/√5 而非负值，原因是？",
+            "choices": [
+              "在 x = 1 处上限 x² 的扩张速度 2 大于下限 x 的追赶速度 1，故净导数为 (2 − 1)/√5 = +1/√5",
+              "因为下限 x 的导数在 x = 1 时等于 0",
+              "因为被积函数在 t = 1 时为负"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！上端跑 2 步、下端只跟 1 步，区间长度每单位增长 1 乘以高度 1/√5。",
+              "(x)′ 恒等于 1（并不为 0）。",
+              "1/√(4 + t⁴) 对一切实数 t 恒严格正定。"
+            ],
+            "prerequisite": "代入 x = 1 对比上界速度 b′(1) = 2 与下界速度 a′(1) = 1。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-2-3",
+          "goal": "第三步：把常数 4 微调成 3 让 x = 1 处正好开整数方根：算 F′(1) = 0.5",
+          "plain": "只需把分母里的 4 稍微减 1 变成 3：设 F(x) = ∫ₓ^(x²) dt/√(3 + t⁴)，按照刚才推好的双变限法则，直接算出在 x = 1 处的精确导数小数 F′(1)！",
+          "formula": "F'(1)=\\frac{2(1)}{\\sqrt{3+1}}-\\frac{1}{\\sqrt{3+1}}=?",
+          "detail": "2/2 − 1/2 = 1/2 = 0.5！",
+          "transfer": {
+            "prompt": "迁移练习：设 F(x) = ∫ₓ^(x²) dt/√(3 + t⁴)，求一阶导数值 F′(1)。（可填小数或分数）",
+            "answer": 0.5,
+            "signFeedback": "由 F′(x) = 2x/√(3+x⁸) − 1/√(3+x⁴) 代入 x = 1 得 2/2 − 1/2 = 0.5。",
+            "remediation": "由双变限求导公式得 F′(x) = 2x/√(3 + x⁸) − 1/√(3 + x⁴)，代入 x = 1 算得 1 − 0.5 = 0.5。",
+            "solution": "\\begin{gathered}F'(x)=\\frac{2x}{\\sqrt{3+x^8}}-\\frac{1}{\\sqrt{3+x^4}}\\\\[4pt]\\implies F'(1)=\\frac22-\\frac12=0.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-variable-bounds",
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-5-3",
@@ -7840,7 +8386,99 @@
       "提取公因式化简为 (cos x + sin x) sin(π sin²x)。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "套双变限求导法则对 ∫_{cos x}^{sin x} sin(π t²) dt 求导：上界是 sin x，下界是 cos x",
+        "text": "小心负号套负号：减去下界贡献时有 (cos x)′ = −sin x，正负抵消变成加号 +sin x！",
+        "formula": "\\cos x\\sin(\\pi\\sin^2 x)-(-\\sin x)\\sin(\\pi\\cos^2 x)"
+      },
+      {
+        "change": "别停在半山腰！利用三角恒等式 cos²x = 1 − sin²x 把两个不同角的正弦统一成一个！",
+        "text": "π cos²x = π(1 − sin²x) = π − π sin²x —— 正好凑出诱导公式里的互补角 π − θ！",
+        "formula": "\\begin{gathered}\\sin(\\pi\\cos^2 x)\\\\[4pt]=\\sin(\\pi-\\pi\\sin^2 x)=\\sin(\\pi\\sin^2 x)\\end{gathered}"
+      },
+      {
+        "change": "提取公共因子 sin(π sin²x)，最终美妙化简成 (cos x + sin x) sin(π sin²x)",
+        "text": "原本两长串不同变量竟然合并成一个清爽公共因子，这是本题化简精华所在！",
+        "formula": "(\\cos x+\\sin x)\\sin(\\pi\\sin^2 x)"
+      }
+    ],
+    "teaching": {
+      "target": "精解带三角化简的双变限求导名题 d/dx ∫_{cos x}^{sin x} sin(πt²)dt：先盯稳下界 (cos x)′ = −sin x 遇减号翻正，再巧用“cos²x = 1 − sin²x 与诱导公式 sin(π − θ) = sin θ”把两项合并成 (cos x + sin x)sin(π sin²x)。",
+      "prerequisites": [
+        "求导下界 cos x 时算准双重负号 −(−sin x) = +sin x",
+        "灵活运用 sin(π − θ) = sin θ 配合勾股恒等式 π cos²x = π − π sin²x"
+      ],
+      "strategy": "ftc-both-bounds-sin-pi-t2-simplify",
+      "solution": "\\begin{gathered}\\cos x\\sin(\\pi\\sin^2 x)\\\\[4pt]+\\sin x\\sin(\\pi\\cos^2 x)\\\\[4pt]\\sin(\\pi\\cos^2 x)=\\sin(\\pi\\\\[4pt]-\\pi\\sin^2 x)=\\sin(\\pi\\sin^2 x)\\\\[4pt]=(\\cos x\\\\[4pt]+\\sin x)\\sin(\\pi\\sin^2 x)\\end{gathered}",
+      "solutionExplanation": "由双变限求导法则并注意 −(cos x)′ = +sin x 得 cos x sin(π sin²x) + sin x sin(π cos²x)；再用 cos²x = 1 − sin²x 与 sin(π − θ) = sin θ 将两正弦统一即合并得 (cos x + sin x)sin(π sin²x)。",
+      "steps": [
+        {
+          "id": "jc935-5-2-5-3-1",
+          "goal": "第一步：算出双变限未化简初式，抓紧下限 −(cos x)′ 负负得正变 +sin x",
+          "plain": "这里上下限分别是 sin x 和 cos x！套通式“上代乘上导 − 下代乘下导”：上限给 cos x · sin(π sin²x)；紧接着写减号，把下限 cos x 代进积分式得 sin(π cos²x)，再乘 (cos x)′ = −sin x —— 两个负号撞一起翻成了加号 +sin x · sin(π cos²x)！千万别顺手忘记给 cos 求导带上的负号而错写成减号！",
+          "formula": "\\cos x\\sin(\\pi\\sin^2 x)+\\sin x\\sin(\\pi\\cos^2 x)",
+          "detail": "也可用物理角检验符号：在 x = 0 到 π/4 时下限 cos x 在往左缩、上限 sin x 在往右跑，两边都在撑大区间且被积式正，因此两项一定是正向相加！",
+          "check": {
+            "prompt": "求 d/dx ∫_{cos x}^{sin x} sin(πt²)dt 第一步化简前的两项之间应该是加号还是减号，原因是什么？",
+            "choices": [
+              "应该是加号（+sin x sin(π cos²x)），因为公式自带减号与 (cos x)′ = −sin x 的负号抵消翻正",
+              "应该是减号，因为微积分基本定理永远上界减下界",
+              "应该是乘号"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！a(x) = cos x 在递减（导数为 −sin x），负负得正让下限反向往左扩出正向增量 +sin x sin(π cos²x)。",
+              "公式写 −f(a(x))a′(x) 里确实有减号，但这里 a′(x) = (cos x)′ = −sin x 本身是负的，所以负负得正变成加号！",
+              "上下限的贡献各自独立按加减法（实为减去下界）组合，不是相乘。"
+            ],
+            "prerequisite": "计算 −sin(π cos²x)·(cos x)′ 的最终符号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-3-2",
+          "goal": "第二步：巧用 π cos²x = π − π sin²x + 诱导公式 sin(π − θ) = sin θ 合提公因式",
+          "plain": "题目特别交代了一句“并用三角恒等式化简结果”，正是看准了里面藏着 π cos²x 和 π sin²x 这一对互补神配合！记住平方和 cos²x + sin²x = 1 ⇒ 乘以 π 得 π cos²x + π sin²x = π！即 π cos²x = π − π sin²x！因为互补两角正弦完全相等（sin(π − θ) = sin θ），于是 sin(π cos²x) 直接就等于 sin(π sin²x)！一把抽出公因式，变成极简美式 (cos x + sin x)sin(π sin²x)！",
+          "formula": "\\begin{gathered}\\sin(\\pi\\cos^2 x)\\\\[4pt]=\\sin(\\pi-\\pi\\sin^2 x)=\\sin(\\pi\\sin^2 x)\\end{gathered}",
+          "detail": "若是内部被积函数换成 cos(πt²)，记住互补角余弦差个负号（cos(π−θ) = −cos θ），届时合并出来的就会变成 (cos x − sin x)cos(π sin²x)！",
+          "check": {
+            "prompt": "把 sin(π cos²x) 化简成跟前面一致的 sin(π sin²x)（从而提取公因式 sin(π sin²x)）依赖了哪一步精准的三角变换？",
+            "choices": [
+              "误以为 cos²x 就等于 sin²x",
+              "因为 sin(π − θ) 恒等于 −sin θ（差点忘了变号成减号）",
+              "用 cos²x = 1 − sin²x 得 π cos²x = π − π sin²x，再由诱导公式 sin(π − θ) = sin θ（互补正弦相等）直接转化"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两角和并非相等而是相加等于 1，乘上 π 后恰好互补成 π，正弦才碰巧相等！",
+              "注意第一、二象限正弦全正，故 sin(π − θ) = +sin θ；若是 cos(π − θ) 才会变负号。",
+              "找对了！角度互补 θ₁ + θ₂ = π ⇒ 正弦恒相等，所以这两项合并出加号公因式 (cos x + sin x)sin(π sin²x)！"
+            ],
+            "prerequisite": "代入 π cos²x = π − π sin²x 并应用 sin(π − θ) = sin θ。"
+          }
+        },
+        {
+          "id": "jc935-5-2-5-3-3",
+          "goal": "第三步：同型练习 algebraic 版 g(x) = ∫_{cos x}^{sin x} (t² + 1)dt，算 x = π/2 处导数 1",
+          "plain": "换成干净的多项式被积函数体会双界加号抵消：设 g(x) = ∫_{cos x}^{sin x} (t² + 1)dt，按相同公式写 g′(x) = cos x (sin²x + 1) + sin x (cos²x + 1)，计算在 x = π/2 处的精确导数值！",
+          "formula": "\\begin{gathered}g'\\!\\left(\\frac{\\pi}{2}\\right)\\\\[4pt]=0\\cdot(1+1)+1\\cdot(0+1)=?\\end{gathered}",
+          "detail": "在 x = π/2 处上限 sin x 的导数 cos(π/2) = 0，而下限 −(cos x)′ = +sin(π/2) = 1 乘高度 (0² + 1) = 1，恰得 1！",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) = ∫_{cos x}^{sin x} (t² + 1)dt，求导数值 g′(π/2)。",
+            "answer": 1,
+            "signFeedback": "由 g′(x) = cos x(sin²x + 1) + sin x(cos²x + 1) 代 x = π/2 得 0 + 1·(0 + 1) = 1。",
+            "remediation": "按双变限导数式得 g′(x) = cos x(sin²x + 1) − (−sin x)(cos²x + 1)，代 x = π/2 得 0 + 1×1 = 1。",
+            "solution": "\\begin{gathered}g'(x)=\\cos x(\\sin^2 x+1)+\\sin x(\\cos^2 x+1)\\\\[4pt]\\implies g'\\!\\left(\\frac{\\pi}{2}\\right)\\\\[4pt]=0+1\\cdot(0+1)=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-variable-bounds",
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-6",
@@ -7866,7 +8504,98 @@
       "由反函数求导法则，(f⁻¹)'(0) = 1/f'(2) = 1/√(8 + 2³) = 1/4。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "第一问：证明 f(x) = ∫₂ˣ √(8 + t³)dt 在 [−2, +∞) 单增 —— 先求一阶导 f′(x) = √(8 + x³)",
+        "text": "注意 x = −2 时 8 + (−2)³ = 0 属于根号边界；只要在开区间 (−2, +∞) 内部，f′(x) > 0 严格成立！",
+        "formula": "\\begin{gathered}x>-2\\implies f'(x)=\\sqrt{8+x^3}>0\\\\[4pt]\\implies f\\text{ strictly }\\uparrow\\end{gathered}"
+      },
+      {
+        "change": "第二问：求反函数导数 (f⁻¹)′(0) —— 千万找准跟 f⁻¹(0) 配对的原自变量 x₀！",
+        "text": "令 y₀ = f(x₀) = 0！看积分区间何时等于 0？下限是 2，所以 x₀ 恰好令上下限重合：x₀ = 2（即 f(2) = 0）！",
+        "formula": "f(2)=\\int_2^2\\sqrt{8+t^3}\\,dt=0\\implies f^{-1}(0)=2"
+      },
+      {
+        "change": "套反函数求导公式 (f⁻¹)′(0) = 1 / f′(f⁻¹(0)) = 1 / f′(2)",
+        "text": "小心别错代成 1 / f′(0) = 1/√8！一定是代 x₀ = 2 进 f′(x)，算得 1 / √(8 + 2³) = 1/√16 = 1/4！",
+        "formula": "\\begin{gathered}(f^{-1})'(0)=\\frac{1}{f'(2)}\\\\[4pt]=\\frac{1}{\\sqrt{8+2^3}}=\\frac{1}{4}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "串起“变上限求导 + 单调性判定 + 反函数求导”三连考：先证 x > −2 时 f′ = √(8 + x³) > 0 保单调可逆；再靠上下限重合抓出隐藏原像 f(2) = 0（f⁻¹(0) = 2）；最后代 1/f′(2) 精确算出 1/4（绝不代 0 进 f′）。",
+      "prerequisites": [
+        "知道严格单调连续函数必存在唯一反函数，且 (f⁻¹)′(y₀) = 1 / f′(x₀)（其中 y₀ = f(x₀)）",
+        "懂得见到求 f⁻¹(0) 却未给出显式原函数时，立刻令变限积分上下限相等找零点"
+      ],
+      "strategy": "ftc-monotone-inverse-derivative-025",
+      "solution": "\\begin{gathered}x>-2\\implies f'(x)\\\\[4pt]=\\sqrt{8+x^3}>0\\\\[4pt]\\implies f\\uparrow\\\\[4pt]f(2)=0\\implies f^{-1}(0)=2\\\\[4pt](f^{-1})'(0)=\\frac{1}{f'(2)}\\\\[4pt]=\\frac{1}{\\sqrt{8+8}}\\\\[4pt]=\\frac{1}{4}\\end{gathered}",
+      "solutionExplanation": "对 x > −2 有 f′(x) = √(8 + x³) > 0，故 f 在 [−2, +∞) 严格递增存在反函数；因下限为 2 有 f(2) = 0 即 f⁻¹(0) = 2，从而 (f⁻¹)′(0) = 1/f′(2) = 1/√16 = 1/4。",
+      "steps": [
+        {
+          "id": "jc935-5-2-6-1",
+          "goal": "第一步：由 f′(x) = √(8 + x³) > 0（x > −2）证单调递增，再用上下限重合定锚 f⁻¹(0) = 2",
+          "plain": "题目要你干两件事：先证明它单调递增（有资格拥有反函数），再算反函数在 0 处的斜率 (f⁻¹)′(0)。前一半送分：f′(x) = √(8 + x³) 在 (−2, +∞) 内部处处 > 0（只在左端点 x = −2 处才等于 0），结合连续性整个 [−2, +∞) 必严格单增！后一半藏着大陷阱——题目求 (f⁻¹)′(0)，可别糊里糊涂代进 f′(0)！0 是 y（函数值）不是 x！必须问：谁能让积分 ∫₂ˣ = 0？上下限撞一起的时候呗！就是 x = 2！",
+          "formula": "f(2)=\\int_2^2\\sqrt{8+t^3}\\,dt=0\\implies f^{-1}(0)=2",
+          "detail": "因为 f 严格单增，f(x) 只能过横轴一次——既然在下限 x = 2 碰零，那就唯一锁定 f⁻¹(0) = 2，根本不用去猜别的点！",
+          "check": {
+            "prompt": "对于不可积出初等函数的 f(x) = ∫₂ˣ √(8 + t³)dt，不解方程如何立即断定唯一满足 f(x) = 0 的自变量（即 f⁻¹(0)）等于 2？",
+            "choices": [
+              "因为当 x = 0 时 √(8 + 0) 最小",
+              "因为上下限相等时积分为零必有 f(2) = 0，再加上 f 严格递增保证零点唯一，故 f⁻¹(0) = 2",
+              "因为任何变上限积分函数的零点都固定在 x = 2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 x = 0 时 f(0) = ∫₂⁰ √(8+t³)dt < 0（倒着积正函数必为负），显然不等于 0。",
+              "对！下限恰好就是 2，所以令上限也等于 2 自动给出 ∫₂² = 0；且单调性确保只有一个解！",
+              "积分零点完全由积分下限 a 决定（∫ₐᵃ = 0 ⇒ f⁻¹(0) = a），若下限改 3 就是 3。"
+            ],
+            "prerequisite": "令 ∫₂ˣ = 0 确定 x₀ = 2 并说明严格递增保证唯一性。"
+          }
+        },
+        {
+          "id": "jc935-5-2-6-2",
+          "goal": "第二步：算倒数 (f⁻¹)′(0) = 1/f′(2) = 1/4（对比代错 x = 0 的经典 1/√8 坑）",
+          "plain": "找到唯一配套点 (x, y) = (2, 0) 后，反函数图像斜率不过就是把原函数在该点的斜率倒个个儿！f′(2) = √(8 + 2³) = √16 = 4，因此 (f⁻¹)′(0) = 1/4！再次给自己敲黑板：如果是把 0 直接代进 √(8 + x³) 算出 1/√8，那是犯了“拿 y 值 0 当成 x 值代”的低级混淆错误！",
+          "formula": "\\begin{gathered}(f^{-1})'(0)=\\frac{1}{f'(2)}\\\\[4pt]=\\frac{1}{\\sqrt{8+2^3}}=\\frac{1}{4}\\end{gathered}",
+          "detail": "顺带核实严格可导条件：恰好因为 f′(2) = 4 ≠ 0（不同于边界 x = −2 处斜率为 0 会垂直），反函数在 y = 0 处保证可导！",
+          "check": {
+            "prompt": "算反函数在 y = 0 处的导数 (f⁻¹)′(0) 时，某同学直接算成 1/f′(0) = 1/√8，相比正确值 1/4，他错在了哪里？",
+            "choices": [
+              "把反函数自变量 y = 0 误代成了原函数自变量 x，其实应先找 f(x₀) = 0 的点 x₀ = 2 再算 1/f′(2)",
+              "把 √(8 + 2³) 开平方开成了 √8",
+              "算反函数导数应该取相反数 −1/4 而不是倒数 1/4"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！反函数求导公式里分母 f′ 必须代在对应原像 x₀ = f⁻¹(0) = 2 处，而不是直接把 0 塞进去。",
+              "8 + 2³ = 16 开方正好得整数 4，错算 √8 的人是把 0 直接代了进去（8 + 0³ = 8）。",
+              "反函数关于 y = x 对称翻转斜率变为倒数 1/f′，不取相反数。"
+            ],
+            "prerequisite": "对照公式 (f⁻¹)′(y₀) = 1/f′(f⁻¹(y₀)) 区分 y₀ = 0 与 x₀ = 2。"
+          }
+        },
+        {
+          "id": "jc935-5-2-6-3",
+          "goal": "第三步：换下限成 x = 2 且凑 21 + 2² = 25——算 g(x) = ∫₂ˣ √(21 + t²)dt 的 (g⁻¹)′(0) = 0.2",
+          "plain": "自己练手定一次原像锚点：设 g(x) = ∫₂ˣ √(21 + t²)dt，仿照上述全部步骤求 (g⁻¹)′(0)（先看出令 ∫₂ˣ = 0 的 x₀ = 2，再算 1/g′(2)）并填小数！",
+          "formula": "\\begin{gathered}g(2)=0\\\\[4pt]\\implies (g^{-1})'(0)=\\frac{1}{\\sqrt{21+2^2}}=?\\end{gathered}",
+          "detail": "21 + 4 = 25 ⇒ 开方得 g′(2) = 5 ⇒ (g⁻¹)′(0) = 1/5 = 0.2！",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) = ∫₂ˣ √(21 + t²)dt（x ∈ R），求反函数在 0 处的导数 (g⁻¹)′(0)。（可填小数或分数）",
+            "answer": 0.2,
+            "signFeedback": "因下限为 2 使 g(2) = 0，故 g⁻¹(0) = 2，得 1/g′(2) = 1/√25 = 0.2。",
+            "remediation": "首先由 g(2) = 0 得 g⁻¹(0) = 2，又 g′(x) = √(21 + x²) > 0，故 (g⁻¹)′(0) = 1/√(21 + 4) = 1/5 = 0.2。",
+            "solution": "\\begin{gathered}g(2)=0,\\quad g'(2)=\\sqrt{21+4}=5\\\\[4pt]\\implies (g^{-1})'(0)=\\frac{1}{5}=0.2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "monotone"
+    ]
   },
   {
     "id": "jc935-5-2-7",
@@ -7892,7 +8621,98 @@
       "代入 x = π/3（sin(π/3) = √3/2, cos(π/3) = 1/2），得 f''(π/3) = (√3/2)√(3 + 1) = √3。"
     ],
     "errorLabel": "变上限积分与链式法则",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "双层套娃变上限积分！不要被里外两层吓到：老老实实逐层往外剥洋葱（先求 f′，再求 f″）",
+        "text": "外层是对 t 从 0 到 x 积分，里面的括号整体当成被积函数 G(t) = ∫_{cos t}^1 √(3 + 4u²)du！",
+        "formula": "f'(x)=\\int_{\\cos x}^1\\sqrt{3+4u^2}\\,du"
+      },
+      {
+        "change": "第二层求导 f″(x)：注意看清楚——含 x 的变量 cos x 这回站在“下限”位置，上限 1 是常数！",
+        "text": "因为变量在积分下限，求导必先加负号！再补乘下限导数 (cos x)′ = −sin x！",
+        "formula": "\\begin{gathered}f''(x)=-\\sqrt{3+4\\cos^2 x}\\cdot(\\cos x)'\\\\[4pt]=\\sin x\\sqrt{3+4\\cos^2 x}\\end{gathered}"
+      },
+      {
+        "change": "负负得正变 +sin x √(3 + 4 cos²x)，代入 x = π/3 得 (√3/2)√(3 + 1) = √3",
+        "text": "cos(π/3) = 1/2 ⇒ 4·(1/4) = 1 ⇒ 3 + 1 = 4 开方恰好变 2 跟 1/2 相消！",
+        "formula": "\\begin{gathered}f''\\!\\left(\\frac{\\pi}{3}\\right)\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\sqrt{3+4\\cdot\\frac14}=\\sqrt{3}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "两刀剥开“双重变限嵌套积分”求二阶导：第一刀剥外层积分直接用上限 x 换掉 t（里面积分根本不动！）；第二刀剥内层时看穿变限 cos x 在下限，靠“下限出负号 × (cos x)′ = −sin x”负负得正出 sin x √(3 + 4 cos²x)。",
+      "prerequisites": [
+        "记住对包含参数 t 的内层积分 ∫_{cos t}^1 ... du 再套一层 ∫₀ˣ ... dt，第一次求导只替换外层变量 t → x",
+        "牢记下限变限求导法则：[∫_{a(x)}^c g(u)du]′ = −g(a(x))·a′(x)（负号绝对不能少）"
+      ],
+      "strategy": "nested-integral-2nd-deriv-cos-lower-limit",
+      "solution": "\\begin{gathered}f'(x)=\\int_{\\cos x}^1\\sqrt{3+4u^2}\\,du\\\\[4pt]f''(x)\\\\[4pt]=-\\sqrt{3+4\\cos^2 x}\\cdot(-\\sin x)\\\\[4pt]f''\\!\\left(\\frac{\\pi}{3}\\right)\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\sqrt{3+1}\\\\[4pt]=\\sqrt{3}\\end{gathered}",
+      "solutionExplanation": "先对 x 求导剥去外层 ∫₀ˣ dt 得 f′(x) = ∫_{cos x}^1 √(3+4u²)du；再对 x 求导注意 cos x 在下限得 −√(3+4 cos²x)·(−sin x) = sin x √(3+4 cos²x)，代 π/3 算得 √3。",
+      "steps": [
+        {
+          "id": "jc935-5-2-7-1",
+          "goal": "第一步：剥去外层 ∫₀ˣ dt 得 f′(x)，并抓住“下限变限减号 + (cos x)′ 负号”求对 f″(x)",
+          "plain": "看见嵌套双积分别发怵！把它当成一层包着一层的快递盒：第一刀（求 f′）先拆外盒 ∫₀ˣ [G(t)]dt，微积分基本定理直接把外层积号撕了、将里头的 t 改写成 x，内盒 G(x) = ∫_{cos x}^1 √(3 + 4u²)du 原样不动！现在拆第二刀（求 f″）：睁大眼睛看，含 x 的表达式 cos x 这回在下限（上限 1 是固定常数）！所以必须写个负号 −√(3 + 4 cos²x)，再乘 (cos x)′ = −sin x —— 两个负号撞一起负负得正变 +sin x √(3 + 4 cos²x)！",
+          "formula": "\\begin{gathered}f''(x)=\\frac{d}{dx}\\int_{\\cos x}^1\\sqrt{3+4u^2}\\,du\\\\[4pt]=\\sin x\\sqrt{3+4\\cos^2 x}\\end{gathered}",
+          "detail": "若是第一次求导就忍不住把里面的积分一起剥掉，或者第二次求导忘了 cos x 在下限而多了一个负号，都会一步差错。",
+          "check": {
+            "prompt": "在第二次求导（对 ∫_{cos x}^1 √(3 + 4u²)du 求导）得出 +sin x √(3 + 4 cos²x) 时，为什么最终前面是正的 +sin x 而没有负号？",
+            "choices": [
+              "因为先积一次再求导必定永远为正",
+              "因 (cos x)′ = +sin x 且本身就是上限",
+              "因 cos x 位于下限自带一次负号，再乘上 (cos x)′ = −sin x 又带出一次负号，两负相乘抵消变正"
+            ],
+            "correct": 2,
+            "feedback": [
+              "积分顺序决定符号，比如若换作 ∫₁^{cos x}（cos x 在上限）求导就真得保留负号 −sin x √(3 + 4 cos²x)！",
+              "cos x 明显位于下限位置，而且它的导数是 −sin x 而不是 +sin x。",
+              "对！先由下限翻上限出负号 −∫₁^{cos x}，再由求导内层 (cos x)′ = −sin x，负负得正精准变成 +sin x。"
+            ],
+            "prerequisite": "写出 −(∫₁^{cos x} √(3+4u²)du)′ 并计算两个负号合成结果。"
+          }
+        },
+        {
+          "id": "jc935-5-2-7-2",
+          "goal": "第二步：代入 x = π/3，算清 4 cos²(π/3) = 4×(1/4) = 1 开方凑整得 √3",
+          "plain": "化简出 f″(x) = sin x √(3 + 4 cos²x) 后代点格外舒畅：x = π/3（60°）时 sin(π/3) = √3/2，cos(π/3) = 1/2 ⇒ cos²(π/3) = 1/4！乘以 4 正好等于 1，根号里 3 + 1 = 4 开方就是整数 2！跟前面 √3/2 里的分母 2 唰地约掉，干干净净留出 √3！",
+          "formula": "\\begin{gathered}f''\\!\\left(\\frac{\\pi}{3}\\right)\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\sqrt{3+4\\cdot\\frac14}\\\\[4pt]=\\frac{\\sqrt{3}}{2}\\cdot 2=\\sqrt{3}\\end{gathered}",
+          "detail": "代值验对符号合理性：在 x = π/3 时下限 cos x = 1/2 正加速往左减，所以 ∫_{cos x}^1 在扩宽且积分高度全正，面积加速增长，二阶导数必严格 > 0（√3 > 0 完全合拍）！",
+          "check": {
+            "prompt": "用物理直观判断二阶导数值 f″(π/3) 的正负号：在 x = π/3 附近，随着 x 略微增大，内层下限 cos x 往左移动导致区间 [cos x, 1] 加速拓宽、且函数值为正——这说明积分增长率 f′(x) 正在加快还是减慢？",
+            "choices": [
+              "f′(x) 正在减小，故 f″(π/3) 必定为负",
+              "f′(x) 在 x = π/3 附近正在增大，故斜率的变化率 f″(π/3) 必定大于 0（与 +√3 一致）",
+              "由于上限 1 固定不变，f′(x) 恒为常数 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在 (0, π) 上 cos x 递减使区间 [cos x, 1] 扩张，因此 f′(x) 严格递增而非减小！",
+              "找对了！区间下限 cos x 减小等价于区段变长，正被积函数面积 f′(x) 随 x 递增，故 f″(π/3) > 0。",
+              "虽然上限 1 固定，下限 cos x 在动，因此整块积分随 x 变化且斜率不断增加。"
+            ],
+            "prerequisite": "依据 x ∈ (0, π) 时 cos x 单减说明 ∫_{cos x}^1 √(3+4u²)du 单增 ⇒ f″ > 0。"
+          }
+        },
+        {
+          "id": "jc935-5-2-7-3",
+          "goal": "第三步：同构换成 g(x) = ∫₀ˣ [∫_{cos t}^1 √(4 + 5u²)du]dt，计算 x = π/2 处 g″(π/2) = 2",
+          "plain": "换成另一组干净平方系数 g(x) = ∫₀ˣ [∫_{cos t}^1 √(4 + 5u²)du]dt，用刚刚完全同样的两次剥皮法求出 g″(x)，再代算最简洁的交角 x = π/2（此时 cos(π/2) = 0, sin(π/2) = 1）出的整数值！",
+          "formula": "\\begin{gathered}g''(x)=\\sin x\\sqrt{4+5\\cos^2 x}\\\\[4pt]\\implies g''\\!\\left(\\frac{\\pi}{2}\\right)=?\\end{gathered}",
+          "detail": "x = π/2 时 sin(π/2) = 1、cos(π/2) = 0，直接得 1·√(4 + 0) = 2！",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) = ∫₀ˣ [∫_{cos t}^1 √(4 + 5u²)du]dt，求二阶导数值 g″(π/2)。",
+            "answer": 2,
+            "signFeedback": "由 g″(x) = sin x √(4 + 5 cos²x) 代入 x = π/2 得 1×√4 = 2。",
+            "remediation": "连续两次求导得 g′(x) = ∫_{cos x}^1 √(4 + 5u²)du，g″(x) = −√(4 + 5 cos²x)·(−sin x)，代 x = π/2 得 2。",
+            "solution": "\\begin{gathered}g''(x)=\\sin x\\sqrt{4+5\\cos^2 x}\\\\[4pt]\\implies g''\\!\\left(\\frac{\\pi}{2}\\right)\\\\[4pt]=1\\cdot\\sqrt{4}=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-8",
@@ -7918,7 +8738,98 @@
       "而 ∫₀⁴ g'''(x)dx = g''(4) − g''(0) > 0（正数减负数），故仅有 ∫₀⁴ g''(x)dx 为负。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "四个定积分里其实后三个都能直接套牛顿—莱布尼茨公式写出具体端点值差！",
+        "text": "不用猜 g(x) 的解析式长啥样，因为 g′ 是 g 的导数、g″ 是 g′ 的导数、g‴ 是 g″ 的导数！",
+        "formula": "\\int_0^4 g^{(k+1)}(x)\\,dx=g^{(k)}(4)-g^{(k)}(0)"
+      },
+      {
+        "change": "逐个检视条件给出的端点符号：",
+        "text": "1) ∫ g > 0（g ≥ 0 非恒零）；2) ∫ g′ = g(4)−g(0) = 0−0 = 0；3) ∫ g″ = g′(4)−g′(0)；4) ∫ g‴ = g″(4)−g″(0)。",
+        "formula": "\\begin{gathered}\\int_0^4 g''\\,dx=g'(4)-g'(0),\\\\[4pt]\\int_0^4 g'''\\,dx=g''(4)-g''(0)\\end{gathered}"
+      },
+      {
+        "change": "比对正负号：g′(4) < 0 < g′(0)（负减正 ⇒ 必负 < 0！）；g″(4) > 0 > g″(0)（正减负 ⇒ 必正 > 0！）",
+        "text": "一目了然，四个里面有且只有 ∫₀⁴ g″(x)dx 严格为负！",
+        "formula": "\\int_0^4 g''(x)\\,dx=g'(4)-g'(0)<0"
+      }
+    ],
+    "teaching": {
+      "target": "用微积分基本公式对高阶导数做“升阶还原”：未知具体函数也能靠 ∫₀⁴ g^(k+1) dx = g^(k)(4) − g^(k)(0) 一秒判定端点差号，看出唯有 ∫₀⁴ g″(x)dx = g′(4) − g′(0)（负减正）严格为负。",
+      "prerequisites": [
+        "习惯将 ∫ₐᵇ f^(k+1)(x)dx 瞬间还原为原一阶量的端差 f^(k)(b) − f^(k)(a)",
+        "准确判断“负数 − 正数 < 0”与“正数 − 负数 > 0”的复合符号"
+      ],
+      "strategy": "ftc-higher-derivatives-endpoint-signs",
+      "solution": "\\begin{gathered}\\int_0^4 g\\,dx>0,\\\\[4pt]\\int_0^4 g'\\,dx=g(4)-g(0)=0\\\\[4pt]\\int_0^4 g''\\,dx=g'(4)-g'(0)<0\\\\[4pt]\\int_0^4 g'''\\,dx\\\\[4pt]=g''(4)-g''(0)>0\\end{gathered}",
+      "solutionExplanation": "由 g ≥ 0 不恒零得 ∫ g > 0；利用微积分基本定理分别还原后三个积分为端点值之差：∫ g′ = g(4)−g(0) = 0，∫ g″ = g′(4)−g′(0) < 0（负减正），∫ g‴ = g″(4)−g″(0) > 0（正减负），故仅 ∫₀⁴ g″(x)dx 为负。",
+      "steps": [
+        {
+          "id": "jc935-5-2-8-1",
+          "goal": "第一步：识别 g′、g″、g‴ 各自恰有原函数 g、g′、g″，套牛顿—莱布尼茨化为端点差",
+          "plain": "题目不告诉你 g(x) 长成什么公式，却一口气塞了一串 g、g′、g″、g‴ 的端点符号！只要一用微积分基本公式，难题瞬间秒变成加减正负号小学题：第一条由 12-1 严保号直接知 ∫₀⁴ g > 0；第二条 ∫₀⁴ g′ = g(4) − g(0) = 0 − 0 = 0；第三条 ∫₀⁴ g″ = g′(4) − g′(0)；第四条 ∫₀⁴ g‴ = g″(4) − g″(0)！全看两端点差！",
+          "formula": "\\begin{gathered}\\int_0^4 g''\\,dx=g'(4)-g'(0),\\\\[4pt]\\int_0^4 g'''\\,dx=g''(4)-g''(0)\\end{gathered}",
+          "detail": "若是把积分顺序搞反写成 g(0) − g(4) 之类，后两个的符号直接全盘颠倒——永远记住上限 4 在前，下限 0 在后！",
+          "check": {
+            "prompt": "已知条件全部关于端点值 g, g′, g″ 在 x = 0 与 4 处的符号，之所以不用求导就能马上判定四个积分各自符号，凭借的是哪一条关系？",
+            "choices": [
+              "由牛顿—莱布尼茨公式，(k+1) 阶导数的定积分直接等于 k 阶导数在上限 4 处值减去下限 0 处值",
+              "因为高阶导数的积分全都互相相等",
+              "因为连续函数的高阶导数必为正"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！g⁽ᵏ⁺¹⁾ 的原函数正好就是降一阶的 g⁽ᵏ⁾，因此直接代上限减下限即可比较端点正负！",
+              "四个积分分别是正、零、负、正，符号全不相同。",
+              "正由于 g″ 在某些部分可能正负交替，单靠点符号只能用端差判断总积分的正负。"
+            ],
+            "prerequisite": "分别写出 g′, g″, g‴ 各自的一个原函数后套用 F(4) − F(0)。"
+          }
+        },
+        {
+          "id": "jc935-5-2-8-2",
+          "goal": "第二步：算准 g′(4) − g′(0) < 0（负减正）与 g″(4) − g″(0) > 0（正减负）的符号逻辑",
+          "plain": "查条件表对比最后两名选手：先查 ∫₀⁴ g″ = g′(4) − g′(0) —— 条件说 g′(4) < 0 < g′(0)，也就是“一个负数减去一个正数”——负数往更负掉，铁定严格 < 0！再查 ∫₀⁴ g‴ = g″(4) − g″(0) —— 条件给 g″(4) > 0 > g″(0)，即“一个正数减去一个负数”（正正相加）铁定 > 0！唯一落选进负区的就是 ∫₀⁴ g″(x)dx！",
+          "formula": "\\begin{gathered}g'(4)<0<g'(0)\\implies g'(4)-g'(0)<0\\\\[4pt]g''(4)>0>g''(0)\\implies g''(4)-g''(0)>0\\end{gathered}",
+          "detail": "顺手画草图也能秒懂：从 (0,0) 正斜率起跳拱起再以负斜率落回 (4,0)，全程斜率 g′ 从正数掉到负数——斜率总变化量 ∫ g″ 当然是负的！",
+          "check": {
+            "prompt": "画出一条满足条件 g ≥ 0、g(0)=g(4)=0 且两端斜率 g′(0) > 0 > g′(4) 的拱桥形曲线时，为什么一看斜率变化就直觉知道 ∫₀⁴ g″(x)dx 必为负？",
+            "choices": [
+              "因为曲线本身高度全都小于零",
+              "因为曲线一开始斜率向上（> 0），到终点变为斜率向下（< 0），斜率的累积总变化 ∫₀⁴ g″ 必定是负数",
+              "因为终点处 g″(4) 是负数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "条件明确写了 g(x) ≥ 0 全程在横轴上方。",
+              "找对了！把 g″ 想成斜率 g′ 的变化率，从正斜率扭转成负斜率，总增量 g′(4) − g′(0) 必为负！",
+              "条件写的是 g″(4) > 0（曲线在终点处往上拐回缓和，凹朝上），只有 g′(4) < 0！"
+            ],
+            "prerequisite": "从切线斜率 g′(x) 在区间起止点的增减趋势解释 ∫₀⁴ g″(x)dx 的符号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-8-3",
+          "goal": "第三步：代一个最简单符合“g(0)=g(4)=0, g′(0)>0>g′(4)”的具体函数 g(x)=x(4−x)，算 ∫₀⁴ g″ = −8",
+          "plain": "选最简单的符合拱桥形的函数 g(x) = x(4 − x) = 4x − x²（显然 g(0)=g(4)=0 且 g′(0)=4>0, g′(4)=−4<0）：计算 ∫₀⁴ g″(x)dx 看看端差 g′(4) − g′(0) 算出来是不是负整数！",
+          "formula": "g(x)=4x-x^2\\implies\\int_0^4 g''(x)\\,dx=g'(4)-g'(0)=?",
+          "detail": "g′(4) = −4、g′(0) = 4 ⇒ −4 − 4 = −8（亦即 ∫₀⁴ (−2)dx = −8）！",
+          "transfer": {
+            "prompt": "迁移练习：取满足题设两端斜率符号的简单抛物线 g(x) = x(4 − x)（x ∈ [0, 4]），计算定积分 ∫₀⁴ g″(x)dx 的值。",
+            "answer": -8,
+            "signFeedback": "因 g′(x) = 4 − 2x，由牛顿—莱布尼茨公式得 g′(4) − g′(0) = −4 − 4 = −8。",
+            "remediation": "算 g′(x) = 4 − 2x（或 g″(x) = −2），故 ∫₀⁴ g″(x)dx = g′(4) − g′(0) = −4 − 4 = −8。",
+            "solution": "\\int_0^4 g''(x)\\,dx=g'(4)-g'(0)=-4-4=-8"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "definite-integral-bounds"
+    ]
   },
   {
     "id": "jc935-5-2-9-1",
@@ -7944,7 +8855,98 @@
       "相减得原积分 = a⁴ − a² + 3a。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "逐项套幂积分法则求原函数 F(x)：注意指数先加 1 再除以新指数",
+        "text": "4x³ → x⁴（4 跟 /4 约掉），−2x → −x²（2 跟 /2 约掉），常数 3 变 3x。",
+        "formula": "F(x)=x^4-x^2+3x"
+      },
+      {
+        "change": "代入含参上限 a 与下限 0：F(a) − F(0)",
+        "text": "下限 x = 0 代进每一项都得 0（因为多项式无非零常数项），因此结果恰就是 F(a)。",
+        "formula": "\\begin{gathered}\\left[x^4-x^2+3x\\right]_0^a\\\\[4pt]=\\left(a^4-a^2+3a\\right)-0\\end{gathered}"
+      },
+      {
+        "change": "写出最终表达式 a⁴ − a² + 3a（注意这里参数 a 的次序和符号别抄漏）",
+        "text": "求导检验一次：(a⁴ − a² + 3a)′ = 4a³ − 2a + 3 严丝合缝。",
+        "formula": "a^4-a^2+3a"
+      }
+    ],
+    "teaching": {
+      "target": "用牛顿—莱布尼茨公式计算带字母上限的多项式定积分 ∫₀ᵃ (4x³ − 2x + 3)dx：每项恰好整数凑齐得原函数 x⁴ − x² + 3x，代上限 a 减下限 0 直接得出 a⁴ − a² + 3a。",
+      "prerequisites": [
+        "心算整数倍幂函数原函数（4x³ → x⁴、2x → x²、常数 3 → 3x）",
+        "区分含参上限 a 的表达式依然先对 x 积分再将 x 替换为 a"
+      ],
+      "strategy": "nl-param-poly-4x3-minus-2x-plus-3",
+      "solution": "\\begin{gathered}\\int_0^a(4x^3-2x+3)\\,dx\\\\[4pt]=\\left[x^4-x^2+3x\\right]_0^a\\\\[4pt]=a^4-a^2+3a\\end{gathered}",
+      "solutionExplanation": "求得原函数 F(x) = x⁴ − x² + 3x，代入上限 a 与下限 0 作差得 F(a) − F(0) = a⁴ − a² + 3a。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-1-1",
+          "goal": "第一步：求原函数 x⁴ − x² + 3x，防错把 3 积没或把 −2x 算反符号",
+          "plain": "三项多项式正好每一项系数都跟次方完美消分母：4x³ 升一次除以 4 刚好只剩 x⁴；−2x 升一次除以 2 刚好只剩 −x²；后面的常数 +3 千万记住积分出 +3x（不要像求导一样抹成 0！）！所以整块原函数写得极其干净：x⁴ − x² + 3x。",
+          "formula": "\\int(4x^3-2x+3)\\,dx=x^4-x^2+3x+C",
+          "detail": "永远花一秒回头求导验一次：(x⁴ − x² + 3x)′ = 4x³ − 2x + 3，心里百分百笃定。",
+          "check": {
+            "prompt": "求被积多项式 4x³ − 2x + 3 的一个原函数 F(x) 时，下列各次项系数完全正确的是？",
+            "choices": [
+              "x⁴ − x² + 3",
+              "x⁴ − x² + 3x",
+              "12x² − 2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "末尾常数 3 积分后要乘上 x 变成 +3x，漏掉 x 在代上下限时会出错！",
+              "对！(x⁴)′ = 4x³，(−x²)′ = −2x，(3x)′ = 3，每一项均准确无误。",
+              "12x² − 2 是把被积式拿去求导，而不是求积分原函数。"
+            ],
+            "prerequisite": "逐项对 4x³, −2x, 3 求不定积分并通过求导还原检验。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-1-2",
+          "goal": "第二步：代入 x = a 与 x = 0 得 a⁴ − a² + 3a（再顺手检验下限 a=0 为 0）",
+          "plain": "代入上限 x = a 得 a⁴ − a² + 3a；代入下限 x = 0 得 0⁴ − 0² + 3(0) = 0；因此最终含参答案正是 a⁴ − a² + 3a。哪怕以后参数 a 取负值，公式照样无需任何改动直接适用！",
+          "formula": "\\left[x^4-x^2+3x\\right]_0^a=a^4-a^2+3a",
+          "detail": "注意如果下限换成非零常数如 1，就一定要减去 F(1) = 1 − 1 + 3 = 3。",
+          "check": {
+            "prompt": "把区间改换为带非零下限的 ∫₁ᵃ (4x³ − 2x + 3)dx 时，最终结果应当相比 a⁴ − a² + 3a 多出一个什么修正项？",
+            "choices": [
+              "加上 1，得 a⁴ − a² + 3a + 1",
+              "结果仍完全等于 a⁴ − a² + 3a",
+              "减去下限 F(1) = 1⁴ − 1² + 3·1 = 3，得 a⁴ − a² + 3a − 3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "下限在 x = 1 处 F(1) = 3 且必须被减去，不是加上 1。",
+              "仅当下限处 F(0) = 0 时下限项才消失；换成 x = 1 时必须扣除 F(1) = 3。",
+              "找对了！F(1) = 1 − 1 + 3 = 3 不等于 0，必须按 F(a) − F(1) 扣除 3。"
+            ],
+            "prerequisite": "计算 F(1) = 1⁴ − 1² + 3 并应用 F(a) − F(1)。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-1-3",
+          "goal": "第三步：当参数取 a = 2 时代入 a⁴ − a² + 3a，心算定积分数值 18",
+          "plain": "把本题推出来的通式拿来算个实在数字：当上限取到 a = 2（即 ∫₀² (4x³ − 2x + 3)dx）时，计算原积分的准确值！",
+          "formula": "2^4-2^2+3\\cdot 2=16-4+6=?",
+          "detail": "16 − 4 = 12，再加上 6 得 18！",
+          "transfer": {
+            "prompt": "迁移练习：代入上述含参积分结果 a⁴ − a² + 3a，计算 ∫₀² (4x³ − 2x + 3)dx 的精确数值。",
+            "answer": 18,
+            "signFeedback": "令 a = 2 得 2⁴ − 2² + 3·2 = 16 − 4 + 6 = 18。",
+            "remediation": "在 a⁴ − a² + 3a 中代 a = 2，得 16 − 4 + 6 = 18。",
+            "solution": "\\left[x^4-x^2+3x\\right]_0^2=16-4+6=18"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power"
+    ]
   },
   {
     "id": "jc935-5-2-9-2",
@@ -7970,7 +8972,98 @@
       "相减得 31/8 − (−2/8) = 33/8。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "先把倒数三次幂写成负指数形式 1/x³ = x⁻³，统一走幂函数积分规则",
+        "text": "切忌见到分数 1/x³ 就顺手写出 ln|x³|！只有 1/x（−1 次方）才出对数，1/x³ 照样加 1 变 x⁻² 除以 (−2)！",
+        "formula": "\\begin{gathered}x^3+x^{-3}\\\\[4pt]\\implies F(x)=\\frac{1}{4}x^4-\\frac{1}{2x^2}\\end{gathered}"
+      },
+      {
+        "change": "分别细心算好上下限取值：F(2) = 16/4 − 1/(2·4) = 4 − 1/8；F(1) = 1/4 − 1/2",
+        "text": "注意 F(1)算出来是负数 −1/4！一定要带括号做减法！",
+        "formula": "\\begin{gathered}F(2)=4-\\frac18=\\frac{31}{8},\\\\[4pt]F(1)=\\frac14-\\frac12=-\\frac14\\end{gathered}"
+      },
+      {
+        "change": "减去负值负负得正：31/8 − (−1/4) = 31/8 + 2/8 = 33/8",
+        "text": "小检验：区间 [1, 2] 宽度 1、高度全正，且 x = 2 时高达 8.125、均值约 4 左右，33/8 = 4.125 非常合理。",
+        "formula": "\\frac{31}{8}-\\left(-\\frac{1}{4}\\right)=\\frac{33}{8}"
+      }
+    ],
+    "teaching": {
+      "target": "攻克负幂定积分 ∫₁² (x³ + 1/x³)dx 的三大雷区：一是 ∫ x⁻³ dx = −1/(2x²)（绝非 ln 或 x⁻⁴）；二是下限 x = 1 处分母不能抹零且恰为负数 −1/4；三是 31/8 − (−2/8) 负负得正给出 33/8。",
+      "prerequisites": [
+        "牢记负幂积分公式 ∫ x⁻ⁿ dx = −1/[(n − 1)x^(n−1)]（n ≠ 1）",
+        "细心通分并给带负号的下限值 F(1) 套括号相减"
+      ],
+      "strategy": "nl-neg-power-x3-plus-invx3-33over8",
+      "solution": "\\begin{gathered}\\left[\\frac14 x^4-\\frac{1}{2x^2}\\right]_1^2\\\\[4pt]=\\left(4-\\frac18\\right)\\\\[4pt]-\\left(\\frac14-\\frac12\\right)\\\\[4pt]=\\frac{33}{8}\\end{gathered}",
+      "solutionExplanation": "将 1/x³ 写为 x⁻³ 积得原函数 x⁴/4 − 1/(2x²)；代入 x = 2 得 31/8，代入 x = 1 得 −1/4，相减即得 31/8 + 2/8 = 33/8。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-2-1",
+          "goal": "第一步：将 1/x³ 化成 x⁻³ 积出 −1/(2x²)，斩断写成 ln(x³) 或 −1/(4x⁴) 的错手",
+          "plain": "分母上立着 x³，不少同学一眼看花要么写成 ln(x³)，要么降成了 −1/(4x⁴)！记住口诀：“积分是指数加一”！−3 加 1 是 −2（负的往零爬一格，分母从三次变二次！），再除以 −2 得 −(1/2)x⁻² = −1/(2x²)！加上前项 x⁴/4，完整原函数是 x⁴/4 − 1/(2x²)。",
+          "formula": "\\begin{gathered}\\int x^{-3}\\,dx=\\frac{x^{-3+1}}{-3+1}\\\\[4pt]=-\\frac{1}{2x^2}+C\\end{gathered}",
+          "detail": "求个导验算一秒保真：(−(1/2)x⁻²)′ = (−1/2)·(−2)x⁻³ = +1/x³，精确无误。",
+          "check": {
+            "prompt": "对 1/x³ = x⁻³ 求不定积分并选定原函数项，下列各表达中最准确无误的是？",
+            "choices": [
+              "−1/(4x⁴)",
+              "ln|x³|",
+              "−1/(2x²)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "求导才会让负指数变得更负成 −3/x⁴；积分让负指数加 1 变成 −2。",
+              "只有 x⁻¹ 才是对数函数 ln|x|；其余一切次幂全按幂积分规则升指数！",
+              "对！指数从 −3 加 1 变成 −2，再除以 −2 得到 −(1/2)x⁻² = −1/(2x²)。"
+            ],
+            "prerequisite": "套用幂公式 ∫ x^n dx = x^(n+1)/(n+1) 在 n = −3 的情形。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-2-2",
+          "goal": "第二步：代入 x = 2 与 x = 1 算准 F(1) = −1/4，负负得正合出 33/8",
+          "plain": "下限是 1 可别忘了算！先代上限 2：16/4 − 1/8 = 4 − 1/8 = 31/8；再算下限 1：1/4 − 1/2 = −1/4（一个负数！）！最后按牛顿—莱布尼茨作减法：31/8 − (−1/4) = 31/8 + 2/8 = 33/8（小数 4.125）！其实拆开单项各自算也特别清晰：∫₁² x³ dx = 15/4 = 30/8，加上 ∫₁² x⁻³ dx = 3/8，合起来正好 33/8！",
+          "formula": "\\begin{gathered}\\left(4-\\frac18\\right)-\\left(\\frac14-\\frac12\\right)\\\\[4pt]=\\frac{31}{8}+\\frac28=\\frac{33}{8}\\end{gathered}",
+          "detail": "若是把多项式拆成正数单项各自算 [x⁴/4]₁² + [−1/(2x²)]₁²，每段都是正数就不易出符号车祸。",
+          "check": {
+            "prompt": "若有人错把本题积分算成了 29/8（比正确答案 33/8 少了 4/8 = 1/2），最可能在哪一步算错符号？",
+            "choices": [
+              "算 F(1) = −1/4 后减法漏了括号，错写成 31/8 − 1/4 = 29/8（正减负错算成了再减 1/4）",
+              "算到上限 F(2) = 4 + 1/8 = 33/8",
+              "把 x³ 积分错算成了 x⁴/3"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！原本 31/8 − (−1/4) 应变成加上 2/8 得 33/8，弄错符号变成减去 2/8 就正好少了一倍差 29/8！",
+              "若写 4 + 1/8 = 33/8 再减 (−1/4) 会更偏大成 35/8。",
+              "x⁴/3 分母是 3 通分不出分母 8。"
+            ],
+            "prerequisite": "分别核对 F(2) = 31/8、F(1) = −1/4 及 F(2) − F(1) = 33/8。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-2-3",
+          "goal": "第三步：把加号改成减号算 ∫₁² (x³ − 1/x³)dx，写出精确小数 3.375",
+          "plain": "沿用刚刚算好的两块单项：前面说过 ∫₁² x³ dx = 15/4 = 30/8，∫₁² x⁻³ dx = 3/8！把加号换成减号算 ∫₁² (x³ − 1/x³)dx，写出精准小数结果！",
+          "formula": "\\begin{gathered}\\int_1^2\\left(x^3-\\frac{1}{x^3}\\right)dx\\\\[4pt]=\\frac{30}{8}-\\frac{3}{8}=?\\end{gathered}",
+          "detail": "27/8 = 3.375（或按原函数 [x⁴/4 + 1/(2x²)]₁² = 33/8 − 6/8 = 27/8 = 3.375！）。",
+          "transfer": {
+            "prompt": "迁移练习：计算定积分 ∫₁² (x³ − 1/x³)dx。（可填小数或分数）",
+            "answer": 3.375,
+            "signFeedback": "由两单项积分相减得 15/4 − 3/8 = 27/8 = 3.375。",
+            "remediation": "求得原函数 x⁴/4 + 1/(2x²)，代 [1, 2] 得 (4 + 1/8) − (1/4 + 1/2) = 33/8 − 6/8 = 27/8 = 3.375。",
+            "solution": "\\begin{gathered}\\left[\\frac14 x^4+\\frac{1}{2x^2}\\right]_1^2\\\\[4pt]=\\frac{33}{8}-\\frac{6}{8}=\\frac{27}{8}=3.375\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power"
+    ]
   },
   {
     "id": "jc935-5-2-9-3",
@@ -7996,7 +9089,98 @@
       "代入上下限得 (32/3 + 8) − (4/3 + 1/2) = 28/3 + 15/2 = 101/6。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "积号里面是乘积 √x·(2 + √x)：没有“乘积直接拆开各自积分”规则！必须先乘开分配化为幂函数之和",
+        "text": "这是最基础也最常犯错的：∫ f·g ≠ (∫ f)·(∫ g)，动手先把 √x 分配乘进括号！",
+        "formula": "\\sqrt{x}(2+\\sqrt{x})=2x^{1/2}+x"
+      },
+      {
+        "change": "按幂积分分别写出 2x^(1/2) 与 x 的原函数：特别算清分数指数 1/2 + 1 = 3/2 除以 3/2",
+        "text": "2 除以 3/2 等于 2 × (2/3) = 4/3！千万别粗心算成 3/2 或 2/3。",
+        "formula": "F(x)=\\frac{4}{3}x^{3/2}+\\frac{1}{2}x^2"
+      },
+      {
+        "change": "代入上下限 x = 4（4^(3/2) = 8）和下限 x = 1（别漏减！），得 101/6",
+        "text": "(32/3 + 8) − (4/3 + 1/2) = 28/3 + 15/2 = (56 + 45)/6 = 101/6！",
+        "formula": "\\begin{gathered}\\left(\\frac{32}{3}+8\\right)\\\\[4pt]-\\left(\\frac{4}{3}+\\frac{1}{2}\\right)=\\frac{101}{6}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "拿下含分数幂与根式的定积分 ∫₁⁴ √x(2 + √x)dx：先分配律拆开变成 2x^(1/2) + x（绝不能分别求积再乘），再算准分数指数除以 3/2 乘外系数 2 得 4/3，细心减下限 x = 1 凑出 101/6。",
+      "prerequisites": [
+        "知道积分没有乘法分配律，必须先把括号展开成幂函数加减",
+        "算准分数幂积分 2∫ x^(1/2) dx = 2·(2/3)x^(3/2) = (4/3)x^(3/2)"
+      ],
+      "strategy": "nl-expand-sqrtx-2plus-sqrtx-101over6",
+      "solution": "\\begin{gathered}\\int_1^4\\left(2x^{1/2}+x\\right)dx\\\\[4pt]=\\left[\\frac43 x^{3/2}+\\frac12 x^2\\right]_1^4\\\\[4pt]=\\left(\\frac{32}{3}+8\\right)\\\\[4pt]-\\left(\\frac43+\\frac12\\right)\\\\[4pt]=\\frac{101}{6}\\end{gathered}",
+      "solutionExplanation": "先将 √x(2 + √x) 展开为 2x^(1/2) + x，求原函数得 (4/3)x^(3/2) + (1/2)x²，代入 x = 4 和 x = 1 分别算得 56/3 与 11/6，相减得 101/6。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-3-1",
+          "goal": "第一步：分配展开为 2x^(1/2) + x 并算出分数幂前缀 2÷(3/2) = 4/3",
+          "plain": "看见乘法 √x(2 + √x) 第一反应必须是“拆括号变加减”！乘开以后是 2√x + x = 2x^(1/2) + x，清爽两项！对 x^(1/2) 积分：指数 1/2 加 1 变 3/2，除以 3/2 就是乘以倒数 2/3，再乘前面的 2 得出系数 4/3！第二项 x 直接出 x²/2。把它们同分算前先把各幂次代算清楚再通分最快。",
+          "formula": "\\begin{gathered}\\int 2x^{1/2}\\,dx\\\\[4pt]=2\\cdot\\frac{2}{3}x^{3/2}=\\frac43 x^{3/2}\\end{gathered}",
+          "detail": "检验 4^(3/2)：先开方 √4 = 2，再立方 2³ = 8！这样先开方再立方心算最快最不会出大数。",
+          "check": {
+            "prompt": "计算展开后第一项 ∫ 2x^(1/2) dx 时，正确的原函数系数与 4^(3/2) 的数值分别是？",
+            "choices": [
+              "原函数系数为 4/3；4^(3/2) = 8",
+              "原函数系数为 3/4；4^(3/2) = 8",
+              "原函数系数为 4/3；4^(3/2) = 6"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！2 ÷ (3/2) = 4/3；且 4^(3/2) = (√4)³ = 2³ = 8。",
+              "除以分数等于乘它的倒数：2 乘 2/3 得 4/3 而不是 3/4。",
+              "4^(3/2) 是 2 的三次方等于 8（不是 4×(3/2) = 6）。"
+            ],
+            "prerequisite": "计算 2·(2/3) 及 (√4)³。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-3-2",
+          "goal": "第二步：配对同分母分别相减 [(32−4)/3] + [(8−1/2)] = 28/3 + 15/2 = 101/6",
+          "plain": "计算 (32/3 + 8) − (4/3 + 1/2) 时有一个超好用的算术小技巧：先别急着把两边全都通分成 /6！先把相同分母的三分之几跟三分之几凑一对、整数半数凑一对！32/3 − 4/3 = 28/3；8 − 1/2 = 15/2！最后只做一次两分数相加：56/6 + 45/6 = 101/6（约 16.833）！这样心算出错率直接清零！",
+          "formula": "\\begin{gathered}\\left(\\frac{32}{3}-\\frac43\\right)\\\\[4pt]+\\left(8-\\frac12\\right)\\\\[4pt]=\\frac{28}{3}+\\frac{15}{2}=\\frac{101}{6}\\end{gathered}",
+          "detail": "顺手在 [1, 4] 上估算大小：x = 1 处高 3、x = 4 处高 2×4 = 8，平均值约 5.5 乘以长度 3 等于 16.5 —— 101/6 ≈ 16.83 完美匹配！",
+          "check": {
+            "prompt": "用“同项先上下相减再合通分”算完 (32/3 + 8) − (4/3 + 1/2) 后，拆出来的两块独立定积分各自值是多少？",
+            "choices": [
+              "∫₁⁴ 2√x dx = 32/3 与 ∫₁⁴ x dx = 8",
+              "∫₁⁴ 2√x dx = 28/3 与 ∫₁⁴ x dx = 17/2",
+              "∫₁⁴ 2√x dx = 28/3 与 ∫₁⁴ x dx = 15/2（合并通分为 101/6）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘了减掉下限 x = 1 的贡献 (4/3 与 1/2)。",
+              "8 − 1/2 = 15/2 而不是 +1/2。",
+              "找对了！先各自完成上下限减法算净单项面积（28/3 与 15/2），再相加刚好 101/6。"
+            ],
+            "prerequisite": "分别核算 ∫₁⁴ 2√x dx = 28/3 与 ∫₁⁴ x dx = 15/2。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-3-3",
+          "goal": "第三步：改算下限从 0 开始、系数配整 ∫₀⁴ √x(3 + √x)dx，心算出整数 24",
+          "plain": "换成恰巧消除分数分母的配数：把 2 改成 3，下限放到 0，求 ∫₀⁴ √x(3 + √x)dx！依然先展开成 3x^(1/2) + x，体会一把 3 正好消掉分母 /3 的痛快整数结果！",
+          "formula": "\\begin{gathered}\\int_0^4\\left(3x^{1/2}+x\\right)dx\\\\[4pt]=\\left[2x^{3/2}+\\frac12 x^2\\right]_0^4=?\\end{gathered}",
+          "detail": "2×8 + 16/2 = 16 + 8 = 24！",
+          "transfer": {
+            "prompt": "迁移练习：先展开再求定积分 ∫₀⁴ √x(3 + √x)dx 的值。",
+            "answer": 24,
+            "signFeedback": "展开为 3x^(1/2) + x，原函数为 2x^(3/2) + x²/2，在 [0, 4] 得 16 + 8 = 24。",
+            "remediation": "将 √x(3 + √x) 展开为 3x^(1/2) + x，积分得 [2x^(3/2) + x²/2]₀⁴ = 2×8 + 8 = 24。",
+            "solution": "\\begin{gathered}\\int_0^4\\left(3x^{1/2}+x\\right)dx\\\\[4pt]=\\left[2x^{3/2}+\\frac12 x^2\\right]_0^4=16+8=24\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power"
+    ]
   },
   {
     "id": "jc935-5-2-9-4",
@@ -8022,7 +9206,98 @@
       "通分化简得 π/12。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "一眼认出基本积分表明星式子 1/(1 + x²)：原函数就是反正切 arctan x",
+        "text": "切忌见到分母平方和就拿去凑对数 ln(1 + x²)——分子必须是 2x 才出对数，分子是 1 必出 arctan x！",
+        "formula": "\\int\\frac{dx}{1+x^2}=\\arctan x+C"
+      },
+      {
+        "change": "代入特殊角反三角函数值：arctan √3 = π/3（60°），arctan 1 = π/4（45°）",
+        "text": "别把 arctan √3 跟 π/6（对应 1/√3）弄反！记忆：√3 ≈ 1.732 > 1 ⇒ 角度必然 > π/4。",
+        "formula": "\\begin{gathered}\\arctan\\sqrt{3}=\\frac{\\pi}{3},\\\\[4pt]\\arctan 1=\\frac{\\pi}{4}\\end{gathered}"
+      },
+      {
+        "change": "通分相减 π/3 − π/4 = (4 − 3)π/12 = π/12",
+        "text": "相当于 60° − 45° = 15° = π/12 弧度。",
+        "formula": "\\frac{\\pi}{3}-\\frac{\\pi}{4}=\\frac{\\pi}{12}"
+      }
+    ],
+    "teaching": {
+      "target": "用基本积分表公式秒算 ∫₁^√3 dx/(1 + x²) = π/12：严防把 1/(1+x²) 错当对数 ln(1+x²)，同时精准抓取 arctan √3 = π/3 与 arctan 1 = π/4 通分相减。",
+      "prerequisites": [
+        "清晰区分分子有 2x 时用对数 ∫ 2x/(1+x²)dx = ln(1+x²)、分子为常数 1 时用 arctan x",
+        "记住特殊值 arctan 1 = π/4、arctan √3 = π/3"
+      ],
+      "strategy": "nl-arctan-1-to-sqrt3-pi12",
+      "solution": "\\begin{gathered}\\Bigl[\\arctan x\\Bigr]_1^{\\sqrt{3}}\\\\[4pt]=\\frac{\\pi}{3}-\\frac{\\pi}{4}\\\\[4pt]=\\frac{\\pi}{12}\\end{gathered}",
+      "solutionExplanation": "被积函数 1/(1 + x²) 的原函数为 arctan x，代入上下限得 arctan √3 − arctan 1 = π/3 − π/4 = π/12。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-4-1",
+          "goal": "第一步：识别 1/(1+x²) 原函数为 arctan x（严防缺少分子 x 时误写 ln(1+x²)）",
+          "plain": "看见分母 1 + x² 立刻瞄一眼分子：分子上面只站着个 dx（常数 1），并没有 2x 来给 1 + x² 当导数！所以绝不能写成 ln(1 + x²)——它的亲生原函数是第 4 章积分表基本公式 arctan x！",
+          "formula": "\\begin{gathered}\\int_1^{\\sqrt{3}}\\frac{dx}{1+x^2}\\\\[4pt]=\\Bigl[\\arctan x\\Bigr]_1^{\\sqrt{3}}\\end{gathered}",
+          "detail": "反导验证永远管用：(arctan x)′ = 1/(1 + x²)，而 [ln(1+x²)]′ = 2x/(1+x²) 多出分子 2x！",
+          "check": {
+            "prompt": "对比 ∫ dx/(1 + x²) 与 ∫ 2x dx/(1 + x²)，以下关于两道积分各自原函数的对应完全正确的是？",
+            "choices": [
+              "前者原函数为 ln(1 + x²)；后者原函数为 arctan x",
+              "前者原函数为 arctan x；后者因分子恰为分母导数故原函数为 ln(1 + x²)",
+              "两个分式都只积出对数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注意 2x = (1 + x²)′ 正是凑微分的导数信号，因此有 2x 的那个才积成对数。",
+              "对！分子是常数 1 走反正切 arctan x；分子出现分母导数 x/2x 才走对数 ln(1+x²)。",
+              "1/(1 + x²) 无法写成 g′/g 形式，必由基本公式积出反正切 arctan x。"
+            ],
+            "prerequisite": "分别求导检验 (arctan x)′ 与 [ln(1+x²)]′。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-4-2",
+          "goal": "第二步：算清 π/3 − π/4 = π/12，凭递增性一眼排除 π/6 与负值错解",
+          "plain": "代入两个老牌特殊角：因为 tan 60° = tan(π/3) = √3 且 tan 45° = tan(π/4) = 1，相减即得 π/3 − π/4 = 4π/12 − 3π/12 = π/12 ≈ 0.262！防反记 √3 和 1/√3 的简单办法：由于 arctan 严格递增且 √3 > 1，arctan √3 必定大于 π/4，所以是 π/3 减 π/4 得正数（绝不可能是负的 π/6 − π/4 = −π/12）！",
+          "formula": "\\begin{gathered}\\arctan\\sqrt{3}-\\arctan 1\\\\[4pt]=\\frac{\\pi}{3}-\\frac{\\pi}{4}=\\frac{\\pi}{12}\\end{gathered}",
+          "detail": "面积范围秒查：底边长 √3 − 1 ≈ 0.732，左端高 1/2 = 0.5、右端高 1/4 = 0.25，梯形面积 ≈ 0.732×0.375 ≈ 0.274；π/12 ≈ 0.262 完美贴近！",
+          "check": {
+            "prompt": "计算 arctan √3 − arctan 1 时，不需死记口诀仅靠单调性与特值估计就可以立刻毙掉哪个错误通分结果？",
+            "choices": [
+              "可以立刻淘汰误记成 arctan √3 = π/6 后算出的负结果 −π/12（被积函数 1/(1+x²) 恒正且 √3 > 1 积分必正）",
+              "可以直接算出精确值等于 1/2",
+              "可以断定 arctan √3 必须大于 π/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！因 √3 > 1 且 arctan 递增，故 arctan √3 必大于 arctan 1 = π/4，故只能是 60° = π/3 而非 30° = π/6！",
+              "被积函数在 (1, √3] 均小于 0.5，结果 π/12 ≈ 0.262 远低于 0.5。",
+              "arctan x 永远严格夹在 (−π/2, π/2) 之间。"
+            ],
+            "prerequisite": "利用 √3 > 1 核查 arctan √3 > π/4 并用 1/(1+x²) > 0 排错。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-4-3",
+          "goal": "第三步：把分子配乘 6、积分限换到 [0, √3]，计算 ∫₀^√3 [6/(1+x²)]dx = kπ 的整数 k = 2",
+          "plain": "换成区间 [0, √3] 并放大 6 倍：计算定积分 ∫₀^√3 [6/(1 + x²)]dx = kπ，直接写出 π 前面的整数系数 k！",
+          "formula": "\\begin{gathered}\\int_0^{\\sqrt{3}}\\frac{6}{1+x^2}\\,dx\\\\[4pt]=6\\cdot\\frac{\\pi}{3}=k\\pi,\\quad k=?\\end{gathered}",
+          "detail": "6 × (π/3) = 2π，所以 k = 2！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^√3 [6/(1 + x²)]dx = kπ，求整数 k。",
+            "answer": 2,
+            "signFeedback": "由 6[arctan x]₀^√3 = 6·(π/3 − 0) = 2π，故 k = 2。",
+            "remediation": "原函数为 6 arctan x，在 [0, √3] 上得 6(π/3 − 0) = 2π，即 k = 2。",
+            "solution": "\\begin{gathered}\\int_0^{\\sqrt{3}}\\frac{6}{1+x^2}\\,dx\\\\[4pt]=6\\left(\\frac{\\pi}{3}-0\\right)=2\\pi\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-arctan"
+    ]
   },
   {
     "id": "jc935-5-2-9-5",
@@ -8048,7 +9323,99 @@
       "化简得 2π/3。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "识别无理根式倒数 ∫ dx/√(1 − x²) 的原函数正是反正弦 arcsin x",
+        "text": "注意区间 [−√3/2, √3/2] 严格落在 (−1, 1) 内部，被积函数处处连续安全无奇点！",
+        "formula": "\\int\\frac{dx}{\\sqrt{1-x^2}}=\\arcsin x+C"
+      },
+      {
+        "change": "利用 arcsin 的主值域 [−π/2, π/2] 求端点值：arcsin(√3/2) = π/3，arcsin(−√3/2) = −π/3",
+        "text": "既可直接代入上下限减负，也可以识别 1/√(1−x²) 是偶函数直接算 2·arcsin(√3/2)！",
+        "formula": "\\begin{gathered}\\frac{\\pi}{3}-\\left(-\\frac{\\pi}{3}\\right)\\\\[4pt]=2\\cdot\\frac{\\pi}{3}\\end{gathered}"
+      },
+      {
+        "change": "得出 2π/3",
+        "text": "负负得正最致命：谁要是粗心相减算成 π/3 − π/3 = 0，被积函数恒正绝不可能积分出 0！",
+        "formula": "\\frac{2\\pi}{3}"
+      }
+    ],
+    "teaching": {
+      "target": "拿下对称无理积分 ∫_{-√3/2}^{√3/2} dx/√(1 − x²) = 2π/3：紧抓被积式 1/√(1 − x²) 是偶函数且恒正（结果必为 2·arcsin(√3/2) = 2π/3，彻底免疫 arcsin(−√3/2) = −π/3 漏加变正而算错成 0 的失误！）。",
+      "prerequisites": [
+        "熟记 (arcsin x)′ = 1/√(1 − x²)（|x| < 1）及 arcsin 是奇函数 arcsin(−x) = −arcsin x",
+        "会在对称区间对偶函数 1/√(1 − x²) 启用 2∫₀ᵃ 翻倍防负号失误"
+      ],
+      "strategy": "nl-arcsin-symm-sqrt3over2-2pi3",
+      "solution": "\\begin{gathered}\\Bigl[\\arcsin x\\Bigr]_{-\\frac{\\sqrt{3}}{2}}^{\\frac{\\sqrt{3}}{2}}\\\\[4pt]=\\frac{\\pi}{3}\\\\[4pt]-\\left(-\\frac{\\pi}{3}\\right)\\\\[4pt]=\\frac{2\\pi}{3}\\end{gathered}",
+      "solutionExplanation": "被积函数 1/√(1 − x²) 的原函数为 arcsin x（在 [−√3/2, √3/2] 上连续）；代入上下限计算 arcsin(√3/2) − arcsin(−√3/2) = π/3 − (−π/3) = 2π/3。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-5-1",
+          "goal": "第一步：识别 arcsin(−√3/2) = −π/3 的主值符号并用偶函数对称翻倍保正",
+          "plain": "看见对称上下限 −√3/2 到 +√3/2 配 1/√(1 − x²)，先偷看一眼被积函数奇偶性：因为里面只有 x²，所以它是一个如假包换的偶函数且整段 > 0！直接翻倍改写 2∫₀^{√3/2} dx/√(1−x²) = 2 arcsin(√3/2) = 2π/3 —— 连负下限代值的减号都省了！就算老老实实直接代上下限，也记紧 arcsin(−√3/2) = −π/3，减负变加还是 π/3 + π/3 = 2π/3！",
+          "formula": "\\begin{gathered}\\int_{-\\frac{\\sqrt{3}}{2}}^{\\frac{\\sqrt{3}}{2}}\\frac{dx}{\\sqrt{1-x^2}}\\\\[4pt]=2\\int_0^{\\frac{\\sqrt{3}}{2}}\\frac{dx}{\\sqrt{1-x^2}}\\\\[4pt]=\\frac{2\\pi}{3}\\end{gathered}",
+          "detail": "千万别算成 π/3 − π/3 = 0！只要被积函数恒严格大于零且 b > a，积分绝无可能等于 0。",
+          "check": {
+            "prompt": "用“偶对称先化简再算”和“直接代入上下限计算 arcsin(√3/2) − arcsin(−√3/2)”处理本题时，如果有人误得出 0，一定是哪一步出了错？",
+            "choices": [
+              "错把原函数写成 −arcsin x",
+              "因 1/√(1 − x²) 本身就是奇函数",
+              "误把 arcsin(−√3/2) 写成了正的 +π/3（忽视 arcsin 是奇函数且在主值域 [−π/2, π/2] 内取负值 −π/3）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "即使带了负号也会变成 −π/3 − π/3 = −2π/3，绝不会刚好算成 0；算出 0 的唯一元凶是把 −π/3 错抄成 +π/3。",
+              "x² 只含偶次幂，1/√(1−x²) 严格是偶函数。",
+              "对！arcsin 满足奇函数性 arcsin(−x) = −arcsin x，所以 −(−π/3) 正好相加成两倍 2π/3。"
+            ],
+            "prerequisite": "计算 arcsin(−√3/2) 并核查奇函数性 arcsin(−a) = −arcsin a。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-5-2",
+          "goal": "第二步：对照 arccos 与 arcsin（为何写 −arccos 也能算得一样 2π/3）",
+          "plain": "有些同学习惯用 arccos 背公式（−arccos x）′ = 1/√(1 − x²)，行不行呢？来验证！[−arccos x]_{-√3/2}^{√3/2} = −arccos(√3/2) − (−arccos(−√3/2)) = −π/6 + 5π/6 = +4π/6 = 2π/3 —— 居然完全一样！不过 arcsin 天生关于原点奇对称且在 0 处等于 0，算起来自然比 arccos 少绕一步补角！",
+          "formula": "\\begin{gathered}\\frac{5\\pi}{6}-\\frac{\\pi}{6}\\\\[4pt]=\\frac{4\\pi}{6}=\\frac{2\\pi}{3}\\end{gathered}",
+          "detail": "正因 arcsin x + arccos x = π/2（两原函数恰差一个常数 π/2），定积分做差后两个常数完美相抵！",
+          "check": {
+            "prompt": "用原函数 F₁(x) = arcsin x 与 F₂(x) = −arccos x 计算本题定积分结果相同（均得 2π/3），背后的微积分基本原理是？",
+            "choices": [
+              "因为 arcsin(x) 恒等于 −arccos(x)",
+              "因为 arcsin x = π/2 − arccos x，任意两个原函数相差一个常数 C = −π/2，上下限相减时自动抵消",
+              "因为两者恰好只在 ±√3/2 两处数值相同"
+            ],
+            "correct": 1,
+            "feedback": [
+              "两函数并非直接相等（当 x = 0 时 arcsin 0 = 0 而 −arccos 0 = −π/2），它们恰恒差常数 −π/2。",
+              "找对了！同一函数的所有原函数只差一个加性常数，因此在牛顿—莱布尼茨公式 F(b) − F(a) 中必然消除。",
+              "在任意公共闭子区间 [a, b] ⊂ (−1, 1) 上两者积分差均恒相同。"
+            ],
+            "prerequisite": "验证 arcsin x − (−arccos x) = π/2（常数）对定积分无关紧要。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-5-3",
+          "goal": "第三步：把限收紧到 [−1/2, 1/2] 且前乘 6——算出 ∫_{-1/2}^{1/2} 6/√(1−x²) dx = kπ 的 k = 2",
+          "plain": "收紧区间到 [−1/2, 1/2] 并在前面乘常数 6：计算 ∫_{-1/2}^{1/2} [6/√(1 − x²)]dx = kπ（先算出一侧 arcsin(1/2) = π/6，再翻倍并乘 6），写出整数系数 k！",
+          "formula": "\\begin{gathered}\\int_{-1/2}^{1/2}\\frac{6}{\\sqrt{1-x^2}}\\,dx\\\\[4pt]=12\\arcsin\\frac12=k\\pi,\\quad k=?\\end{gathered}",
+          "detail": "12 × (π/6) = 2π，因此 k = 2！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫_{-1/2}^{1/2} [6/√(1 − x²)]dx = kπ，求整数 k。",
+            "answer": 2,
+            "signFeedback": "因偶对称得 12∫₀^{1/2} dx/√(1−x²) = 12·(π/6) = 2π，故 k = 2。",
+            "remediation": "利用原函数 6 arcsin x 在 [−1/2, 1/2] 取差 6[π/6 − (−π/6)] = 2π，故 k = 2。",
+            "solution": "\\begin{gathered}2\\int_0^{1/2}\\frac{6}{\\sqrt{1-x^2}}\\,dx\\\\[4pt]=12\\cdot\\frac{\\pi}{6}=2\\pi\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-arcsin",
+      "definite-even-symmetry"
+    ]
   },
   {
     "id": "jc935-5-2-9-6",
@@ -8074,7 +9441,98 @@
       "故原积分等于 π/(4b)。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "套用含正参数平方和积分公式 ∫ dx/(b² + x²) = (1/b)arctan(x/b)（因条件给定 b > 0）",
+        "text": "最致命的大坑就是忘掉外头的缩放因子 1/b！分母有 b² 时求原函数不仅括号里写 x/b，前面也必须除以 b！",
+        "formula": "\\begin{gathered}\\int\\frac{dx}{b^2+x^2}\\\\[4pt]=\\frac{1}{b}\\arctan\\frac{x}{b}+C\\quad(b>0)\\end{gathered}"
+      },
+      {
+        "change": "把上限 x = b 与下限 x = 0 代进 arctan(x/b) 里：arctan(b/b) = arctan 1 = π/4，arctan 0 = 0",
+        "text": "你看多巧妙，上下限跟着参数 b 走，一相除恰恰消掉了 arctan 括号里面的参数 b！",
+        "formula": "\\begin{gathered}\\frac{1}{b}\\left(\\arctan\\frac{b}{b}-\\arctan 0\\right)\\\\[4pt]=\\frac{1}{b}\\cdot\\frac{\\pi}{4}\\end{gathered}"
+      },
+      {
+        "change": "乘回前面的系数 1/b，得出含参精准值 π/(4b)",
+        "text": "注意用“微积分量纲检查”：dx 带长度 b，分母 b² 带 1/b²，合起来总结果量纲必定是 1/b！",
+        "formula": "\\frac{\\pi}{4b}"
+      }
+    ],
+    "teaching": {
+      "target": "攻克带参数平方和定积分 ∫₀ᵇ dx/(b² + x²)（b > 0）：抓死公式 ∫ dx/(b²+x²) = (1/b)arctan(x/b) 前头的 1/b 系数，代上限 b 后括号里刚好约出 arctan 1 = π/4，留下纯正数 π/(4b)。",
+      "prerequisites": [
+        "记住非单位平方和 ∫ dx/(a²+x²) 前必须有常数缩放因子 1/a",
+        "学会利用“量纲分析”（分子 1 个 dx、分母 x²）检查分母上究竟留不留参数 b"
+      ],
+      "strategy": "nl-param-arctan-b2plusx2-pi-4b",
+      "solution": "\\begin{gathered}\\left[\\frac1b\\arctan\\frac{x}{b}\\right]_0^b\\\\[4pt]=\\frac1b\\left(\\frac{\\pi}{4}-0\\right)\\\\[4pt]=\\frac{\\pi}{4b}\\end{gathered}",
+      "solutionExplanation": "由基本公式 ∫ dx/(b² + x²) = (1/b)arctan(x/b)（b > 0），代入上限 b 与下限 0 得 (1/b)(arctan 1 − arctan 0) = π/(4b)。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-6-1",
+          "goal": "第一步：提炼 1/b 系数出处——设换元 u = x/b（dx = b du），一秒推翻漏写 1/b",
+          "plain": "为啥 ∫ dx/(b² + x²) 非要在前面写个 1/b，而不是直接写 arctan(x/b)？提个公因式就现原形了：分母提出 b² 变 b²[1 + (x/b)²]，接着令 u = x/b、则 dx = b du！你看上面只有 1 个 b、下面却蹲着 b²，约分之后恰好只剩一个 1/b 孤零零站在外面！所以结果里 π/4 分母底下一定要带着那个 b：π/(4b)！",
+          "formula": "\\begin{gathered}\\int_0^b\\frac{dx}{b^2+x^2}\\\\[4pt]=\\frac{1}{b}\\int_0^1\\frac{du}{1+u^2}=\\frac{\\pi}{4b}\\end{gathered}",
+          "detail": "从物理或几何缩放理解：如果 b 变大 2 倍，区间宽度变成 2 倍，可分母上的函数高度瞬间跌成了原来的 1/4（1/b²），2 × (1/4) = 1/2，因此面积与 b 成反比！",
+          "check": {
+            "prompt": "用换元 u = x/b（b > 0）把 ∫₀ᵇ dx/(b² + x²) 化为无参数定积分来检验结果，换元与改限后的等价式是什么？",
+            "choices": [
+              "(1/b) ∫₀¹ du/(1 + u²) = π/(4b)",
+              "b ∫₀¹ du/(1 + u²) = bπ/4",
+              "∫₀¹ du/(1 + u²) = π/4（参数 b 被上下限完全抵消）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！dx = b du 而分母提出 b²，约分 b/b² 恰好生出外部缩放系数 1/b！",
+              "分母是 b² 而不是 1，b 除以 b² 得到的是 1/b 在分母，不在分子。",
+              "尽管换限变成了 [0, 1] 消除了角度里的 b，外面系数 b/b² = 1/b 永远无法消失！"
+            ],
+            "prerequisite": "执行换元 x = bu（dx = b du）并化简 b/b² = 1/b。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-6-2",
+          "goal": "第二步：确认下限 arctan 0 = 0 与上限 arctan 1 = π/4，并检验 b = 1 特例",
+          "plain": "上限代 x = b：x/b = b/b = 1，arctan 1 = π/4；下限代 x = 0：arctan 0 = 0。所以 (1/b)·(π/4 − 0) = π/(4b)！拿已知单位值验一下：当 b = 1 时这题直接变成 ∫₀¹ dx/(1 + x²) = arctan 1 = π/4 —— 带进 π/(4·1) 也正好就是 π/4！",
+          "formula": "\\begin{gathered}b=1:\\;\\int_0^1\\frac{dx}{1+x^2}\\\\[4pt]=\\frac{\\pi}{4}=\\frac{\\pi}{4\\cdot 1}\\end{gathered}",
+          "detail": "考试若不放心 b 是在分子还是分母，取 b = 1、b = 2 代小数值一测高度跟长度瞬间辨真假。",
+          "check": {
+            "prompt": "用区间对比检验结果 π/(4b) 时，当正参数 b 从 1 加倍扩大到 b = 2，原积分 ∫₀² dx/(4 + x²) 的值相比于 b = 1 时 ∫₀¹ dx/(1 + x²) = π/4 发生了怎样的真实变化？",
+            "choices": [
+              "积分值翻倍变大了（等于 π/2）",
+              "积分值变小了一半（等于 π/8），因为高度缩为 1/4 而底宽仅增至 2 倍",
+              "积分值保持恒定不变仍是 π/4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "若是翻倍就错把 b 放进分子里了。",
+              "找对了！曲线高度按 1/b² 急速萎缩而跨度仅线性涨 b 倍，总积分按 1/b 反比例缩水成 π/8！",
+              "只有当系数没有 1/b 时积分才不变，可本分母有 b² 使函数高度整体压低了四倍。"
+            ],
+            "prerequisite": "比较 b = 1 与 b = 2 时被积函数 1/(b²+x²) 高度缩水与跨度增长的总效益。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-6-3",
+          "goal": "第三步：代具体数字 b = 2 实算 ∫₀² dx/(4 + x²) = kπ 中的小数系数 k = 0.125",
+          "plain": "把刚刚检验用过的 b = 2 正式代回公式 π/(4b) 计算一次：若 ∫₀² dx/(4 + x²) = kπ，求出小数系数 k！",
+          "formula": "\\begin{gathered}\\int_0^2\\frac{dx}{2^2+x^2}\\\\[4pt]=\\frac{\\pi}{4\\cdot 2}=k\\pi,\\quad k=?\\end{gathered}",
+          "detail": "1/8 = 0.125！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀² dx/(4 + x²) = kπ，求小数系数 k。（可填小数或分数）",
+            "answer": 0.125,
+            "signFeedback": "令 b = 2 代入公式 π/(4b) 得 π/8 = 0.125π，故 k = 0.125。",
+            "remediation": "原函数为 (1/2)arctan(x/2)，代入 [0, 2] 得 (1/2)(π/4) = π/8 = 0.125π，故 k = 0.125。",
+            "solution": "\\begin{gathered}\\int_0^2\\frac{dx}{4+x^2}\\\\[4pt]=\\left[\\frac12\\arctan\\frac{x}{2}\\right]_0^2\\\\[4pt]=\\frac{\\pi}{8}=0.125\\pi\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-arctan"
+    ]
   },
   {
     "id": "jc935-5-2-9-7",
@@ -8100,7 +9558,98 @@
       "相减得原积分 = π/6。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "先对比上一题的反正切与本题的反正弦公式：∫ dx/√(a² − x²) = arcsin(x/a) + C（前面没有 1/a！）",
+        "text": "超级容易弄混的一对姐妹公式！arcsin(x/a) 前面直接是 1，而 arctan(x/a) 前面才有 1/a！",
+        "formula": "\\int\\frac{dx}{\\sqrt{3^2-x^2}}=\\arcsin\\frac{x}{3}+C"
+      },
+      {
+        "change": "把上限 x = 3/2 与下限 x = 0 代入 x/3：上限处 (3/2)/3 = 1/2，下限处 0",
+        "text": "不要忘了除以 a = 3！直接写 arcsin(3/2) 根本没有定义！",
+        "formula": "\\arcsin\\frac{3/2}{3}-\\arcsin 0=\\arcsin\\frac12"
+      },
+      {
+        "change": "记住 sin(π/6) = 1/2（30°），得出积分结果 π/6",
+        "text": "小心别跟 sin(π/3) = √3/2 混淆，1/2 对应的是较小角 π/6。",
+        "formula": "\\arcsin\\frac12=\\frac{\\pi}{6}"
+      }
+    ],
+    "teaching": {
+      "target": "彻底分清第 4 章积分表里最容易串台的一对公式：∫ dx/√(9 − x²) 原函数是 arcsin(x/3)（注意：前面没有 1/3！只有 arctan 才有！），代入上限 3/2 得 arcsin(1/2) = π/6。",
+      "prerequisites": [
+        "牢记 ∫ dx/√(a² − x²) = arcsin(x/a)（前面无 1/a）对比 ∫ dx/(a² + x²) = (1/a)arctan(x/a)",
+        "记清特殊正弦值 arcsin(1/2) = π/6"
+      ],
+      "strategy": "nl-arcsin-xover3-no-1over3",
+      "solution": "\\begin{gathered}\\left[\\arcsin\\frac{x}{3}\\right]_0^{3/2}\\\\[4pt]=\\arcsin\\frac12-\\arcsin 0\\\\[4pt]=\\frac{\\pi}{6}\\end{gathered}",
+      "solutionExplanation": "套用反正弦根式积分公式得原函数 arcsin(x/3)（无外系数 1/3）；代入上限 3/2 得 arcsin(1/2) = π/6，下限 0 得 0，故结果为 π/6。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-7-1",
+          "goal": "第一步：死守“arcsin 前面无 1/a”，并靠换元 u = x/3 验证 dx 与分母 3 抵消",
+          "plain": "上一题刚在分母写了 1/b，这题千万别手顺惯性地写 (1/3)arcsin(x/3)！用一秒换元直接证明给你看：令 u = x/3，那么分子 dx = 3 du，而分母 √(9 − 9u²) = 3√(1 − u²)！你看分子冒出的 3 跟分母提出来的 √9 = 3 唰一声约消干净，一个 1/3 都没留下来！所以原函数干干净净就是 arcsin(x/3)！",
+          "formula": "\\begin{gathered}\\frac{dx}{\\sqrt{9-x^2}}=\\frac{3\\,du}{3\\sqrt{1-u^2}}\\\\[4pt]=\\frac{du}{\\sqrt{1-u^2}}\\implies\\arcsin\\frac{x}{3}\\end{gathered}",
+          "detail": "也可以直接看量纲检验：dx 带长度 3，分母 √(9−x²) 也带长度 3，3 除以 3 无量纲，结果必是不含分母 3 的纯角 π/6！",
+          "check": {
+            "prompt": "为什么 ∫ dx/√(a² − x²)（a > 0）的结果只有 arcsin(x/a) 而前面没有因子 1/a（不像 arctan(x/a) 前有 1/a）？",
+            "choices": [
+              "因为题目忘记写外面系数 1/3",
+              "因为从分母根号 √(a² − x²) 提出的是 a（而非 a²），恰与换元 u = x/a 中 dx = a du 里的因子 a 约去得 1",
+              "因为 arcsin(x/3) 的导数多出一个 3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "绝无遗漏，对 arcsin(x/3) 求导正得 (1/3)/√(1−x²/9) = 1/√(9 − x²)。",
+              "对！根号把平方压回了一次方 a，正好被 dx = a du 完美约尽，这招量纲记忆法永不混！",
+              "arcsin(x/3) 求导出来的其实是乘进 1/3，恰好被里面提出 √(1/9) 变成 1/√(9−x²)。"
+            ],
+            "prerequisite": "令 u = x/3 演示 √(9−x²) = 3√(1−u²) 与 dx = 3 du 的因子约分。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-7-2",
+          "goal": "第二步：代入 x = 3/2 得 arcsin(1/2) = π/6，避免写成 √(9) 错当成 1/3",
+          "plain": "往 arcsin(x/3) 里代上限 x = 3/2：(3/2)÷3 = 1/2！正弦值等于 1/2 的锐角当然是 30° 也就是 π/6！再代入下限 0 得 arcsin 0 = 0，因此定积分等于 π/6 ≈ 0.5236！快速拿矩形范围估一次心里稳稳当当：长度 1.5、高度从左端 1/3 ≈ 0.333 微升到右端 1/√(9 − 2.25) ≈ 0.385，平均高 0.35 乘 1.5 正约 0.525！",
+          "formula": "\\begin{gathered}\\arcsin\\frac{3/2}{3}=\\arcsin\\frac12\\\\[4pt]=\\frac{\\pi}{6}\\approx 0.524\\end{gathered}",
+          "detail": "顺手警惕：如果错误前面多乘了 1/3 算出 π/18 ≈ 0.174，拿刚才最小高度矩形 1.5 × (1/3) = 0.5 一比当场抓包！",
+          "check": {
+            "prompt": "用下界估算检验：在 [0, 3/2] 上被积函数最小值为 1/3（在 x = 0 取到），宽为 3/2，故真实积分至少大于等于 1/2 = 0.5——这一估算如何立刻淘汰掉所有漏/多写 1/3 系数的错误答案？",
+            "choices": [
+              "π/6 ≈ 0.524 反而小于最小矩形面积 0.5",
+              "最大高度也是 1/3，所以真实值必须精确等于 0.5",
+              "若错写成 (1/3)arcsin(x/3) 会算出 π/18 ≈ 0.175，连最小下界 0.5 的一半都达不到，当场验错"
+            ],
+            "correct": 2,
+            "feedback": [
+              "π ≈ 3.1416，所以 π/6 ≈ 0.5236 严格大于 0.5！",
+              "随 x 增大分母 √(9 − x²) 减小，高度逐渐增至 1/√6.75 ≈ 0.385 > 1/3，所以积分严格超过 0.5。",
+              "找对了！因为底 1.5 × 最低高 1/3 = 0.5，真实值必定 > 0.5（π/6 ≈ 0.524 > 0.5 合理），而带了错系数 1/3 的 π/18 ≈ 0.175 瞬间出局！"
+            ],
+            "prerequisite": "计算最小矩形 1.5·(1/3) = 0.5 并比较 π/6 与误乘系数后的 π/18。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-7-3",
+          "goal": "第三步：把半径扩大到 5（上限取半半径 5/2）、前乘 12，算出 ∫₀^{5/2} [12/√(25−x²)]dx = kπ 的 k = 2",
+          "plain": "换成 √(25 − x²)（这回半径 a = 5、积分上限恰仍取一半 5/2！），再在外头乘 12：计算 ∫₀^{5/2} [12/√(25 − x²)]dx = kπ 中的整数 k！（切记 arcsin 前依然没有 1/5！）",
+          "formula": "\\begin{gathered}12\\left[\\arcsin\\frac{x}{5}\\right]_0^{5/2}\\\\[4pt]=12\\cdot\\frac{\\pi}{6}=k\\pi,\\quad k=?\\end{gathered}",
+          "detail": "12 × (π/6) = 2π，故 k = 2！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^{5/2} [12/√(25 − x²)]dx = kπ，求整数 k。",
+            "answer": 2,
+            "signFeedback": "因原函数为 12 arcsin(x/5)（无 1/5），在 x = 5/2 得 12 arcsin(1/2) = 2π，故 k = 2。",
+            "remediation": "由 ∫ dx/√(25 − x²) = arcsin(x/5) 得 12·arcsin((5/2)/5) = 12·(π/6) = 2π，即 k = 2。",
+            "solution": "\\begin{gathered}\\int_0^{5/2}\\frac{12}{\\sqrt{25-x^2}}\\,dx\\\\[4pt]=12\\arcsin\\frac12=2\\pi\\implies k=2\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-arcsin"
+    ]
   },
   {
     "id": "jc935-5-2-9-8",
@@ -8126,7 +9675,99 @@
       "代入上下限得 (2/3 + π/4) − 0 = 2/3 + π/4。"
     ],
     "errorLabel": "幂函数积分",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "分子四次方、分母二次方（假分式！）：别急着想套待定系数或换元，先看分子怎么拆出 (x² + 1) 公因式",
+        "text": "绝佳巧思：2x⁴ + 2x² = 2x²(x² + 1)！直接跟分母 x² + 1 一约，剩下孤单的常数 1 留作真分式！",
+        "formula": "\\begin{gathered}\\frac{2x^4+2x^2+1}{x^2+1}\\\\[4pt]=\\frac{2x^2(x^2+1)+1}{x^2+1}=2x^2+\\frac{1}{x^2+1}\\end{gathered}"
+      },
+      {
+        "change": "分式一下化成“幂多项式 + 基本反正切”两项和，各自一秒找回原函数",
+        "text": "2x² 原函数 (2/3)x³；1/(x² + 1) 原函数 arctan x。",
+        "formula": "F(x)=\\frac23 x^3+\\arctan x"
+      },
+      {
+        "change": "代入 [0, 1] 得 2/3 + π/4（下限 x = 0 处两项皆为 0）",
+        "text": "通不过多项式长除拆项就会被分子四次方完全卡死，拆项永远是处理高于分母次幂分式的第一法则。",
+        "formula": "\\begin{gathered}\\left[\\frac23 x^3+\\arctan x\\right]_0^1\\\\[4pt]=\\frac23+\\frac{\\pi}{4}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握有理假分式定积分的首要动作“凑配降次”：面对 ∫₀¹ (2x⁴ + 2x² + 1)/(x² + 1)dx，用分组提取 2x²(x² + 1) 一举劈开成 2x² + 1/(x² + 1)，两项分别直积得 2/3 + π/4。",
+      "prerequisites": [
+        "识别分子次数高于或等于分母次数（4 ≥ 2）的有理分式必须先做拆项化为“多项式 + 真分式”",
+        "背熟 ∫ dx/(x² + 1) = arctan x 与 arctan 1 = π/4"
+      ],
+      "strategy": "nl-improper-rational-split-2x2-plus-arctan",
+      "solution": "\\begin{gathered}\\int_0^1\\left(2x^2+\\frac{1}{x^2+1}\\right)dx\\\\[4pt]=\\left[\\frac23 x^3+\\arctan x\\right]_0^1\\\\[4pt]=\\frac23+\\frac{\\pi}{4}\\end{gathered}",
+      "solutionExplanation": "将分子配出公因式 2x²(x² + 1) + 1 化简为 2x² + 1/(x² + 1)；逐项积分得 [(2/3)x³ + arctan x]₀¹ = 2/3 + π/4。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-8-1",
+          "goal": "第一步：识别分子四次压倒分母二次，凑 2x²(x² + 1) 拆成整式 + 真分式",
+          "plain": "分子四次方 2x⁴ + 2x² + 1 看着怪吓人，其实它前两项摆明了在向分母示好：2x⁴ + 2x² = 2x²(x² + 1)！拿分母 x² + 1 一除，前两项刚好整除光变成超级温顺的 2x²，末尾单剩个 +1 写成 +1/(x² + 1)！要是不长个心眼先化假分式为真分式，拿着四次式去硬凑部分分式就彻底兜远路了！",
+          "formula": "\\frac{2x^4+2x^2+1}{x^2+1}=2x^2+\\frac{1}{x^2+1}",
+          "detail": "万一碰到没凑出公因式的假分式（比如 2x⁴ + 1），就乖乖用竖式多项式长除或连续 ±1 拆出商式与余项 2x² − 2 + 3/(x²+1)。",
+          "check": {
+            "prompt": "将假分式 (2x⁴ + 2x² + 1)/(x² + 1) 分离整式与真分式时，最快的凑项分解法给出以下哪个等价式？",
+            "choices": [
+              "2x² + 2 + 1/(x² + 1)",
+              "2x² − 1/(x² + 1)",
+              "2x² + 1/(x² + 1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "2x² + 2 乘上分母会变成 2x⁴ + 4x² + 2，多出了不必要的 2x² + 1。",
+              "末尾常数 +1 前面带着加号，留下来正是 +1/(x²+1)。",
+              "对！2x²(x² + 1) = 2x⁴ + 2x² 已经把分子的二次项完全吃干净，因此商式里没有常数 +2，只留真分式 +1/(x²+1)。"
+            ],
+            "prerequisite": "提取公因式 2x²(x² + 1) 验证分子分解 2x²(x² + 1) + 1。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-8-2",
+          "goal": "第二步：完成两块求值 2/3 + π/4，并从 [0, 1] 被积函数均值 ≈ 1.4 迅速验真",
+          "plain": "拆完瞬间收官：[(2/3)x³ + arctan x]₀¹ = (2/3 + π/4) − (0 + 0) = 2/3 + π/4！大概估一估大小自检：2/3 ≈ 0.667，π/4 ≈ 0.785，加起来 ≈ 1.452；看原分式在 [0, 1] 起点 x = 0 高为 1、终点 x = 1 高为 5/2 = 2.5（而且先平再翘），面积明显略低于梯形 1.75 且高于 1 —— 1.452 精准到位！",
+          "formula": "\\begin{gathered}\\left[\\frac23 x^3+\\arctan x\\right]_0^1\\\\[4pt]=\\frac23+\\frac{\\pi}{4}\\approx 1.452\\end{gathered}",
+          "detail": "下限 arctan 0 = 0 可以直接消去，务必别错写成 arctan 0 = π/2！",
+          "check": {
+            "prompt": "计算完 [(2/3)x³ + arctan x]₀¹ = 2/3 + π/4 时，下列各端点值的对照完全准确的是？",
+            "choices": [
+              "arctan 1 = π/4 且 arctan 0 = 0（下限项全部清零）",
+              "arctan 1 = π/4 且 arctan 0 = π/2",
+              "arctan 1 = π/2 且 arctan 0 = 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！tan 0 = 0 ⇒ arctan 0 = 0，tan(π/4) = 1 ⇒ arctan 1 = π/4。",
+              "arccos 0 = π/2，而反正切函数过原点 arctan 0 = 0。",
+              "tan(π/4) = 1，π/2 是 tan x 趋向无穷大时的渐近极限。"
+            ],
+            "prerequisite": "分别计算 x = 1 与 x = 0 处的 (2/3)x³ + arctan x。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-8-3",
+          "goal": "第三步：同法拆 ∫₀¹ (3x⁴ + 3x² + 4)/(x² + 1)dx = k + π，求有理系数整数 k = 1",
+          "plain": "换成一整套恰好约成整数字的系数：∫₀¹ (3x⁴ + 3x² + 4)/(x² + 1)dx = k + π！先用刚才同样凑因式法拆成 3x² + 4/(x² + 1)，算完后写出无理数 π 前面那个有理整数部分 k！",
+          "formula": "\\begin{gathered}\\int_0^1\\left(3x^2+\\frac{4}{x^2+1}\\right)dx=k+\\pi,\\\\[4pt]k=?\\end{gathered}",
+          "detail": "[x³ + 4 arctan x]₀¹ = 1 + 4(π/4) = 1 + π ⇒ k = 1！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀¹ [(3x⁴ + 3x² + 4)/(x² + 1)]dx = k + π，求整数 k。",
+            "answer": 1,
+            "signFeedback": "拆成 ∫₀¹ (3x² + 4/(x² + 1))dx = [x³ + 4 arctan x]₀¹ = 1 + π，故 k = 1。",
+            "remediation": "分子分解为 3x²(x²+1) + 4，化为 ∫₀¹ (3x² + 4/(x²+1))dx = [x³ + 4 arctan x]₀¹ = 1 + π，即 k = 1。",
+            "solution": "\\begin{gathered}\\int_0^1\\left(3x^2+\\frac{4}{x^2+1}\\right)dx\\\\[4pt]=\\left[x^3+4\\arctan x\\right]_0^1=1+\\pi\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power",
+      "integral-arctan"
+    ]
   },
   {
     "id": "jc935-5-2-9-9",
@@ -8152,7 +9793,98 @@
       "相减得 0 − 2 = −2。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "盯紧积分区间是全负区 [−e²−2, −3]：检查分母 2 + x 在该区间是否过零点？",
+        "text": "零点在 x = −2！而 −e²−2 ≈ −9.39 < −3 < −2，整个区间稳稳躲在零点左侧（2 + x < 0 连续无奇点）！",
+        "formula": "x\\in[-e^2-2,-3]\\implies 2+x\\in[-e^2,-1]<0"
+      },
+      {
+        "change": "正是因真数 2 + x 全程为负，原函数写 ln|2 + x| 的绝对值绝对不可省略！",
+        "text": "在负区间上 ∫ du/u = ln|u| = ln(−u) —— 漏掉绝对值代负数进去就彻底算不出来！",
+        "formula": "\\int\\frac{dx}{2+x}=\\ln|2+x|+C"
+      },
+      {
+        "change": "代上下限计算：ln|2 − 3| − ln|2 − e² − 2| = ln 1 − ln(e²) = 0 − 2 = −2",
+        "text": "结果是负数 −2，完全合乎被积函数 1/(2+x) < 0 在正向区间 [−e²−2, −3] 上必得负值的规律！",
+        "formula": "\\ln|-1|-\\ln|-e^2|=0-2=-2"
+      }
+    ],
+    "teaching": {
+      "target": "专打“负区间对数积分不加绝对值直接报错”的硬伤题 ∫_{-e²-2}^{-3} dx/(2+x)：验证真数 2 + x 恒在 [−e², −1] < 0 未越过零点 −2 后，牢牢套死绝对值 ln|2 + x|，精准算出 ln 1 − ln(e²) = −2。",
+      "prerequisites": [
+        "记住在负值区间 ∫ du/u 必须保留绝对值 ln|u|（或写成 ln(−u)）",
+        "记得积分前先查分母 2 + x 的零点 x = −2 是否落在积分区间内部"
+      ],
+      "strategy": "nl-negative-domain-ln-abs-minus2",
+      "solution": "\\begin{gathered}2+x<0\\;(x\\in[-e^2-2,-3])\\\\[4pt]\\Bigl[\\ln|2+x|\\Bigr]_{-e^2-2}^{-3}\\\\[4pt]=\\ln|-1|-\\ln|-e^2|=0-2=-2\\end{gathered}",
+      "solutionExplanation": "在 [−e² − 2, −3] 上 2 + x 始终严格为负（不跨越间断点 x = −2），使用带绝对值的原函数 ln|2 + x|，代入得 ln 1 − ln(e²) = 0 − 2 = −2。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-9-1",
+          "goal": "第一步：核查分母零点 x = −2 没进区间，并用“绝对值保护壳”收下负数真数",
+          "plain": "这题最厉害的设计在于积分上下限全都在零点 x = −2 的左边（−e² − 2 ≈ −9.39 到 −3）：一来确认了奇点 x = −2 站在区间外边，整个积分乖乖连续没发散！二来发现 2 + x 全程取负值（−e² 到 −1）！要是你没加绝对值直接写 [ln(2 + x)]，往里头代 −3 得 ln(−1) 直接报错当机！必须带上绝对值 ln|2 + x|！",
+          "formula": "\\begin{gathered}\\int_{-e^2-2}^{-3}\\frac{dx}{2+x}\\\\[4pt]=\\Bigl[\\ln|2+x|\\Bigr]_{-e^2-2}^{-3}\\end{gathered}",
+          "detail": "顺手看清另一等价写法：因为在负区 2 + x < 0，直接写 ln(−2 − x) 求导 (−1)/(−2−x) = 1/(2 + x)，也正是绝对值去掉外皮的样子。",
+          "check": {
+            "prompt": "处理负值区间上的积分 ∫_{-e²-2}^{-3} dx/(2 + x) 时，以下两项核心事实与绝对值规则判断完全正确的是？",
+            "choices": [
+              "x = −2 不在 [−e²−2, −3] 内，积分正常可积；且因 2 + x < 0 原函数必须保留绝对值 ln|2 + x|",
+              "因为分母在 x = −2 处有零点，所以这个定积分其实已经发散",
+              "只要用 ln(2 + x) 不加绝对值也一样算出正数 +2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！零点 x = −2 位于上限 −3 的右边，被积函数在区间上连续且恒负，绝对值 ln|2+x| 保驾计算安全给出负数 −2。",
+              "−e² − 2 < −3 < −2，奇点 −2 根本不在积分路径上。",
+              "实数域中 ln(−1) 根本没有定义！而且被积函数全为负值，总积分只能是负数，不可能是 +2。"
+            ],
+            "prerequisite": "比较断点 −2 与区间 [−e²−2, −3] 端点的大小顺序，确定 2 + x 的符号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-9-2",
+          "goal": "第二步：算清 ln|−1| − ln|−e²| = 0 − 2 = −2（切莫忘记前面减号误填 +2）",
+          "plain": "脱掉绝对值来算真数值：上限 x = −3 时 |2 − 3| = |−1| = 1 ⇒ ln 1 = 0；下限 x = −e² − 2 时 |2 − e² − 2| = |−e²| = e² ⇒ ln(e²) = 2！牛顿—莱布尼茨作“上减下”得出 0 − 2 = −2！用常识印证正负号：因 2 + x < 0，被积函数全程在 x 轴下方，向右积分面积必然为负（−2 < 0 完美准确！）！",
+          "formula": "\\ln 1-\\ln(e^2)=0-2=-2",
+          "detail": "最常错的地方就是只看到了 ln(e²) = 2 而忘了它是“下限（要被减去！）”结果错填正 2。",
+          "check": {
+            "prompt": "不用细看代换细节，仅凭“被积函数符号”为何就能瞬间踢除错误结果 +2 而确认 −2 的正负方向？",
+            "choices": [
+              "因为下限含 −e² 一定导致积分为正",
+              "因为对数在 |u| 处总是输出负值",
+              "因为在区间 [−e²−2, −3] 上 2 + x 恒小于 0 且上限大于下限，故总积分一定严格为负（只能 −2，绝非 +2）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "如果把正数当成对，其实只因忘记下限前带着“减号”才漏成了 +2。",
+              "ln(e²) = +2 本身为正，负号全因下限要被减去（0 − 2 = −2）。",
+              "找对了！b > a 且 f(x) < 0 必推 ∫ₐᵇ f(x)dx < 0，单凭保号性就能一票否决任何正值错算。"
+            ],
+            "prerequisite": "结合 1/(2+x) < 0（x < −2）用保号性校验最终结果符号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-9-3",
+          "goal": "第三步：把下限往左拉到 −e³ − 2（∫_{-e³-2}^{-3} dx/(2+x)），心算出 −3",
+          "plain": "沿用同一条负区绝对值准则，如果下限拉远一点变成 −e³ − 2（上限仍为 −3），计算 ∫_{-e³-2}^{-3} dx/(2 + x) 的精准整数值！",
+          "formula": "\\Bigl[\\ln|2+x|\\Bigr]_{-e^3-2}^{-3}=\\ln 1-\\ln(e^3)=?",
+          "detail": "0 − 3 = −3！",
+          "transfer": {
+            "prompt": "迁移练习：计算负值区间定积分 ∫_{-e³-2}^{-3} dx/(2 + x) 的值。",
+            "answer": -3,
+            "signFeedback": "由 [ln|2 + x|]_{-e³-2}^{-3} = ln 1 − ln(e³) = 0 − 3 = −3。",
+            "remediation": "因在 [−e³ − 2, −3] 上 2 + x < 0，用原函数 ln|2 + x| 代端点得 ln|−1| − ln|−e³| = 0 − 3 = −3。",
+            "solution": "\\Bigl[\\ln|2+x|\\Bigr]_{-e^3-2}^{-3}=\\ln 1-\\ln(e^3)=-3"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-reciprocal"
+    ]
   },
   {
     "id": "jc935-5-2-9-10",
@@ -8178,7 +9910,99 @@
       "代入上下限得 (0 − π/2) − (−1 − π/4) = 1 − π/4。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "基本积分表里没有直接的 cot²θ 原函数，先用平方关系把 cot²θ 拆成 csc²θ − 1",
+        "text": "记住 1 + cot²θ = csc²θ，而 csc²θ 恰好就是 (−cot θ) 的导数！",
+        "formula": "\\cot^2\\theta=\\csc^2\\theta-1"
+      },
+      {
+        "change": "逐项写出原函数 −cot θ − θ，再代上限 π/2 与下限 π/4",
+        "text": "算下限 θ = π/4 时整体前面有一个减号，千万别漏掉括号！",
+        "formula": "\\Bigl[-\\cot\\theta-\\theta\\Bigr]_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}"
+      },
+      {
+        "change": "代入 cot(π/2) = 0、cot(π/4) = 1，整理常数项与 π 项",
+        "text": "(0 − π/2) − (−1 − π/4) = 1 − π/4，可核对在 [π/4, π/2] 上被积函数非负故结果应为正数。",
+        "formula": "\\begin{gathered}\\left(0-\\frac{\\pi}{2}\\right)\\\\[4pt]-\\left(-1-\\frac{\\pi}{4}\\right)=1-\\frac{\\pi}{4}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握平方三角积分的“恒等式换皮”技巧：遇到 ∫ cot²θ dθ 积分表接不住时，立刻用 cot²θ = csc²θ − 1 换成可直接出原函数 −cot θ − θ 的形式，再小心双负号代入牛顿-莱布尼茨公式。",
+      "prerequisites": [
+        "熟记同角三角平方恒等式 1 + cot²θ = csc²θ",
+        "牢记基本积分公式 ∫ csc²θ dθ = −cot θ + C（别丢负号）"
+      ],
+      "strategy": "trig-identity-csc2-minus-1-cot2",
+      "solution": "\\begin{gathered}\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}(\\csc^2\\theta\\\\[4pt]-1)\\,d\\theta\\\\[4pt]=\\Bigl[-\\cot\\theta-\\theta\\Bigr]_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\\\[4pt]=\\left(0-\\frac{\\pi}{2}\\right)\\\\[4pt]-\\left(-1-\\frac{\\pi}{4}\\right)\\\\[4pt]=1-\\frac{\\pi}{4}\\end{gathered}",
+      "solutionExplanation": "利用恒等式 cot²θ = csc²θ − 1 将被积函数化为可直积项，求得原函数 −cot θ − θ 后代入上下限得 1 − π/4。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-10-1",
+          "goal": "第一步：把 cot²θ 变形为 csc²θ − 1，接上基本积分表",
+          "plain": "积分表里有 csc²θ（原函数 −cot θ），却没有直接列 cot²θ！遇到平方三角函数别瞎用幂函数公式凑成 cot³θ/3——那完全不对，因为导数里根本没有乘上 csc²θ！用中学公式 1 + cot²θ = csc²θ 挪一项，瞬间换成 csc²θ − 1。",
+          "formula": "\\begin{gathered}\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\cot^2\\theta\\,d\\theta\\\\[4pt]=\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}(\\csc^2\\theta\\\\[4pt]-1)\\,d\\theta\\end{gathered}",
+          "detail": "同理，若以后遇见 tan²θ，也立刻写成 sec²θ − 1，直接出 tan θ − θ。",
+          "check": {
+            "prompt": "计算 ∫ cot²θ dθ 时，为什么不能直接模仿幂函数写成 (1/3)cot³θ？",
+            "choices": [
+              "因为余切函数在 π/2 处没有定义，所以不能用求导验证",
+              "对 cot³θ/3 求导会带出 −csc²θ，原被积函数里缺了这个因子，必须先换成 csc²θ − 1",
+              "因为幂函数积分公式只适用于正弦和余弦，不适用于余切"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在 [π/4, π/2] 上 cot(π/2) = 0，余切函数在该闭区间上连续且有明确数值。",
+              "链式法则求导 (cot³θ/3)′ = −cot²θ csc²θ，因此原式不能凑幂积分，而应拆成 csc²θ − 1。",
+              "不是函数名限制，而是凑微分 dx 换成 d(cot θ) 缺少 −csc²θ 因子。"
+            ],
+            "prerequisite": "辨析复合幂积分所需的凑微分因子与恒等式降次/替换的区别。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-10-2",
+          "goal": "第二步：写出原函数 −cot θ − θ 并精准处理下限处的双负号",
+          "plain": "积分出来得 [−cot θ − θ] 从 π/4 积到 π/2。代入上限 π/2：cot(π/2) = 0，得到 0 − π/2。代入下限 π/4：cot(π/4) = 1，括弧里是 (−1 − π/4)，外面还有一个牛顿-莱布尼茨的减号！负负得正变出 +1 + π/4，合起来是 1 − π/4 ≈ 0.215 > 0！",
+          "formula": "\\begin{gathered}\\left(0-\\frac{\\pi}{2}\\right)\\\\[4pt]-\\left(-1-\\frac{\\pi}{4}\\right)=1-\\frac{\\pi}{4}\\end{gathered}",
+          "detail": "粗心把 csc² 积分丢了负号会算成 −1 − π/4 < 0，马上就和被积函数 cot²θ ≥ 0 矛盾！",
+          "check": {
+            "prompt": "若某同学把 ∫_{π/4}^{π/2} cot²θ dθ 算成了 −1 − π/4，可以用哪个直觉一眼抓出符号错误？",
+            "choices": [
+              "区间内被积函数 cot²θ ≥ 0 且不恒为零，定积分必须严格大于 0，绝不可能是负数",
+              "因为上下限都是 π 的分数倍，结果里绝对不可能出现有理数 1",
+              "因为 cot(π/4) = 0 而 cot(π/2) = 1，所以上限部分才应该是 −1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "定积分保号性是最快的验算闸：非负连续函数积分必为正数，−1 − π/4 < 0 必然算反了原函数符号。",
+              "常数 −1 与 −θ 积分后当然会给出有理数与 π 的组合，1 − π/4 才是真值。",
+              "特殊角正好相反：cot(π/4) = 1，cot(π/2) = 0。"
+            ],
+            "prerequisite": "用定积分保号性与 cot 特殊角取值做快速验算。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-10-3",
+          "goal": "第三步：利用相同恒等式求解倍系数积分 ∫_{π/4}^{π/2} 4 cot²θ dθ = k − π",
+          "plain": "既然单份 ∫_{π/4}^{π/2} cot²θ dθ = 1 − π/4，那乘以常数 4 之后，两个项都要放大 4 倍，变成 4 − π！核对一下整数 k 是多少？",
+          "formula": "\\begin{gathered}\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}4\\cot^2\\theta\\,d\\theta\\\\[4pt]=k-\\pi\\\\[4pt]\\implies k=?\\end{gathered}",
+          "detail": "4 × (1 − π/4) = 4 − π，因此 k = 4。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫_{π/4}^{π/2} 4 cot²θ dθ = k − π，利用同角三角恒等式计算整数 k。",
+            "answer": 4,
+            "signFeedback": "由 4∫_{π/4}^{π/2} (csc²θ − 1)dθ = 4(1 − π/4) = 4 − π，对照得 k = 4。",
+            "remediation": "先把 4 提到积分外，用 cot²θ = csc²θ − 1 得原函数 −cot θ − θ，代入得 4(1 − π/4) = 4 − π，故 k = 4。",
+            "solution": "\\begin{gathered}4\\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}(\\csc^2\\theta\\\\[4pt]-1)\\,d\\theta=4\\left(1-\\frac{\\pi}{4}\\right)=4-\\pi\\\\[4pt]\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-csc-squared",
+      "integral-power",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-9-11",
@@ -8204,7 +10028,99 @@
       "计算得 (1 − 0) − (−1 − 1) + (0 − (−1)) = 1 + 2 + 1 = 4。"
     ],
     "errorLabel": "积分方向",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "绝对值没法直接套不定积分公式，先找出 [0, 2π] 内 cos x = 0 的变号分界点",
+        "text": "cos x 在 π/2 与 3π/2 处过零变号，把区间拆成 [0, π/2]、[π/2, 3π/2]、[3π/2, 2π] 三段。",
+        "formula": "\\begin{gathered}\\cos x=0\\text{ on }[0,2\\pi]\\\\[4pt]\\iff x=\\frac{\\pi}{2},\\;\\frac{3\\pi}{2}\\end{gathered}"
+      },
+      {
+        "change": "按每段 cos x 的正负号去掉绝对值符号，中间那段为负要变负号",
+        "text": "在 [π/2, 3π/2] 上 cos x ≤ 0，所以 |cos x| = −cos x，千万别漏掉中段的负号抵消成 0！",
+        "formula": "\\begin{gathered}\\int_0^{\\frac{\\pi}{2}}\\cos x\\,dx\\\\[4pt]-\\int_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}}\\cos x\\,dx\\\\[4pt]+\\int_{\\frac{3\\pi}{2}}^{2\\pi}\\cos x\\,dx\\end{gathered}"
+      },
+      {
+        "change": "各自代入原函数 sin x 的上下限差并把三个正面积相加",
+        "text": "四个四分之一波浪每个面积都是 1，总面积 1 + 2 + 1 = 4。",
+        "formula": "1-(-2)+1=4"
+      }
+    ],
+    "teaching": {
+      "target": "打通绝对值定积分的通用解法：绝不直接对 |cos x| 凑原函数，而是先找过零点 π/2、3π/2 把 [0, 2π] 切开，把位于 x 轴下方的 [π/2, 3π/2] 一段翻成 −cos x，使整条曲线面积全部转正。",
+      "prerequisites": [
+        "记清 cos x 在 [0, 2π] 上的正负区间：[0, π/2] 与 [3π/2, 2π] 为正，[π/2, 3π/2] 为负",
+        "掌握定积分的区间可加性，会在变号点拆分区间"
+      ],
+      "strategy": "abs-cos-split-three-intervals",
+      "solution": "\\begin{gathered}\\int_{0}^{\\frac{\\pi}{2}}\\cos x\\,dx\\\\[4pt]-\\int_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}}\\cos x\\,dx\\\\[4pt]+\\int_{\\frac{3\\pi}{2}}^{2\\pi}\\cos x\\,dx\\\\[4pt]=1-(-2)+1=4\\end{gathered}",
+      "solutionExplanation": "按 cos x 在 π/2 与 3π/2 处的符号变化将区间分为三段去掉绝对值，逐段用牛顿-莱布尼茨公式计算得 1 + 2 + 1 = 4。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-11-1",
+          "goal": "第一步：找准 cos x 的过零点 π/2 与 3π/2，把负值中段整块翻正",
+          "plain": "要是有人忘掉绝对值直接算 ∫₀^{2π} cos x dx，正负波浪一抵消马上算出 0，那就把路程算成净位移了！绝对值求的是每段波形“围出来的真面积”：cos x 在第一、四象限（[0, π/2] 和 [3π/2, 2π]）为正，保持 cos x；在二、三象限（[π/2, 3π/2]）全在 x 轴下方，得加负号 −cos x 把面积翻回正值！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}|\\cos x|\\,dx\\\\[4pt]=\\int_0^{\\frac{\\pi}{2}}\\cos x\\,dx\\\\[4pt]-\\int_{\\frac{\\pi}{2}}^{\\frac{3\\pi}{2}}\\cos x\\,dx\\\\[4pt]+\\int_{\\frac{3\\pi}{2}}^{2\\pi}\\cos x\\,dx\\end{gathered}",
+          "detail": "几何上看，一个 1/4 周期拱形 ∫₀^{π/2} cos x dx 面积是 1，[0, 2π] 恰好装下 4 个完全对称的拱形。",
+          "check": {
+            "prompt": "计算 ∫₀^{2π} |cos x|dx 时，为什么要专门把区间切成 [0, π/2]、[π/2, 3π/2]、[3π/2, 2π] 三段？",
+            "choices": [
+              "因为 cos x 的原函数 sin x 在 π/2 处不连续",
+              "因为只有每段长度小于 π 时牛顿-莱布尼茨公式才能成立",
+              "cos x 在 π/2 和 3π/2 处变号，中段为负必须取 −cos x 才能保证每段积分都算正面积"
+            ],
+            "correct": 2,
+            "feedback": [
+              "sin x 在整个实数轴上光滑连续。",
+              "牛顿-莱布尼茨公式对任意长度闭区间上连续函数都适用，分段是为去掉不可导的绝对值。",
+              "分段的唯一标准就是被积表达式在零点处改变正负，使去绝对值后每段都能写成光滑函数。"
+            ],
+            "prerequisite": "识别绝对值定积分的分段点即是内部函数变号的零点。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-11-2",
+          "goal": "第二步：用 sin x 计算三段面积 1 − (−2) + 1 = 4",
+          "plain": "三段各自换上原函数 sin x：第一段 sin(π/2) − sin 0 = 1；第二段前头带个减号，−[sin(3π/2) − sin(π/2)] = −[−1 − 1] = +2；第三段 sin 2π − sin(3π/2) = 0 − (−1) = 1。三个正数一加：1 + 2 + 1 = 4！",
+          "formula": "1-(-1-1)+(0-(-1))=1+2+1=4",
+          "detail": "也可直接利用周期与对称性：|cos x| 以 π 为周期且关于 π/2 对称，故直接等于 4∫₀^{π/2} cos x dx = 4。",
+          "check": {
+            "prompt": "在计算中间段 −∫_{π/2}^{3π/2} cos x dx 时，下列哪一步计算完全正确？",
+            "choices": [
+              "−[sin(3π/2) − sin(π/2)] = −(−1 + 1) = 0",
+              "−[sin(3π/2) − sin(π/2)] = −(−1 − 1) = +2",
+              "−[cos(3π/2) − cos(π/2)] = 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "错把 −sin(π/2) 写成了 +1。",
+              "sin(3π/2) = −1 而 sin(π/2) = 1，相减为 −2，前面再乘负号恰好翻正为 +2。",
+              "错把原函数写成了 cos x 而不是 sin x。"
+            ],
+            "prerequisite": "准确代入 sin(3π/2) = −1 与 sin(π/2) = 1 并完成括号前负号运算。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-11-3",
+          "goal": "第三步：把区间拉长到 [0, 3π]，数清四分之一拱形个数求 ∫₀^{3π} |cos x|dx",
+          "plain": "知道每个 1/4 周期（长度 π/2）的拱形面积都是 1 之后，新题区间是 [0, 3π]，总共占了多少个长度 π/2 的小波段呢？直接用区间长度除以 π/2 就秒出总面积！",
+          "formula": "\\begin{gathered}\\int_0^{3\\pi}|\\cos x|\\,dx\\\\[4pt]=\\frac{3\\pi}{\\pi/2}\\cdot\\int_0^{\\frac{\\pi}{2}}\\cos x\\,dx=?\\end{gathered}",
+          "detail": "区间 [0, 3π] 含 6 段 π/2：具体拆开为 1 + 2 + 2 + 1 = 6（亦可 3 × ∫₀^π |cos x|dx = 3 × 2 = 6）。",
+          "transfer": {
+            "prompt": "迁移练习：分段去掉绝对值，计算定积分 ∫₀^{3π} |cos x|dx 的精确数值。",
+            "answer": 6,
+            "signFeedback": "[0, 3π] 可分为 [0, π/2]、[π/2, 3π/2]、[3π/2, 5π/2]、[5π/2, 3π]，四段正面积之和为 1 + 2 + 2 + 1 = 6。",
+            "remediation": "因 |cos x| 周期为 π 且 ∫₀^π |cos x|dx = 2，故 ∫₀^{3π} |cos x|dx = 3 × 2 = 6。",
+            "solution": "\\begin{gathered}\\int_{0}^{3\\pi}|\\cos x|\\,dx\\\\[4pt]=3\\int_{0}^{\\pi}|\\cos x|\\,dx=3\\times 2=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-interval-additivity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-9-12",
@@ -8230,7 +10146,99 @@
       "相加得 2 + 26/3 = 32/3。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "函数在 x = 1 处换了表达式，按区间可加性在分段点 1 拆开定积分",
+        "text": "0 到 1 用 2x + 1，1 到 3 用 x²，不能拿着其中一段的表达式套整个 [0, 3]！",
+        "formula": "\\begin{gathered}\\int_0^3 f(x)\\,dx\\\\[4pt]=\\int_0^1(2x+1)\\,dx+\\int_1^3 x^2\\,dx\\end{gathered}"
+      },
+      {
+        "change": "两段各自求原函数并代入自己的区间端点：下段是 [0, 1]，上段是 [1, 3]",
+        "text": "注意第二段的积分区间是 [1, 3]，算下限时代入 x = 1 不是 x = 0！",
+        "formula": "\\Bigl[x^2+x\\Bigr]_0^1+\\left[\\frac{x^3}{3}\\right]_1^3"
+      },
+      {
+        "change": "分别算出 2 与 26/3 后通分相加",
+        "text": "2 + 26/3 = 32/3。",
+        "formula": "2+\\frac{27-1}{3}=2+\\frac{26}{3}=\\frac{32}{3}"
+      }
+    ],
+    "teaching": {
+      "target": "熟练用“分段点拆分积分区间”求解分段函数的定积分：即使 f(x) 在分界点 x = 1 处发生跳跃间断（左极限 3，右极限 1），仍可分别在 [0, 1] 与 [1, 3] 上按各自解析式求面积并相加。",
+      "prerequisites": [
+        "会用定积分区间可加性 ∫₀³ = ∫₀¹ + ∫₁³",
+        "熟记幂函数积分公式并注意上段积分的下限是 1 而非 0"
+      ],
+      "strategy": "piecewise-integral-0-1-3",
+      "solution": "\\begin{gathered}\\int_{0}^{1}(2x+1)\\,dx\\\\[4pt]+\\int_{1}^{3}x^2\\,dx\\\\[4pt]=\\Bigl[x^2+x\\Bigr]_{0}^{1}\\\\[4pt]+\\left[\\frac{x^3}{3}\\right]_{1}^{3}\\\\[4pt]=2+\\frac{26}{3}=\\frac{32}{3}\\end{gathered}",
+      "solutionExplanation": "按分段点 x = 1 将 [0, 3] 拆为 [0, 1] 与 [1, 3] 两段，分别代入对应解析式 2x + 1 和 x² 求积分，得 2 + 26/3 = 32/3。",
+      "steps": [
+        {
+          "id": "jc935-5-2-9-12-1",
+          "goal": "第一步：识别分段点 x = 1（哪怕间断跳跃也没关系），把积分拆成两段",
+          "plain": "看清这道题里 f(x) 在 x = 1 处并不连续：左边逼近 2(1)+1 = 3，右边逼近 1² = 1，高度一下子掉了 2！但不用怕——有限个第一类间断点一点都不影响可积性。在 [0, 1] 上老老实实用 2x + 1，跨过 1 到 [1, 3] 马上换回 x²，两端一相加就是整块面积！",
+          "formula": "\\begin{gathered}\\int_0^3 f(x)\\,dx\\\\[4pt]=\\int_0^1(2x+1)\\,dx+\\int_1^3 x^2\\,dx\\end{gathered}",
+          "detail": "注意左段在单点 x = 1 处的取值哪怕改掉，也不会影响区间 [0, 1] 上这条定积分的数值。",
+          "check": {
+            "prompt": "分段函数 f(x) 在 x = 1 处左极限是 3、右极限是 1（有跳跃间断点），为什么还能拆成 ∫₀¹ + ∫₁³ 直接算定积分？",
+            "choices": [
+              "函数在有限个点跳跃间断仍保持区间可积，拆开后每段上被积函数各自光滑",
+              "因为可以把两个分段函数先加起来再一次积分",
+              "因为跳跃高度小于 5，所以按连续函数处理不影响答案"
+            ],
+            "correct": 0,
+            "feedback": [
+              "有限个第一类间断点不影响可积性，区间可加性允许我们把每段各归各段做牛顿-莱布尼茨计算。",
+              "两段表达式分别作用于不同自变量区间，直接相加积分会把定义域完全弄混。",
+              "与跳跃幅度大小无关，只要只有有限个有界间断点就照样可积。"
+            ],
+            "prerequisite": "理解有限个间断点的分段函数可积，并用区间可加性按段求积。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-12-2",
+          "goal": "第二步：各自在对应区间代入上下限，谨防把第二段下限写成 0",
+          "plain": "第一段 ∫₀¹ (2x+1)dx 的原函数是 x² + x，从 0 到 1 得 2 − 0 = 2。第二段 ∫₁³ x² dx 的原函数是 x³/3，最常犯的粗心是顺手只代上限 3 忘了减下限 1——记住是从 1 积到 3！3³/3 − 1³/3 = 9 − 1/3 = 26/3，再加 2 得 32/3！",
+          "formula": "\\begin{gathered}\\Bigl[x^2+x\\Bigr]_0^1+\\left[\\frac{x^3}{3}\\right]_1^3\\\\[4pt]=2+\\left(9-\\frac{1}{3}\\right)=\\frac{32}{3}\\end{gathered}",
+          "detail": "速查合理性：左段是底 1、上下底 1 和 3 的梯形面积 = 2；右段在 [1, 3] 上面积介于 1²×2=2 与 3²×2=18 之间，26/3 ≈ 8.67 正好在区间内。",
+          "check": {
+            "prompt": "计算第二段 ∫₁³ x² dx 时，常见的丢分误区是哪一种？",
+            "choices": [
+              "把第二段区间写成了 [1, 2]",
+              "只算出上限 (3³)/3 = 9，却忘了减去下限处的 (1³)/3 = 1/3",
+              "认为 x² 的原函数是 2x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "第二段定义域对应 [1, 3]，上限是 3。",
+              "下限不再是 0 而是 1，x³/3 在 x = 1 处非零，漏减下限 1/3 会多算了 [0, 1] 上的 x² 面积。",
+              "2x 是导数而非原函数，积分应升高一次幂并除以新指数 3。"
+            ],
+            "prerequisite": "认真计算非零下限处的原函数取值差 F(b) − F(a)。"
+          }
+        },
+        {
+          "id": "jc935-5-2-9-12-3",
+          "goal": "第三步：把右段换成 3x²，自己算一次分段积分 ∫₀³ g(x)dx",
+          "plain": "现在把 x > 1 那一段改写成 3x²（[0, 1] 这段仍然维持 2x + 1）。自己拆成 [0, 1] 与 [1, 3] 两段分别积分再相加，看看两段加起来变成多少？",
+          "formula": "\\int_0^1(2x+1)\\,dx+\\int_1^3 3x^2\\,dx=?",
+          "detail": "左段仍为 2，右段原函数是 x³，代 [1, 3] 得 27 − 1 = 26，合起来 2 + 26 = 28。",
+          "transfer": {
+            "prompt": "迁移练习：设分段函数 g(x) 在 x ≤ 1 时为 2x + 1，在 x > 1 时为 3x²，计算定积分 ∫₀³ g(x)dx。",
+            "answer": 28,
+            "signFeedback": "分两段计算：∫₀¹ (2x + 1)dx = 2，∫₁³ 3x² dx = [x³]₁³ = 27 − 1 = 26，求和得 2 + 26 = 28。",
+            "remediation": "按分段点 x = 1 拆为 ∫₀¹ (2x + 1)dx + ∫₁³ 3x² dx = 2 + (3³ − 1³) = 28。",
+            "solution": "\\begin{gathered}\\int_{0}^{1}(2x+1)\\,dx+\\int_{1}^{3}3x^2\\,dx\\\\[4pt]=2+(27-1)=28\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-interval-additivity",
+      "integral-power",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-10-1",
@@ -8256,7 +10264,99 @@
       "因为 m ∈ N_+，sin(2mπ) = 0，故积分等于 0。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "m 是正整数（故 m ≠ 0），写出 cos(mx) 的原函数 (1/m)sin(mx)",
+        "text": "注意把内部系数 m 的倒数 1/m 提出来，不能把原函数直接写成 sin(mx)！",
+        "formula": "\\begin{gathered}\\int\\cos mx\\,dx=\\frac{1}{m}\\sin mx+C\\\\[4pt](m\\in\\mathbb{N}_+)\\end{gathered}"
+      },
+      {
+        "change": "套用牛顿-莱布尼茨公式，分别代入上限 2π 和下限 0",
+        "text": "得出 (1/m)(sin 2mπ − sin 0)。",
+        "formula": "\\begin{gathered}\\left[\\frac{1}{m}\\sin mx\\right]_0^{2\\pi}\\\\[4pt]=\\frac{1}{m}(\\sin 2m\\pi-\\sin 0)\\end{gathered}"
+      },
+      {
+        "change": "利用正整数条件 m ∈ N_+，确认 sin(2mπ) = 0",
+        "text": "2mπ 是 2π 的整数倍，正弦值恒为 0，所以整式严格等于 0（若是任意实数 m 就不一定成立！）。",
+        "formula": "\\sin 2m\\pi=0\\implies\\int_0^{2\\pi}\\cos mx\\,dx=0"
+      }
+    ],
+    "teaching": {
+      "target": "用牛顿-莱布尼茨公式证明傅里叶分析最基础的积分为零定理：对任意正整数频率 m，余弦波在 [0, 2π] 上恰好振满 m 个整周期，面积正负完全抵消为 0。",
+      "prerequisites": [
+        "会凑微分求 ∫ cos(mx)dx = (1/m)sin(mx) + C（确保 m ≠ 0）",
+        "明白只有 m 是整数时，sin(2mπ) 才必然等于 0"
+      ],
+      "strategy": "prove-full-period-cos-mx-zero",
+      "solution": "\\begin{gathered}\\int_{0}^{2\\pi}\\cos mx\\,dx\\\\[4pt]=\\left[\\frac{1}{m}\\sin mx\\right]_{0}^{2\\pi}\\\\[4pt]=\\frac{1}{m}(\\sin 2m\\pi\\\\[4pt]-\\sin 0)=0\\end{gathered}",
+      "solutionExplanation": "因 m 为正整数（非零且整数），原函数为 (1/m)sin(mx)，代入上下限后 sin(2mπ) = sin 0 = 0，故全周期积分为 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-10-1-1",
+          "goal": "第一步：写出含参数 m 的原函数 (1/m)sin(mx)，留神条件 m ≠ 0",
+          "plain": "这里自变量是 x，m 是一个固定的正整数参数！先凑微分：cos(mx)dx = (1/m)cos(mx)d(mx)，因此原函数是 (1/m)sin(mx)。为什么题目专门交代 m ∈ N_+ 呢？第一重保护就是 m ≥ 1 ≠ 0，分母 1/m 才合法不会除零！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\cos mx\\,dx\\\\[4pt]=\\left[\\frac{1}{m}\\sin mx\\right]_0^{2\\pi}\\end{gathered}",
+          "detail": "若 m = 0，被积函数就是 cos 0 = 1，[0, 2π] 积分是 2π 而不是 0。",
+          "check": {
+            "prompt": "为什么等式 ∫₀^{2π} cos(mx)dx = 0 要求 m 必须是正整数（而不是任意非零实数，比如 m = 1/4）？",
+            "choices": [
+              "只有整数频率的三角函数才有原函数，分数频率不可积",
+              "只有 m 为非零整数时 2mπ 才是 2π 的整数倍，才能保证 sin(2mπ) = 0；若 m = 1/4，积分等于 4 sin(π/2) = 4",
+              "如果 m 不是整数，cos(mx) 在 x = 2π 处没有定义"
+            ],
+            "correct": 1,
+            "feedback": [
+              "任何非零实数 m 都有原函数 (1/m)sin(mx)，只是代入上限后 sin(2mπ) 不一定为 0。",
+              "整周期条件保证了端点处的角度差是 2π 的整数倍，使正负波谷刚好成对抵消。",
+              "cos(mx) 对一切实数都有定义且光滑。"
+            ],
+            "prerequisite": "理解条件 m ∈ N_+ 对“非零分母”和“sin(2mπ)=0 整周期”的双重意义。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-1-2",
+          "goal": "第二步：代入 2π 与 0，利用 m 为整数得 sin(2mπ) = 0",
+          "plain": "把 x = 2π 和 x = 0 塞进去：(1/m)[sin(2mπ) − sin 0]。第二重保护就派上用场啦——正因为 m 是整数，2mπ 永远落在 π 的偶数倍位置上，sin(2mπ) = 0，跟 sin 0 = 0 一减，整条积分稳稳等于 0！",
+          "formula": "\\frac{1}{m}(\\sin 2m\\pi-\\sin 0)=0",
+          "detail": "从图像直观上讲：在 [0, 2π] 区间里，cos(mx) 刚好完成了 m 个完整周期的上下起伏。",
+          "check": {
+            "prompt": "若想直观检验 ∫₀^{2π} cos(mx)dx = 0，从函数图像面积的角度最准确的解释是哪一句？",
+            "choices": [
+              "cos(mx) 是奇函数，且 [0, 2π] 关于原点对称",
+              "cos(mx) 在 [0, 2π] 上处处为正但高度越来越小",
+              "cos(mx) 的周期是 2π/m，区间 [0, 2π] 刚好包含 m 个完整周期，每个完整周期正负面积相等抵消"
+            ],
+            "correct": 2,
+            "feedback": [
+              "cos(mx) 是偶函数，并且 [0, 2π] 并不关于 x = 0 对称。",
+              "cos(mx) 在 [0, 2π] 内反复正负振荡，不会处处为正。",
+              "m 个整数个整周期意味着 x 轴上方和下方的波峰、波谷形状数量完全一样，净有向面积必为 0。"
+            ],
+            "prerequisite": "把代数证明 sin(2mπ) = 0 与周期函数整周期面积抵消的几何直观对应起来。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-1-3",
+          "goal": "第三步：用谐波全周期零积分秒杀线性组合 ∫₀^{2π} (cos 5x + 3)dx",
+          "plain": "一旦证出正整数频率余弦整周期积分为 0，后面遇到这种混合式子就不用重头积分 cos 5x 啦！把 ∫₀^{2π} (cos 5x + 3)dx 拆成两部分，前面 cos 5x（m = 5 ∈ N_+）一笔勾销为 0，只剩后面常数 3 在 [0, 2π] 上乘区间长！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}(\\cos 5x+3)\\,dx\\\\[4pt]=0+\\int_0^{2\\pi}3\\,dx=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "0 + 3 × 2π = 6π，因此整数 k = 6。",
+          "transfer": {
+            "prompt": "迁移练习：利用正整数频率余弦全周期积分为 0 的结论，若 ∫₀^{2π} (cos 5x + 3)dx = kπ，求整数 k。",
+            "answer": 6,
+            "signFeedback": "由 m = 5 ∈ N_+ 知 ∫₀^{2π} cos 5x dx = 0，故原积分 = ∫₀^{2π} 3 dx = 6π，即 k = 6。",
+            "remediation": "拆分为 ∫₀^{2π} cos 5x dx + ∫₀^{2π} 3 dx = 0 + 3×2π = 6π，得 k = 6。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}(\\cos 5x+3)\\,dx=0+3\\cdot 2\\pi=6\\pi\\\\[4pt]\\implies k=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-cos",
+      "definite-substitution",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-10-2",
@@ -8282,7 +10382,99 @@
       "因 cos(2mπ) = 1 且 cos 0 = 1，相减得 0。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "由 m ∈ N_+ 知 m ≠ 0，写出 sin(mx) 的原函数 −(1/m)cos(mx)",
+        "text": "小心别漏掉前面那个负号，因为 [−cos(mx)]′ = m sin(mx)！",
+        "formula": "\\int\\sin mx\\,dx=-\\frac{1}{m}\\cos mx+C"
+      },
+      {
+        "change": "套用牛顿-莱布尼茨公式，分别计算 x = 2π 与 x = 0 处的余弦值",
+        "text": "cos(2mπ) 并不是 0！因为 m 是整数，2mπ 是 2π 的整数倍，cos(2mπ) = 1。",
+        "formula": "-\\frac{1}{m}(\\cos 2m\\pi-\\cos 0)"
+      },
+      {
+        "change": "代入 cos(2mπ) = 1 与 cos 0 = 1，相减得 1 − 1 = 0",
+        "text": "靠上下限两处同为 1 而抵消成 0（不同于上题 cos(mx) 两处分别等于 0）。",
+        "formula": "-\\frac{1}{m}(1-1)=0"
+      }
+    ],
+    "teaching": {
+      "target": "证明正整数频率正弦波的全周期积分为 0，并专门对比与上一题的不同机理：cos(mx) 的积分靠两端 sin = 0 而为零，sin(mx) 则是靠两端 cos(2mπ) = 1 与 cos 0 = 1 相等抵消为零！",
+      "prerequisites": [
+        "熟记 ∫ sin(mx)dx = −(1/m)cos(mx) + C",
+        "对任意整数 m，分清 cos(2mπ) = 1、sin(2mπ) = 0"
+      ],
+      "strategy": "prove-full-period-sin-mx-zero",
+      "solution": "\\begin{gathered}\\int_{0}^{2\\pi}\\sin mx\\,dx\\\\[4pt]=\\left[-\\frac{1}{m}\\cos mx\\right]_{0}^{2\\pi}\\\\[4pt]=-\\frac{1}{m}(\\cos 2m\\pi\\\\[4pt]-\\cos 0)=0\\end{gathered}",
+      "solutionExplanation": "m 为正整数时原函数为 −(1/m)cos(mx)，因 cos(2mπ) = 1 且 cos 0 = 1，两者相减为 0，故积分等于 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-10-2-1",
+          "goal": "第一步：写出带负号的原函数 −(1/m)cos(mx)，别忘系数倒数 1/m",
+          "plain": "别跟微分的符号记岔了！(sin x)′ = cos x，但 ∫ sin(mx)dx 要反过来求原函数，是 −(1/m)cos(mx)——因为求导一次 (−cos u)′ = +sin u 才能变回正的正弦！分母里的 m 因为题目已给 m ∈ N_+ ≥ 1，所以一定非零可用。",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\sin mx\\,dx\\\\[4pt]=\\left[-\\frac{1}{m}\\cos mx\\right]_0^{2\\pi}\\end{gathered}",
+          "detail": "养成每次写完原函数立刻心算求导一眼的习惯：(−cos(mx)/m)′ = sin(mx)，百分百保险。",
+          "check": {
+            "prompt": "用牛顿-莱布尼茨公式计算 ∫₀^{2π} sin(mx)dx 时，先算出的括号项 cos(2mπ) 与 cos 0 的值分别是多少？",
+            "choices": [
+              "两者都等于 0，所以 0 − 0 = 0",
+              "cos(2mπ) = (−1)^m 而 cos 0 = 1",
+              "两者都等于 1，所以 cos(2mπ) − cos 0 = 1 − 1 = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "cos 0 等于 1 而不是 0，cos(π/2) 才等于 0。",
+              "(−1)^m 对应的是 cos(mπ)；这里是 2mπ（多了一个 2 倍），因此恒为 +1。",
+              "2mπ 是 2π 的整数倍（哪怕 m 是奇数 1, 3, 5，2m 仍是偶数！），故 cos(2mπ) 恒为 1，与 cos 0 = 1 抵消。"
+            ],
+            "prerequisite": "准确计算整数倍数角度 2mπ 的余弦值 cos(2mπ) = 1。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-2-2",
+          "goal": "第二步：注意若上限从 2π 缩成 π（半周期），正弦积分就不再永远是 0！",
+          "plain": "趁热多问一句：为什么刚才强调是 2mπ 恒等于 1 呢？你想想看，要是把积分上限改成 π（求 ∫₀^π sin(mx)dx），那么 cos(mπ) = (−1)^m：当 m 是偶数时还是 1−1 = 0，但当 m = 1, 3 等奇数时，cos(mπ) = −1，结果会变成 2/m ≠ 0！所以“全周期 [0, 2π]”四个字非常金贵！",
+          "formula": "-\\frac{1}{m}(\\cos 2m\\pi-\\cos 0)=-\\frac{1}{m}(1-1)=0",
+          "detail": "几何解释：在 [0, 2π] 上 sin(mx) 也是 m 个完整正负波形；但若只看半个区间 [0, π]，单数个半波就无法成对抵消。",
+          "check": {
+            "prompt": "以下哪一个正弦定积分其实“不等于”0？（仔细核对频率与区间长度）",
+            "choices": [
+              "∫₀^π sin(3x)dx（三段半波正多于负，等于 2/3）",
+              "∫₀^{2π} sin(3x)dx",
+              "∫₀^π sin(4x)dx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "原函数 −(1/3)cos(3x) 在 0 到 π 上给出 −(1/3)(cos 3π − cos 0) = −(1/3)(−1 − 1) = 2/3 ≠ 0。",
+              "m = 3 ∈ N_+ 在 [0, 2π] 上刚好走完 3 个完整周期，积分为 0。",
+              "sin(4x) 在 [0, π] 上恰含 2 个完整周期，积分为 0。"
+            ],
+            "prerequisite": "区分全周期 [0, 2π] 与半区间 [0, π] 上奇偶谐波积分的差异。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-2-3",
+          "goal": "第三步：利用全周期零积分化简并小心负号，算 ∫₀^{2π} (4 sin 7x − 2)dx = kπ",
+          "plain": "把全周期公式拿来直接消元：4 sin 7x（m = 7 ∈ N_+）整周期积分为 0，后半截是 −2（注意常数前面有个减号！）从 0 积到 2π。算出 k 是正还是负？",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}(4\\sin 7x-2)\\,dx\\\\[4pt]=4\\cdot 0-\\int_0^{2\\pi}2\\,dx=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "−2 × 2π = −4π，故整数 k = −4。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^{2π} (4 sin 7x − 2)dx = kπ，求整数 k（注意符号）。",
+            "answer": -4,
+            "signFeedback": "因 7 ∈ N_+ 使 ∫₀^{2π} sin 7x dx = 0，剩下 ∫₀^{2π} (−2)dx = −4π，故 k = −4。",
+            "remediation": "拆项得 4∫₀^{2π} sin 7x dx − 2∫₀^{2π} dx = 0 − 4π = −4π，即 k = −4。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}(4\\sin 7x-2)\\,dx\\\\[4pt]=4\\cdot 0-2\\cdot 2\\pi=-4\\pi\\implies k=-4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-sin",
+      "definite-substitution",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-10-3",
@@ -8308,7 +10500,99 @@
       "因 2m ∈ N_+，由前题知后一项为 0，故原积分 = (1/2)·2π = π。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "被积函数是 cos²(mx)（平方非负，绝不可能积分成 0），先用倍角降幂公式化掉平方",
+        "text": "套用 cos²α = (1 + cos 2α)/2，把高次的“平方”降成一次的“余弦”！",
+        "formula": "\\cos^2 mx=\\frac{1+\\cos 2mx}{2}"
+      },
+      {
+        "change": "用积分线性性质把 1/2 与常数 1 和 cos(2mx) 拆开",
+        "text": "变成 (1/2)∫₀^{2π} 1 dx + (1/2)∫₀^{2π} cos(2mx)dx。",
+        "formula": "\\begin{gathered}\\frac{1}{2}\\int_0^{2\\pi}1\\,dx\\\\[4pt]+\\frac{1}{2}\\int_0^{2\\pi}\\cos 2mx\\,dx\\end{gathered}"
+      },
+      {
+        "change": "由于 m ∈ N_+，新频率 2m 也是正整数，可直接引用全周期余弦积分为 0",
+        "text": "后半部分整个变成 0，只剩前面 (1/2)·2π = π。",
+        "formula": "\\frac{1}{2}\\cdot 2\\pi+0=\\pi"
+      }
+    ],
+    "teaching": {
+      "target": "掌握平方三角积分的“降幂拆项”黄金套路：用 cos²(mx) = (1 + cos 2mx)/2 把正非负波拆成“1/2 直流偏置 + 零均值震荡”，在全周期内震荡项积分直接清零，永远稳稳留下区间长度的一半 π。",
+      "prerequisites": [
+        "熟背降幂公式 cos²α = (1 + cos 2α)/2（注意加号，别与 sin² 弄反）",
+        "会调用已证结论：对正整数 k = 2m，∫₀^{2π} cos(kx)dx = 0"
+      ],
+      "strategy": "half-angle-cos2-mx-equals-pi",
+      "solution": "\\begin{gathered}\\frac{1}{2}\\int_{0}^{2\\pi}(1\\\\[4pt]+\\cos 2mx)\\,dx\\\\[4pt]=\\frac{1}{2}\\cdot 2\\pi\\\\[4pt]+\\frac{1}{2}\\int_{0}^{2\\pi}\\cos 2mx\\,dx=\\pi\\end{gathered}",
+      "solutionExplanation": "利用降幂公式 cos²(mx) = (1 + cos 2mx)/2 拆分积分，因 2m ∈ N_+ 使 ∫₀^{2π} cos 2mx dx = 0，剩下 (1/2)·2π = π。",
+      "steps": [
+        {
+          "id": "jc935-5-2-10-3-1",
+          "goal": "第一步：识别不能直接积平方，用降幂公式拆出常数 1/2",
+          "plain": "cos²(mx) 永远大于等于 0，就像交流电压经过整流变成全正的脉动信号，平均高度不可能是 0！为了求它的总面积，用二倍角降幂公式 cos²(mx) = (1 + cos 2mx)/2：把它拆成一个高度 1/2 的平缓水平面，叠加一个纯粹上下对称的 cos(2mx)/2 波浪！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\cos^2 mx\\,dx\\\\[4pt]=\\frac{1}{2}\\int_0^{2\\pi}(1+\\cos 2mx)\\,dx\\end{gathered}",
+          "detail": "从物理或几何看，波峰高 1、波谷低 0 的非负 cos² 波，平均值正好卡在正中间 1/2，在长度 2π 上面积自然是 (1/2)×2π = π。",
+          "check": {
+            "prompt": "把 cos²(mx) 降幂改写时，下列哪一条恒等式才是绝对正确的？",
+            "choices": [
+              "cos²(mx) = (1 + cos 2mx)/2",
+              "cos²(mx) = (1 − cos 2mx)/2",
+              "cos²(mx) = 1 − cos 2mx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "在 x = 0 处代入检验最快：左边 cos²0 = 1，右边 (1 + cos 0)/2 = 1，完全匹配。",
+              "1 − cos 2mx 对应的是 sin²(mx)，在 x = 0 处会算成 0 与 cos²0 = 1 矛盾。",
+              "忘了除以 2，在 x = 0 处会算出 0。"
+            ],
+            "prerequisite": "记住并用特殊值 x = 0 秒检 cos² 降幂公式。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-3-2",
+          "goal": "第二步：确认 2m 仍是正整数，直接套上一题结论抹掉 cos(2mx) 项",
+          "plain": "拆成两项后，前一项 (1/2)∫₀^{2π} 1 dx = (1/2)×2π = π。后一项 (1/2)∫₀^{2π} cos(2mx)dx 也不用傻傻再从头求导代入啦——因为 m 是正整数，2m 当然也是正整数，由刚才证明的结论立刻得 0！合起来结果就等于 π，竟然跟频率 m 高低完全没关系！",
+          "formula": "\\begin{gathered}\\frac{1}{2}\\cdot 2\\pi\\\\[4pt]+\\frac{1}{2}\\int_0^{2\\pi}\\cos 2mx\\,dx=\\pi+0=\\pi\\end{gathered}",
+          "detail": "无论 m = 1 还是 m = 100，只要 m ∈ N_+，∫₀^{2π} cos²(mx)dx 永远等于 π！",
+          "check": {
+            "prompt": "为什么在计算过程中可以直接断定 ∫₀^{2π} cos(2mx)dx = 0？",
+            "choices": [
+              "因为 cos(2mx) 永远比 1 小，所以积分可忽略",
+              "因为前面乘了 1/2 所以变小归零",
+              "因为 m 是正整数，故新频率 2m 也是正整数，可直接引用全周期余弦积分为零定理"
+            ],
+            "correct": 2,
+            "feedback": [
+              "不是大小忽略，而是上下波浪在 [0, 2π] 内精确抵消为 0。",
+              "积分本来就等于 0，再乘 1/2 还是 0，并非 1/2 导致为零。",
+              "整数乘以 2 仍然是正整数，正好满足前面已证定理的条件 m ∈ N_+。"
+            ],
+            "prerequisite": "学会把已证命题作为子结论复用（m ∈ N_+ ⇒ 2m ∈ N_+）。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-3-3",
+          "goal": "第三步：用常结论秒算倍系数积分 ∫₀^{2π} 6 cos²(4x)dx = kπ",
+          "plain": "掌握了任意正整数 m 都有 ∫₀^{2π} cos²(mx)dx = π，现在看 ∫₀^{2π} 6 cos²(4x)dx：先提常数 6，里头的 m = 4 还是正整数，所以里面的定积分还是 π！算出常数 k？",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}6\\cos^2(4x)\\,dx=6\\cdot\\pi=k\\pi\\\\[4pt]\\implies k=?\\end{gathered}",
+          "detail": "6 × π = 6π，所以整数 k = 6。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^{2π} 6 cos²(4x)dx = kπ，利用降幂与全周期结论求整数 k。",
+            "answer": 6,
+            "signFeedback": "因 4 ∈ N_+，直接得 ∫₀^{2π} cos²(4x)dx = π，乘系数 6 得 6π，即 k = 6。",
+            "remediation": "6∫₀^{2π} cos²(4x)dx = 3∫₀^{2π} (1 + cos 8x)dx = 3(2π + 0) = 6π，故 k = 6。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}6\\cos^2(4x)\\,dx=6\\cdot\\pi=6\\pi\\\\[4pt]\\implies k=6\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-linearity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-10-4",
@@ -8334,7 +10618,99 @@
       "后一项积分为 0，故结果为 (1/2)·2π = π。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "用降幂公式 sin²(mx) = (1 − cos 2mx)/2 把平方化成一次余弦",
+        "text": "留意公式中间是减号 1 − cos 2mx（与 cos² 恰相反）。",
+        "formula": "\\sin^2 mx=\\frac{1-\\cos 2mx}{2}"
+      },
+      {
+        "change": "拆分积分，后一项 −(1/2)∫₀^{2π} cos(2mx)dx 因为 2m ∈ N_+ 直接等于 0",
+        "text": "结果一样只留下面积 (1/2)·2π = π。",
+        "formula": "\\begin{gathered}\\frac{1}{2}\\cdot 2\\pi\\\\[4pt]-\\frac{1}{2}\\int_0^{2\\pi}\\cos 2mx\\,dx=\\pi\\end{gathered}"
+      },
+      {
+        "change": "也可用平方和直观互检：∫₀^{2π}(sin² mx + cos² mx)dx = ∫₀^{2π} 1 dx = 2π",
+        "text": "两者全周期对称平等，各自正好分走一半，即各得 π！",
+        "formula": "\\begin{gathered}\\int_0^{2\\pi}\\sin^2 mx\\,dx\\\\[4pt]=\\int_0^{2\\pi}\\cos^2 mx\\,dx=\\pi\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "证明正整数频率正弦平方的全周期积分也恒为 π，并建立“正余弦平分 2π”的强直觉：sin²(mx) + cos²(mx) ≡ 1 使两者在 [0, 2π] 的积分之和稳为 2π，且平移四分之一周期完全重合，必然各得 π。",
+      "prerequisites": [
+        "牢记降幂公式 sin²α = (1 − cos 2α)/2（注意仍是 cos 2α，不是 sin 2α！）",
+        "会将积分拆成固定常数项与零积分的余弦波动项"
+      ],
+      "strategy": "half-angle-sin2-mx-equals-pi",
+      "solution": "\\begin{gathered}\\frac{1}{2}\\int_{0}^{2\\pi}(1\\\\[4pt]-\\cos 2mx)\\,dx\\\\[4pt]=\\frac{1}{2}\\cdot 2\\pi\\\\[4pt]-\\frac{1}{2}\\int_{0}^{2\\pi}\\cos 2mx\\,dx=\\pi\\end{gathered}",
+      "solutionExplanation": "套用降幂公式 sin²(mx) = (1 − cos 2mx)/2，后半段余弦全周期积分为 0，前半段常数积分得 (1/2)·2π = π。",
+      "steps": [
+        {
+          "id": "jc935-5-2-10-4-1",
+          "goal": "第一步：警惕把 sin²(mx) 错降成 (1 − sin 2mx)/2，认准右边是 cos 2mx",
+          "plain": "背降幂公式时最怕左右手打架：sin²(mx) 降幂出来的分子是 1 − cos(2mx)，绝对不是 1 − sin(2mx)！用 x = 0 秒验一下：sin²0 = 0，若写成 1 − sin 0 会变成 1/2 报错；写成 (1 − cos 0)/2 = (1−1)/2 = 0 才真对！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\sin^2 mx\\,dx\\\\[4pt]=\\frac{1}{2}\\int_0^{2\\pi}(1-\\cos 2mx)\\,dx\\end{gathered}",
+          "detail": "其实不论 (1 − cos 2mx) 还是 (1 − sin 2mx)，全周期积分都会把后面消掉，但考场写证明步骤一旦公式抄错就会丢光过程分！",
+          "check": {
+            "prompt": "用降幂公式改写 ∫₀^{2π} sin²(mx)dx 时，正确无误的表达式是哪一项？",
+            "choices": [
+              "(1/2)∫₀^{2π} (1 − sin 2mx)dx",
+              "(1/2)∫₀^{2π} (1 − cos 2mx)dx",
+              "(1/2)∫₀^{2π} (1 + cos 2mx)dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "二倍角余弦展开里不含 sin 2mx，该式恒等关系不成立。",
+              "由 cos(2α) = 1 − 2 sin²α 反解即得 sin²α = (1 − cos 2α)/2，检验 x = 0 完全成立。",
+              "(1 + cos 2mx)/2 是 cos²(mx) 的降幂公式。"
+            ],
+            "prerequisite": "分清 sin² 与 cos² 的降幂公式中 cos 2α 前的正负号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-4-2",
+          "goal": "第二步：消去全周期波动项 −(1/2)∫₀^{2π} cos(2mx)dx = 0，锁定结果 π",
+          "plain": "和上一题一模一样，2m 还是正整数，所以后头减去的 (1/2)∫₀^{2π} cos(2mx)dx 照样全周期归零！剩下来的 (1/2)×2π = π，和刚才的 cos² 积分完全相等——想想看 sin² + cos² = 1，俩人合砍总面积 2π，平分秋色可不正是每人分 π 嘛！",
+          "formula": "\\frac{1}{2}\\cdot 2\\pi-0=\\pi",
+          "detail": "因为两个积分都是 0 处算起的全周期波浪，频率变化只改变波纹密疏，不改变平均高度 1/2。",
+          "check": {
+            "prompt": "既然 sin²(mx) + cos²(mx) = 1，下列哪条关系最能一针见血地说明两条全周期积分都等于 π？",
+            "choices": [
+              "两者积分之和等于 ∫₀^{2π} 1 dx = 2π，且两者在一个周期内波形平移对称、面积必然相等",
+              "因为正弦和余弦在区间上都等于 1/2",
+              "因为所有三角函数从 0 积到 2π 都等于 π"
+            ],
+            "correct": 0,
+            "feedback": [
+              "sin²(mx) 就是把 cos²(mx) 水平平移四分之一周期，全周期积分相等且相加得 2π，必各为 π。",
+              "正弦和余弦本身数值在 [−1, 1] 间变动，平均值 1/2 的是它们的平方。",
+              "一次正弦、余弦在 [0, 2π] 上的积分等于 0，不等于 π。"
+            ],
+            "prerequisite": "利用三角恒等式 sin² + cos² = 1 与周期平移不变性做交叉核对。"
+          }
+        },
+        {
+          "id": "jc935-5-2-10-4-3",
+          "goal": "第三步：混合口算 ∫₀^{2π} [3 sin²(2x) + 5 cos²(2x)]dx = kπ",
+          "plain": "利用这两题积累下来的整洁结论：只要频率是正整数，全周期 sin² 和 cos² 积分个个都是 π！现在分别乘了权重 3 与 5，直接按线性加法算出整数 k 吧！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\bigl[3\\sin^2(2x)+5\\cos^2(2x)\\bigr]\\,dx\\\\[4pt]=3\\pi+5\\pi=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "也可拆出 3(sin² 2x + cos² 2x) + 2 cos² 2x = 3 + 2 cos² 2x，积分得 6π + 2π = 8π，两种算法一模一样得 k = 8！",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^{2π} [3 sin²(2x) + 5 cos²(2x)]dx = kπ，求整数 k。",
+            "answer": 8,
+            "signFeedback": "由 2 ∈ N_+ 得 ∫₀^{2π} sin²(2x)dx = ∫₀^{2π} cos²(2x)dx = π，加权求和 3π + 5π = 8π，故 k = 8。",
+            "remediation": "拆项并代入 ∫₀^{2π} sin²(2x)dx = π 与 ∫₀^{2π} cos²(2x)dx = π，得 3π + 5π = 8π，即 k = 8。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}\\bigl[3\\sin^2(2x)+5\\cos^2(2x)\\bigr]\\,dx\\\\[4pt]=3\\pi+5\\pi=8\\pi\\\\[4pt]\\implies k=8\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-linearity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-11-1",
@@ -8360,7 +10736,99 @@
       "对任意非零整数 k 均有 ∫₀^{2π} sin(kx)dx = 0，故原积分为 0。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "积化不出直接原函数，先套积化和差公式把 sin(mx)cos(nx) 拆成两个正弦和",
+        "text": "sin A cos B = (1/2)[sin(A + B) + sin(A − B)]，这样两个频率变成单一和角与差角。",
+        "formula": "\\begin{gathered}\\sin mx\\cos nx\\\\[4pt]=\\frac{1}{2}\\bigl[\\sin(m+n)x+\\sin(m-n)x\\bigr]\\end{gathered}"
+      },
+      {
+        "change": "把积分线性拆成两个全周期正弦积分之和，核对新频率是否为非零整数",
+        "text": "因为 m, n ∈ N_+ 且 m ≠ n，所以 m + n > 0 且 m − n 是非零整数！",
+        "formula": "m+n\\neq 0,\\quad m-n\\neq 0"
+      },
+      {
+        "change": "对任何非零整数 k，都有 ∫₀^{2π} sin(kx)dx = 0，因此两项之和为 0",
+        "text": "（附带一提：若 m = n，sin(m−n)x = sin 0 ≡ 0，对 sin·cos 这类异名乘积仍得 0。）",
+        "formula": "\\frac{1}{2}\\cdot 0+\\frac{1}{2}\\cdot 0=0"
+      }
+    ],
+    "teaching": {
+      "target": "迈入三角函数系“正交性”的核心证明：利用积化和差把两个不同频率谐波的乘积 sin(mx)cos(nx) 拆解为和频 (m+n) 与差频 (m−n) 两个单正弦波，只要都是非零整数频率，全周期积分立即同时归零。",
+      "prerequisites": [
+        "记住积化和差公式 sin α cos β = (1/2)[sin(α + β) + sin(α − β)]",
+        "理解“正交性”即乘积在 [0, 2π] 上的定积分为 0，并知道 ∫₀^{2π} sin(kx)dx 对任何非零整数 k 皆为 0"
+      ],
+      "strategy": "orthogonality-sin-mx-cos-nx-zero",
+      "solution": "\\begin{gathered}\\frac{1}{2}\\int_{0}^{2\\pi}\\bigl[\\sin(m+n)x\\\\[4pt]+\\sin(m-n)x\\bigr]\\,dx\\\\[4pt]=\\frac{1}{2}\\cdot 0\\\\[4pt]+\\frac{1}{2}\\cdot 0=0\\end{gathered}",
+      "solutionExplanation": "由积化和差拆分出 sin(m+n)x 与 sin(m−n)x，因 m, n 为不相等正整数，m + n 与 m − n 均为非零整数，全周期积分皆为 0，故原式等于 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-11-1-1",
+          "goal": "第一步：用积化和差拆开乘积 sin(mx)cos(nx)，把乘化为加",
+          "plain": "积分最怕两只三角函数抱在一起相乘！一见到不同频率 sin(mx)cos(nx)，请出积化和差：sin A cos B = (1/2)[sin(A + B) + sin(A − B)]。一下子就把乘积变成两项各自独立的一倍频正弦：sin(m+n)x 和 sin(m−n)x！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\sin mx\\cos nx\\,dx\\\\[4pt]=\\frac{1}{2}\\int_0^{2\\pi}\\bigl[\\sin(m+n)x+\\sin(m-n)x\\bigr]\\,dx\\end{gathered}",
+          "detail": "顺手用特例验公式：取 m = 2, n = 1, x = π/2，右边 (1/2)(sin 3π/2 + sin π/2) = 0 = 左边 sin π cos(π/2)。",
+          "check": {
+            "prompt": "把 sin(mx)cos(nx) 积化和差展开时，正确的式子是哪一个？",
+            "choices": [
+              "(1/2)[cos(m + n)x + cos(m − n)x]",
+              "(1/2)[sin(m + n)x − cos(m − n)x]",
+              "(1/2)[sin(m + n)x + sin(m − n)x]"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两个余弦相加展开来自 cos(mx)cos(nx)，不是正余弦混乘。",
+              "积化和差两边函数同名：和差出正弦或同出余弦，绝不会混写。",
+              "由 sin(α + β) + sin(α − β) = 2 sin α cos β 反推即得该恒等式。"
+            ],
+            "prerequisite": "熟练由和差角展开逆推 sin α cos β 积化和差公式。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-1-2",
+          "goal": "第二步：检查 (m − n) 可能是负整数，照样全周期积分为 0",
+          "plain": "有人犹豫说：“要是 m < n，那 m − n 是负整数咋办？”放心！对任意非零整数 k（哪怕 k = −3，注意 sin(−3x) = −sin(3x)），照样满足 ∫₀^{2π} sin(kx)dx = [−(1/k)cos(kx)]₀^{2π} = 0！条件 m ≠ n 保证了分母 k = m − n ≠ 0（哪怕 m = n 时 sin 0 ≡ 0 也正好为 0），两段相加稳得 0！",
+          "formula": "\\begin{gathered}k\\in\\mathbb{Z}\\setminus\\{0\\}\\\\[4pt]\\implies\\int_0^{2\\pi}\\sin kx\\,dx=0\\end{gathered}",
+          "detail": "这一特性正是傅里叶级数能用 ∫₀^{2π} f(x)sin(mx)dx 提取第 m 个频率分量的数学根本。",
+          "check": {
+            "prompt": "若 m = 2, n = 5（此时 m − n = −3 < 0），拆出来的 ∫₀^{2π} sin(−3x)dx 会怎么影响最终结果？",
+            "choices": [
+              "因为出现负频率 −3，积分结果会变成负数",
+              "因为 −3 仍是非零整数，sin(−3x) = −sin(3x) 在 [0, 2π] 上积分为 0，毫无影响",
+              "只有取绝对值 |m − n| 才能代公式"
+            ],
+            "correct": 1,
+            "feedback": [
+              "正弦函数不论正负频率，整数倍周期在 [0, 2π] 上积分都等于 0。",
+              "由奇函数性质 sin(−3x) = −sin(3x)，全周期积分仍然精确为 0。",
+              "不用取绝对值，负数频率只是多一个提取到积分外的负号。"
+            ],
+            "prerequisite": "理解负数频率 −k 在全周期正弦积分中的对称抵消性。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-1-3",
+          "goal": "第三步：用正交结论速算含干扰波与常数的积分 ∫₀^{2π} (sin 3x cos 5x + 2)dx = kπ",
+          "plain": "用刚证出的正交公式！前面 sin 3x cos 5x（3, 5 ∈ N_+）在 [0, 2π] 上像两个毫无共鸣的频率一样彻底正交相消为 0，只剩后面的常数 2 在 [0, 2π] 上乘长度 2π！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}(\\sin 3x\\cos 5x+2)\\,dx\\\\[4pt]=0+\\int_0^{2\\pi}2\\,dx=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "0 + 2 × 2π = 4π，所以 k = 4。",
+          "transfer": {
+            "prompt": "迁移练习：结合谐波正交性，若 ∫₀^{2π} (sin 3x cos 5x + 2)dx = kπ，求整数 k。",
+            "answer": 4,
+            "signFeedback": "由正交性知 ∫₀^{2π} sin 3x cos 5x dx = 0，剩下 ∫₀^{2π} 2 dx = 4π，故 k = 4。",
+            "remediation": "拆项得 ∫₀^{2π} sin 3x cos 5x dx + ∫₀^{2π} 2 dx = 0 + 2×2π = 4π，即 k = 4。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}(\\sin 3x\\cos 5x+2)\\,dx\\\\[4pt]=0+2\\cdot 2\\pi=4\\pi\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-linearity",
+      "integral-sin",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-11-2",
@@ -8386,7 +10854,99 @@
       "两项全周期余弦积分均为 0，故原积分为 0。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "利用余弦积化和差公式把 cos(mx)cos(nx) 化为余弦和",
+        "text": "cos A cos B = (1/2)[cos(A + B) + cos(A − B)]，两项都是正号相连。",
+        "formula": "\\begin{gathered}\\cos mx\\cos nx\\\\[4pt]=\\frac{1}{2}\\bigl[\\cos(m+n)x+\\cos(m-n)x\\bigr]\\end{gathered}"
+      },
+      {
+        "change": "重点核对条件 m ≠ n 的关键作用：确保 m − n ≠ 0",
+        "text": "若 m = n，差角 cos(0·x) 会退化成常数 1，积分就会是 π 而不是 0！",
+        "formula": "m\\neq n\\implies m+n\\neq 0,\\;m-n\\neq 0"
+      },
+      {
+        "change": "非零整数 k 对应的全周期余弦 ∫₀^{2π} cos(kx)dx = 0，故原积分为 0",
+        "text": "两个谐波彻底正交。",
+        "formula": "\\frac{1}{2}\\cdot 0+\\frac{1}{2}\\cdot 0=0"
+      }
+    ],
+    "teaching": {
+      "target": "证明不同频率余弦谐波的正交性 ∫₀^{2π} cos(mx)cos(nx)dx = 0，并点破条件 m ≠ n 不可删除的本质原因：m = n 时差角退化成 cos 0 ≡ 1，积分瞬间由 0 跳变成 π！",
+      "prerequisites": [
+        "记清积化和差 cos α cos β = (1/2)[cos(α + β) + cos(α − β)]",
+        "能辨析 m ≠ n（差频不为 0）与 m = n（差频变为直流 1）的分岔点"
+      ],
+      "strategy": "orthogonality-cos-mx-cos-nx-zero",
+      "solution": "\\begin{gathered}\\frac{1}{2}\\int_{0}^{2\\pi}\\bigl[\\cos(m+n)x\\\\[4pt]+\\cos(m-n)x\\bigr]\\,dx\\\\[4pt]=\\frac{1}{2}\\cdot 0\\\\[4pt]+\\frac{1}{2}\\cdot 0=0\\end{gathered}",
+      "solutionExplanation": "积化和差拆为 cos(m+n)x 与 cos(m−n)x，因 m ≠ n 使两频率均为非零整数，各自全周期余弦积分为 0，故原式等于 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-11-2-1",
+          "goal": "第一步：套用积化和差，把两余弦相乘拆成和频与差频两只单余弦",
+          "plain": "遇上 cos(mx)cos(nx) 同名相乘，就拿出余弦积化和差公式：(1/2)[cos(m+n)x + cos(m−n)x]。和上一题正余弦混乘不一样，这回两项都变成了余弦，而且中间清一色是加号！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\cos mx\\cos nx\\,dx\\\\[4pt]=\\frac{1}{2}\\int_0^{2\\pi}\\bigl[\\cos(m+n)x+\\cos(m-n)x\\bigr]\\,dx\\end{gathered}",
+          "detail": "检查正负号：cos(A+B) + cos(A−B) = 2 cos A cos B，完全一致。",
+          "check": {
+            "prompt": "相比 sin(mx)cos(nx)，为什么在 cos(mx)cos(nx) 的正交定理中，“m ≠ n”这个限制条件变得绝对必不可少？",
+            "choices": [
+              "若 m = n，差频项 cos(m − n)x 变为常数 1，全周期积分给出 π 而不是 0",
+              "若 m = n，cos(m + n)x 会变成无穷大",
+              "若 m = n，cos²(mx) 在 [0, 2π] 上不可积"
+            ],
+            "correct": 0,
+            "feedback": [
+              "同频余弦自乘相当于平方 cos²(mx)，正交内积由 0 跳变成模长平方 π，绝不是 0。",
+              "cos(2mx) 依然有界且积分为 0，出事的是差频项 cos(0·x) = 1。",
+              "cos²(mx) 完全光滑可积，只是积分值不为 0。"
+            ],
+            "prerequisite": "分清同频（自乘等于 π）与异频（正交等于 0）的本质跃迁。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-2-2",
+          "goal": "第二步：利用 cos(−kx) = cos(kx) 对正负频率一视同仁，两项同归零",
+          "plain": "再来核对两个新频率：因为 m, n ∈ N_+ 且 m ≠ n，m + n 是正整数，而 m − n 可能正也可能负，但无论正负都绝不等于 0！而且余弦还是偶函数：cos(−kx) = cos(kx)！所以负整数频率跟正整数频率一样，在 [0, 2π] 上积分全都是 0，最后相加稳稳归 0！",
+          "formula": "\\begin{gathered}m\\neq n\\implies\\frac{1}{2}\\int_0^{2\\pi}\\cos(m\\\\[4pt]+n)x\\,dx+\\frac{1}{2}\\int_0^{2\\pi}\\cos(m-n)x\\,dx=0\\end{gathered}",
+          "detail": "合起来记住一句话：同频得 π，异频得 0（正交归一基的核心）。",
+          "check": {
+            "prompt": "当 k 为负整数（比如 m = 1, n = 4 得 m − n = −3）时，∫₀^{2π} cos(−3x)dx 等于多少？",
+            "choices": [
+              "等于 −π，因为频率带有负号",
+              "等于 0，因为 cos(−3x) = cos(3x)，全周期余弦积分为 0",
+              "等于 2π，因为负号翻倍"
+            ],
+            "correct": 1,
+            "feedback": [
+              "所有非零整数频率的全周期正/余弦积分均等于 0。",
+              "余弦是偶函数，cos(−3x) ≡ cos(3x)，与正频率 3 的整周期积分完全一样为 0。",
+              "只有当频率等于 0 时 cos(0·x) = 1 才会积出 2π。"
+            ],
+            "prerequisite": "确认非零整数（不论正负）的全周期余弦积分均为 0。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-2-3",
+          "goal": "第三步：同台演练“异频消零 + 同频留 π”：算 ∫₀^{2π} (cos 2x cos 5x + cos² 3x)dx = kπ",
+          "plain": "把异频与同频放在同一道题里过一遍手：前项 m = 2 ≠ n = 5（异频！）正交直接为 0；后项其实是 m = n = 3（同频平方！）积分等于 π。两项相加最后得几个 π？",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}(\\cos 2x\\cos 5x+\\cos^2 3x)\\,dx\\\\[4pt]=0+\\pi=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "异频得 0，同频得 π，0 + π = π，因此整数 k = 1。",
+          "transfer": {
+            "prompt": "迁移练习：注意对比 m ≠ n 与 m = n 的区别：若 ∫₀^{2π} (cos 2x cos 5x + cos² 3x)dx = kπ，求整数 k。",
+            "answer": 1,
+            "signFeedback": "由 2 ≠ 5 得 ∫₀^{2π} cos 2x cos 5x dx = 0，而 ∫₀^{2π} cos² 3x dx = π，相加得 π，故 k = 1。",
+            "remediation": "前一项不同频积分为 0，后一项同频余弦平方积分为 π，求和 0 + π = π，即 k = 1。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}(\\cos 2x\\cos 5x+\\cos^2 3x)\\,dx\\\\[4pt]=0+\\pi=\\pi\\implies k=1\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-linearity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-11-3",
@@ -8412,7 +10972,99 @@
       "两项积分均为 0，因此原积分等于 0。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "用正弦乘正弦的积化和差公式拆开：注意这里是 cos 差角 减去 cos 和角！",
+        "text": "sin A sin B = (1/2)[cos(A − B) − cos(A + B)]，符号顺位很容易背反，代入 A=B=π/2 验算一下！",
+        "formula": "\\begin{gathered}\\sin mx\\sin nx\\\\[4pt]=\\frac{1}{2}\\bigl[\\cos(m-n)x-\\cos(m+n)x\\bigr]\\end{gathered}"
+      },
+      {
+        "change": "由 m, n ∈ N_+ 且 m ≠ n 知 m − n 与 m + n 都是非零整数",
+        "text": "确保差频项 cos(m − n)x 不会退化成常数 1。",
+        "formula": "m-n\\neq 0,\\quad m+n\\neq 0"
+      },
+      {
+        "change": "两项全周期余弦积分皆为 0，相减即得 0",
+        "text": "正弦波系也同样满足正交性。",
+        "formula": "\\frac{1}{2}\\cdot 0-\\frac{1}{2}\\cdot 0=0"
+      }
+    ],
+    "teaching": {
+      "target": "补齐三角正交系最后一块拼图：利用 sin(mx)sin(nx) = (1/2)[cos(m−n)x − cos(m+n)x] 证明不同正整数频率的正弦波也相互正交，同时专治“cos(m−n) 与 cos(m+n) 正负顺位背反”的老毛病。",
+      "prerequisites": [
+        "准确背出（或能现推）sin α sin β = (1/2)[cos(α − β) − cos(α + β)]",
+        "能利用 α = β 快速检验积化和差公式中的正负号方向"
+      ],
+      "strategy": "orthogonality-sin-mx-sin-nx-zero",
+      "solution": "\\begin{gathered}\\frac{1}{2}\\int_{0}^{2\\pi}\\bigl[\\cos(m-n)x\\\\[4pt]-\\cos(m+n)x\\bigr]\\,dx\\\\[4pt]=\\frac{1}{2}\\cdot 0\\\\[4pt]-\\frac{1}{2}\\cdot 0=0\\end{gathered}",
+      "solutionExplanation": "由 sin(mx)sin(nx) = (1/2)[cos(m−n)x − cos(m+n)x] 拆分，因 m ≠ n 使差频与和频均为非零整数，全周期余弦积分皆为 0，故原式等于 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-11-3-1",
+          "goal": "第一步：死守 sin·sin 积化和差的顺位——cos(差) 减 cos(和)，绝不反写",
+          "plain": "四条积化和差里最爱记反的就是这一条！到底谁减谁？教你一秒现推：记着 cos(A − B) = cos A cos B + sin A sin B，cos(A + B) = cos A cos B − sin A sin B，上下两式相减才有正的 +2 sin A sin B！所以一定是“差角减和角”：(1/2)[cos(m−n)x − cos(m+n)x]！用 m = n 时必须得 (1 − cos 2mx)/2 = sin²(mx)，反着写就出负的了！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}\\sin mx\\sin nx\\,dx\\\\[4pt]=\\frac{1}{2}\\int_0^{2\\pi}\\bigl[\\cos(m-n)x-\\cos(m+n)x\\bigr]\\,dx\\end{gathered}",
+          "detail": "考场 2 秒速检：取 m = n 退化到刚学过的降幂公式 sin²(mx) = (1 − cos 2mx)/2，正负一目了然。",
+          "check": {
+            "prompt": "用积化和差公式改写 sin(mx)sin(nx) 时，如何最快排除把正负号写反成 cos(m + n)x − cos(m − n)x 的错误？",
+            "choices": [
+              "取特例 x = 0 代入两边比较",
+              "取特例 m = n，只有 cos(差) − cos(和) 才给出正的 (1 − cos 2mx)/2 = sin²(mx)",
+              "因为 m 总是大于 n，所以 m − n 必须排在前面"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x = 0 时两边都等于 0，测不出正负符号反没反。",
+              "令 m = n 检验是最强效的符号锚点：错误顺序给出 (cos 2mx − 1)/2 = −sin²(mx)，一眼现形。",
+              "m 和 n 大小关系并不固定，公式结构靠的正是三角展开里的减号位置。"
+            ],
+            "prerequisite": "学会用已知降幂公式（取 m = n 特例）防错校验 sin·sin 积化和差顺位。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-3-2",
+          "goal": "第二步：验证频率非零并归零，收齐三角正交族三大定理",
+          "plain": "跟前两题如出一辙：因为 m, n ∈ N_+ 且 m ≠ n，m − n 与 m + n 都是非零整数！于是前面 ∫₀^{2π} cos(m−n)x dx = 0，后面 ∫₀^{2π} cos(m+n)x dx = 0，一减依然等于 0！至此你在 [0, 2π] 上把 {1, cos x, sin x, cos 2x, sin 2x, …} 的完整正交性全部证穿啦！",
+          "formula": "\\begin{gathered}m\\neq n\\\\[4pt]\\implies\\frac{1}{2}\\cdot 0-\\frac{1}{2}\\cdot 0=0\\end{gathered}",
+          "detail": "对照一下：若 m = n，差频项 cos 0 = 1 不归零，就会给出 (1/2)×2π = π。",
+          "check": {
+            "prompt": "以下哪一组函数在区间 [0, 2π] 上的乘积积分“不等于”0？",
+            "choices": [
+              "sin(3x) 与 sin(5x)",
+              "sin(3x) 与 cos(3x)（异名同频由奇偶性与倍角正弦得 0）",
+              "sin(3x) 与 sin(3x)（同频自乘积分为 π）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "m = 3 ≠ n = 5，由刚证出的正交公式积分为 0。",
+              "sin(3x)cos(3x) = (1/2)sin(6x)，全周期积分为 0，异名谐波哪怕同频照样正交。",
+              "同频同名正弦自乘即是 ∫₀^{2π} sin²(3x)dx = π ≠ 0。"
+            ],
+            "prerequisite": "全面辨析同名/异名、同频/异频三角乘积在 [0, 2π] 上的积分结果。"
+          }
+        },
+        {
+          "id": "jc935-5-2-11-3-3",
+          "goal": "第三步：混合正交与同频计算 ∫₀^{2π} (4 sin² 2x + 3 sin 2x sin 5x)dx = kπ",
+          "plain": "前项是同频正弦平方 4 sin²(2x)，后项是异频交叉乘积 3 sin(2x)sin(5x)。直接分别说出它们的全周期积分，合出整数 k！",
+          "formula": "\\begin{gathered}\\int_0^{2\\pi}(4\\sin^2 2x+3\\sin 2x\\sin 5x)\\,dx\\\\[4pt]=4\\pi+3\\cdot 0=k\\pi\\implies k=?\\end{gathered}",
+          "detail": "4π + 0 = 4π，故 k = 4。",
+          "transfer": {
+            "prompt": "迁移练习：若 ∫₀^{2π} (4 sin² 2x + 3 sin 2x sin 5x)dx = kπ，求整数 k。",
+            "answer": 4,
+            "signFeedback": "因 2 ≠ 5 得 ∫₀^{2π} sin 2x sin 5x dx = 0，而 ∫₀^{2π} sin² 2x dx = π，故得 4π + 0 = 4π，即 k = 4。",
+            "remediation": "拆项为 4∫₀^{2π} sin² 2x dx + 3∫₀^{2π} sin 2x sin 5x dx = 4π + 0 = 4π，得 k = 4。",
+            "solution": "\\begin{gathered}\\int_{0}^{2\\pi}(4\\sin^2 2x+3\\sin 2x\\sin 5x)\\,dx\\\\[4pt]=4\\pi+0=4\\pi\\implies k=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-linearity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-12-1",
@@ -8438,7 +11090,99 @@
       "令 x → 0，得极限为 3 cos 0 = 3。"
     ],
     "errorLabel": "洛必达法则与未定式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "先验型：x → 0 时积分上限 3x → 0，分子 ∫₀⁰ cos(t²)dt = 0，分母 0，确属 0/0 型",
+        "text": "记住先查 0/0 才能名正言顺启动洛必达法则。",
+        "formula": "\\begin{gathered}\\lim_{x\\to 0}\\int_0^{3x}\\cos(t^2)\\,dt=0,\\\\[4pt]\\lim_{x\\to 0}x=0\\end{gathered}"
+      },
+      {
+        "change": "分子分母同时对 x 求导：小心分子的上限是复合函数 u(x) = 3x",
+        "text": "除了把 t 换成 3x 得到 cos(9x²)，后面一定要乘上限导数 (3x)′ = 3！",
+        "formula": "\\begin{gathered}\\frac{d}{dx}\\int_0^{3x}\\cos(t^2)\\,dt\\\\[4pt]=\\cos\\bigl((3x)^2\\bigr)\\cdot(3x)'=3\\cos(9x^2)\\end{gathered}"
+      },
+      {
+        "change": "分母 x 求导得 1，直接代入 x = 0 得 3 cos 0 = 3",
+        "text": "切莫写成 cos(9x²) = 1 而漏掉前面的 3 倍链式因子。",
+        "formula": "\\lim_{x\\to 0}\\frac{3\\cos(9x^2)}{1}=3"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“洛必达法则 + 复合变上限求导”求未定式极限的标配连招：先确认 0/0 型，再对分子积分求导时绝不漏掉上限 (3x)′ = 3 的链式法则因子，切记 cos(t²) 无需也无法求出初等原函数。",
+      "prerequisites": [
+        "明白 ∫₀ˣ cos(t²)dt 没有初等原函数，专门就是靠求导绕开积分算极限",
+        "熟记复合变上限求导公式 [∫₀^{φ(x)} f(t)dt]′ = f(φ(x))·φ′(x)"
+      ],
+      "strategy": "lhopital-int-0-to-3x-cos-t2-over-x",
+      "solution": "\\lim_{x\\to 0}\\frac{3\\cos(9x^2)}{1}=3",
+      "solutionExplanation": "属 0/0 型未定式，用洛必达法则并对分子复合上限求导得 [cos(9x²)]·3 = 3cos(9x²)，分母导数为 1，代入 x → 0 得 3。",
+      "steps": [
+        {
+          "id": "jc935-5-2-12-1-1",
+          "goal": "第一步：验明 0/0 型并放弃硬积 cos(t²)，果断启动洛必达",
+          "plain": "第一次见到 ∫₀^{3x} cos(t²)dt，有人会卡在半路：“cos(t²) 原函数我不会求啊！”太正常了——高等数学已经证明 cos(t²) 的原函数根本写不成初等函数！但题目问的是 x → 0 时的极限，而且上限 3x 趋于 0 导致分子分母全趋于 0（0/0 型），正好把积分号交给洛必达法则一口“求导掉”！",
+          "formula": "\\begin{gathered}\\lim_{x\\to 0}\\frac{\\int_0^{3x}\\cos(t^2)\\,dt}{x}\\\\[4pt]=\\frac{0}{0}\\end{gathered}",
+          "detail": "从直觉估算也很清楚：当 x 很小时 cos(t²) ≈ 1，积分近似 3x·1 = 3x，除以 x 正好是 3！",
+          "check": {
+            "prompt": "求极限 lim_{x→0} [∫₀^{3x} cos(t²)dt] / x 时，正确的突破口是哪一步？",
+            "choices": [
+              "先用分部积分把 ∫₀^{3x} cos(t²)dt 的显式原函数求出来再代 0",
+              "直接令 t = 0 把分子写成 ∫₀^{3x} 1 dt = 3x",
+              "先确认当 x → 0 时属 0/0 型，然后直接用洛必达法则对分子分母求导"
+            ],
+            "correct": 2,
+            "feedback": [
+              "cos(t²) 没有初等原函数（菲涅耳积分），强行积分一定会死胡同。",
+              "在严格推理中不能不经中值定理或洛必达就直接把非恒等式里的 t² 删掉。",
+              "cos(t²) 无初等原函数，但微积分基本定理允许不求原函数直接写出积分的导数，与洛必达法则无缝衔接。"
+            ],
+            "prerequisite": "面对无法初等积分的变限积分极限，直接配合 0/0 型条件触发洛必达法则。"
+          }
+        },
+        {
+          "id": "jc935-5-2-12-1-2",
+          "goal": "第二步：对分子求导务必带出 (3x)′ = 3，写出 3 cos(9x²) 后代 0 得 3",
+          "plain": "分子求导是本题唯一容易丢分的地方！不能只把 t 换成 3x 写出 cos(9x²)，上限本身是一个复合函数 3x，必须按照链式法则多乘上 (3x)′ = 3！于是分子变 3 cos(9x²)，分母 x 求导得 1。令 x → 0，cos 0 = 1，直接交出 3！",
+          "formula": "\\begin{gathered}\\lim_{x\\to 0}\\frac{\\cos\\bigl((3x)^2\\bigr)\\cdot(3x)'}{1}\\\\[4pt]=\\lim_{x\\to 0}3\\cos(9x^2)=3\\end{gathered}",
+          "detail": "用数值估再检一次：当 x = 0.01 时 9t² ≤ 0.0009，cos(t²) 几乎等于 1，分子 ≈ 0.03，除以 0.01 = 3。",
+          "check": {
+            "prompt": "如果对分子 ∫₀^{3x} cos(t²)dt 求导时大意漏乘了上限导数，极限会错成多少？",
+            "choices": [
+              "会错把导数写成 cos(9x²) 而算出 1，正确答案应乘 3 得 3",
+              "会错算出 9，因为把 (3x)² 求了导",
+              "不会有变化，因为常数系数对极限没影响"
+            ],
+            "correct": 0,
+            "feedback": [
+              "漏掉链式因子 (3x)′ = 3 恰是最典型的计算失误，会使最终答案缩小成三分之一（1 而非 3）。",
+              "那是误对 cos 里的 (3x)² 求导，此处 t 只需代入 3x 而复合系数看上限导数 (3x)′ = 3。",
+              "常数因子 3 会等比例放大积分值，对极限当然有 3 倍的影响。"
+            ],
+            "prerequisite": "熟练执行复合上限求导中的链式因子 φ′(x)。"
+          }
+        },
+        {
+          "id": "jc935-5-2-12-1-3",
+          "goal": "第三步：把上限换成 7x，亲自走一遍 0/0 型极限 lim_{x→0} [∫₀^{7x} cos(t²)dt]/x",
+          "plain": "把题目里的上限 3x 换成 7x。注意千万别偷懒跳过验证，一步步确认 0/0、对上限 7x 求导带上因子 7，算出极限吧！",
+          "formula": "\\begin{gathered}\\lim_{x\\to 0}\\frac{\\int_0^{7x}\\cos(t^2)\\,dt}{x}\\\\[4pt]=\\lim_{x\\to 0}\\frac{?\\cdot\\cos(49x^2)}{1}=?\\end{gathered}",
+          "detail": "分子导数为 7 cos(49x²)，令 x → 0 得 7。",
+          "transfer": {
+            "prompt": "迁移练习：利用洛必达法则与变上限求导，计算极限 lim_{x→0} [∫₀^{7x} cos(t²)dt] / x。",
+            "answer": 7,
+            "signFeedback": "属 0/0 型，洛必达得 lim_{x→0} [7 cos(49x²)]/1 = 7。",
+            "remediation": "对上下同求导，分子由复合变限求导得 cos((7x)²)·(7x)′ = 7 cos(49x²)，分母为 1，极限等于 7。",
+            "solution": "\\lim_{x\\to 0}\\frac{7\\cos(49x^2)}{1}=7"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "lhopital",
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-12-2",
@@ -8464,7 +11208,99 @@
       "再次使用洛必达法则得 2 lim_{x→0} e^(2x²)/1 = 2。"
     ],
     "errorLabel": "洛必达法则与未定式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "确认 0/0 型后第一次用洛必达：小心分子是“定积分函数的平方” [G(x)]²",
+        "text": "套用复合平方求导公式 [G(x)²]′ = 2 G(x) G′(x)，千万别直接把积分号抹掉写成 e^{4x²}！",
+        "formula": "\\begin{gathered}\\frac{d}{dx}\\left(\\int_0^x e^{2t^2}\\,dt\\right)^2\\\\[4pt]=2\\left(\\int_0^x e^{2t^2}\\,dt\\right)\\cdot e^{2x^2}\\end{gathered}"
+      },
+      {
+        "change": "分母求导得 x e^{3x²}；先把非零极限定值因子 2e^{2x²}/e^{3x²} = 2e^{−x²} → 2 提走化简",
+        "text": "每次用完洛必达若能拆出非零极限因子就立刻算出来，能大幅瘦身第二步求导！",
+        "formula": "\\begin{gathered}\\lim_{x\\to 0}\\frac{2e^{2x^2}}{e^{3x^2}}\\cdot\\frac{\\int_0^x e^{2t^2}\\,dt}{x}\\\\[4pt]=2\\lim_{x\\to 0}\\frac{\\int_0^x e^{2t^2}\\,dt}{x}\\end{gathered}"
+      },
+      {
+        "change": "剩下的商式仍然是 0/0 型，再用第二次洛必达法则",
+        "text": "分子导数为 e^{2x²}，分母导数为 1，代入 x = 0 得 2·1 = 2。",
+        "formula": "2\\cdot\\lim_{x\\to 0}e^{2x^2}=2"
+      }
+    ],
+    "teaching": {
+      "target": "攻克高阶压轴常见型“积分平方 ÷ 变限积分”的 0/0 型极限：第一击用链式法则把平方降成 2·积分·被积函数，第二击先剥离非零极限因子再二次洛必达，防止硬求导越求越乱。",
+      "prerequisites": [
+        "掌握函数平方的复合求导 [G(x)²]′ = 2 G(x)·G′(x)",
+        "养成极限化简好习惯：随手提出不为零的公因子（如 e^{−x²} → 1）后再进入下一次洛必达"
+      ],
+      "strategy": "double-lhopital-squared-integral-over-t-exp",
+      "solution": "\\begin{gathered}\\lim_{x\\to 0}\\frac{2e^{2x^2}\\int_{0}^{x}e^{2t^2}\\,dt}{xe^{3x^2}}\\\\[4pt]=\\lim_{x\\to 0}2e^{-x^2}\\cdot\\lim_{x\\to 0}\\frac{\\int_{0}^{x}e^{2t^2}\\,dt}{x}\\\\[4pt]=2\\cdot\\lim_{x\\to 0}e^{2x^2}=2\\end{gathered}",
+      "solutionExplanation": "经 0/0 检验后第一次洛必达对分子用 [G(x)²]′ = 2G(x)G′(x) 得 2e^{2x²}∫₀ˣ e^{2t²}dt，化简非零极限因子 2e^{−x²} → 2，再对余下 0/0 型用一次洛必达得 2。",
+      "steps": [
+        {
+          "id": "jc935-5-2-12-2-1",
+          "goal": "第一步：用复合求导拆开积分的平方 [G(x)²]′ = 2G(x)G′(x)，千万别直接对内部平方！",
+          "plain": "分子不是 ∫₀ˣ (e^{2t²})²dt，而是先积分再平方，即 G(x)²（其中 G(x) = ∫₀ˣ e^{2t²}dt）！第一次用洛必达对它求导，要走外层“平方”→内层“积分”的链式法则：先出 2G(x)，再乘 G′(x) = e^{2x²}！分母更痛快，直接剥积分号得 x e^{3x²}！",
+          "formula": "\\lim_{x\\to 0}\\frac{2e^{2x^2}\\int_0^x e^{2t^2}\\,dt}{x e^{3x^2}}",
+          "detail": "千万当心别顺手丢掉 2 倍系数或者误写成 (e^{2x²})² = e^{4x²}——平方在积分号外，不能放进积分里求导。",
+          "check": {
+            "prompt": "记 G(x) = ∫₀ˣ e^{2t²}dt，求 [G(x)]² 关于 x 的一阶导数时，下面哪个结果才是正确的？",
+            "choices": [
+              "2 e^{2x²} ∫₀ˣ e^{2t²}dt（外层平方 2G 乘内层导数 G′）",
+              "(e^{2x²})² = e^{4x²}",
+              "2 ∫₀ˣ e^{2t²}dt"
+            ],
+            "correct": 0,
+            "feedback": [
+              "严格套用链式法则 [G(x)²]′ = 2G(x)G′(x)，其中由变上限求导得 G′(x) = e^{2x²}。",
+              "那相当于误认为 [G(x)²]′ = [G′(x)]²，严重违背乘法与复合求导法则。",
+              "忘了乘内层积分函数的导数 G′(x) = e^{2x²}。"
+            ],
+            "prerequisite": "熟练执行复合函数 [∫₀ˣ f(t)dt]² 的求导法则。"
+          }
+        },
+        {
+          "id": "jc935-5-2-12-2-2",
+          "goal": "第二步：先剥离非零极限因子 2e^{−x²} → 2，再做第二次洛必达得 2",
+          "plain": "眼下分式长成 (2e^{2x²}/e^{3x²})·(∫₀ˣ e^{2t²}dt)/x。要是不拆开，直接拎着 e^{−x²} 和 x 继续求导，乘法法则马上把分母分子搞得臃肿不堪！聪明做法是把非零极限部分 2e^{−x²} → 2 直接拿出去，只对剩下瘦身版的 (∫₀ˣ e^{2t²}dt)/x 用第二次洛必达：一求导变 e^{2x²}/1 → 1，所以 2 × 1 = 2！",
+          "formula": "\\begin{gathered}\\lim_{x\\to 0}2e^{-x^2}\\cdot\\lim_{x\\to 0}\\frac{\\int_0^x e^{2t^2}\\,dt}{x}\\\\[4pt]=2\\cdot\\lim_{x\\to 0}\\frac{e^{2x^2}}{1}=2\\end{gathered}",
+          "detail": "用无穷小量阶直觉秒检：分子里 ∫₀ˣ 1 dt = x，平方是 x²；分母里 ∫₀ˣ t dt = x²/2，一除 x²/(x²/2) = 2，完全吻合！",
+          "check": {
+            "prompt": "第一次洛必达之后得到 [2e^{2x²} ∫₀ˣ e^{2t²}dt] / (x e^{3x²})，接下来最省力且最不易算错的动作是哪一个？",
+            "choices": [
+              "直接用除法法则把整个式子强行再求一次导数",
+              "直接令 x = 0 得 2×0/0 = 0",
+              "先把趋于定值 2 的因子 2e^{2x²}/e^{3x²} 分离求极限，只对剩余 0/0 型 (∫₀ˣ e^{2t²}dt)/x 再用一次洛必达"
+            ],
+            "correct": 2,
+            "feedback": [
+              "虽然理论上没错，但分子分母要用多次乘积求导，极易在中间计算出错。",
+              "此时仍是 0/0 型未定式，不能直接代入 x = 0。",
+              "分离非零定值极限因子（乘积极限拆分定理）能大幅简化二阶求导结构，避免乘积求导爆炸。"
+            ],
+            "prerequisite": "会在多次洛必达之间剥离非零极限因子化简表达式。"
+          }
+        },
+        {
+          "id": "jc935-5-2-12-2-3",
+          "goal": "第三步：把分子上限微调成 2x，综合演练两次洛必达 + 链式系数",
+          "plain": "考验真正过关的时刻来啦：求极限 lim_{x→0} (∫₀^{2x} e^{t²}dt)² / ∫₀ˣ t e^{3t²}dt！留意上限 2x 求导一次会跑出一个 2，第二次洛必达还会再跑出一个 2！算一算最终等于几？",
+          "formula": "\\begin{gathered}\\lim_{x\\to 0}\\frac{\\left(\\int_0^{2x}e^{t^2}\\,dt\\right)^2}{\\int_0^x t e^{3t^2}\\,dt}\\\\[4pt]=\\lim_{x\\to 0}4e^{x^2}\\cdot\\lim_{x\\to 0}\\frac{\\int_0^{2x}e^{t^2}\\,dt}{x}=?\\end{gathered}",
+          "detail": "第一次求导分子得 2·(∫₀^{2x} e^{t²}dt)·2e^{4x²}，提出 4e^{x²} → 4 后，对 (∫₀^{2x} e^{t²}dt)/x 再洛必达得 2e^{4x²} → 2，故 4 × 2 = 8（亦可用等价：分子 ~(2x)² = 4x²，分母 ~ x²/2，一除即 8）。",
+          "transfer": {
+            "prompt": "迁移练习：仿照两次洛必达与去非零因子化简，计算极限 lim_{x→0} (∫₀^{2x} e^{t²}dt)² / ∫₀ˣ t e^{3t²}dt。",
+            "answer": 8,
+            "signFeedback": "第一次洛必达得 [4e^{4x²}∫₀^{2x} e^{t²}dt]/(x e^{3x²})，提非零因子 4e^{x²} → 4 后二次洛必达得 2，乘积 4 × 2 = 8。",
+            "remediation": "第一次洛必达对分子使用复合求导带上 (2x)′ = 2 得 4e^{4x²}∫₀^{2x} e^{t²}dt，提出 4e^{x²} → 4 后再洛必达一次得 2e^{4x²} → 2，结果为 8。",
+            "solution": "\\begin{gathered}\\lim_{x\\to 0}4e^{x^2}\\cdot\\lim_{x\\to 0}\\frac{\\int_{0}^{2x}e^{t^2}\\,dt}{x}\\\\[4pt]=4\\cdot 2=8\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "lhopital",
+      "integral-derivative",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-13",
@@ -8490,7 +11326,99 @@
       "因 lim_{x→1^-} Φ(x) = 1 = lim_{x→1^+} Φ(x) = Φ(1)，且其余点显连续，故 Φ(x) 在 (0, 3) 内连续。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "讨论变上限积分 Φ(x) = ∫₀ˣ f(t)dt 时，必须按 x 落在哪个区间分别书写",
+        "text": "当 x ∈ [0, 1) 时只经过第一段；一旦 x 跨进 [1, 3]，从 0 走到 x 必须先经过 [0, 1] 再走 [1, x]！",
+        "formula": "\\begin{gathered}x\\in[1,3]\\\\[4pt]\\implies\\Phi(x)=\\int_0^1 3t^2\\,dt+\\int_1^x 2t\\,dt\\end{gathered}"
+      },
+      {
+        "change": "第二段务必把前段累计面积 ∫₀¹ 3t² dt = 1 加上，算得 Φ(x) = 1 + (x² − 1) = x²",
+        "text": "若直接写成 ∫₀ˣ 2t dt = x² 虽然碰巧数对但逻辑全错——若是别的函数第一段积分不为 1 就全盘错了！",
+        "formula": "\\Phi(x)=1+\\Bigl[t^2\\Bigr]_1^x=x^2\\quad(x\\in[1,3])"
+      },
+      {
+        "change": "检查接缝处 x = 1 的左右极限：Φ(1⁻) = 1³ = 1，Φ(1⁺) = 1² = 1 = Φ(1)",
+        "text": "尽管被积函数 f(x) 在 1 处从 3 跳变到 2，它的变上限面积函数 Φ(x) 依然处处连续！",
+        "formula": "\\Phi(1^-)=\\Phi(1^+)=\\Phi(1)=1"
+      }
+    ],
+    "teaching": {
+      "target": "体会微积分中一条深刻规律：即使被积函数 f(x) 在分段点 x = 1 存在跳跃间断（3 跌成 2），它的累积面积函数 Φ(x) = ∫₀ˣ f(t)dt 照样严丝合缝地连续；同时练习跨段变上限积分务必“把上一段攒下来的面积加上去”。",
+      "prerequisites": [
+        "理解跨段算 Φ(x)（x ≥ 1）时必须写成 ∫₀¹ + ∫₁ˣ",
+        "会用左右极限 lim_{x→1⁻} Φ(x) = lim_{x→1⁺} Φ(x) = Φ(1) 检验分段函数连续性"
+      ],
+      "strategy": "piecewise-variable-upper-limit-continuity",
+      "solution": "\\begin{gathered}x\\in[0,1):\\;\\Phi(x)=x^3\\\\[4pt]x\\in[1,3]:\\;\\Phi(x)=x^2\\\\[4pt]\\Phi(1^-)=\\Phi(1^+)=\\Phi(1)=1\\end{gathered}",
+      "solutionExplanation": "分 [0, 1) 与 [1, 3] 两段求得 Φ(x) 在 [0, 1) 上为 x³、在 [1, 3] 上为 1 + ∫₁ˣ 2t dt = x²，检查接缝 x = 1 处 Φ(1⁻) = Φ(1⁺) = Φ(1) = 1，故在 (0, 3) 内连续。",
+      "steps": [
+        {
+          "id": "jc935-5-2-13-1",
+          "goal": "第一步：跨到 [1, 3] 区间求 Φ(x) 时，别忘先把 [0, 1] 积累的底数积分 ∫₀¹ 3t² dt 攒上",
+          "plain": "当 x 在 [0, 1) 之间时，一路踩着 3t² 走，Φ(x) = ∫₀ˣ 3t² dt = x³。一旦 x 跨过了分界线来到 [1, 3]，从起点 0 到 x 必须分两段走路：先在 [0, 1] 上按 3t² 攒好积分 1，再从 1 到 x 按 2t 积出 x² − 1，加起来恰好等于 1 + (x² − 1) = x²！（注意这里恰好消回 x² 纯属凑巧，别直接误写 ∫₀ˣ 2t dt！）",
+          "formula": "\\begin{gathered}x\\in[1,3]\\implies\\Phi(x)\\\\[4pt]=\\int_0^1 3t^2\\,dt+\\int_1^x 2t\\,dt=1+(x^2-1)=x^2\\end{gathered}",
+          "detail": "记住这条铁律：跨过分段点 a 计算变上限积分 Φ(x)，必须先累加 Φ(a)！",
+          "check": {
+            "prompt": "若某位同学把 x ∈ [1, 3] 时的 Φ(x) 直接写成 ∫₁ˣ 2t dt = x² − 1，他犯了什么逻辑错误？",
+            "choices": [
+              "在 [1, 3] 区间内应该使用 3t² 而不是 2t",
+              "漏掉了从起点 0 到分段点 1 这段路上已经累积的定积分 ∫₀¹ 3t² dt = 1",
+              "漏掉了对积分号前面乘负号"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 t > 1 时解析式确实切换到 2t，只是下限不能凭空丢掉 [0, 1] 那截积分。",
+              "Φ(x) 的下限固定在 0，因此任何大于 1 的 x 都包含了 [0, 1] 那一段的面积 Φ(1) = 1。",
+              "积分上限 x ≥ 1 > 0，方向正向且无负号。"
+            ],
+            "prerequisite": "掌握跨分段点变上限积分必须累加前段定积分 ∫₀¹ f(t)dt 的原则。"
+          }
+        },
+        {
+          "id": "jc935-5-2-13-2",
+          "goal": "第二步：对比 f(x) 在 1 处间断而 Φ(x) 连续——为什么曲线断了面积却没断？",
+          "plain": "仔细瞧瞧两段的分界点 x = 1：原本的函数 f(x) 左极限是 3(1²) = 3，右极限是 2(1) = 2，明明在 1 处断成两截呀！怎么积分出来的 Φ(x) 在 1 左边趋于 1³ = 1，右边也是 1² = 1，竟然严丝合缝地连续呢？因为你多跨出一点点步子 dx，面积增量只是窄窄一条面积 f(x)·dx → 0，不会突变，只不过导数（斜率）从 3 折成了 2！",
+          "formula": "\\begin{gathered}\\Phi(1^-)=\\lim_{x\\to 1^-}x^3=1\\\\[4pt]=\\lim_{x\\to 1^+}x^2=\\Phi(1^+)=\\Phi(1)\\end{gathered}",
+          "detail": "重要结论：若 f 仅在有限个点处跳跃间断，则变上限积分 Φ(x) 依然处处连续（只是在这些点处形成尖角，左右导数不相等）。",
+          "check": {
+            "prompt": "关于本题中 Φ(x) 在分段点 x = 1 处的光滑程度，下面哪一条描述完全精确？",
+            "choices": [
+              "Φ(x) 在 x = 1 处连续（左右极限均等于 1），但因 f(1⁻) ≠ f(1⁺) 而不可导（是个尖折点）",
+              "因为 f(x) 在 x = 1 跳跃间断，所以 Φ(x) 在 x = 1 处也必然断开",
+              "Φ(x) 在 x = 1 处不仅连续而且可导，导数值等于 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "面积的累积能“抚平”一阶跳跃成为连续的折角（左斜率 3 ≠ 右斜率 2），故连续但不可导。",
+              "恰好相反，积分具有光滑提升效应：有界函数的变上限积分永远连续。",
+              "x → 1⁻ 时左导数为 3，x → 1⁺ 时右导数为 2，左右导数不等所以不可导。"
+            ],
+            "prerequisite": "区分原函数（变上限积分）的连续性与分段点的左右导数差异。"
+          }
+        },
+        {
+          "id": "jc935-5-2-13-3",
+          "goal": "第三步：把右段换成 4t（故意不让 1 消掉），实操求 Ψ(2.5)",
+          "plain": "刚才右段 1 + (x² − 1) 刚好抵消成 x²，万一记漏前段 1 就惨了！现在来一个真正考“蓄积前段面积”的新题：设 g(t) 在 [0, 1) 为 3t²，在 [1, 3] 换为 4t，令 Ψ(x) = ∫₀ˣ g(t)dt。请分别累加两段算出 Ψ(2.5) 的精确小数！",
+          "formula": "\\begin{gathered}\\Psi(2.5)=\\int_0^1 3t^2\\,dt+\\int_1^{2.5}4t\\,dt\\\\[4pt]=1+\\Bigl[2t^2\\Bigr]_1^{2.5}=?\\end{gathered}",
+          "detail": "先蓄 1，再算 2×(2.5² − 1²) = 2×(6.25 − 1) = 10.5，总计 1 + 10.5 = 11.5。",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) 在 x ∈ [0, 1) 时为 3x²，在 x ∈ [1, 3] 时为 4x，令 Ψ(x) = ∫₀ˣ g(t)dt，求 Ψ(2.5) 的精确小数。",
+            "answer": 11.5,
+            "signFeedback": "Ψ(2.5) = ∫₀¹ 3t² dt + ∫₁^{2.5} 4t dt = 1 + 2×(6.25 − 1) = 1 + 10.5 = 11.5。",
+            "remediation": "分段积分：第一段 ∫₀¹ 3t² dt = 1；第二段 ∫₁^{2.5} 4t dt = [2t²]₁^{2.5} = 12.5 − 2 = 10.5；相加得 11.5。",
+            "solution": "\\begin{gathered}\\Psi(2.5)=1+\\Bigl[2t^2\\Bigr]_{1}^{2.5}\\\\[4pt]=1+(12.5-2)=11.5\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-interval-additivity",
+      "integral-power",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-14",
@@ -8516,7 +11444,99 @@
       "当 x > π/2 时，Φ(x) = ∫_{-π/2}^{π/2} (1/2)cos t dt + ∫_{π/2}^x 0 dt = 1。"
     ],
     "errorLabel": "牛顿—莱布尼茨公式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "函数定义在整条实轴 (−∞, +∞) 上，按绝对值条件把区间切为三段：x < −π/2、|x| ≤ π/2、x > π/2",
+        "text": "注意积分下限固定为 −π/2，不管 x 比 −π/2 小还是大，都要先经过 [−π/2, x] 的有效区间！",
+        "formula": "\\begin{gathered}x<-\\frac{\\pi}{2},\\quad -\\frac{\\pi}{2}\\le x\\\\[4pt]\\le\\frac{\\pi}{2},\\quad x>\\frac{\\pi}{2}\\end{gathered}"
+      },
+      {
+        "change": "在 x < −π/2 时，整个区间 [−π/2, x] 里 f(t) 恒为 0；在中间段按 (1/2)cos t 积分",
+        "text": "[(1/2)sin t]_{-π/2}^x = (1 + sin x)/2。",
+        "formula": "\\begin{gathered}\\Phi(x)=\\frac{1+\\sin x}{2}\\\\[4pt]\\left(|x|\\le\\frac{\\pi}{2}\\right)\\end{gathered}"
+      },
+      {
+        "change": "一旦 x > π/2，面积早就在 π/2 处积满为 1，后面 ∫_{π/2}^x 0 dt = 0，因此 Φ(x) 恒定维持在 1",
+        "text": "千万别错以为 x > π/2 时 Φ(x) 变成 0——前面已经攒出来的面积 1 不会清零！",
+        "formula": "\\begin{gathered}x>\\frac{\\pi}{2}\\\\[4pt]\\implies\\Phi(x)\\\\[4pt]=\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\frac{1}{2}\\cos t\\,dt+0=1\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "打通全实轴分段积分（也是概率论里标准的“由密度函数求累计分布函数”）的三段构造：左外侧还未起积恒为 0，中段逐渐爬升到 (1 + sin x)/2，右外侧积分饱和后永远锁定在终值 1（绝不回落为 0）。",
+      "prerequisites": [
+        "能按绝对值不等式 |x| ≤ π/2 划分全实轴三段区间",
+        "理解累计积分在退出支撑集（x > π/2）后保留全量总面积 1，不会随密度降为 0 而清零"
+      ],
+      "strategy": "full-real-axis-piecewise-integral-cdf",
+      "solution": "\\begin{gathered}x<-\\frac{\\pi}{2}:\\;\\Phi(x)=0\\\\[4pt]-\\frac{\\pi}{2}\\le x\\\\[4pt]\\le\\frac{\\pi}{2}:\\;\\Phi(x)\\\\[4pt]=\\frac{1+\\sin x}{2}\\\\[4pt]x>\\frac{\\pi}{2}:\\;\\Phi(x)=1\\end{gathered}",
+      "solutionExplanation": "当 x < −π/2 时被积函数恒 0 得 Φ(x) = 0；当 |x| ≤ π/2 时积 (1/2)cos t 得 (1 + sin x)/2；当 x > π/2 时总积分已在 π/2 处饱和为 1 且后段为 0，故恒等于 1。",
+      "steps": [
+        {
+          "id": "jc935-5-2-14-1",
+          "goal": "第一步：厘清左段 0 与中段 (1 + sin x)/2，留神上下限在 −π/2 的负负得正",
+          "plain": "这道题长得很像统计里的概率分布！先看左外侧 x < −π/2：从 −π/2 倒着积到 x 的这段路上 f(t) 一律等于 0，当然 Φ(x) = 0。进入中间地带 −π/2 ≤ x ≤ π/2 时，∫_{-π/2}^x (1/2)cos t dt = (1/2)[sin x − sin(−π/2)] = (1/2)(sin x − (−1)) = (1 + sin x)/2。它从 x = −π/2 处的 0 平滑长到 x = π/2 处的 1！",
+          "formula": "\\begin{gathered}-\\frac{\\pi}{2}\\le x\\le\\frac{\\pi}{2}\\\\[4pt]\\implies\\Phi(x)=\\frac{1}{2}\\bigl(\\sin x-(-1)\\bigr)\\\\[4pt]=\\frac{1+\\sin x}{2}\\end{gathered}",
+          "detail": "检查区间头尾与密度吻合：在 x = −π/2 得 (1−1)/2 = 0，无缝衔接左段；在 x = π/2 得 (1+1)/2 = 1。",
+          "check": {
+            "prompt": "计算中段 −π/2 ≤ x ≤ π/2 的 ∫_{-π/2}^x (1/2)cos t dt 时，哪一步最容易算出负号差错？",
+            "choices": [
+              "在 x < −π/2 区间没有换用正弦函数",
+              "把 (1/2)cos t 误记为奇函数而直接得出 0",
+              "减去下限 (1/2)sin(−π/2) = −1/2 时忘记负负得正，错写成 (sin x − 1)/2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x < −π/2 时 f(t) 恒为 0，所以积分也恒为 0。",
+              "cos t 是偶函数，而且积分区间 [−π/2, x] 也通常并不关于原点对称。",
+              "sin(−π/2) = −1，减掉 −1 变成 +1，才能保证面积从 0 稳步增到 1（不会出现负面积）。"
+            ],
+            "prerequisite": "准确代入下限 −π/2 处的 sin(−π/2) = −1 并完成负号抵消。"
+          }
+        },
+        {
+          "id": "jc935-5-2-14-2",
+          "goal": "第二步：破除右段迷思——f(x) = 0 不代表面积清零，而是 Φ(x) ≡ 1 保持饱和！",
+          "plain": "全题最高频的大坑在第三段 x > π/2！不少同学看到题目写着 |x| > π/2 时 f(x) = 0，便条件反射跟着写上 Φ(x) = 0——错啦！你从起点 −π/2 往右走，跨过 [−π/2, π/2] 的途中已经把总面积 1 装进口袋啦！离开 π/2 以后 f(t) 变成 0 只是表示“不再往口袋里新加钱”，兜里原本装好的 1 块钱照样稳稳等于 1！",
+          "formula": "\\begin{gathered}x>\\frac{\\pi}{2}\\\\[4pt]\\implies\\Phi(x)\\\\[4pt]=\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\frac{1}{2}\\cos t\\,dt\\\\[4pt]+\\int_{\\frac{\\pi}{2}}^{x}0\\,dt\\\\[4pt]=1+0=1\\end{gathered}",
+          "detail": "用单调性一检便知：由于 f(t) ≥ 0，累计积分 Φ(x) 必然不减，从 1 跌回 0 违反非负积分单调性！",
+          "check": {
+            "prompt": "当 x > π/2 时，虽然被积函数 f(x) = 0，为什么累积积分 Φ(x) 却等于 1 而不是 0？",
+            "choices": [
+              "因为当 x > π/2 时应该倒过来算 ∫_x^{π/2} f(t)dt",
+              "因为积分起点固定在 −π/2，跨过 [−π/2, π/2] 已积累出总面积 1，后续区间只是加 0",
+              "因为积分区间变长导致 cos t 自动变成常数 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "积分定义是 ∫_{-π/2}^x f(t)dt，上下限不能擅自颠倒丢掉前面一段。",
+              "Φ(x) 度量的是从下限 −π/2 到 x 的全部历史积累，前面攒下的 1 一直保留在 ∫_{-π/2}^{π/2} 里。",
+              "x > π/2 时被积函数仍是 0，变成常数 1 的是累计后的总面积 Φ(x)。"
+            ],
+            "prerequisite": "牢固把握变上限积分的“历史累计量”物理直觉（尤其面向后续概率分布函数）。"
+          }
+        },
+        {
+          "id": "jc935-5-2-14-3",
+          "goal": "第三步：把密度系数 1/2 拿掉换成 cos x，自己算 Ψ(0) + Ψ(5)",
+          "plain": "现在把被积函数改成 g(x) = cos x（|x| ≤ π/2）以及 0（|x| > π/2），并记 Ψ(x) = ∫_{-π/2}^x g(t)dt。留意 0 落在中段、而 5 > π/2 ≈ 1.57 已经跨出右边界啦！算出 Ψ(0) + Ψ(5) 的整数和。",
+          "formula": "\\begin{gathered}\\Psi(0)+\\Psi(5)=\\int_{-\\frac{\\pi}{2}}^0\\cos t\\,dt\\\\[4pt]+\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}\\cos t\\,dt=?\\end{gathered}",
+          "detail": "Ψ(0) = 1 + sin 0 = 1，而 x = 5 > π/2 时面积已经饱和在 ∫_{-π/2}^{π/2} cos t dt = 2，所以 Ψ(0) + Ψ(5) = 1 + 2 = 3！",
+          "transfer": {
+            "prompt": "迁移练习：设 g(x) 在 |x| ≤ π/2 时为 cos x，在 |x| > π/2 时为 0，记 Ψ(x) = ∫_{-π/2}^x g(t)dt，求 Ψ(0) + Ψ(5) 的数值。",
+            "answer": 3,
+            "signFeedback": "因 0 ∈ [−π/2, π/2] 得 Ψ(0) = sin 0 + 1 = 1；因 5 > π/2 得 Ψ(5) = ∫_{-π/2}^{π/2} cos t dt = 2；两者相加 1 + 2 = 3。",
+            "remediation": "在 [−π/2, π/2] 上 Ψ(x) = 1 + sin x，对 x > π/2 恒等于饱和总积分 2，故 Ψ(0) + Ψ(5) = 1 + 2 = 3。",
+            "solution": "\\Psi(0)+\\Psi(5)=(1+\\sin 0)+2=1+2=3"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-interval-additivity",
+      "integral-cos",
+      "newton-leibniz"
+    ]
   },
   {
     "id": "jc935-5-2-15",
@@ -8542,7 +11562,100 @@
       "再由拉格朗日中值定理（或因 f' ≥ 0 知 f 递增），存在 η ∈ (ξ, x) 使 F'(x) = [(x−ξ)/(x−a)]f'(η) ≥ 0。"
     ],
     "errorLabel": "单调性与极值判别",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "把 F(x) 看成“变上限积分 ÷ (x − a)”，先按商的求导法则写出 F′(x)",
+        "text": "分子对 x 求导出 (x − a)f(x) − ∫_a^x f(t)dt，分母为 (x − a)²。",
+        "formula": "F'(x)=\\frac{(x-a)f(x)-\\int_a^x f(t)\\,dt}{(x-a)^2}"
+      },
+      {
+        "change": "分子出现 ∫_a^x f(t)dt，正好用积分中值定理把它换成 (x − a)f(ξ)（ξ ∈ (a, x)）",
+        "text": "一换成 (x − a)f(ξ)，就能把分子里的 (x − a) 和分母的 (x − a) 约掉一个！",
+        "formula": "\\begin{gathered}\\int_a^x f(t)\\,dt=(x-a)f(\\xi)\\\\[4pt]\\implies F'(x)=\\frac{f(x)-f(\\xi)}{x-a}\\end{gathered}"
+      },
+      {
+        "change": "再用拉格朗日中值定理（或由 f′ ≥ 0 知 f 不减）判定 f(x) − f(ξ) ≥ 0",
+        "text": "因为 ξ < x 且 x − a > 0，故 F′(x) = [(x − ξ)/(x − a)]f′(η) ≥ 0。",
+        "formula": "\\begin{gathered}F'(x)=\\frac{x-\\xi}{x-a}f'(\\eta)\\\\[4pt]\\ge 0\\quad(\\eta\\in(\\xi,x))\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "领悟两条中值定理串联的几何美感：证明“递增函数从 a 出发的滑动平均值 F(x) 也必然递增”。先用商导 + 积分中值定理把积分化成中间高 f(ξ)，瞬间读出新高度 f(x) 不低于平均高 f(ξ)（或接拉格朗日中值定理落到 f′(η) ≥ 0）。",
+      "prerequisites": [
+        "会用商的求导法则求 [1/(x − a)]∫_a^x f(t)dt 的导数",
+        "熟悉积分中值定理与拉格朗日中值定理，并能在同一道证明里接力使用"
+      ],
+      "strategy": "sliding-average-monotone-mvt-chain",
+      "solution": "\\begin{gathered}F'(x)=\\frac{(x-a)f(x)-\\int_{a}^{x}f(t)\\,dt}{(x-a)^2}\\\\[4pt]=\\frac{(x-a)[f(x)-f(\\xi)]}{(x-a)^2}\\;(\\xi\\in(a,x))\\\\[4pt]=\\frac{x-\\xi}{x-a}f'(\\eta)\\\\[4pt]\\ge 0\\;(\\eta\\in(\\xi,x))\\end{gathered}",
+      "solutionExplanation": "先由商求导得 F′(x) = [(x−a)f(x) − ∫_a^x f(t)dt]/(x−a)²，再用积分中值定理化出 [f(x) − f(ξ)]/(x−a)，最后结合 f′ ≥ 0 与拉格朗日中值定理证得 F′(x) ≥ 0。",
+      "steps": [
+        {
+          "id": "jc935-5-2-15-1",
+          "goal": "第一步：算准商的导数，再用积分中值定理干掉难以直接比较的 ∫_a^x f(t)dt",
+          "plain": "F(x) 其实就是 f(t) 在 [a, x] 上的“平均高度”！用生活直觉想一想：如果成绩（f）一直在往上升，你每次新考的分数都比之前的平均分高，那总平均分当然也往上涨！数学怎么严格写呢？先求商的导数：F′(x) = [(x−a)f(x) − ∫_a^x f(t)dt]/(x−a)²。分子同时出现了点值 f(x) 和积分值——请出积分中值定理，把积分一口换成 (x−a)f(ξ)，立刻把 (x−a) 提出来约分！",
+          "formula": "\\begin{gathered}F'(x)=\\frac{(x-a)f(x)-(x-a)f(\\xi)}{(x-a)^2}\\\\[4pt]=\\frac{f(x)-f(\\xi)}{x-a}\\quad(\\xi\\in(a,x))\\end{gathered}",
+          "detail": "也可不用拉格朗日、甚至不需要 f 可导：只要 f 递增，就有 x > ξ ⇒ f(x) ≥ f(ξ)，分子分母非负即证！",
+          "check": {
+            "prompt": "为什么在算出 F′(x) 的分子 (x − a)f(x) − ∫_a^x f(t)dt 后，最关键的一步是应用积分中值定理？",
+            "choices": [
+              "它能把积分 ∫_a^x f(t)dt 化为 (x − a)f(ξ)，使 (x − a) 与分母约去并化成函数值差 f(x) − f(ξ)",
+              "因为积分中值定理可以把积分里的未知函数 f(t) 直接消成常数 1",
+              "因为商的求导法则要求分母必须大于 ξ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "提取出公因式 (x − a) 约分后，积分彻底消失，问题化归为两点差值 f(x) − f(ξ) 的符号判定。",
+              "积分中值定理是写成长度乘某中值点高度 (x − a)f(ξ)，不会消成 1。",
+              "与分母和 ξ 的大小比较无关，约去的是正的 (x − a)。"
+            ],
+            "prerequisite": "知道积分中值定理是如何把“积分与乘积之差”转成“函数值差”的。"
+          }
+        },
+        {
+          "id": "jc935-5-2-15-2",
+          "goal": "第二步：用拉格朗日中值定理接力落在 f′(η) ≥ 0，收官判定全项非负",
+          "plain": "得到 F′(x) = [f(x) − f(ξ)]/(x − a) 以后，怎么跟条件 f′ ≥ 0 挂上钩呢？题设还给了 f 在区间内可导，不妨顺手请出第 3 章的拉格朗日中值定理再推半步：f(x) − f(ξ) = (x − ξ)f′(η)，于是 F′(x) = [(x − ξ)/(x − a)]·f′(η)。盯着三个符号：x > ξ > a（正）、x − a > 0（正）、f′(η) ≥ 0（非负），三项一乘铁定大于等于 0！",
+          "formula": "\\begin{gathered}\\xi\\in(a,x),\\;\\eta\\in(\\xi,x)\\\\[4pt]\\implies\\frac{x-\\xi}{x-a}>0,\\;f'(\\eta)\\\\[4pt]\\ge 0\\implies F'(x)\\ge 0\\end{gathered}",
+          "detail": "哪怕不显式用拉格朗日，由 f′ ≥ 0 ⇒ f 在 [a, b] 单调不减，也能由 ξ < x 立刻断定 f(x) − f(ξ) ≥ 0。",
+          "check": {
+            "prompt": "在最后乘积式 F′(x) = [(x − ξ)/(x − a)] f′(η) 中，哪两项保证前面的比例系数严格为正数？",
+            "choices": [
+              "由假设 x < a < ξ，两个负号相除得正",
+              "由积分中值定理点 ξ 落在开区间 (a, x) 内，必有 a < ξ < x，故 x − ξ > 0 且 x − a > 0",
+              "因为 f′(η) 永远大于 1，把分母压成正数"
+            ],
+            "correct": 1,
+            "feedback": [
+              "定积分区间为 [a, x] 且 x ∈ (a, b)，应是 a < ξ < x 而非 x < a。",
+              "x ∈ (a, b) 保证了区间长度 x − a > 0，而中值点 ξ ∈ (a, x) 保证了 x − ξ > 0。",
+              "题目只给 f′ ≥ 0，并且比例系数的正负只和区间端点相对顺序有关。"
+            ],
+            "prerequisite": "严格跟踪中值点所在开区间 a < ξ < x 以确定各因子的正负号。"
+          }
+        },
+        {
+          "id": "jc935-5-2-15-3",
+          "goal": "第三步：代具体递增函数 f(t) = 3t² + 2 算一遍滑动均值 F(x) 与斜率 F′(2)",
+          "plain": "挑一个实实在在单调递增的函数 f(t) = 3t² + 2（t ≥ 0），起点取 a = 0：先把滑动平均值 F(x) = (1/x)∫₀ˣ (3t² + 2)dt 写出来，再求导验证 F′(x) ≥ 0，算出 F′(2) 检验结果！",
+          "formula": "\\begin{gathered}F(x)=\\frac{1}{x}\\int_0^x(3t^2+2)\\,dt=x^2+2\\\\[4pt]\\implies F'(2)=?\\end{gathered}",
+          "detail": "F(x) = (x³ + 2x)/x = x² + 2，确实单调递增（导数 F′(x) = 2x > 0），F′(2) = 4。",
+          "transfer": {
+            "prompt": "迁移练习：取严格递增函数 f(t) = 3t² + 2（t ≥ 0），令滑动平均值 F(x) = (1/x)∫₀ˣ f(t)dt（x > 0），验证 F(x) 单调递增并求导数值 F′(2)。",
+            "answer": 4,
+            "signFeedback": "计算得 F(x) = (x³ + 2x)/x = x² + 2，因此 F′(x) = 2x > 0，代入 x = 2 得 F′(2) = 4。",
+            "remediation": "先积出 ∫₀ˣ (3t² + 2)dt = x³ + 2x，除以 x 得 F(x) = x² + 2，求导得 F′(x) = 2x > 0，故 F′(2) = 4。",
+            "solution": "\\begin{gathered}F(x)=\\frac{x^3+2x}{x}=x^2+2\\\\[4pt]\\implies F'(x)=2x\\implies F'(2)=4\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "quotient",
+      "integral-derivative",
+      "definite-mean-value",
+      "lagrange"
+    ]
   },
   {
     "id": "jc935-5-2-16-1",
@@ -8568,7 +11681,98 @@
       "代入得 S₂(−x) = ∫₀^x sin(πu²)(−du) = −∫₀^x sin(πu²)du = −S₂(x)，故 S₂(x) 为奇函数。"
     ],
     "errorLabel": "积分方向",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "按奇函数定义写出 S₂(−x) = ∫₀^{−x} sin(πt²)dt，不要盲目去拆被积函数",
+        "text": "sin(πt²) 本身是一个偶函数！而下限固定的奇偶偶变规律是：偶函数的原函数（过原点）恰好是奇函数！",
+        "formula": "S_2(-x)=\\int_0^{-x}\\sin(\\pi t^2)\\,dt"
+      },
+      {
+        "change": "作换元 t = −u，同时把微元 dt 换成 −du、把上限 −x 换算成 u 的上限 x",
+        "text": "当 t = −x 时，u = −t = x！微元负号 dt = −du 放到积分外面！",
+        "formula": "\\begin{gathered}t=-u\\implies dt=-du,\\\\[4pt]t=0\\to u=0,\\quad t=-x\\to u=x\\end{gathered}"
+      },
+      {
+        "change": "注意被积函数里 (−u)² = u² 保持不变，提取微元的负号即得 −S₂(x)",
+        "text": "S₂(−x) = −∫₀ˣ sin(πu²)du = −S₂(x)，证毕！",
+        "formula": "S_2(-x)=\\int_0^x\\sin(\\pi u^2)(-du)=-S_2(x)"
+      }
+    ],
+    "teaching": {
+      "target": "掌握定积分换元证明奇偶性的标准动作（无需算出原函数！）：作 t = −u 替换 S₂(−x) = ∫₀^{−x} sin(πt²)dt，看到偶函数被积核 sin(πt²) 保持不变，反倒是积分微元与上限调换给出了那个关键负号，完美印证“过原点的偶函数积分必为奇函数”。",
+      "prerequisites": [
+        "定积分换元时必须“换变量、换微元、换上下限”三步同步",
+        "理解一般结论：若 f(t) 为连续偶函数，则 F(x) = ∫₀ˣ f(t)dt 必为奇函数"
+      ],
+      "strategy": "prove-fresnel-s2-odd-function",
+      "solution": "\\begin{gathered}S_2(-x)\\\\[4pt]=\\int_{0}^{-x}\\sin(\\pi t^2)\\,dt\\\\[4pt]\\overset{t=-u}{=}\\int_{0}^{x}\\sin(\\pi u^2)(-du)\\\\[4pt]=-S_2(x)\\end{gathered}",
+      "solutionExplanation": "在 S₂(−x) = ∫₀^{−x} sin(πt²)dt 中作变量代换 t = −u，则 dt = −du 且上下限化为 0 到 x，由于 sin(π(−u)²) = sin(πu²)，立即得 −∫₀ˣ sin(πu²)du = −S₂(x)。",
+      "steps": [
+        {
+          "id": "jc935-5-2-16-1-1",
+          "goal": "第一步：抓牢“换元三件套”——令 t = −u 时，别把上限或微元漏改任何一个",
+          "plain": "想证明 S₂(−x) = −S₂(x)，写完 S₂(−x) = ∫₀^{−x} sin(πt²)dt 之后可千万别傻眼——又是一道积不出初等函数的题！诀窍是在定积分里作负号换元 t = −u。盯紧三处同步改：t 换 −u、dt 换 −du、上限 t = −x 换成 u = x！你看：平方把 −u 变回正的 u²，只有 dt = −du 把 −1 留在了外边！",
+          "formula": "\\begin{gathered}S_2(-x)\\\\[4pt]=\\int_0^{-x}\\sin(\\pi t^2)\\,dt\\overset{t=-u}{=}\\int_0^x\\sin\\bigl(\\pi(-u)^2\\bigr)(-du)\\end{gathered}",
+          "detail": "从下限 0 到 −x 其实是往反方向积：若把下限改为非零常数 ∫₁ˣ sin(πt²)dt，它就不再是奇函数了！",
+          "check": {
+            "prompt": "用 t = −u 把 S₂(−x) = ∫₀^{−x} sin(πt²)dt 变成 −S₂(x) 时，那个必不可少的负号最终来源于哪里？",
+            "choices": [
+              "因为 sin(π(−u)²) = −sin(πu²)",
+              "上限换成 +x 的同时，微元代换 dt = −du 贡献了这个负号，而 (−u)² = u² 未改变被积函数符号",
+              "因为定积分只要交换任何正负上限就自动乘 −1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(−u)² 等于 +u²，所以被积函数其实是个偶函数，本身不产生负号。",
+              "sin(πt²) 本身是偶函数不变号，负号恰是微分翻转方向 dt = −du 与上限重映射共同送出来的。",
+              "这里没有单纯原地交换 0 和 −x，而是换元 t = −u 把上限 −x 映射到了 +x。"
+            ],
+            "prerequisite": "分清换元 prove 奇偶性中“被积函数奇偶”和“微分/上限变化”各出了几份力。"
+          }
+        },
+        {
+          "id": "jc935-5-2-16-1-2",
+          "goal": "第二步：定性记住通用结论——过原点的“偶积奇、奇积偶”，秒判导数与原函数奇偶关系",
+          "plain": "这招以后考场上还能秒杀大把选择题！想一想：偶函数从 0 出发求积分（x 往正负方向延伸刚好对称反号），得到的变上限积分 S₂(x) 一定是奇函数；倒过来，对奇函数 S₂(x) 求导，又变回原来的偶函数 sin(πx²)！另外注意积分下限必须是 0（或者对称下限）才保得住奇函数性质。",
+          "formula": "\\begin{gathered}\\int_0^x\\sin(\\pi u^2)(-du)\\\\[4pt]=-\\int_0^x\\sin(\\pi u^2)\\,du=-S_2(x)\\end{gathered}",
+          "detail": "哪怕积分变量名换成了 u，定积分数值只取决于表达式与上下限，因此 ∫₀ˣ sin(πu²)du 与 S₂(x) 完全相等。",
+          "check": {
+            "prompt": "若把本题函数改写成 F(x) = ∫₁ˣ sin(πt²)dt（仅把下限 0 改成 1），它还是奇函数吗？",
+            "choices": [
+              "是的，因为换元 t = −u 与下限无关",
+              "是的，因为只改变下限最多改变函数正负号",
+              "不是，虽然 F′(x) 仍是偶函数，但 F(x) = S₂(x) − S₂(1) 多了一个非零常数偏置，导致 F(0) ≠ 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "下限 1 换元后会变成 −1，∫_{-1}^x 与 ∫_1^x 并不直接等值。",
+              "加上非零常数 C 会直接破坏 f(−x) = −f(x) 的对称中心。",
+              "若为连续奇函数必满足函数过原点 F(0) = 0；而 ∫₁⁰ sin(πt²)dt = −S₂(1) ≠ 0，破坏了奇函数对称性。"
+            ],
+            "prerequisite": "知道“偶函数原函数是奇函数”仅对过原点的那一条原函数（即下限取 0）成立。"
+          }
+        },
+        {
+          "id": "jc935-5-2-16-1-3",
+          "goal": "第三步：用奇函数性质免算 S₂(x) 值，秒解对称区间积分 ∫_{-1}^1 [S₂(x) + 3]dx",
+          "plain": "根本不需要算 S₂(x) 在某一点具体等于多少位小数！既然刚刚已经严密证明了 S₂(x) 是奇函数，把它扔进对称区间 [−1, 1] 里求定积分会变成几？再把常数 3 加上来算总积分！",
+          "formula": "\\begin{gathered}\\int_{-1}^1\\bigl[S_2(x)+3\\bigr]\\,dx\\\\[4pt]=\\int_{-1}^1 S_2(x)\\,dx+\\int_{-1}^1 3\\,dx=?\\end{gathered}",
+          "detail": "奇函数 S₂(x) 在对称区间 [−1, 1] 上积分为 0，加上 3×[1 − (−1)] = 6，总结果等于 6！",
+          "transfer": {
+            "prompt": "迁移练习：已知 S₂(x) = ∫₀ˣ sin(πt²)dt 是奇函数，直接利用奇偶性与定积分性质计算定积分 ∫_{-1}^1 [S₂(x) + 3]dx 的值。",
+            "answer": 6,
+            "signFeedback": "由 S₂(x) 为奇函数得 ∫_{-1}^1 S₂(x)dx = 0，加上 ∫_{-1}^1 3 dx = 3 × 2 = 6，总和为 6。",
+            "remediation": "拆分为奇函数对称积分 ∫_{-1}^1 S₂(x)dx = 0 与常数积分 3×(1 − (−1)) = 6，结果为 6。",
+            "solution": "\\int_{-1}^{1}\\bigl[S_2(x)+3\\bigr]\\,dx=0+3\\cdot 2=6"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "definite-substitution",
+      "integral-reverse"
+    ]
   },
   {
     "id": "jc935-5-2-16-2",
@@ -8594,7 +11798,99 @@
       "对负驻点 −√k，S₂''(−√k) = −2π√k·(−1)^k > 0 当且仅当 k 为正奇数；合并得全部极小值点 x = (−1)^k √k（k = 1, 2, 3, …）。"
     ],
     "errorLabel": "单调性与极值判别",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "先求一阶导数 S₂′(x) = sin(πx²) 并令其等于 0，找齐正、负与零处的全部驻点",
+        "text": "解方程 πx² = kπ 得 x = ±√k（k = 0, 1, 2, …）；小心 x = 0 两边导数都是正的，不是极值点！",
+        "formula": "\\begin{gathered}S_2'(x)=\\sin(\\pi x^2)=0\\\\[4pt]\\implies x=\\pm\\sqrt{k}\\quad(k=0,1,2,\\dots)\\end{gathered}"
+      },
+      {
+        "change": "再算二阶导数 S₂″(x) = 2πx cos(πx²)，对正负驻点分开看符号（前面乘着 x！）",
+        "text": "当 x > 0 时 x 取正号；当 x < 0 时前面的 x 把符号整个翻反，极易误判！",
+        "formula": "S_2''(x)=2\\pi x\\cos(\\pi x^2)"
+      },
+      {
+        "change": "代入 cos(kπ) = (−1)^k，分正负驻点判别 S₂″ > 0：正侧取偶数 k，负侧取奇数 k",
+        "text": "合写成一个优雅通式：x = (−1)^k √k（k = 1, 2, 3, …）。",
+        "formula": "x=(-1)^k\\sqrt{k}\\quad(k=1,2,3,\\dots)"
+      }
+    ],
+    "teaching": {
+      "target": "在类菲涅耳积分 S₂(x) 的全部实轴极小值点搜寻中，精准跨过三大暗礁：① 排除 x = 0（S₂′ 不变号不是极值点）；② 二阶导 2πx cos(πx²) 里的因子 x 在负半轴会反号；③ 合并正侧偶数与负侧奇数写成简洁通式 (−1)^k √k（k ≥ 1）。",
+      "prerequisites": [
+        "会用二阶导数判别法：S₂′(x₀) = 0 且 S₂″(x₀) > 0 时 x₀ 为极小值点",
+        "熟练处理 (−1)^k 与负半轴因子 −√k 的负负得正关系"
+      ],
+      "strategy": "fresnel-s2-all-local-minima-signed-sqrt-k",
+      "solution": "\\begin{gathered}S_2'(x)=\\sin(\\pi x^2)=0\\\\[4pt]\\implies x=\\pm\\sqrt{k}\\;(k\\ge 0)\\\\[4pt]S_2''(x)=2\\pi x\\cos(\\pi x^2)\\\\[4pt]x=(-1)^k\\sqrt{k}\\\\[4pt](k=1,2,3,\\dots)\\end{gathered}",
+      "solutionExplanation": "求驻点 S₂′(x) = sin(πx²) = 0 得 x = ±√k；x = 0 两侧 S₂′ ≥ 0 非极值点；用 S₂″(x) = 2πx cos(πx²) 检验得正驻点需 k 为正偶数、负驻点需 k 为正奇数，合并得 x = (−1)^k √k（k ≥ 1）。",
+      "steps": [
+        {
+          "id": "jc935-5-2-16-2-1",
+          "goal": "第一步：求驻点 x = ±√k（k ≥ 0），并立刻踢掉“伪极值点”x = 0",
+          "plain": "一刀切开积分号：S₂′(x) = sin(πx²)。令它为 0，πx² 等于 kπ（k ≥ 0 的整数，因为 x² 非负），解出所有驻点 x = ±√k。先把最贼的 x = 0 拉出来安检：无论 x 在 0 的左边 (−0.1) 还是右边 (+0.1)，x² 都是微小正数！于是 sin(πx²) 在 0 的左右两边全大于 0，图像一路往上爬只是在原点歇口气变成拐点，x = 0 绝对不是极值点！",
+          "formula": "0<|x|\\ll 1\\implies\\sin(\\pi x^2)>0\\implies S_2'(x)>0",
+          "detail": "其实还能从 S₂(x) 是光滑奇函数直接看出：在原点若取极大或极小，函数值就无法左右翻折对称。",
+          "check": {
+            "prompt": "x = 0 满足一阶导数 S₂′(0) = sin 0 = 0，为什么却不能入选极小值点？",
+            "choices": [
+              "因为 S₂(0) = 0，零不能作为极小值",
+              "因为 S₂(x) 在 x = 0 处不连续",
+              "因为在 x = 0 的左右两侧都有 x² > 0，使 S₂′(x) = sin(πx²) > 0 不变号（只是拐点）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "函数值为 0 完全不影响成为极小值点（比如 f(x) = x² 在 0 处取极小值 0）。",
+              "积分上限为 0 时连续可导，S₂(0) = 0 非常光滑。",
+              "极值点必须使一阶导数在点两侧由负变正或由正变负；原点两侧 S₂′ 同为正，因此递增穿过原点。"
+            ],
+            "prerequisite": "会用一阶导数在驻点两侧的符号变化排查 S₂″ = 0 的可疑驻点 x = 0。"
+          }
+        },
+        {
+          "id": "jc935-5-2-16-2-2",
+          "goal": "第二步：代入 S₂″(x) = 2πx cos(πx²)，正半轴挑偶 k、负半轴挑奇 k，合并成 (−1)^k √k",
+          "plain": "接着看 k = 1, 2, 3, …，算二阶导数 S₂″(x) = 2πx cos(πx²)（别漏链式求导里的 2πx！）。① 对正驻点 x = +√k：S₂″ = 2π√k·(−1)^k > 0 需要 (−1)^k = +1，即正半轴取偶数 +√2, +√4, …！② 对负驻点 x = −√k：前面乘着负的 −√k！S₂″ = −2π√k·(−1)^k > 0 反过来需要 (−1)^k = −1，即负半轴取奇数 −√1, −√3, …！两拨凑一块，正偶负奇正好合并成 (−1)^k √k！",
+          "formula": "\\begin{gathered}S_2''(\\pm\\sqrt{k})=\\pm 2\\pi\\sqrt{k}(-1)^k>0\\\\[4pt]\\iff x=(-1)^k\\sqrt{k}\\;(k\\in\\mathbb{N}_+)\\end{gathered}",
+          "detail": "交叉验奇函数对称性：若 +√2 是极大值还是极小值？(+√2) 是极小值，那因为 S₂ 是奇函数（图像绕原点旋转 180°），−√2 就必然翻转成极大值，而 (−1)^2 √2 = +√2 恰保住了负侧不选 −√2！",
+          "check": {
+            "prompt": "在负半轴驻点 x = −√k（k ≥ 1）处，S₂″(−√k) > 0（即极小值点）对应于哪一类正整数 k？",
+            "choices": [
+              "k 为正奇数（如 −1, −√3, −√5, …），因为前缀 −√k 的负号与 (−1)^k = −1 负负得正",
+              "k 为正偶数（如 −√2, −√4, …），与正半轴相同",
+              "全部正整数 k，因为平方消去了负号"
+            ],
+            "correct": 0,
+            "feedback": [
+              "S₂″(−√k) = −2π√k·(−1)^k，只有当 k 取奇数时 (−1)^k = −1，整体才变成 +2π√k > 0。",
+              "k 为偶数时 cos(kπ) = +1，乘前面的 −√k 后二阶导为负，对应极大值点。",
+              "二阶导数求导时链式法则吐出了 2πx 的一次项 x，没有被平方，所以负半轴符号翻转。"
+            ],
+            "prerequisite": "熟练处理负半轴二阶导数前因子 x < 0 引起的奇偶极值反转（亦可用奇函数极大/极小对称反推）。"
+          }
+        },
+        {
+          "id": "jc935-5-2-16-2-3",
+          "goal": "第三步：用通式 (−1)^k √k（k = 1, 2, 3, …）点出离原点最近的负极小值点",
+          "plain": "把 k = 1, 2, 3, 4 依次放进刚写好的通式 x = (−1)^k √k 里看一眼：k = 1 → −1；k = 2 → +√2；k = 3 → −√3；k = 4 → +2。请问在所有负半轴极小值点里，离 0 最近的那个整数极小值点是谁？",
+          "formula": "\\begin{gathered}k=1,2,3,\\dots\\implies x_1=-1,\\;x_2\\\\[4pt]=\\sqrt{2},\\;x_3=-\\sqrt{3},\\;x_4=2\\dots\\end{gathered}",
+          "detail": "k = 1 给出离原点最近的负极小值点 x = −1（此时 S₂′(−1) = sin π = 0，S₂″(−1) = −2π cos π = +2π > 0）。",
+          "transfer": {
+            "prompt": "迁移练习：在 S₂(x) = ∫₀ˣ sin(πt²)dt 的全部实数极小值点 x = (−1)^k √k（k = 1, 2, 3, …）中，求出距离原点最近的那个负极小值点（直接写出精确整数）。",
+            "answer": -1,
+            "signFeedback": "取最小正奇数 k = 1 代入 x = (−1)^k √k 即得 x = −1，可检 S₂′(−1) = 0 且 S₂″(−1) = 2π > 0。",
+            "remediation": "负半轴极小值点对应正奇数 k = 1, 3, 5, …，即 −1, −√3, −√5, …，距原点最近的是 −1。",
+            "solution": "k=1\\implies x=(-1)^1\\sqrt{1}=-1"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "integral-derivative",
+      "second-extrema",
+      "chain"
+    ]
   },
   {
     "id": "jc935-5-2-17",
@@ -8605,7 +11901,7 @@
     "difficulty": "challenge",
     "title": "变限积分满足微分方程及无穷极限",
     "prompt": "设 f(x) 在 [0, +∞) 上连续且 lim_{x→+∞} f(x) = 2。证明 y(x) = e^(−2x)∫₀^x e^(2t)f(t)dt 满足 y' + 2y = f(x)，并求 lim_{x→+∞} y(x)。",
-    "formula": "\\begin{gathered}y=e^{-2x}\\int_{0}^{x}e^{2t}f(t)\\,dt,\\;\\lim_{x\\to+\\infty}f(x)=2\\\\\\text{证 }y'+2y=f(x),\\;\\text{求 }\\lim_{x\\to+\\infty}y(x)\\end{gathered}",
+    "formula": "\\begin{gathered}y=e^{-2x}\\int_{0}^{x}e^{2t}f(t)\\,dt,\\\\\\lim_{x\\to+\\infty}f(x)=2\\\\\\text{证 }y'+2y=f(x),\\\\\\text{求 }\\lim_{x\\to+\\infty}y(x)\\end{gathered}",
     "solution": "\\begin{gathered}y'=-2e^{-2x}\\int_{0}^{x}e^{2t}f(t)\\,dt+f(x)\\\\=-2y+f(x)\\\\\\lim_{x\\to+\\infty}y(x)\\\\=\\lim_{x\\to+\\infty}\\frac{\\int_{0}^{x}e^{2t}f(t)\\,dt}{e^{2x}}\\\\=\\lim_{x\\to+\\infty}\\frac{e^{2x}f(x)}{2e^{2x}}=\\frac{2}{2}=1\\end{gathered}",
     "explanation": "求导用乘积法则直接消出微分方程；求极限时把 e^(−2x) 放到分母变成 ∞/∞ 型，用洛必达法则一求导就出答案。",
     "commonMistake": "用洛必达法则前忘记先证明分子 ∫₀^x e^(2t)f(t)dt → +∞，或求导时分母 e^(2x) 漏掉系数 2。",
@@ -8620,7 +11916,100 @@
       "属 ∞/∞ 型，由洛必达法则得 lim_{x→+∞} y(x) = lim_{x→+∞} [e^(2x)f(x)]/(2e^(2x)) = 2/2 = 1。"
     ],
     "errorLabel": "洛必达法则与未定式",
-    "chapter": 5
+    "chapter": 5,
+    "guidedHints": [
+      {
+        "change": "第一问验证 y′ + 2y = f(x)：对乘积 y(x) = e^{−2x} · ∫₀ˣ e^{2t}f(t)dt 使用求导乘法法则",
+        "text": "注意把含 x 的 e^{−2x} 留在积分号外面当第一因子（绝不能把它当成 t 的常数直接扔掉）！",
+        "formula": "\\begin{gathered}y'=-2e^{-2x}\\int_0^x e^{2t}f(t)\\,dt\\\\[4pt]+e^{-2x}\\cdot e^{2x}f(x)=-2y+f(x)\\end{gathered}"
+      },
+      {
+        "change": "第二问求 x → +∞ 极限：先把 y 改写成分式 [∫₀ˣ e^{2t}f(t)dt] / e^{2x}，先查分母是否 → +∞",
+        "text": "因为 lim f(x) = 2 > 0，当 t 足够大时 f(t) > 1，故分子 ∫₀ˣ e^{2t}f(t)dt 也趋于 +∞（严格满足 ∞/∞ 型）！",
+        "formula": "\\begin{gathered}y(x)=\\frac{\\int_0^x e^{2t}f(t)\\,dt}{e^{2x}}\\\\[4pt]\\left(\\frac{\\infty}{\\infty}\\right)\\end{gathered}"
+      },
+      {
+        "change": "应用洛必达法则同时对分子分母求导，约去 e^{2x} 得 2/2 = 1",
+        "text": "分子导数为 e^{2x}f(x)，分母导数为 2e^{2x}，极值比正好收敛至 f(x)/2 → 1。",
+        "formula": "\\begin{gathered}\\lim_{x\\to+\\infty}\\frac{e^{2x}f(x)}{2e^{2x}}\\\\[4pt]=\\frac{2}{2}=1\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将变上限积分串联乘法求导与无穷型洛必达：一是要会用乘法法则从积分表达式反推一阶线性微分方程 y′ + 2y = f(x)；二是要先把 e^{−2x} 搬进分母化成 ∞/∞ 型，严格验证积分发散到 +∞ 后再用洛必达秒杀出极限 1。",
+      "prerequisites": [
+        "遇到被乘上的外层因子 e^{−2x}·∫₀ˣ g(t)dt，必须执行乘积求导法则",
+        "会通过比对常数下界（f(t) > 1）严谨确认积分随 x → +∞ 确实发散至 +∞（满足 ∞/∞ 型前提）"
+      ],
+      "strategy": "ode-from-var-upper-integral-lhopital-limit-1",
+      "solution": "\\begin{gathered}y'=-2e^{-2x}\\int_{0}^{x}e^{2t}f(t)\\,dt+f(x)\\\\[4pt]=-2y+f(x)\\\\[4pt]\\lim_{x\\to+\\infty}y(x)\\\\[4pt]=\\lim_{x\\to+\\infty}\\frac{\\int_{0}^{x}e^{2t}f(t)\\,dt}{e^{2x}}\\\\[4pt]=\\lim_{x\\to+\\infty}\\frac{e^{2x}f(x)}{2e^{2x}}\\\\[4pt]=\\frac{2}{2}=1\\end{gathered}",
+      "solutionExplanation": "先对乘积 e^{−2x}∫₀ˣ e^{2t}f(t)dt 求导得 −2y + f(x)，移项即得 y′ + 2y = f(x)；再写成分式 [∫₀ˣ e^{2t}f(t)dt]/e^{2x}，确认 ∞/∞ 型后由洛必达法则得 lim f(x)/2 = 1。",
+      "steps": [
+        {
+          "id": "jc935-5-2-17-1",
+          "goal": "第一步：对外乘因子 e^{−2x} 用乘法法则求导，两步推出 y′ + 2y = f(x)",
+          "plain": "瞧 y(x) = e^{−2x} · ∫₀ˣ e^{2t}f(t)dt，这是两只都依赖 x 的函数相乘！用乘法法则“前导后不导 + 前不导后导”：第一项吐出 −2e^{−2x}∫₀ˣ e^{2t}f(t)dt——一瞅这不正好就是 −2y(x) 吗！第二项 e^{−2x} 乘上积分导数 e^{2x}f(x)，指数正好抵消只留 +f(x)！移个项就是 y′ + 2y = f(x)！",
+          "formula": "\\begin{gathered}y'=-2e^{-2x}\\int_0^x e^{2t}f(t)\\,dt\\\\[4pt]+e^{-2x}\\cdot e^{2x}f(x)=-2y+f(x)\\end{gathered}",
+          "detail": "其实这就是一阶线性常微分方程 y′ + 2y = f(x) 配上初始值 y(0) = 0 后的常数变易积分通解公式！",
+          "check": {
+            "prompt": "对 y(x) = e^{−2x}∫₀ˣ e^{2t}f(t)dt 求导时，以下哪一项失误最常见？",
+            "choices": [
+              "把外面的 e^{−2x} 当成常数只对后面积分求导，漏掉了 −2y 这一项",
+              "以为积分变量是 t 所以 e^{2t}f(t) 的导数全变成 0",
+              "忘了指数法则 e^{−2x}·e^{2x} = 1 而错写成 e^{4x}"
+            ],
+            "correct": 0,
+            "feedback": [
+              "外层 e^{−2x} 含有自变量 x，必须把全式视作两函数乘积，同时产生前导后不导的 −2y。",
+              "变上限积分是对上限 x 求导，结果是把被积函数中的 t 直接替换为 x。",
+              "e^{−2x + 2x} = e^0 = 1。"
+            ],
+            "prerequisite": "准确对含 x 外因子的变上限积分执行乘积求导法则。"
+          }
+        },
+        {
+          "id": "jc935-5-2-17-2",
+          "goal": "第二步：移 e^{−2x} 下分母、验明 ∞/∞ 型前提后用洛必达求出极限 1",
+          "plain": "接着求 x → +∞ 时的极限！别拿着 e^{−2x}·积分 当 0·∞ 硬算，把 e^{−2x} 搬到分母写成 e^{2x}！先验前提：当 x > X₀ 足够大时 f(x) > 1，所以分子 ∫₀ˣ e^{2t}f(t)dt 比积分指数函数还大，一定飙向 +∞（∞/∞ 型严格成立！）。再上洛必达：分子导数 e^{2x}f(x)，分母导数 2e^{2x}，e^{2x} 一约，lim f(x)/2 = 2/2 = 1！",
+          "formula": "\\begin{gathered}\\lim_{x\\to+\\infty}\\frac{\\int_0^x e^{2t}f(t)\\,dt}{e^{2x}}\\\\[4pt]=\\lim_{x\\to+\\infty}\\frac{e^{2x}f(x)}{2e^{2x}}\\\\[4pt]=\\frac{2}{2}=1\\end{gathered}",
+          "detail": "用方程直观来验再自然不过：当 x → +∞ 稳态时（y′ → 0），方程 0 + 2y(∞) = f(∞) = 2，立刻解出 y(∞) = 1！",
+          "check": {
+            "prompt": "为什么在应用洛必达法则求 lim_{x→+∞} [∫₀ˣ e^{2t}f(t)dt] / e^{2x} 之前，教材标准证明特地检验当 x > X₀ 时 f(x) > 1？",
+            "choices": [
+              "为了说明 f(x) 永远比 1 大所以积分不能用牛顿-莱布尼茨公式",
+              "为了证明 e^{2x} 导数不等于 0",
+              "为了用比较放缩确认分子 ∫₀ˣ e^{2t}f(t)dt 也趋于 +∞，严格证实它确实属 ∞/∞ 型未定式"
+            ],
+            "correct": 2,
+            "feedback": [
+              "这里用局部保号性完全是为了分析 x → +∞ 时的渐近行为。",
+              "e^{2x} 的导数 2e^{2x} 处处严格大于 0，无需依赖 f(x) > 1。",
+              "由 lim f(x) = 2 > 0 的局部保号性，证明积分趋于 +∞（其实一般只需分母 → +∞ 即可启动 ·/∞ 洛必达，检验分子发散更严谨）。"
+            ],
+            "prerequisite": "严谨确认含未知函数 f(x) 的积分极限是否满足 ∞/∞ 型。"
+          }
+        },
+        {
+          "id": "jc935-5-2-17-3",
+          "goal": "第三步：把指数衰减系数 2 换成 5、极限值换成 15，计算稳态极限",
+          "plain": "理解了上面的推导逻辑与稳态直觉以后，把参数微调为 g(x) = e^{−5x}∫₀ˣ e^{5t}f(t)dt，且已知 lim_{x→+∞} f(x) = 15。按照同一套步骤求 lim_{x→+∞} g(x) 的精确值吧！",
+          "formula": "\\begin{gathered}\\lim_{x\\to+\\infty}\\frac{\\int_0^x e^{5t}f(t)\\,dt}{e^{5x}}\\\\[4pt]=\\lim_{x\\to+\\infty}\\frac{e^{5x}f(x)}{5e^{5x}}=?\\end{gathered}",
+          "detail": "约去 e^{5x} 后得 15 / 5 = 3（对照方程 g′ + 5g = f，稳态 5g(∞) = 15 同样得 g(∞) = 3）。",
+          "transfer": {
+            "prompt": "迁移练习：若将衰减因子换为 e^(−5x)，即设 g(x) = e^(−5x)∫₀ˣ e^(5t)f(t)dt，且已知 lim_{x→+∞} f(x) = 15，求极限 lim_{x→+∞} g(x)。",
+            "answer": 3,
+            "signFeedback": "由洛必达法则得 lim_{x→+∞} [e^{5x}f(x)] / (5e^{5x}) = 15 / 5 = 3。",
+            "remediation": "改写为 [∫₀ˣ e^{5t}f(t)dt]/e^{5x}，由 ∞/∞ 型洛必达法则得 lim_{x→+∞} f(x)/5 = 15/5 = 3。",
+            "solution": "\\begin{gathered}\\lim_{x\\to+\\infty}\\frac{e^{5x}f(x)}{5e^{5x}}\\\\[4pt]=\\frac{15}{5}=3\\end{gathered}"
+          }
+        }
+      ]
+    },
+    "formulaIds": [
+      "product",
+      "integral-derivative",
+      "lhopital",
+      "diff-exp"
+    ]
   },
   {
     "id": "jc935-5-3-1-1",
