@@ -12,7 +12,7 @@
 
 ## v0.7.0 界面结构规则（优先于下方历史基线）
 
-- 五项学习导航，AI 保留 `/assistant`，只从首页链接进入。永久签名规则继续生效。
+- 四项学习导航（首页、课程、练习、公式）。交互图像使用对应课时的「实验」选项卡，旧图像链接重定向到课程。AI 保留 `/assistant`，只从首页链接进入。永久签名规则继续生效。
 - 新功能必须放进已有结构（新路由 / Tabs / Sheet / Accordion），禁止往页面底部继续追加区块；禁止使用原生 select / details / number 控件和字面样式值；只能使用 `src/components/ui` 组件和 tokens。数学图形坐标、SVG 路径和动态百分比是几何数据。
 - 样式入口 `src/styles.css` 只导入 tokens / base / layout / components；组件/页面 TSX 不超过 300 行。字体最小 12px，触控目标至少 44px，每页最多一个可见 primary；手机主任务必须首屏可见。
 - 课程在 `features/curriculum`，答题在 `practice`，掌握度在 `review`，三个独立实验在 `experiments`；`LearningPages.tsx` 仅兼容导出。公式设置放 Sheet，数据备份放 `/settings`。
@@ -68,13 +68,13 @@
 
 - `src/app/App.tsx`：路由、六模块导航、深浅主题、学习路径说明弹窗、`LearningProvider`。
 - `src/data/learning.ts`：课程、题库、章节与错因掌握度统计、受限数值判题器、极限与导数微分实验数学模型。
-- `src/features/learning/LearningPages.tsx`：`Experiment`、`SecantExperiment`、`CoursePage`、`ExperimentsPage`、`PracticePage`、`ReviewPage`。
+- `src/features/learning/LearningPages.tsx`：课程实验、课程中心、练习中心和复习页的兼容导出。
 - `src/db/learning.tsx`、`src/db/preferences.ts`：`mc-learning-v1` 与 `mc-theme` 本地存储。
 - `src/components/Formula.tsx`：本地 KaTeX 公式渲染（内置离线字体）。
 - `src/features/dashboard/Dashboard.tsx`：首页真实阅读进度、累计作答与练习天数统计。
 
 ### 开发红线
-1. **保留五个学习导航及独立 AI 状态路由**，不得退回空壳卡片或破坏已有学习闭环。
+1. **保留四个学习导航及独立 AI 状态路由**，保持对应课时的交互实验和学习闭环。
 2. **保持 `mc-learning-v1` 与 `mc-theme` 兼容性**，升级或迁移时不得丢失用户已有进度与错题记录。
 3. **数学严谨性**：不用随机代值宣称任意符号等价，不使用 `eval`；数值采样实验必须注明「仅用于观察，不代替数学证明」；未定义点（孔点、$h=0$ 差商）在模型函数中必须返回 `null`；不直接复制现代教材原文或插图。
 4. **移动端适配**：所有公式在 `360px` 宽度下不得横向裁切（多行或较长公式请使用 `\begin{gathered}...\end{gathered}` 分行），移动端可见文字字号不得小于 `12px`，底部固定导航栏不得遮挡交互控件。

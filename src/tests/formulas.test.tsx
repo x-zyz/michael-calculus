@@ -200,7 +200,7 @@ describe("formula UI integration", () => {
     localStorage.setItem(formulaKey, JSON.stringify(s));
     mount();
     const nav = screen.getByRole("navigation", { name: "主导航" });
-    expect(within(nav).getAllByRole("link")).toHaveLength(5);
+    expect(within(nav).getAllByRole("link")).toHaveLength(4);
     expect(
       within(nav).getByRole("link", { name: "公式记忆中心" }),
     ).toHaveAttribute("aria-current", "page");

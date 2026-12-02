@@ -52,8 +52,9 @@ export default function CoursePage() {
   const [query] = useSearchParams();
   const { state, save } = useLearning();
   const lesson = lessonId ? lessonsById.get(lessonId) : undefined;
+  const openExperiment = query.get("tab") === "experiment";
   if (query.get("lesson"))
-    return <Navigate replace to={`/curriculum/${query.get("lesson")}`} />;
+    return <Navigate replace to={`/curriculum/${query.get("lesson")}${openExperiment ? "?tab=experiment" : ""}`} />;
   function outline() {
     return chapters.map((c) => (
       <Accordion
@@ -106,8 +107,9 @@ export default function CoursePage() {
           <div className="lesson-reader">
             {lesson ? (
               <Lesson
-                key={lesson.id}
+                key={`${lesson.id}:${openExperiment}`}
                 lesson={lesson}
+                openExperiment={openExperiment}
                 onCompleted={() =>
                   save({
                     ...state,
@@ -125,15 +127,20 @@ export default function CoursePage() {
 }
 function Lesson({
   lesson,
+  openExperiment,
   onCompleted,
 }: {
   lesson: (typeof lessons)[number];
+  openExperiment: boolean;
   onCompleted: () => void;
 }) {
   const { state, save } = useLearning();
   const lab = lessonLab(lesson.id);
   const steps = lab ? ["直觉", "实验", "定义", "例题", "练习"] : ["直觉", "定义", "例题", "练习"];
-  const [step, setStep] = useState(state.completed.includes(lesson.id) ? steps.length - 1 : 0);
+  const [step, setStep] = useState(() => {
+    if (lab && openExperiment) return steps.indexOf("实验");
+    return state.completed.includes(lesson.id) ? steps.length - 1 : 0;
+  });
   const currentStep = steps[step];
   const chapter = chapters.find((c) => c.id === lesson.chapter)!;
   const section = textbookSections[lesson.chapter].find(({ lessons }) => lessons.includes(lesson.id));
@@ -211,12 +218,12 @@ function Lesson({
           )}
         </article>
         {currentStep === "实验" && (
-          <>
+          <div className="lesson-experiment">
             <InfoTip label="实验说明">
               图形和有限采样用于观察，不代替数学证明。
             </InfoTip>
             {lab}
-          </>
+          </div>
         )}
       </Card>
       <div className="lesson-footer">

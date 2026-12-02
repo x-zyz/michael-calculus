@@ -114,14 +114,13 @@
 .practice-toolbar > span > small { display: block; }
 .practice-nav { display: flex; gap: var(--space-1); align-items: center; }
 .question-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-2); margin-block: var(--space-4); }
-.lab-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-6); }
-@media(max-width:1000px) { .course-layout { grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); } .lab-grid { grid-template-columns: 1fr; } }
+@media(max-width:1000px) { .course-layout { grid-template-columns: 200px minmax(0,1fr); gap: var(--space-4); } }
 @media(max-width:800px) {
   .danube-backdrop img { object-position: 62% center; }
   .sidebar { display: none; } .workspace { margin-left: 0; } .topbar { padding-inline: var(--space-3); }
   .page { padding: var(--space-4); } .footer { padding: var(--space-6) var(--space-4) calc(var(--nav-height) + var(--space-6)); }
   .mobile-nav {
-    display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0,1fr);
     position: fixed; inset: auto var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)) var(--space-3);
     gap: var(--space-1); padding: var(--space-2);
     border-radius: var(--radius-lg); z-index: 30;

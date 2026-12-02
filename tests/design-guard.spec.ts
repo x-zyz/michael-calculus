@@ -6,10 +6,9 @@ const routes = [
   "/practice",
   "/review",
   "/review/formulas",
-  "/experiments",
-  "/experiments/limits",
-  "/experiments/secant",
-  "/experiments/derivatives",
+  "/curriculum/limit?tab=experiment",
+  "/curriculum/derivative?tab=experiment",
+  "/curriculum/mvt?tab=experiment",
   "/assistant",
   "/settings",
 ];
@@ -80,13 +79,17 @@ test("design tokens, one primary action, shared controls and first-screen tasks"
               ? page.getByTestId("lesson-content").locator("p").first()
               : route === "/review/formulas"
                 ? page.getByRole("button", { name: "开始今日复习" })
-                : route.startsWith("/experiments/")
-                  ? page.getByRole("img").first()
+                : route.endsWith("?tab=experiment")
+                  ? page.locator(".lesson-experiment .experiment-plot").first()
                   : null;
         if (target) {
           await expect(target).toBeVisible();
           const box = await target.boundingBox();
           expect(box?.y, route).toBeLessThan(740);
+          if (route.endsWith("?tab=experiment")) {
+            expect(box?.width, route).toBeGreaterThanOrEqual(300);
+            expect(box?.height, route).toBeGreaterThanOrEqual(200);
+          }
         }
       }
     }

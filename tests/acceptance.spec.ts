@@ -30,7 +30,7 @@ test.describe('phone layout', () => {
   test('pages and all lesson steps fit a 360px screen with readable text', async ({ page }) => {
     test.setTimeout(600000);
     const issues: string[] = [];
-    for (const url of ['/#/', '/#/experiments', '/#/practice', '/#/review', '/#/assistant']) {
+    for (const url of ['/#/', '/#/curriculum', '/#/practice', '/#/review', '/#/assistant']) {
       await page.goto(url);
       issues.push(...(await layoutProblems(page)).map(p => `${url} ${p}`));
     }
@@ -84,7 +84,7 @@ test.describe('phone layout', () => {
   });
 
   test('bottom navigation never covers the last control', async ({ page }) => {
-    for (const url of ['/#/', '/#/curriculum', '/#/experiments', '/#/practice', '/#/review']) {
+    for (const url of ['/#/', '/#/curriculum', '/#/curriculum/limit?tab=experiment', '/#/practice', '/#/review']) {
       await page.goto(url);
       const covered = await page.evaluate(async () => {
         window.scrollTo(0, document.documentElement.scrollHeight);
@@ -216,7 +216,7 @@ test('data written by 0.2.0 is kept after an upgrade', async ({ page }) => {
 });
 
 test('limit and secant experiments react to controls and match each lesson', async ({ page }) => {
-  await page.goto('/#/experiments/limits');
+  await page.goto('/#/curriculum/limit?tab=experiment');
   const left = page.getByTestId('left-value');
   const right = page.getByTestId('right-value');
   await page.getByLabel(/逼近距离/).fill('10');
@@ -239,7 +239,7 @@ test('limit and secant experiments react to controls and match each lesson', asy
   await expect(right).toContainText('右侧 f(x) = 1.000000');
   await expect(page.getByText('双侧极限不存在').first()).toBeVisible();
 
-  await page.goto('/#/experiments/secant');
+  await page.goto('/#/curriculum/derivative?tab=experiment');
   await page.getByRole('button',{name:'详细数值',exact:true}).click();
   // Secant-to-tangent and differential linear approximation experiment
   const secant = page.getByTestId('secant-slope');
