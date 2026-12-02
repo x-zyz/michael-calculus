@@ -169,6 +169,7 @@ export default function FormulaPages() {
       >
         <h3>复习模式</h3>
         <SegmentedControl
+          className="fm-mode-tabs"
           label="复习模式"
           value={mode}
           items={modes}

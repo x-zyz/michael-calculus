@@ -7,6 +7,33 @@ import {
   recordReview,
 } from "../src/features/formulas/engine";
 
+test("fits each review mode label inside its own tab", async ({ page, isMobile }) => {
+  await page.setViewportSize(isMobile ? { width: 360, height: 740 } : { width: 1000, height: 800 });
+  await page.goto("/#/review/formulas");
+  await page.getByRole("button", { name: "设置", exact: true }).click();
+  const tabs = page.getByRole("tablist", { name: "复习模式" });
+  const choices = tabs.getByRole("tab");
+  await expect(choices).toHaveCount(5);
+  for (const choice of await choices.all()) {
+    await choice.click();
+    await expect(choice).toHaveAttribute("aria-selected", "true");
+    const overflow = await tabs.evaluate((list) => {
+      const listBounds = list.getBoundingClientRect();
+      return [...list.querySelectorAll("button")].flatMap((button) => {
+        const bounds = button.getBoundingClientRect();
+        const text = document.createRange();
+        text.selectNodeContents(button);
+        const fits = bounds.left >= listBounds.left && bounds.right <= listBounds.right &&
+          [...text.getClientRects()].every((line) =>
+            line.left >= bounds.left && line.right <= bounds.right && line.top >= bounds.top && line.bottom <= bounds.bottom,
+          );
+        return fits ? [] : [button.textContent];
+      });
+    });
+    expect(overflow).toEqual([]);
+  }
+});
+
 test("formula round persists keyboard grades and summarizes on desktop and 360px", async ({
   page,
   isMobile,
