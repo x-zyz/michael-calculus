@@ -24,6 +24,11 @@
   --line-strong: rgba(66, 76, 98, 0.28);
   --line-soft: rgba(66, 76, 98, 0.11);
   --rim-light: rgba(255, 255, 255, 0.74);
+  --glass-tint: rgba(250, 247, 239, 0.78);
+  --glass-sheen: radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.80), transparent 65%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.23), transparent 42%, rgba(115, 156, 181, 0.15));
+  --glass-edge: rgba(255, 255, 255, 0.91);
+  --glass-selected: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px var(--line), var(--shadow-sm);
 
   --success: #246a52; --danger: #b03a34; --warning: #9c621c; --info: #2d5e8e; --on-navy: #fcf9f2;
   --success-soft: rgba(225, 240, 234, 0.90); --danger-soft: rgba(248, 229, 227, 0.90); --warning-soft: rgba(246, 236, 215, 0.92);
@@ -77,6 +82,10 @@
   --line-strong: rgba(226, 214, 240, 0.28);
   --line-soft: rgba(226, 214, 240, 0.11);
   --rim-light: rgba(255, 240, 210, 0.12);
+  --glass-tint: rgba(18, 24, 42, 0.80);
+  --glass-sheen: radial-gradient(ellipse at 18% 0%, rgba(190, 204, 255, 0.22), transparent 65%),
+    linear-gradient(160deg, rgba(227, 238, 255, 0.09), transparent 42%, rgba(119, 175, 194, 0.10));
+  --glass-edge: rgba(224, 234, 255, 0.36);
 
   --primary: #82cbc3; --on-primary: #101725;
   --nav: rgba(130, 203, 195, 0.18); --nav-text: #b2eae3;

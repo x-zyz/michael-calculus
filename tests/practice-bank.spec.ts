@@ -61,6 +61,29 @@ test("chapter navigation supports arrows and swipes and remembers submitted ques
   await expect(dialog.getByRole("button", { name: /第 7 题.*已做待复习/ })).toBeVisible();
 });
 
+test("keeps the question controls in place when repeatedly crossing the ELI5 boundary", async ({ page }) => {
+  const first = "jc935-4-5-25";
+  const next = "jc935-4-review-1-1";
+  await page.goto(`/#/practice?chapter=4&problem=${first}`);
+  const toolbar = page.locator(".practice-toolbar");
+  await toolbar.evaluate((element) => element.setAttribute("data-test-instance", "original"));
+  const position = await toolbar.boundingBox();
+  expect(position).not.toBeNull();
+  const nextArrow = toolbar.getByRole("button", { name: /切换到后一道题|下一题/ });
+  const previousArrow = toolbar.getByRole("button", { name: "上一题" });
+  for (let repetition = 0; repetition < 3; repetition++) {
+    for (const [arrow, id] of [[nextArrow, next], [previousArrow, first]] as const) {
+      await arrow.click();
+      await expect(page).toHaveURL(new RegExp(`[?&]problem=${id}(?:&|$)`));
+      await expect(page.getByRole("heading", { name: problemIndex.find((entry) => entry.id === id)!.title })).toBeVisible();
+      await expect(toolbar).toHaveAttribute("data-test-instance", "original");
+      const current = await toolbar.boundingBox();
+      expect(Math.abs(current!.y - position!.y)).toBeLessThanOrEqual(1);
+      expect(Math.abs(current!.x - position!.x)).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test("search combines chapter, teaching and method filters before opening a question", async ({ page }) => {
   await page.goto("/#/practice");
   await page.getByRole("button", { name: "题目列表" }).click();
