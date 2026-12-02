@@ -62,9 +62,9 @@ test("chapter navigation supports arrows and swipes and remembers submitted ques
 });
 
 test("keeps the question controls in place when repeatedly crossing the ELI5 boundary", async ({ page }) => {
-  const first = "jc935-4-5-25";
-  const next = "jc935-4-review-1-1";
-  await page.goto(`/#/practice?chapter=4&problem=${first}`);
+  const first = "p241";
+  const next = "jc935-5-1-1";
+  await page.goto(`/#/practice?chapter=5&problem=${first}`);
   const toolbar = page.locator(".practice-toolbar");
   await toolbar.evaluate((element) => element.setAttribute("data-test-instance", "original"));
   const position = await toolbar.boundingBox();
