@@ -9,7 +9,6 @@ import { FormulaProvider, useFormulas } from "../db/formulas";
 import { Button, EmptyState, ActionLink } from "../components/ui";
 import Dashboard from "../features/dashboard/Dashboard";
 import CoursePage from "../features/curriculum/CoursePage";
-import ExperimentsPage from "../features/experiments/ExperimentsPage";
 import PracticePage from "../features/practice/PracticePage";
 import FormulaPages from "../features/formulas/FormulaPages";
 import AssistantStatus from "../components/AssistantStatus";
@@ -120,8 +119,16 @@ function Workspace() {
             <Route path="/practice/mistakes" element={<PracticePage />} />
             <Route path="/review" element={<Navigate replace to="/practice/mistakes" />} />
             <Route path="/review/formulas" element={<FormulaPages />} />
-            <Route path="/experiments" element={<ExperimentsPage />} />
-            <Route path="/experiments/:labId" element={<ExperimentsPage />} />
+            {Object.entries({
+              limits: "limit",
+              secant: "derivative",
+              derivatives: "mvt",
+              integrals: "riemann",
+              "integral-applications": "integral-area",
+            }).map(([lab, lesson]) => (
+              <Route key={lab} path={`/experiments/${lab}`} element={<Navigate replace to={`/curriculum/${lesson}?tab=experiment`} />} />
+            ))}
+            <Route path="/experiments/*" element={<Navigate replace to="/curriculum" />} />
             <Route path="/assistant" element={<AssistantStatus />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route

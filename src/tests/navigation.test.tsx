@@ -11,17 +11,26 @@ describe('learning workspace', () => {
     const navigation = screen.getByRole('navigation', { name: '主导航' });
     for (const module of learningModules) {
       fireEvent.click(within(navigation).getByRole('link', { name: module.label }));
-      expect(within(navigation).getAllByRole('link')).toHaveLength(5);
+      expect(within(navigation).getAllByRole('link')).toHaveLength(4);
       expect(within(navigation).getByRole('link', { name: module.label })).toHaveAttribute('aria-current', 'page');
       if (module.path !== '/') expect(screen.getByRole('heading', { level: 1, name: module.label })).toBeVisible();
       else expect(screen.getByRole('heading', { level: 1, name: '学习首页' })).toBeVisible();
     }
   });
-  it('opens each module directly with its correct heading', () => {
+  it('redirects the old graphics section to the course catalog', () => {
     mount('/experiments');
-    expect(screen.getByRole('heading', { level: 1, name: '数学图像' })).toBeVisible();
-    fireEvent.click(screen.getAllByRole('link',{name:'打开图像 →'})[0]);
-    expect(screen.getByLabelText('选择实验函数')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: '课程中心' })).toBeVisible();
+  });
+  it.each([
+    ['limits', 'experiment'],
+    ['secant', 'secant-experiment'],
+    ['derivatives', 'derivative-app-experiment'],
+    ['integrals', 'integral-experiment'],
+    ['integral-applications', 'integral-applications-experiment'],
+  ])('opens the %s bookmark in its course experiment', (path, testId) => {
+    mount(`/experiments/${path}`);
+    expect(screen.getByRole('tab', { name: '实验' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId(testId)).toBeVisible();
   });
   it('persists theme preferences across remounting', () => {
     const view = mount();

@@ -27,13 +27,14 @@ export interface FocusedPracticeContent {
   };
 }
 
-export default function FocusedPractice({ problem, lesson, content, embedded, chapter, onNext }: {
+export default function FocusedPractice({ problem, lesson, content, embedded, chapter, onNext, preserveQuestionPosition }: {
   problem: Problem;
   lesson: TeachingLesson;
   content: FocusedPracticeContent;
   embedded: boolean;
   chapter?: number;
   onNext?: () => void;
+  preserveQuestionPosition?: boolean;
 }) {
   const { state, save } = useLearning();
   const [view, setView] = useState<View>("question");
@@ -46,16 +47,19 @@ export default function FocusedPractice({ problem, lesson, content, embedded, ch
   const [diagnosticOpen, setDiagnosticOpen] = useState(false);
   const [diagnosticAnswer, setDiagnosticAnswer] = useState<number>();
   const heading = useRef<HTMLHeadingElement>(null);
+  const previousView = useRef<View>("question");
   const diagnostic = content.diagnostic;
   const Heading = embedded ? "h2" : "h1";
   const written = "answer" in problem ? undefined : problem;
   const hintUsage = Math.max(Number(assisted), progress?.stepsSeen ?? 0);
 
   useEffect(() => {
-    if (view === "guide") return;
+    const keepPosition = preserveQuestionPosition && previousView.current === "question" && view === "question";
+    previousView.current = view;
+    if (view === "guide" || keepPosition) return;
     heading.current?.focus({ preventScroll: true });
     heading.current?.scrollIntoView?.({ block: view === "question" ? "nearest" : "start" });
-  }, [view]);
+  }, [preserveQuestionPosition, view]);
 
   function openGuide() {
     setAssisted(true);

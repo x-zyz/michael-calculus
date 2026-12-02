@@ -6,6 +6,7 @@ import {
 } from "../../data/learning";
 import { Card, Select } from "../../components/ui";
 import MathText from "../../components/MathText";
+import { useExperimentPlot } from "./useExperimentPlot";
 const fmt = (n: number, d = 6) => {
   const s = n.toFixed(d);
   return /^-0\.0+$/.test(s) ? s.slice(1) : s;
@@ -32,9 +33,8 @@ export function Experiment({
           : kind === "infinitesimal"
             ? [-2.5, 2.5, 0, 0.8]
             : [-2, 2, -0.5, 1.5];
-  const [xmin, xmax, ymin, ymax] = range;
-  const px = (x: number) => 45 + ((x - xmin) / (xmax - xmin)) * 430,
-    py = (y: number) => 225 - ((y - ymin) / (ymax - ymin)) * 200;
+  const [xmin, xmax, ymin] = range;
+  const { viewBox, axisLeft, axisRight, px, py } = useExperimentPlot(range);
   const segments = [
     Array.from({ length: 120 }, (_, i) => xmin + (a - xmin) * (i / 120)),
     Array.from({ length: 120 }, (_, i) => a + (xmax - a) * ((i + 1) / 120)),
@@ -52,13 +52,13 @@ export function Experiment({
       <h2>左右极限逼近实验</h2>
 
       <svg
-        viewBox="0 0 520 260"
+        viewBox={viewBox}
         role="img"
         aria-label="函数曲线及左右逼近点"
         className="experiment-plot"
       >
         <path
-          d={`M45 ${py(Math.max(ymin, 0))}H485 M${px(a)} 15V235`}
+          d={`M${axisLeft} ${py(Math.max(ymin, 0))}H${axisRight} M${px(a)} 15V235`}
           stroke="currentColor"
           opacity=".25"
         />

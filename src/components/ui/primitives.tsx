@@ -89,14 +89,16 @@ export function Tabs({
   value,
   onChange,
   label = "选项",
+  className = "",
 }: {
   items: { value: string; label: string }[];
   value: string;
   onChange: (v: string) => void;
   label?: string;
+  className?: string;
 }) {
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div className={`tabs ${className}`} role="tablist" aria-label={label}>
       {items.map((i) => (
         <button
           className="tab"

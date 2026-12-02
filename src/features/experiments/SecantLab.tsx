@@ -6,6 +6,7 @@ import {
   type SecantKind,
 } from "../../data/learning";
 import { Card, Select, Chip, ChipRow, Accordion } from "../../components/ui";
+import { useExperimentPlot } from "./useExperimentPlot";
 const fmt = (n: number, d = 6) => {
   const s = n.toFixed(d);
   return /^-0\.0+$/.test(s) ? s.slice(1) : s;
@@ -25,9 +26,8 @@ export function SecantExperiment({
   const y1 = model.fn(x1);
   const slope = secantSlope(kind, h)!;
   const approx = linearApprox(kind, h)!;
-  const [xmin, xmax, ymin, ymax] = model.range;
-  const px = (x: number) => 45 + ((x - xmin) / (xmax - xmin)) * 430,
-    py = (y: number) => 225 - ((y - ymin) / (ymax - ymin)) * 200;
+  const [xmin, xmax] = model.range;
+  const { viewBox, axisLeft, axisRight, px, py } = useExperimentPlot(model.range);
   const samples = Array.from(
     { length: 140 },
     (_, i) => xmin + ((xmax - xmin) * i) / 139,
@@ -40,13 +40,13 @@ export function SecantExperiment({
 
 
       <svg
-        viewBox="0 0 520 260"
+        viewBox={viewBox}
         role="img"
         aria-label="函数曲线、割线与切线"
         className="experiment-plot"
       >
         <path
-          d={`M45 ${py(0)}H485 M${px(model.x0)} 15V235`}
+          d={`M${axisLeft} ${py(0)}H${axisRight} M${px(model.x0)} 15V235`}
           stroke="currentColor"
           opacity=".22"
         />

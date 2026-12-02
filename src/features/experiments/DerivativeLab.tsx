@@ -5,6 +5,7 @@ import {
   type DerivativeAppKind,
 } from "../../data/learning";
 import { Card, Select } from "../../components/ui";
+import { useExperimentPlot } from "./useExperimentPlot";
 const fmt = (n: number, d = 6) => {
   const s = n.toFixed(d);
   return /^-0\.0+$/.test(s) ? s.slice(1) : s;
@@ -19,9 +20,8 @@ export function DerivativeAppExperiment({
   const [x, setX] = useState<number>(model.defaultX);
   const safeX = kind === "lhopital" && Math.abs(x) < 1e-6 ? 0.05 : x;
   const current = derivativeAppState(kind, safeX)!;
-  const [xmin, xmax, ymin, ymax] = model.range;
-  const px = (v: number) => 45 + ((v - xmin) / (xmax - xmin)) * 430,
-    py = (v: number) => 225 - ((v - ymin) / (ymax - ymin)) * 200;
+  const [xmin, xmax, ymin] = model.range;
+  const { viewBox, axisLeft, axisRight, px, py } = useExperimentPlot(model.range);
   const curveSegments =
     kind === "lhopital"
       ? [
@@ -44,13 +44,13 @@ export function DerivativeAppExperiment({
       <h2>中值定理与导数应用实验</h2>
 
       <svg
-        viewBox="0 0 520 260"
+        viewBox={viewBox}
         role="img"
         aria-label="中值定理、未定式与极值曲线"
         className="experiment-plot"
       >
         <path
-          d={`M45 ${py(Math.max(ymin, 0))}H485 M${px(0)} 15V235`}
+          d={`M${axisLeft} ${py(Math.max(ymin, 0))}H${axisRight} M${px(0)} 15V235`}
           stroke="currentColor"
           opacity=".22"
         />

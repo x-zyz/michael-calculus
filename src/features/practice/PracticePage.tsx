@@ -13,17 +13,21 @@ import { problemIndex, problemIndexById, searchProblemIndex, type ProblemSearchF
 import { useBankProblem } from "../../data/bank/useBankProblem";
 import BankProblemStatus from "../../components/BankProblemStatus";
 import PracticeProblemPicker, { type AttemptFilter } from "./PracticeProblemPicker";
+
 export default function PracticePage() {
-  const { pathname, search } = useLocation();
+  const { pathname, search, state } = useLocation();
   const showMistakes = pathname === "/practice/mistakes";
   const query = new URLSearchParams(search);
   const requested = problemIndexById.get(query.get("problem") ?? "");
-  const compact = !showMistakes && query.get("ui") !== "classic" && requested?.hasEli5;
-  return compact ? <div className="page focus-layout"><PracticeQuestions key={search} compact /></div>
-    : <PracticeOverview showMistakes={showMistakes} search={search} />;
+  const compact = !showMistakes && query.get("ui") !== "classic" &&
+    (state?.practiceCompact ?? Boolean(requested?.hasEli5));
+  query.delete("problem");
+  const filterKey = query.toString();
+  return compact ? <div className="page focus-layout"><PracticeQuestions key={filterKey} compact /></div>
+    : <PracticeOverview showMistakes={showMistakes} filterKey={filterKey} />;
 }
 
-function PracticeOverview({ showMistakes, search }: { showMistakes: boolean; search: string }) {
+function PracticeOverview({ showMistakes, filterKey }: { showMistakes: boolean; filterKey: string }) {
   const navigate = useNavigate();
   const { state } = useLearning();
   const latest = new Map(state.attempts.map(({ problemId, correct }) => [problemId, correct]));
@@ -41,13 +45,14 @@ function PracticeOverview({ showMistakes, search }: { showMistakes: boolean; sea
         ]}
         onChange={(value) => navigate(value === "mistakes" ? "/practice/mistakes" : "/practice")}
       />
-      {showMistakes ? <ReviewPage /> : <PracticeQuestions key={search} />}
+      {showMistakes ? <ReviewPage /> : <PracticeQuestions key={filterKey} />}
     </div>
   );
 }
 
 function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   const navigate = useNavigate();
+  const { state: routeState } = useLocation();
   const { state } = useLearning();
   const [query] = useSearchParams();
   const [picker, setPicker] = useState<{ displayedId?: string }>();
@@ -74,7 +79,8 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   });
   const latest = new Map(Object.entries(state.questionResults ?? {}));
   for (const { problemId, correct } of state.attempts) latest.set(problemId, correct);
-  const [id, setId] = useState(query.get("problem"));
+  const [defaultId, setDefaultId] = useState<string>();
+  const id = query.get("problem") ?? defaultId;
   const scope = searchProblemIndex(filters).filter(
     (entry) => (!difficulty || entry.difficulty === difficulty) && (!kind || entry.kind === kind),
   );
@@ -88,7 +94,7 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   const displayedId = picker ? picker.displayedId : selected?.id;
   const { problem: current, failed, retry } = useBankProblem(displayedId);
   const currentChapter = displayedId ? problemIndexById.get(displayedId)?.ch : undefined;
-  function openProblem(nextId: string) {
+  function openProblem(nextId: string, preservePosition = true) {
     const nextQuery = new URLSearchParams(query);
     nextQuery.set("problem", nextId);
     for (const [name, value] of Object.entries({
@@ -99,7 +105,9 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
       if (value) nextQuery.set(name, String(value));
       else nextQuery.delete(name);
     }
-    navigate({ pathname: "/practice", search: nextQuery.toString() });
+    navigate({ pathname: "/practice", search: nextQuery.toString() }, {
+      state: { practiceCompact: compact, preserveQuestionPosition: preservePosition },
+    });
   }
 
   const focusedLesson = query.get("ui") !== "classic" && current?.teaching;
@@ -129,15 +137,15 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
   }
   const focused = current && focusedLesson ? (
     <FocusedPractice key={current.id} problem={current} lesson={focusedLesson} embedded={!compact}
+      preserveQuestionPosition={routeState?.preserveQuestionPosition === true}
       chapter={currentChapter}
       content={current.id === "p8" ? p8FocusContent : {
         contextLabel: chapters.find(({ id }) => id === currentChapter)?.title ?? "练习",
       }}
-      onNext={next ? () => openProblem(next.id) : undefined} />
+      onNext={next ? () => openProblem(next.id, false) : undefined} />
   ) : null;
-  if (compact && !current) {
-    if (!selected) return <EmptyState title="没有匹配的题目" action={<ActionLink to="/practice">返回练习中心</ActionLink>} />;
-    return <BankProblemStatus failed={failed} retry={retry} />;
+  if (compact && !selected) {
+    return <EmptyState title="没有匹配的题目" action={<ActionLink to="/practice">返回练习中心</ActionLink>} />;
   }
   return (
     <>
@@ -159,7 +167,7 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
           <Button
             className="icon-button"
             variant="ghost"
-            aria-label={focused ? "切换到后一道题" : "下一题"}
+            aria-label={query.get("ui") !== "classic" && selected?.hasEli5 ? "切换到后一道题" : "下一题"}
             disabled={!next || Boolean(picker)}
             onClick={() => next && openProblem(next.id)}
           >
@@ -169,7 +177,7 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
             className="icon-button"
             aria-label="题目列表"
             variant="ghost"
-            onClick={() => { if (displayedId) setId(displayedId); setPicker({ displayedId }); }}
+            onClick={() => { setDefaultId(displayedId); setPicker({ displayedId }); }}
           >
             <List size={20} />
           </Button>

@@ -14,12 +14,11 @@ const routes = [
   ["lesson-limit", "/#/curriculum/limit"],
   ["formulas", "/#/review/formulas"],
   ["settings", "/#/settings"],
-  ["lab-limits", "/#/experiments/limits"],
-  ["lab-secant", "/#/experiments/secant"],
-  ["lab-derivatives", "/#/experiments/derivatives"],
+  ["lab-limits", "/#/curriculum/limit?tab=experiment"],
+  ["lab-secant", "/#/curriculum/derivative?tab=experiment"],
+  ["lab-derivatives", "/#/curriculum/mvt?tab=experiment"],
   ["practice", "/#/practice"],
   ["review", "/#/review"],
-  ["experiments", "/#/experiments"],
   ["assistant", "/#/assistant"],
 ] as const;
 
@@ -81,7 +80,7 @@ for (const [width, height, label] of [
         await chooseProblem(page, i);
         await page.screenshot({ path: out(`problem-${i}`), fullPage: true });
       }
-      await page.goto("/#/experiments/limits");
+      await page.goto("/#/curriculum/limit?tab=experiment");
       for (const kind of ["hole", "sine", "euler", "infinitesimal", "jump"]) {
         await chooseSelect(page, "选择实验函数", kind);
         await page.screenshot({ path: out(`exp-${kind}`), fullPage: true });
