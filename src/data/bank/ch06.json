@@ -3720,6 +3720,11 @@
   {
     "id": "p152",
     "lessonId": "double-integrals",
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power",
+      "definite-linearity"
+    ],
     "difficulty": "applied",
     "title": "三角形上的累次积分",
     "formula": "\\displaystyle \\int_0^2\\int_0^x(x+y)\\,dy\\,dx",
@@ -3733,11 +3738,105 @@
     "explanation": "原积分等于 [x³/2]₀²＝4。",
     "unit": "请输入数值或分数",
     "errorLabel": "二重积分与直角坐标累次积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "读清三角形区域上下限：外层 0 ≤ x ≤ 2，内层 0 ≤ y ≤ x（即直线 y = 0、y = x 与 x = 2 围成的下三角）",
+        "text": "内层 y 的上限含有变量 x，说明区域是按 X 型描述的直角三角形，顶点为 (0, 0)、(2, 0)、(2, 2)。",
+        "formula": "\\begin{gathered}D:\\;0\\le x\\le 2\\\\[4pt]0\\le y\\le x\\end{gathered}"
+      },
+      {
+        "change": "固定 x 把它当作普通数字，先算内层对 y 的定积分，并代入上下限 y = x 和 y = 0",
+        "text": "x 对 y 积分得 xy，y 对 y 积分得 y²/2；代入上限 y = x 得 x² + x²/2 = (3/2)x²。",
+        "formula": "\\begin{gathered}\\int_0^x(x+y)\\,dy\\\\[4pt]=\\left[xy+\\frac{y^2}{2}\\right]_0^x=\\frac{3}{2}x^2\\end{gathered}"
+      },
+      {
+        "change": "最后把只含 x 的式子 (3/2)x² 在 [0, 2] 上算外层积分，得到 [x³/2]₀² = 4",
+        "text": "(3/2)x² 的原函数是 x³/2，代入上限 x = 2 与下限 0 得 8/2 = 4。",
+        "formula": "\\int_0^2\\frac{3}{2}x^2\\,dx=\\left[\\frac{x^3}{2}\\right]_0^2=4"
+      }
+    ],
+    "teaching": {
+      "target": "看懂含变量上限 y = x 的三角形区域累次积分，严格从内往外依次积分：内层把 x 当常数代变量上限 y = x，外层再做一元定积分。",
+      "prerequisites": [
+        "累次积分 ∫₀² ∫₀ˣ (…) dy dx 对应 X 型三角形区域 0 ≤ x ≤ 2, 0 ≤ y ≤ x",
+        "对内层变量 y 积分时，外层变量 x 必须视作固定不变的常数处理"
+      ],
+      "strategy": "double-integral-triangle-x-simple-iterated",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}\\int_0^x(x+y)\\,dy\\\\[4pt]=\\left[xy+\\frac{y^2}{2}\\right]_0^x=\\frac{3}{2}x^2\\\\[4pt]\\int_0^2\\frac{3}{2}x^2\\,dx=\\left[\\frac{x^3}{2}\\right]_0^2=4\\end{gathered}",
+      "solutionExplanation": "积分限对应三角形 0 ≤ x ≤ 2, 0 ≤ y ≤ x；先对 y 积分得 (3/2)x²，再对 x 从 0 到 2 积分得 [x³/2]₀² = 4。",
+      "steps": [
+        {
+          "id": "p152-1",
+          "goal": "第一步：由累次积分上下限识别三角形区域，切勿错看成矩形边界",
+          "plain": "这道题直接写出了双层积分限：外头写着 dx 从 0 到 2，里头写着 dy 从 0 到 x。请注意内层上限不是常数 2，而是随着 x 一起长高的斜线 y = x！这说明积分区域是落在斜线 y = x 下方的直角三角形，因此不能强行拆成两个一元积分直接相乘。",
+          "formula": "\\begin{gathered}D:\\;0\\le x\\le 2\\\\[4pt]0\\le y\\le x\\end{gathered}",
+          "detail": "这个三角形的三个顶点分别是 (0, 0)、(2, 0) 与 (2, 2)，在每个竖直切片 x 上，y 从底边 0 跑到斜边 x。",
+          "check": {
+            "prompt": "累次积分 ∫(从 0 到 2) ∫(从 0 到 x) (x + y) dy dx 所对应的平面积分区域 D 是？",
+            "choices": [
+              "正方形区域 0 ≤ x ≤ 2 且 0 ≤ y ≤ 2",
+              "对角线以上的上三角形 0 ≤ x ≤ 2 且 x ≤ y ≤ 2",
+              "直线 y = x 以下的直角三角形 0 ≤ x ≤ 2 且 0 ≤ y ≤ x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "内层积分上限写的是变量 x 而不是常数 2，所以区域只是半块三角形而不是整个正方形。",
+              "y 是从 0 积到 x，落在直线 y = x 的下方；若要积分上方三角形，限应写为 x ≤ y ≤ 2。",
+              "对！外层限制 0 ≤ x ≤ 2，每个 x 处 y 从 y = 0 走到斜边 y = x，正好是下直角三角形。"
+            ],
+            "prerequisite": "分别读取外层 dx 的常数上下限与内层 dy 的上下限，在平面上画出边界。"
+          }
+        },
+        {
+          "id": "p152-2",
+          "goal": "第二步：固定 x 计算内层对 y 的积分得 (3/2)x²，再对外层 x 积分",
+          "plain": "定准三角形边界后，严格遵照“先内后外”的顺序：算内层 ∫₀ˣ (x + y) dy 时把 x 看作常数，记住常数 x 对 y 积分得到 xy！代完上下限 y = x 和 y = 0，内层瞬间化简成关于 x 的二次单项式，外层一眼就能算出答案。",
+          "formula": "\\begin{gathered}\\int_0^x(x+y)\\,dy=\\frac{3}{2}x^2\\\\[4pt]\\int_0^2\\frac{3}{2}x^2\\,dx=\\left[\\frac{x^3}{2}\\right]_0^2=4\\end{gathered}",
+          "detail": "常见失误是看到 x 就不对 y 积分（误把 x 当 0），或代内层上限时把 x 错代成 2。",
+          "check": {
+            "prompt": "计算内层定积分 ∫(从 0 到 x) (x + y) dy 时，得到的结果是？",
+            "choices": [
+              "x²/2（误认为 x 对 y 的积分等于 0）",
+              "xy + y²/2 代入 y = x 后得到 (3/2)x²",
+              "2x + 2（错把外层上限 2 当成 y 的上限代入）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x 对 y 求偏导才是 0，但对 y 求积分时常数 x 的原函数是 xy，不能丢掉。",
+              "找对了！原函数 xy + y²/2 在 y = x 处取值为 x² + x²/2 = (3/2)x²，再对 x 从 0 到 2 积分即得 4。",
+              "内层积分的上限是斜边 y = x 而不是 y = 2，要先把 y 用 x 表示出来留给外层积分。"
+            ],
+            "prerequisite": "确认常数 c 对 y 的原函数是 cy，并用上边界曲线方程 y = x 替代 y。"
+          }
+        },
+        {
+          "id": "p152-3",
+          "goal": "第三步：把三角形底边延展到 x = 3、被积式换成 x + 2y，独立算完两层积分",
+          "plain": "现在把直角三角形的底边拉长到 [0, 3]，被积函数也微调成 (x + 2y)。还是“先内后外”的老方法：先把 x 固定算出关于 y 的原函数并代入上限 y = x，整理好系数后再算外层从 0 到 3 的定积分！",
+          "formula": "\\begin{gathered}D:\\;0\\le x\\le 3\\\\[4pt]0\\le y\\le x\\\\[4pt]\\int_0^x(x+2y)\\,dy=[xy+y^2]_0^x\\end{gathered}",
+          "detail": "代入 y = x 后会化简为一个简洁的 x² 单项式，最后算外层 [0, 3] 时细心核对三次幂和分母。",
+          "transfer": {
+            "prompt": "迁移练习：计算直角三角形区域 0 ≤ x ≤ 3, 0 ≤ y ≤ x 上的二重累次积分。",
+            "promptFormula": "\\int_0^3\\!\\int_0^x(x+2y)\\,dy\\,dx",
+            "answer": 18,
+            "signFeedback": "正负号反了：第一象限三角形 D 上 x ≥ 0 且 y ≥ 0，被积函数 x + 2y 恒非负，积分结果必为正数。",
+            "remediation": "按两层分别检查：内层把 x 看作常数，算出 x + 2y 对 y 的原函数 xy + y² 并代入上下限 [0, x] 得到 2x²；再对外层 ∫₀³ 2x² dx 求原函数 (2/3)x³，注意代入上限 x = 3 后与分母 3 约分。",
+            "solution": "\\begin{gathered}\\int_0^x(x+2y)\\,dy=[xy+y^2]_0^x\\\\[4pt]=2x^2\\\\[4pt]\\int_0^3 2x^2\\,dx=\\left[\\frac{2}{3}x^3\\right]_0^3=18\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p153",
     "lessonId": "polar-integrals",
+    "formulaIds": [
+      "polar-area-element",
+      "integral-power",
+      "newton-leibniz"
+    ],
     "difficulty": "challenge",
     "title": "用极坐标积分四分之一圆",
     "formula": "\\begin{gathered}D:\\ x^2+y^2\\le4,\\ x,y\\ge0\\\\\\frac1\\pi\\iint_D(x^2+y^2)\\,dA=?\\end{gathered}",
@@ -3751,6 +3850,95 @@
     "explanation": "积分等于 4×π/2＝2π，所求为 2。",
     "unit": "请输入数值或分数",
     "errorLabel": "极坐标下的二重积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "把半径平方上限 r² ≤ 4 与第一象限 x, y ≥ 0 翻译成 0 ≤ r ≤ 2、0 ≤ θ ≤ π/2，并用极坐标雅可比行列式得出微元 dA = r dr dθ",
+        "text": "由 x = r cos θ、y = r sin θ 求雅可比行列式得 |J| = r(cos²θ + sin²θ) = r，故 dA 必须乘入因子 r。",
+        "formula": "\\begin{gathered}0\\le r\\le 2,\\;0\\le\\theta\\le\\frac{\\pi}{2}\\\\[4pt]dA=|J|\\,dr\\,d\\theta=r\\,dr\\,d\\theta\\end{gathered}"
+      },
+      {
+        "change": "被积函数 x² + y² = r² 与极坐标雅可比因子 r 相乘化成 r³ dr dθ，内层算出 ∫₀² r³ dr = [r⁴/4]₀² = 4",
+        "text": "r² 乘面积因子 r 得三次幂 r³；注意上限是 R = √4 = 2，别错代成 4。",
+        "formula": "\\begin{gathered}(x^2+y^2)\\,dA=r^3\\,dr\\,d\\theta\\\\[4pt]\\int_0^2 r^3\\,dr=\\left[\\frac{r^4}{4}\\right]_0^2=4\\end{gathered}"
+      },
+      {
+        "change": "再乘第一象限极角跨度 π/2 得积分 2π，最后按题目要求除以 π 得结果 2",
+        "text": "四分之一圆盘角度长 π/2，总积分 4 × (π/2) = 2π，除以 π 后即 2。",
+        "formula": "\\begin{gathered}I=\\frac{\\pi}{2}\\cdot 4=2\\pi\\\\[4pt]\\frac{I}{\\pi}=2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握极坐标面积微元 dA = r dr dθ 的雅可比行列式来源（|J| = r），并准确读出圆盘半径 R = √4 与象限极角区间后再归一化。",
+      "prerequisites": [
+        "极坐标变换 x = r cos θ, y = r sin θ 的雅可比行列式绝对值为 |J| = r(cos²θ + sin²θ) = r，故 dA = r dr dθ",
+        "圆盘 x² + y² ≤ 4 在第一象限对应半径 0 ≤ r ≤ 2 与极角 0 ≤ θ ≤ π/2"
+      ],
+      "strategy": "polar-quarter-disk-r2-radius-2",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}I=\\int_0^{\\pi/2}\\!\\int_0^2 r^2\\cdot r\\,dr\\,d\\theta\\\\[4pt]=\\frac{\\pi}{2}\\left[\\frac{r^4}{4}\\right]_0^2=2\\pi\\\\[4pt]\\frac{I}{\\pi}=2\\end{gathered}",
+      "solutionExplanation": "极坐标下 x² + y² = r² 且雅可比面积微元为 dA = r dr dθ，故被积式为 r³ dr dθ；在 0 ≤ r ≤ 2、0 ≤ θ ≤ π/2 上积得 2π，除以 π 得 2。",
+      "steps": [
+        {
+          "id": "p153-1",
+          "goal": "第一步：从极坐标雅可比行列式导出面积因子 r，把 (x² + y²) dA 正确写成 r³ dr dθ",
+          "plain": "直角坐标换到极坐标 (r, θ) 时，小扇形格子越往外越宽，它的真实面积并不是单纯的 dr dθ，而是由极坐标雅可比行列式 |∂(x, y)/∂(r, θ)| = r(cos²θ + sin²θ) = r 决定的 dA = r dr dθ！因此被积函数 x² + y² = r² 必须再乘上这个雅可比因子 r，凑成 r³ dr dθ。",
+          "formula": "\\begin{gathered}|J|=r(\\cos^2\\theta+\\sin^2\\theta)=r\\\\[4pt](x^2+y^2)\\,dA=r^3\\,dr\\,d\\theta\\end{gathered}",
+          "detail": "如果忘了雅可比因子 r 而只积 r²，在 [0, 2] 上径向积分会算出 8/3、乘 π/2 再除以 π 后会错成 4/3。",
+          "check": {
+            "prompt": "将积分表达式 (x² + y²) dA 改写为极坐标形式时，加入极坐标雅可比因子后的正确结果是？",
+            "choices": [
+              "r³ dr dθ（由 x² + y² = r² 乘极坐标雅可比因子 r 得到）",
+              "r² dr dθ（直接把 dA 换作 dr dθ，漏掉了雅可比因子 r）",
+              "r² dr dθ（误认为 x² + y² = r 再乘因子 r）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！被积函数 x² + y² = r² 与雅可比面积微元 r dr dθ 相乘，得到三次幂 r³ dr dθ。",
+              "极坐标网格的面积放大倍数 |J| 等于 r，dA 必须写成 r dr dθ，不能直接当成 dr dθ。",
+              "x² + y² 等于半径的平方 r² 而不是 r，所以乘上雅可比因子 r 后应当得到 r³。"
+            ],
+            "prerequisite": "分别写出 x² + y² 的极坐标代换与雅可比行列式 |J| = r。"
+          }
+        },
+        {
+          "id": "p153-2",
+          "goal": "第二步：从 x² + y² ≤ 4 与 x, y ≥ 0 读准半半径与象限角限，算出积分并除以 π",
+          "plain": "把两个边界 Trap 一起排雷：第一，圆方程右端是 r² 的上限 4，所以真正的半径只跑到 R = √4 = 2，千万别拿 4 当上限！第二，x, y ≥ 0 把极角锁在第一象限 [0, π/2]。径向积出 4 后乘上角宽 π/2 得到 2π，最后按题目要求除掉 π。",
+          "formula": "\\begin{gathered}0\\le r\\le 2,\\;0\\le\\theta\\le\\frac{\\pi}{2}\\\\[4pt]\\frac{1}{\\pi}\\cdot\\frac{\\pi}{2}\\int_0^2 r^3\\,dr=\\frac{4}{2}=2\\end{gathered}",
+          "detail": "做题顺手核查：r³ 在 [0, 2] 上的原函数是 r⁴/4，代入 r = 2 得 16/4 = 4，除以 2（即乘 π/2 再除 π）正好得到 2。",
+          "check": {
+            "prompt": "关于区域 D: x² + y² ≤ 4, x, y ≥ 0 的极坐标上下限及最终归一化积分值，正确的是？",
+            "choices": [
+              "0 ≤ r ≤ 4, 0 ≤ θ ≤ π/2，最终值为 32",
+              "0 ≤ r ≤ 2, 0 ≤ θ ≤ 2π，最终值为 8",
+              "0 ≤ r ≤ 2, 0 ≤ θ ≤ π/2，最终值为 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "错把 r² ≤ 4 的右端 4 直接当成了半径上限，半径上限应当开方取 R = √4 = 2。",
+              "题目还限制了 x, y ≥ 0（第一象限四分之一圆盘），极角只扫过 π/2 而不是整圈 2π。",
+              "找对了！半径到 2、极角跨度 π/2，径向积分 ∫₀² r³ dr = 4，乘 π/2 得 2π 再除以 π 等于 2。"
+            ],
+            "prerequisite": "从 r² ≤ R² 开方求最大半径 R，并根据象限符号限制定出 θ 区间。"
+          }
+        },
+        {
+          "id": "p153-3",
+          "goal": "第三步：把区域换成半径为 3 的上半圆盘、被积函数换成 √(x² + y²)，练习雅可比因子与象限范围",
+          "plain": "最后做一题微调变式巩固极坐标雅可比：区域 D 改成上半圆盘 x² + y² ≤ 9 且 y ≥ 0，被积函数也换成了距离 r = √(x² + y²)。切记：距离 r 照样要乘面积微元自带的雅可比因子 r，再定好上半圆的角度范围并除以 π！",
+          "formula": "\\begin{gathered}0\\le r\\le 3,\\;0\\le\\theta\\le\\pi\\\\[4pt]\\sqrt{x^2+y^2}\\,dA\\\\[4pt]=r\\cdot r\\,dr\\,d\\theta\\end{gathered}",
+          "detail": "把被积函数 r 与雅可比因子 r 乘在一起变成 r²，积分限上注意上半圆盘只需要条件 y ≥ 0。",
+          "transfer": {
+            "prompt": "迁移练习：在上半圆盘 D 上计算距离函数 √(x² + y²) 的二重积分除以 π。",
+            "promptFormula": "\\begin{gathered}D:\\;x^2+y^2\\le 9,\\;y\\ge 0\\\\[4pt]\\frac{1}{\\pi}\\iint_D\\sqrt{x^2+y^2}\\,dA\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "正负号错了：距离函数 √(x² + y²) = r ≥ 0 且极坐标雅可比因子 r ≥ 0，正半圆盘上的积分除以正数 π 必须为正。",
+            "remediation": "按三步逐一排查：第一，由 x² + y² ≤ 9 开方得出半径上限 R = 3，由 y ≥ 0 得出上半圆盘极角范围 [0, π]；第二，别忘了把被积函数 r 乘上极坐标雅可比因子 r 得到 r² dr dθ；第三，算出径向积分 [r³/3]₀³，再乘极角跨度 π 并除以 π。",
+            "solution": "\\begin{gathered}\\frac{1}{\\pi}\\int_0^\\pi\\!\\int_0^3 r^2\\,dr\\,d\\theta\\\\[4pt]=\\left[\\frac{r^3}{3}\\right]_0^3=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   }
 ]
