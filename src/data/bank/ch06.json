@@ -1721,7 +1721,8 @@
     "id": "p66",
     "lessonId": "multivariable-chain",
     "formulaIds": [
-      "multivariate-chain-rule"
+      "multivariate-chain-rule",
+      "diff-power"
     ],
     "title": "求多条路径合成后的变化率",
     "formula": "z=xy,\\quad x=t^2,\\quad y=3t,\\quad t=1",
@@ -1735,13 +1736,103 @@
     "explanation": "dz/dt=3×2+1×3=9。",
     "errorTag": "multivariable_chain",
     "errorLabel": "多元链式法则与隐函数求导",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "画出变量依赖树：t 通过两条路径分别影响 x 和 y，再共同决定 z",
+        "text": "由多元链式法则，总变化率 dz/dt 等于两条支路导数乘积之和：zₓx′(t) + zᵧy′(t)。",
+        "formula": "\\begin{gathered}\\frac{dz}{dt}\\\\[4pt]=z_x x'(t)+z_y y'(t)\\end{gathered}"
+      },
+      {
+        "change": "分别求出偏导 zₓ = y、zᵧ = x 与中间导数 x′ = 2t、y′ = 3",
+        "text": "在 t = 1 处算出 x = 1、y = 3，于是两条路径分别给出 zₓx′ = 3×2 = 6 与 zᵧy′ = 1×3 = 3。",
+        "formula": "\\begin{gathered}z_x x'=3\\cdot 2=6\\\\[4pt]z_y y'=1\\cdot 3=3\\end{gathered}"
+      },
+      {
+        "change": "把两条路径贡献相加：dz/dt = 6 + 3 = 9",
+        "text": "也可直接代入 z(t) = 3t³ 求导得 9t² = 9，用来交叉验算是否漏项。",
+        "formula": "\\left.\\frac{dz}{dt}\\right|_{t=1}=6+3=9"
+      }
+    ],
+    "teaching": {
+      "target": "掌握多元复合函数沿参数路径的总变化率求法：把每条中间变量支路的乘积相加，不漏项、不乘反。",
+      "prerequisites": [
+        "多元链式法则要求把 z 对各中间变量的偏导乘对应中间变量导数后全部相加",
+        "代值时先用参数 t = 1 算出中间坐标 (x, y) 再代回偏导"
+      ],
+      "strategy": "multivariable-chain-rule-two-paths",
+      "referenceAnswer": 9,
+      "solution": "\\begin{gathered}z_x=y,\\;z_y=x\\\\[4pt]x'(t)=2t,\\;y'(t)=3\\\\[4pt]t=1:\\;x=1,\\;y=3\\\\[4pt]\\frac{dz}{dt}=3(2)+1(3)=9\\end{gathered}",
+      "solutionExplanation": "由链式法则 dz/dt = zₓx′ + zᵧy′ = y(2t) + x(3)；在 t = 1 时 x = 1、y = 3，得 3×2 + 1×3 = 9。",
+      "steps": [
+        {
+          "id": "p66-1",
+          "goal": "第一步：列清从 t 通往 z 的两条变化路径",
+          "plain": "这里的 z 并不直接把 t 写在式子里，而是先靠 x(t) 和 y(t) 两只手牵着走：t 每往前挪一丁点，会同时撬动 x 和 y 发生变化，两条路对 z 的贡献必须加在一起。",
+          "formula": "\\begin{gathered}\\frac{dz}{dt}\\\\[4pt]=z_x\\frac{dx}{dt}+z_y\\frac{dy}{dt}\\end{gathered}",
+          "detail": "切记不要只算其中一条支路，也不要把两条支路直接相乘。",
+          "check": {
+            "prompt": "对于 z = f(x, y) 且 x = x(t)、y = y(t)，总导数 dz/dt 的正确链式展开式是？",
+            "choices": [
+              "zₓ · zᵧ（把两个偏导直接相乘）",
+              "zₓy′ + zᵧx′（交叉错配两项导数）",
+              "zₓx′ + zᵧy′（两条独立支路分别相乘再相加）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两个偏导直接相乘漏掉了中间变量 x(t)、y(t) 各自对 t 的变化率。",
+              "把偏导和对应中间变量对 t 的导数配反了，zₓ 必须配 x′。",
+              "对！x 路贡献 zₓx′、y 路贡献 zᵧy′，两条路径之和才是总变化率。"
+            ],
+            "prerequisite": "画出 t → x → z 与 t → y → z 两条支路，沿路相乘再跨路相加。"
+          }
+        },
+        {
+          "id": "p66-2",
+          "goal": "第二步：算出 t = 1 时各因子数值并检查两条路径的乘积项",
+          "plain": "对 z = xy 分别求偏导得到 zₓ = y、zᵧ = x，再对内层参数函数求导得到 x′ = 2t、y′ = 3。代值时留心：t = 1 不仅决定 x′ 和 y′，还同时决定了此刻 x 和 y 本身落在哪里！",
+          "formula": "\\begin{gathered}t=1\\implies x=1,\\;y=3\\\\[4pt]\\frac{dz}{dt}=3\\times 2+1\\times 3=9\\end{gathered}",
+          "detail": "代入检验法：把 x = t² 和 y = 3t 直接塞进 z = xy 得 z = 3t³，求导 9t² 在 t = 1 恰好也是 9。",
+          "check": {
+            "prompt": "在 t = 1 时，代入 x = t²、y = 3t 后两条路径 zₓx′ 与 zᵧy′ 各自对应的乘积分别是？",
+            "choices": [
+              "1×2 与 3×3",
+              "3×2 与 1×3",
+              "3×1 与 2×3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "这里把 zₓ = y 和 zᵧ = x 的坐标代反了，在 t = 1 时 y = 3 而 x = 1。",
+              "找对了！t = 1 时 x = 1、y = 3，故 zₓx′ = 3×2、zᵧy′ = 1×3，相加恰好给出总变化率。",
+              "不能把 x′ = 2 和 y = 3 的角色混淆，第二项是 zᵧy′ = x(1)·3。"
+            ],
+            "prerequisite": "先求出 t = 1 时的 x、y，再对照 zₓ = y、zᵧ = x 与 x′ = 2t、y′ = 3 代入。"
+          }
+        },
+        {
+          "id": "p66-3",
+          "goal": "第三步：改换幂次路径 x = t³、y = 2t，独立计算 t = 1 时的变化率",
+          "plain": "现在把两条支路换成 x = t³ 和 y = 2t，外层关系仍是 z = xy。用同样的思路把两支路偏导与参数导数配好，在 t = 1 处分别算出两段贡献再相加。",
+          "formula": "\\begin{gathered}z=xy,\\;x=t^3,\\;y=2t\\\\[4pt]\\frac{dz}{dt}=y x'+x y'\\end{gathered}",
+          "detail": "算完两项相加之后，还可以把参数表达式代回 z(t) 求一次一元导数做双重校验。",
+          "transfer": {
+            "prompt": "迁移练习：设 z = xy，其中 x = t³、y = 2t，求 t = 1 时的总导数 dz/dt。",
+            "promptFormula": "\\begin{gathered}z=xy,\\;x=t^3,\\;y=2t\\\\[4pt]\\left.\\frac{dz}{dt}\\right|_{t=1}=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "数值大小对了，但在 t = 1 时坐标与导数全部大于零，两条正向支路相加后变化率应为正数。",
+            "remediation": "先算出 t = 1 时的坐标 x、y 以及内层导数 x′ = 3t²、y′ = 2，再按 dz/dt = zₓx′ + zᵧy′ = yx′ + xy′ 把两项乘积相加。",
+            "solution": "\\begin{gathered}t=1\\implies x=1,\\;y=2\\\\[4pt]x'(1)=3,\\;y'(1)=2\\\\[4pt]\\frac{dz}{dt}=2\\times 3+1\\times 2=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p67",
     "lessonId": "multivariable-chain",
     "formulaIds": [
-      "implicit-partial"
+      "implicit-partial",
+      "diff-power"
     ],
     "title": "求隐式定义的 z 对 y 的偏导",
     "formula": "x^2+2y+z^2=10,\\quad (x,y,z)=(1,0,3)",
@@ -1755,13 +1846,103 @@
     "explanation": "zᵧ=−1/z=−1/3。",
     "errorTag": "multivariable_chain",
     "errorLabel": "多元链式法则与隐函数求导",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "构造三元隐函数 F(x, y, z) = x² + 2y + z² − 10 = 0，确认分母偏导 F_z ≠ 0",
+        "text": "在点 (1, 0, 3) 处算得 F_z = 2z = 6 ≠ 0，隐函数存在且可微。",
+        "formula": "\\begin{gathered}F=x^2+2y+z^2-10\\\\[4pt]F_z=2z=6\\neq 0\\end{gathered}"
+      },
+      {
+        "change": "求对 y 的偏导 Fᵧ = 2，并套用隐函数偏导公式 zᵧ = −Fᵧ / F_z",
+        "text": "也可以直接把 x 当常数、视 z = z(x, y)，方程两边对 y 求偏导得 2 + 2zzᵧ = 0。",
+        "formula": "z_y=-\\frac{F_y}{F_z}=-\\frac{2}{2z}=-\\frac{1}{z}"
+      },
+      {
+        "change": "代入 z = 3，解出 zᵧ = −1/3（小数约 −0.3333）",
+        "text": "负号来自移项或隐函数公式自带的负号，不要漏掉。",
+        "formula": "z_y(1,0)=-\\frac{1}{3}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握隐函数偏导公式 zᵧ = −Fᵧ/F_z 与直接对等式两边求偏导两种做法，牢记公式前面的负号。",
+      "prerequisites": [
+        "隐方程 F(x, y, z) = 0 在 F_z ≠ 0 时有 zᵧ = −Fᵧ / F_z",
+        "对方程两边关于 y 求偏导时需把 x 当常数、把 z 看作依赖 y 的函数并使用链式法则"
+      ],
+      "strategy": "implicit-partial-zy-negative-sign",
+      "referenceAnswer": -0.3333333333333333,
+      "solution": "\\begin{gathered}F=x^2+2y+z^2-10\\\\[4pt]F_y=2,\\quad F_z=2z=6\\\\[4pt]z_y=-\\frac{F_y}{F_z}=-\\frac{2}{6}=-\\frac{1}{3}\\end{gathered}",
+      "solutionExplanation": "令 F(x, y, z) = x² + 2y + z² − 10，算得 Fᵧ = 2、F_z = 2z = 6，代入隐函数偏导公式得 zᵧ = −2/6 = −1/3。",
+      "steps": [
+        {
+          "id": "p67-1",
+          "goal": "第一步：对隐式方程 F(x, y, z) = 0 固定 x 并对 y 求偏导，别漏链式因子与负号",
+          "plain": "x、y、z 被同一个等式捆在一起时，如果想看 z 对 y 的偏导，既可以写成 F(x, y, z) = 0 套公式，也可以把 x 锁成常数、把 z 记成关于 y 的函数，直接对着原方程两边对 y 求偏导！尤其留心含 z² 那一项，求偏导时要用链式法则带出未知的 zᵧ。",
+          "formula": "\\begin{gathered}2+2zz_y=0\\\\[4pt]\\implies z_y=-\\frac{F_y}{F_z}\\end{gathered}",
+          "detail": "无论用直接求导移项，还是套用公式 −Fᵧ/F_z，负号都必然出现；如果忘了负号，符号就会正好反过来。",
+          "check": {
+            "prompt": "把 x 视作常数、z 视作 y 的函数，对 x² + 2y + z² = 10 两边关于 y 求偏导，正确的方程是？",
+            "choices": [
+              "2x + 2 + 2z = 0",
+              "2 + 2zzᵧ = 0",
+              "2 − 2zzᵧ = 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "求对 y 的偏导时 x 被当成常数，x² 求导直接归零；而且 z² 求导必须乘上内层偏导 zᵧ。",
+              "对！x² 导数为 0，2y 导数为 2，z² 按链式法则导为 2zzᵧ，右边常数 10 导数为 0。",
+              "等式求导本身各项之间仍是加号，负号是在下一步把 2 移到等号右侧后才产生的。"
+            ],
+            "prerequisite": "把 x² 与常数 10 对 y 求偏导归零，并对 z² 套用链式法则 2z · zᵧ。"
+          }
+        },
+        {
+          "id": "p67-2",
+          "goal": "第二步：代入点 (1, 0, 3) 的 z 坐标后，验证分母非零并化简比值",
+          "plain": "由隐式关系式解出 zᵧ 之后，再把给定点 (1, 0, 3) 对应坐标代进表达式即可。留神看清题目里究竟谁在分子、谁在分母，不要把 −Fᵧ/F_z 颠倒成 −F_z/Fᵧ！",
+          "formula": "z_y=-\\frac{2}{2\\times 3}=-\\frac{1}{3}",
+          "detail": "答案输入框既支持直接输入分数 -1/3，也支持高精度小数；写分数精确又不易出错。",
+          "check": {
+            "prompt": "套用隐函数偏导公式 zᵧ = −Fᵧ/F_z 在点 (1, 0, 3) 求偏导时，Fᵧ 与 F_z 的值分别是？",
+            "choices": [
+              "Fᵧ = 2，F_z = 6",
+              "Fᵧ = 6，F_z = 2",
+              "Fᵧ = 2，F_z = 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！Fᵧ = 2 而 F_z = 2z = 6 ≠ 0，两者相除再添负号即可得到答案。",
+              "把分子 Fᵧ 和分母 F_z 的值写反了，分母应当是对 z 求偏导后代入 z = 3。",
+              "F_z = 2z 依赖 z 坐标，在 z = 3 处应为 6 而不是常数 2。"
+            ],
+            "prerequisite": "先写出 F = x² + 2y + z² − 10 的偏导 Fᵧ = 2 与 F_z = 2z，再代入 z = 3。"
+          }
+        },
+        {
+          "id": "p67-3",
+          "goal": "第三步：改变隐方程里 y 的系数为 3，独立求一次隐式偏导 zᵧ",
+          "plain": "把原方程里的 2y 改成 3y，点坐标依然取 (1, 0, 3)。注意移项时一定盯稳负号，分子分母约分后可以在输入框填分数或小数！",
+          "formula": "\\begin{gathered}F=x^2+3y+z^2-10\\\\[4pt]z_y=-\\frac{F_y}{F_z}\\end{gathered}",
+          "detail": "记住通用防反检查：分母永远是对目标因变量 z 求偏导得到的 F_z。",
+          "transfer": {
+            "prompt": "迁移练习：曲面方程如下，在点 (1, 0, 3) 处隐式确定 z = z(x, y)，求该点处的偏导数 zᵧ（填小数或分数）。",
+            "promptFormula": "\\begin{gathered}x^2+3y+z^2=10\\\\[4pt](x,y,z)=(1,0,3)\\end{gathered}",
+            "answer": -0.5,
+            "signFeedback": "数值大小对了，但符号反了！隐函数公式 zᵧ = −Fᵧ/F_z 自带负号（因为 3 + 2zzᵧ = 0 移项会变号），请加上负号后再试。",
+            "remediation": "将 x 视为常数对等式两边关于 y 求偏导，得到 3 + 2zzᵧ = 0（或套用 −Fᵧ/F_z），代入 z = 3 算出 F_z 后作商并保留移项负号。",
+            "solution": "\\begin{gathered}F_y=3,\\quad F_z=2z=6\\\\[4pt]z_y=-\\frac{3}{6}=-\\frac{1}{2}=-0.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p68",
     "lessonId": "multivariable-extrema",
     "formulaIds": [
-      "hessian-discriminant"
+      "hessian-discriminant",
+      "diff-power"
     ],
     "title": "计算驻点的二阶判别式 D",
     "formula": "f(x,y)=2x^2+3y^2-xy,\\quad (x,y)=(0,0)",
@@ -1775,14 +1956,99 @@
     "explanation": "D=23，且 fₓₓ>0，因此原点为局部极小点。",
     "errorTag": "multivariable_extrema",
     "errorLabel": "驻点、鞍点与区域最值",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "先求全部二阶偏导数：先算一阶偏导 fₓ = 4x − y 与 fᵧ = 6y − x",
+        "text": "接着分别再求导，得到两个二阶纯偏导 fₓₓ = 4、fᵧᵧ = 6。",
+        "formula": "f_{xx}=4,\\quad f_{yy}=6"
+      },
+      {
+        "change": "再求混合二阶偏导 fₓᵧ = −1（千万注意 −xy 带着负号）",
+        "text": "对 fₓ = 4x − y 再关于 y 求偏导得 −1，代入判别式时混合偏导还要平方。",
+        "formula": "f_{xy}=-1"
+      },
+      {
+        "change": "代入二元极值判别式 D = fₓₓ fᵧᵧ − fₓᵧ² 计算",
+        "text": "算出 D = 4×6 − (−1)² = 24 − 1 = 23 > 0，再看 fₓₓ = 4 > 0 可知 (0, 0) 为局部极小值点。",
+        "formula": "D=4\\times 6-(-1)^2=23"
+      }
+    ],
+    "teaching": {
+      "target": "掌握二元驻点二阶判别式 D = fₓₓfᵧᵧ − fₓᵧ² 的完整求导与计算，并能依据 D 与 fₓₓ 符号判别极值类型。",
+      "prerequisites": [
+        "记住二阶判别式 D = fₓₓfᵧᵧ − fₓᵧ²（混合偏导要平方后相减）",
+        "当 D > 0 且 fₓₓ > 0 时为局部极小点，D > 0 且 fₓₓ < 0 时为局部极大点，D < 0 为鞍点"
+      ],
+      "strategy": "hessian-discriminant-eval-23",
+      "referenceAnswer": 23,
+      "solution": "\\begin{gathered}f_x=4x-y,\\;f_y=6y-x\\\\[4pt]f_{xx}=4,\\;f_{yy}=6,\\;f_{xy}=-1\\\\[4pt]D=4\\times 6-(-1)^2=23\\end{gathered}",
+      "solutionExplanation": "算出 fₓₓ = 4、fᵧᵧ = 6 与 fₓᵧ = −1，代入 D = fₓₓfᵧᵧ − fₓᵧ² 得 24 − 1 = 23。",
+      "steps": [
+        {
+          "id": "p68-1",
+          "goal": "第一步：求全套二阶偏导数，注意交叉项 −xy 在混合偏导中的符号",
+          "plain": "想判断驻点 (0, 0) 是山谷底、山峰顶还是马鞍，要看二阶偏导数拼出的判别式 D。先把一阶偏导算对，再分别求出两个纯二阶偏导和一个混合偏导——留心原始式子里的 −xy 项，只有求混合偏导时它才会冒出来！",
+          "formula": "f_{xx}=4,\\;f_{yy}=6,\\;f_{xy}=-1",
+          "detail": "对于 2x² + 3y² − xy，先算一阶偏导得 (4x − y, 6y − x)，显然唯一驻点正是 (0, 0)。",
+          "check": {
+            "prompt": "对于 f(x, y) = 2x² + 3y² − xy，三个二阶偏导数 fₓₓ、fᵧᵧ、fₓᵧ 分别是？",
+            "choices": [
+              "fₓₓ = 4，fᵧᵧ = 6，fₓᵧ = −1",
+              "fₓₓ = 2，fᵧᵧ = 3，fₓᵧ = −1",
+              "fₓₓ = 4，fᵧᵧ = 6，fₓᵧ = 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！2x² 求两次导得 4，3y² 求两次导得 6，−xy 分别对 x、y 各求一次得 −1。",
+              "把 2x² 求两次导要乘两次系数 2×2 = 4，不要只抄一阶前面的系数 2 和 3。",
+              "混合项前面原本是减号 −xy，对 x 求偏导留 −y，再对 y 求偏导得 −1，不能把负号丢掉。"
+            ],
+            "prerequisite": "先求 fₓ = 4x − y 与 fᵧ = 6y − x，再对 fₓ 分别求关于 x 和 y 的偏导。"
+          }
+        },
+        {
+          "id": "p68-2",
+          "goal": "第二步：套用判别式 D = fₓₓ fᵧᵧ − fₓᵧ² 并依据符号判断驻点类型",
+          "plain": "拿到三个二阶偏导之后，代进判别式 D = fₓₓfᵧᵧ − fₓᵧ²。尤其盯住后面的平方和减号：混合偏导先自己平方（负号平方会变成正 1），然后再从前一项乘积里减去它！",
+          "formula": "D=4\\times 6-(-1)^2=23>0",
+          "detail": "如果手滑写成 24 − (−1) = 25，就是忘了给混合偏导平方，或是把减号弄成了加号！",
+          "check": {
+            "prompt": "算出 D > 0 且 fₓₓ = 4 > 0 时，驻点 (0, 0) 属于哪种几何形态？",
+            "choices": [
+              "因为 fₓₓ > 0，所以是局部极大点（向下弯曲）",
+              "因为 D > 0 且 fₓₓ > 0，所以是局部极小点（周围向上翘起）",
+              "只要出现交叉项 −xy 就一定是鞍点"
+            ],
+            "correct": 1,
+            "feedback": [
+              "开口方向弄反了！一维抛物线 y = 4x² 也是二阶导大于 0 向上翘，对应谷底极小值。",
+              "找对了！D > 0 说明各个方向弯向同一侧，再由 fₓₓ > 0 锁定开口朝上，所以是局部极小值点。",
+              "交叉项只把主轴稍微拧斜；只有当 fₓᵧ² 强到压过 fₓₓfᵧᵧ 使 D < 0 时才会变成鞍点。"
+            ],
+            "prerequisite": "记住规则：D > 0 同向弯（fₓₓ > 0 为极小，fₓₓ < 0 为极大），D < 0 才是鞍点。"
+          }
+        },
+        {
+          "id": "p68-3",
+          "goal": "第三步：换一组新系数求二次型在原点驻点的二阶判别式 D",
+          "plain": "换成 f(x, y) = x² + 4y² − 2xy，它在原点同样有驻点 (0, 0)。依次算出两个二阶纯偏导和一个混合偏导，代进 D = fₓₓfᵧᵧ − fₓᵧ²，特别注意把混合偏导平方后再相减！",
+          "formula": "D=f_{xx}f_{yy}-f_{xy}^2",
+          "detail": "二次项求两次导会多乘一个 2，最后记得先给混合偏导数平方后再作减法。",
+          "transfer": {
+            "prompt": "迁移练习：求函数 f(x, y) = x² + 4y² − 2xy 在驻点 (0, 0) 处的二阶判别式 D。",
+            "answer": 12,
+            "signFeedback": "数值大小对了，但在本题中 fₓₓfᵧᵧ 大于 fₓᵧ²，两项相减所得判别式 D 应为正数。",
+            "remediation": "分别求出二次项的二阶纯偏导 fₓₓ、fᵧᵧ（注意平方项二次求导会乘 2）以及交叉项 −2xy 的混合偏导 fₓᵧ，再代入 D = fₓₓfᵧᵧ − fₓᵧ² 计算。",
+            "solution": "\\begin{gathered}f_{xx}=2,\\;f_{yy}=8,\\;f_{xy}=-2\\\\[4pt]D=2\\times 8-(-2)^2\\\\[4pt]=16-4=12\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p69",
     "lessonId": "multivariable-extrema",
-    "formulaIds": [
-      "hessian-discriminant"
-    ],
     "title": "求圆盘上的最大值",
     "formula": "f(x,y)=x^2+y^2,\\quad x^2+y^2\\le4",
     "answer": 4,
@@ -1795,13 +2061,103 @@
     "explanation": "全局最大值为 4，在边界圆周上取得。",
     "errorTag": "multivariable_extrema",
     "errorLabel": "驻点、鞍点与区域最值",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "先检查闭圆盘内部的驻点：解方程组 fₓ = 2x = 0 与 fᵧ = 2y = 0",
+        "text": "唯一内部驻点在原点 (0, 0)，该处取最小值 f(0, 0) = 0。",
+        "formula": "\\begin{gathered}f_x=2x=0,\\;f_y=2y=0\\\\[4pt]\\implies f(0,0)=0\\end{gathered}"
+      },
+      {
+        "change": "求闭有界区域上的全局最大值，必须同时考察边界圆周 x² + y² = 4",
+        "text": "目标函数 f(x, y) = x² + y² 正好就是点到原点距离的平方，在圆盘内处处不超过 4。",
+        "formula": "\\begin{gathered}x^2+y^2\\le 4\\\\[4pt]\\implies f(x,y)\\le 4\\end{gathered}"
+      },
+      {
+        "change": "比较内部驻点值 0 与边界最大值 4，确定全局最大值为 4",
+        "text": "边界圆周 x² + y² = 4 上每一点（例如 (2, 0)）都恰好取到全局最大值 4。",
+        "formula": "\\max_{x^2+y^2\\le 4}(x^2+y^2)=4"
+      }
+    ],
+    "teaching": {
+      "target": "掌握闭有界区域上求连续函数全局最值的标准流程：先查内部驻点，再单独考察边界圆周并对比大小。",
+      "prerequisites": [
+        "闭有界区域上的连续函数必能取到全局最大值与最小值，最值既可能在内部驻点，也可能落在区域边界上",
+        "原点到 (x, y) 距离平方为 x² + y²，在圆盘 x² + y² ≤ R² 上边界处取到上限 R²"
+      ],
+      "strategy": "closed-disk-boundary-global-max",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}\\nabla f=(2x,2y)=(0,0)\\\\[4pt]f(0,0)=0\\\\[4pt]x^2+y^2=4\\implies f=4\\\\[4pt]\\max f=4\\end{gathered}",
+      "solutionExplanation": "内部唯一驻点 (0, 0) 处值为 0（局部极小）；在圆周边界 x² + y² = 4 上恒取 4，比大得全局最大值为 4。",
+      "steps": [
+        {
+          "id": "p69-1",
+          "goal": "第一步：检查圆盘内部驻点 (0, 0)，认清为何不能漏看边界",
+          "plain": "求闭圆盘 x² + y² ≤ 4 上的最大值，先按常规求导找内部驻点：令一阶偏导 (2x, 2y) = (0, 0) 只找到原点 (0, 0)。可原点处函数值反而是碗底极小值 0，根本不是最大值！那真正的最大值藏在哪里？",
+          "formula": "\\begin{gathered}f_x=2x=0,\\;f_y=2y=0\\\\[4pt]f(0,0)=0\\end{gathered}",
+          "detail": "如果只算内部驻点就下结论，很容易误以为没有最大值或错把极小值当答案。",
+          "check": {
+            "prompt": "对于闭圆盘 x² + y² ≤ 4 上的函数 f(x, y) = x² + y²，内部驻点 (0, 0) 给出极小值 0，那么全局最大值必须从哪里找？",
+            "choices": [
+              "因为没有内部极大驻点，所以圆盘上不存在最大值",
+              "必须考察区域边界圆周 x² + y² = 4 并与内部驻点比较",
+              "再计算原点二阶判别式 D 就能直接算出最大值"
+            ],
+            "correct": 1,
+            "feedback": [
+              "闭有界区域上的连续函数必定有最大值，找不到内部极大驻点恰恰说明最大值落在了边界上。",
+              "对！求闭区域最值一定要把“内部驻点”和“边界最值”放在同一张表里比较大小。",
+              "二阶判别式只刻画驻点附近的局部弯向，不能决定区域边界处能达到的最高值。"
+            ],
+            "prerequisite": "记住闭有界区域求最值法则：内部驻点之外，必须检查闭区域的边界线。"
+          }
+        },
+        {
+          "id": "p69-2",
+          "goal": "第二步：从距离平方的几何含义理解边界圆周为什么给出全局最大值",
+          "plain": "把目光移到圆盘最外圈边界 x² + y² = 4。仔细看目标函数本身和约束边界的关系——它正好衡量平面上点到原点距离的平方，因此圆盘内部任何点都不会超过圆周上的取值，在边界每一点都能取到上限！",
+          "formula": "\\begin{gathered}x^2+y^2\\le 4\\\\[4pt]\\implies \\max f=4\\end{gathered}",
+          "detail": "例如在边界点 (2, 0) 或 (0, 2) 上都有 f = 4，且整个闭圆盘里找不到比它更大的值。",
+          "check": {
+            "prompt": "在边界圆周 x² + y² = 4 上，为什么函数值 f(x, y) = x² + y² 能达到闭圆盘上的全局最大值？",
+            "choices": [
+              "因为圆周上恰好使两个一阶偏导同时为零",
+              "因为只有坐标轴交点能取到，其余边界点更小",
+              "因为圆周上各点到原点距离平方恒等于圆盘半径平方，严格大于内部各点"
+            ],
+            "correct": 2,
+            "feedback": [
+              "偏导数 (2x, 2y) 只在原点 (0, 0) 才同时为零，边界圆周上并不满足驻点条件。",
+              "整条圆周 x² + y² = 4 上各处距离原点的平方完全一样，与方向角度无关。",
+              "找对了！沿着整圈边界圆周 f 恒取圆盘半径的平方，再比较内部驻点 0 就锁定全局最大值。"
+            ],
+            "prerequisite": "从到原点的距离平方角度对比圆周边界与圆盘内部点。"
+          }
+        },
+        {
+          "id": "p69-3",
+          "goal": "第三步：将边界半径换成 3 并加常数偏置 +3，求闭圆盘上的最大值",
+          "plain": "换成在闭圆盘 x² + y² ≤ 9 上求 f(x, y) = x² + y² + 3 的最大值：先检验内部驻点 (0, 0) 的极小值，再把目光移到边界圆周 x² + y² = 9 上，千万别忘了加上后面那个常数 +3！",
+          "formula": "\\begin{gathered}f(x,y)=x^2+y^2+3\\\\[4pt]x^2+y^2\\le 9\\end{gathered}",
+          "detail": "不要把边界方程里的 9 先开根号当成 x² + y² 的值，也别漏加常数偏置 3。",
+          "transfer": {
+            "prompt": "迁移练习：求下列函数在给定闭圆盘上的全局最大值。",
+            "promptFormula": "\\begin{gathered}f(x,y)=x^2+y^2+3\\\\[4pt]x^2+y^2\\le 9\\end{gathered}",
+            "answer": 12,
+            "signFeedback": "数值大小对了，但闭圆盘上 x² + y² + 3 处处严格大于零，全局最大值不可能是负数。",
+            "remediation": "内部驻点 (0, 0) 给出极小值；边界圆周上满足 x² + y² = 9，把这一整体代入目标式再加上常数项 3，与内部驻点比较大小。",
+            "solution": "\\begin{gathered}f(0,0)=3\\\\[4pt]x^2+y^2=9\\implies f=9+3=12\\\\[4pt]\\max f=12\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p70",
     "lessonId": "constrained-extrema",
     "formulaIds": [
-      "lagrange-multiplier"
+      "lagrange-multiplier",
+      "gradient-2d"
     ],
     "title": "求给定直线约束下的最大值",
     "formula": "f=xy,\\quad x+y=8",
@@ -1815,13 +2171,103 @@
     "explanation": "最大值为 16，在 (4,4) 取得。",
     "errorTag": "constrained_extrema",
     "errorLabel": "条件极值与拉格朗日乘数法",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "写出目标函数与约束条件各自的梯度：∇f = (y, x)，∇g = (1, 1)",
+        "text": "由拉格朗日乘数法 ∇f = λ∇g，列出驻点方程组 y = λ 与 x = λ。",
+        "formula": "\\begin{gathered}(y,x)=\\lambda(1,1)\\\\[4pt]\\implies x=y=\\lambda\\end{gathered}"
+      },
+      {
+        "change": "将关系式 x = y 代入约束方程 x + y = 8，解出候选极值点 (4, 4)",
+        "text": "条件驻点必须同时满足梯度平行条件和原始约束等式，缺一不可。",
+        "formula": "x+x=8\\implies x=y=4"
+      },
+      {
+        "change": "沿约束配方验证：xy = x(8 − x) = 16 − (x − 4)²，确认为最大值 16",
+        "text": "乘数法只给出候选驻点；沿约束代入写成完全平方式，能严格证明该处确为全局最大而非极小或鞍点。",
+        "formula": "xy=16-(x-4)^2\\le 16"
+      }
+    ],
+    "teaching": {
+      "target": "掌握单等式约束下拉格朗日乘数法“列 ∇f = λ∇g、联立约束解候选点、再沿约束验证极值性质”完整三步。",
+      "prerequisites": [
+        "拉格朗日乘数方程 ∇f = λ∇g 意味着目标梯度与约束梯度平行，即 fₓ = λgₓ 且 fᵧ = λgᵧ",
+        "解出候选点后还需沿约束代回比较或配方，才能确认究竟是最大还是最小"
+      ],
+      "strategy": "lagrange-max-product-linear-sum",
+      "referenceAnswer": 16,
+      "solution": "\\begin{gathered}\\nabla f=(y,x)=\\lambda(1,1)\\\\[4pt]\\implies x=y,\\;x+y=8\\\\[4pt]\\implies x=y=4\\\\[4pt]\\max f=4\\times 4=16\\end{gathered}",
+      "solutionExplanation": "由梯度共线 ∇f = λ∇g 得 y = x，联立约束 x + y = 8 解得候选点 (4, 4)；沿约束 xy = 16 − (x − 4)² 确认最大值为 16。",
+      "steps": [
+        {
+          "id": "p70-1",
+          "goal": "第一步：由拉格朗日乘数方程 ∇f = λ∇g 消去乘数 λ，找出 x 与 y 的比例关系",
+          "plain": "只能贴着直线 x + y = 8 移动时，极值点处的目标等高线一定恰好与约束直线相切，也就是两条法向量 ∇f 和 ∇g 必须平行成倍数！先分别求出 f = xy 和 g = x + y 的梯度，把它们按分量列等式消去 λ。",
+          "formula": "\\begin{gathered}(y,x)=\\lambda(1,1)\\\\[4pt]\\implies x=y\\end{gathered}",
+          "detail": "切勿忘记先检查约束梯度 ∇g = (1, 1) 非零；本题它是常向量，乘数法完全适用。",
+          "check": {
+            "prompt": "对目标 f = xy 与约束 g(x, y) = x + y = 8 列出拉格朗日方程 ∇f = λ∇g 后，消去参数 λ 得到什么关系？",
+            "choices": [
+              "x + y = 0（两变量互为相反数）",
+              "xy = 1（两变量互为倒数）",
+              "x = y（因为 y = λ 且 x = λ）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "∇f = (y, x) 与 ∇g = (1, 1) 平行给出 y = λ 和 x = λ，两个坐标应同号相等而不是互为相反数。",
+              "求 xy 偏导并不会产生乘积等于 1 的约束，x 与 y 各自等于同一个 λ。",
+              "对！由 y = λ 与 x = λ 立刻消去 λ 得到 x = y，随后代入约束即可求出具体点。"
+            ],
+            "prerequisite": "分别计算 ∇f = (fₓ, fᵧ) 与 ∇g = (gₓ, gᵧ)，令对应分量成 λ 倍关系。"
+          }
+        },
+        {
+          "id": "p70-2",
+          "goal": "第二步：联立约束得候选点 (4, 4)，并用配方验证它确实是最大值",
+          "plain": "把刚才推出的等量关系代回约束 x + y = 8，马上锁定唯一候选驻点 (4, 4)。但拉格朗日乘数法本身不能区分最大还是最小，怎么一眼确定它真是“最大值”而不是“最小值”？把约束 y = 8 − x 代回目标式配方就能看穿！",
+          "formula": "\\begin{gathered}x+x=8\\implies x=y=4\\\\[4pt]xy=16-(x-4)^2\\le 16\\end{gathered}",
+          "detail": "当 x 跑远时（例如 x = 10, y = −2），乘积 xy = −20 可以一直往负无穷掉，因此只有最大值 16 而没有全局最小值。",
+          "check": {
+            "prompt": "将约束 y = 8 − x 代回目标式 f = xy 并配方成 16 − (x − 4)²，这说明候选点 (4, 4) 的性质是？",
+            "choices": [
+              "因 (x − 4)² ≥ 0，所以 f 恒不超过 16，该点确为全局最大值点",
+              "因 (x − 4)² ≥ 0，所以 f 恒不小于 16，该点是极小值点",
+              "无法判断，必须再对二元原函数算判别式 D = −1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！减去一个非负平方项只会越减越小，因此 x = 4 处恰好顶到全局最高值。",
+              "配方项 −(x − 4)² 前面带负号，它给出的是上界而不是下界。",
+              "无约束判别式 D 对条件极值无效！直接沿约束代入或配方才是判别单约束极值的可靠手段。"
+            ],
+            "prerequisite": "观察 16 − (x − 4)² 中平方项前面的负号，判断它是 ≤ 16 还是 ≥ 16。"
+          }
+        },
+        {
+          "id": "p70-3",
+          "goal": "第三步：把线性约束的和改为 10，独立用拉格朗日乘数法求乘积最大值",
+          "plain": "现在把约束条件改为 x + y = 10，目标函数依旧是 f = xy。沿用“梯度平行推出 x = y → 代回新约束解候选点 → 配方核对最大值”三步走完！",
+          "formula": "\\begin{gathered}\\nabla f=\\lambda\\nabla g\\\\[4pt]x+y=10\\end{gathered}",
+          "detail": "顺便体会矩形定周长时，长等于宽的正方形总能围出最大面积。",
+          "transfer": {
+            "prompt": "迁移练习：在约束条件 x + y = 10 下，求目标函数 f = xy 的最大值。",
+            "promptFormula": "\\max xy,\\quad x+y=10",
+            "answer": 25,
+            "signFeedback": "数值大小对了，但在正半轴交点上乘积 x·y 两个因子皆正，最大目标值应为正数。",
+            "remediation": "由梯度平行条件 ∇f = λ∇g 得出 x 与 y 相等，代回新约束 x + y = 10 解出 x 和 y 后相乘，并配方验证它是上界最大值。",
+            "solution": "\\begin{gathered}(y,x)=\\lambda(1,1)\\implies x=y\\\\[4pt]x+y=10\\implies x=y=5\\\\[4pt]\\max f=5\\times 5=25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p71",
     "lessonId": "constrained-extrema",
     "formulaIds": [
-      "lagrange-multiplier"
+      "lagrange-multiplier",
+      "gradient-2d"
     ],
     "title": "求线性约束下的最小目标值",
     "formula": "f=x^2+y^2,\\quad x+y=2",
@@ -1835,7 +2281,96 @@
     "explanation": "目标沿约束等于 2(x−1)²+2，最小值为 2。",
     "errorTag": "constrained_extrema",
     "errorLabel": "条件极值与拉格朗日乘数法",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "写出梯度方程 ∇f = λ∇g，得到 (2x, 2y) = λ(1, 1)",
+        "text": "两分量联立立即给出 2x = 2y，即候选点满足 x = y。",
+        "formula": "\\begin{gathered}(2x,2y)=\\lambda(1,1)\\\\[4pt]\\implies 2x=2y\\implies x=y\\end{gathered}"
+      },
+      {
+        "change": "将 x = y 代入线性约束 x + y = 2，解出唯一候选点 (1, 1)",
+        "text": "从几何上看，x² + y² 是点到原点距离平方，(1, 1) 正是直线 x + y = 2 离原点最近的垂足。",
+        "formula": "x+x=2\\implies x=y=1"
+      },
+      {
+        "change": "沿约束配方确认极小性：x² + (2 − x)² = 2(x − 1)² + 2 ≥ 2",
+        "text": "平方项前面系数 +2 > 0，证明在 (1, 1) 处取得全局最小值 2。",
+        "formula": "\\begin{gathered}x^2+(2-x)^2\\\\[4pt]=2(x-1)^2+2\\ge 2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "会用拉格朗日乘数法结合沿约束配方，求二次目标函数在直线约束下的最小值，并理解“最近点投影”几何意义。",
+      "prerequisites": [
+        "对 f = x² + y² 与约束 g = x + y = c，拉格朗日乘数方程给出 2x = 2y",
+        "代入约束化为开口朝上的抛物线后，可严格确认候选点取得全局最小值"
+      ],
+      "strategy": "lagrange-min-norm-sq-linear",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}(2x,2y)=\\lambda(1,1)\\implies x=y\\\\[4pt]x+y=2\\implies x=y=1\\\\[4pt]f=2(x-1)^2+2\\\\[4pt]\\min f=1^2+1^2=2\\end{gathered}",
+      "solutionExplanation": "乘数方程给出 2x = 2y = λ，联立约束 x + y = 2 得 (1, 1)；沿约束配方为 2(x − 1)² + 2 ≥ 2，故最小值为 2。",
+      "steps": [
+        {
+          "id": "p71-1",
+          "goal": "第一步：列出乘数方程 (2x, 2y) = λ(1, 1) 并联立约束找候选点",
+          "plain": "这次目标换成了原点到点 (x, y) 距离的平方 x² + y²，约束仍是一条直线 x + y = 2。先分别算出两个梯度再令它们平行：这一步同样能先消掉辅助乘数 λ，然后代回直线方程锁出唯一的候选驻点坐标。",
+          "formula": "\\begin{gathered}2x=\\lambda,\\;2y=\\lambda\\\\[4pt]\\implies x=y=1\\end{gathered}",
+          "detail": "直线 x + y = 2 上的点可以往斜上方或斜下方无限走远（距离平方趋向 +∞），所以它存在最小值而不存在最大值。",
+          "check": {
+            "prompt": "对目标 f = x² + y² 与约束 g = x + y = 2 联立 ∇f = λ∇g 与约束方程，解得的唯一候选点 (x, y) 是？",
+            "choices": [
+              "(1, 1)",
+              "(2, 0)",
+              "(1/2, 1/2)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！2x = λ 与 2y = λ 推出 x = y，再代入 x + y = 2 得 (1, 1)。",
+              "(2, 0) 虽然满足 x + y = 2，但梯度 (4, 0) 与约束法向量 (1, 1) 并不平行。",
+              "(1/2, 1/2) 虽然满足 x = y，但两者之和等于 1，不满足约束 x + y = 2。"
+            ],
+            "prerequisite": "先由 2x = 2y 得到 x = y，再把 y 换成 x 代入约束方程 x + y = 2。"
+          }
+        },
+        {
+          "id": "p71-2",
+          "goal": "第二步：沿约束配方或用几何垂直距离确认最小性",
+          "plain": "为什么肯定候选点 (1, 1) 算出来的一定是最小值而非最大值？我们把 y = 2 − x 直接代回 x² + y² 展开再配个完全平方，就能看清沿着约束直线移动时目标值到底怎么变。",
+          "formula": "\\begin{gathered}f=x^2+(2-x)^2\\\\[4pt]=2(x-1)^2+2\\end{gathered}",
+          "detail": "几何上，直线 x + y = 2 到原点的垂直距离为 |−2|/√(1²+1²) = √2，其平方正好等于 2！",
+          "check": {
+            "prompt": "把 y = 2 − x 代入 f = x² + y² 并配方后，为什么能确认此处一定是全局最小值？",
+            "choices": [
+              "因为原目标函数在无约束时只有一个驻点 (0, 0)",
+              "因为配方后平方项系数是负数 −2",
+              "因为沿约束化成了 2(x − 1)² + 2，开口朝上且非负平方项取 0 时最低"
+            ],
+            "correct": 2,
+            "feedback": [
+              "无约束驻点 (0, 0) 根本不落在约束直线 x + y = 2 上，判断条件极值必须看沿约束的展开式。",
+              "展开式 2x² − 4x + 4 二次项系数是正数 +2，配方后平方项前面同样是正号。",
+              "找对了！2(x − 1)² ≥ 0 始终非负，只有 x = 1 时使平方项归零，确保此处取得全局最小值。"
+            ],
+            "prerequisite": "展开 x² + (2 − x)² 得到 2x² − 4x + 4，观察二次项正负并配方。"
+          }
+        },
+        {
+          "id": "p71-3",
+          "goal": "第三步：把约束直线平移到 x + y = 6，计算原点到新直线的最小距离平方",
+          "plain": "现在把约束换成距离原点更远的直线 x + y = 6，依然求 f = x² + y² 的最小值！记住两件事：一是先求候选点，二是把两个坐标各自平方后再相加（别忘了平方，也别只留下一项）。",
+          "formula": "\\min(x^2+y^2),\\quad x+y=6",
+          "detail": "也可以用点到直线距离公式算出垂直距离 d 再平方 d²，正好与拉格朗日乘数法结果相互印证。",
+          "transfer": {
+            "prompt": "迁移练习：在约束条件 x + y = 6 下，求目标函数 f = x² + y² 的最小值。",
+            "promptFormula": "\\min(x^2+y^2),\\quad x+y=6",
+            "answer": 18,
+            "signFeedback": "数值大小对了，但 x² + y² 是两个实数的平方和，结果必定非负，请去掉负号。",
+            "remediation": "由梯度方程 (2x, 2y) = λ(1, 1) 推出 x 与 y 相等，代入新约束 x + y = 6 解出候选点坐标，再代入 x² + y² 各自平方后相加。",
+            "solution": "\\begin{gathered}(2x,2y)=\\lambda(1,1)\\implies x=y\\\\[4pt]x+y=6\\implies x=y=3\\\\[4pt]\\min f=3^2+3^2=18\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p72",
