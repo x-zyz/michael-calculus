@@ -2376,7 +2376,8 @@
     "id": "p72",
     "lessonId": "multivariable-economics",
     "formulaIds": [
-      "partial-elasticity"
+      "diff-power",
+      "sum"
     ],
     "title": "求资本的边际产量",
     "formula": "Q(K,L)=5K+2KL,\\quad (K,L)=(2,3)",
@@ -2390,7 +2391,95 @@
     "explanation": "资本的边际产量等于 11。",
     "errorTag": "multivariable_economics",
     "errorLabel": "边际产量与偏弹性",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "资本的边际产量 MP_K 定义为固定劳动投入 L 时产量 Q 对资本 K 的一阶偏导",
+        "text": "算对 K 的偏导时，L 视作不变的常数系数，交叉项 2KL 对 K 求偏导留下 2L。",
+        "formula": "MP_K=\\frac{\\partial Q}{\\partial K}=5+2L"
+      },
+      {
+        "change": "将给定投入水平 (K, L) = (2, 3) 中的 L = 3 代入偏导表达式",
+        "text": "虽然 MP_K 表达式里恰好不含 K，但它依赖劳动投入 L = 3（别误代入 K = 2）。",
+        "formula": "\\left.\\frac{\\partial Q}{\\partial K}\\right|_{(2,3)}=5+2\\times 3"
+      },
+      {
+        "change": "算出资本边际产量 5 + 6 = 11",
+        "text": "含义是保持劳动 L = 3 不变时，资本 K 每增加 1 个微小单位，产量大约增加 11 单位。",
+        "formula": "MP_K(2,3)=5+6=11"
+      }
+    ],
+    "teaching": {
+      "target": "理解生产函数中“资本边际产量 MP_K 即固定劳动 L 时 ∂Q/∂K”的经济含义，并准确代回对应投入量。",
+      "prerequisites": [
+        "资本的边际产量 MP_K 等于产量函数 Q(K, L) 对资本 K 的一阶偏导数 ∂Q/∂K",
+        "对含交叉项 KL 的线性函数求 ∂Q/∂K 后，结果仍依赖劳动投入量 L"
+      ],
+      "strategy": "marginal-product-capital-partial",
+      "referenceAnswer": 11,
+      "solution": "\\begin{gathered}MP_K=\\frac{\\partial Q}{\\partial K}=5+2L\\\\[4pt]MP_K(2,3)=5+2\\times 3\\\\[4pt]=5+6=11\\end{gathered}",
+      "solutionExplanation": "固定劳动 L 对资本 K 求偏导得 ∂Q/∂K = 5 + 2L，代入 (K, L) = (2, 3) 中的 L = 3 得 5 + 6 = 11。",
+      "steps": [
+        {
+          "id": "p72-1",
+          "goal": "第一步：把经济术语“资本的边际产量”翻译成对应的偏导数算子",
+          "plain": "生产车间里同时投入了机器资本 K 和工人劳动 L。想知道“维持工人人数不变时，再多加一点机器能带来多少增量产出速度”，在微积分里对应的并不是平均产量，而是固定另一个要素时的瞬时偏变化率！",
+          "formula": "MP_K=\\frac{\\partial Q}{\\partial K}",
+          "detail": "边际产量的量纲是“每单位资本对应的产出”（产量/资本），不要与无量纲的百分比偏弹性 (K/Q)(∂Q/∂K) 混淆。",
+          "check": {
+            "prompt": "对于两要素生产函数 Q(K, L)，资本的边际产量 MP_K 对应的数学定义是？",
+            "choices": [
+              "总产量除以资本投入，即平均产量 Q/K",
+              "把劳动看作资本的函数求偏导 ∂L/∂K",
+              "保持劳动 L 固定不动，产量对资本求偏导 ∂Q/∂K"
+            ],
+            "correct": 2,
+            "feedback": [
+              "Q/K 是平均每单位资本对应的平均产量，而边际产量衡量的是一阶增量变化率。",
+              "生产函数把 Q 写作关于 K 和 L 的函数，边际产量是输出 Q 对投入要素 K 的变化率。",
+              "对！固定劳动 L 考察 Q 随 K 变化的瞬时速率 ∂Q/∂K，正是资本的边际产量。"
+            ],
+            "prerequisite": "区分平均产量 Q/K、边际产量 ∂Q/∂K 与产量偏弹性 (K/Q)(∂Q/∂K)。"
+          }
+        },
+        {
+          "id": "p72-2",
+          "goal": "第二步：对 5K + 2KL 关于 K 求偏导，注意代值时要代入 L = 3",
+          "plain": "固定 L 当常数来求对 K 的偏导：第一项只留系数，第二项 2KL 同样把 K 导掉、留下其余乘数。有趣的是算出来的公式里偏偏看不见 K 而只剩 L——千万别习惯性拿横坐标去硬代，老老实实盯住字母把 L = 3 放进去！",
+          "formula": "\\begin{gathered}\\frac{\\partial Q}{\\partial K}=5+2L\\\\[4pt]\\implies 5+2\\times 3=11\\end{gathered}",
+          "detail": "直观解释：有 3 位工人协作时，每台新机器配齐人手后能产生额外 2×3 = 6 的协同增益。",
+          "check": {
+            "prompt": "对 Q(K, L) = 5K + 2KL 求偏导 ∂Q/∂K 并代入点 (K, L) = (2, 3) 时，得到的表达式和求和两项是？",
+            "choices": [
+              "5 + 2K；代入 K = 2 得 5 + 4",
+              "5 + 2L；代入 L = 3 得 5 + 6",
+              "5K + 2L；同时代入两点得 10 + 6"
+            ],
+            "correct": 1,
+            "feedback": [
+              "关于 K 求偏导时 K 导成 1 并留住系数 2L，而不是留下 K。",
+              "找对了！∂Q/∂K = 5 + 2L，再把点 (2, 3) 中的 L = 3 代入得 5 + 6。",
+              "5K 对 K 求导变成 5，求完导之后常数项不再乘上 K = 2。"
+            ],
+            "prerequisite": "先固定 L 对 5K + 2KL 求 K 的导数，再对照坐标代回剩余变量。"
+          }
+        },
+        {
+          "id": "p72-3",
+          "goal": "第三步：改换投入点 (2, 5) 与新生产函数，再算一次资本边际产量",
+          "plain": "换成新的生产函数 Q(K, L) = 4K + 3KL，投入点变为 (K, L) = (2, 5)。先固定 L 求出资本边际产量表达式，代值时再度盯稳到底该代 K 还是代 L！",
+          "formula": "\\begin{gathered}Q(K,L)=4K+3KL\\\\[4pt]MP_K=\\frac{\\partial Q}{\\partial K}\\end{gathered}",
+          "detail": "顺手算一算：工人增加到 5 位之后，协同边际贡献也同步放大了。",
+          "transfer": {
+            "prompt": "迁移练习：设生产函数 Q(K, L) = 4K + 3KL，求投入水平 (K, L) = (2, 5) 处资本的边际产量。",
+            "answer": 19,
+            "signFeedback": "数值大小对了，但在正投入下两项系数均正，资本边际产量不可能是负数。",
+            "remediation": "先将 L 视为常数对 Q = 4K + 3KL 关于 K 求偏导得到 4 + 3L，再把给定点 (K, L) = (2, 5) 中的 L 值代入计算。",
+            "solution": "\\begin{gathered}MP_K=\\frac{\\partial Q}{\\partial K}=4+3L\\\\[4pt]MP_K(2,5)=4+3\\times 5=19\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p73",
@@ -2410,11 +2499,105 @@
     "explanation": "对 q 的偏弹性为 3×2/30=1/5；这里它为正。",
     "errorTag": "multivariable_economics",
     "errorLabel": "边际产量与偏弹性",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "写出需求量 Q 对另一种商品价格 q 的交叉价格偏弹性定义式",
+        "text": "交叉价格偏弹性反映 q 变动 1% 时 Q 的相对变动百分比，等于 (q/Q)·(∂Q/∂q)。",
+        "formula": "E_q=\\frac{q}{Q}\\frac{\\partial Q}{\\partial q}"
+      },
+      {
+        "change": "算出偏导 ∂Q/∂q = 3 以及给定点 (p, q) = (3, 2) 处的总需求量 Q = 30",
+        "text": "先算 Q(3, 2) = 30 − 2×3 + 3×2 = 30，注意 −6 与 +6 刚好抵消。",
+        "formula": "\\begin{gathered}\\frac{\\partial Q}{\\partial q}=3\\\\[4pt]Q(3,2)=30-6+6=30\\end{gathered}"
+      },
+      {
+        "change": "代回弹性公式计算比值：(2/30)×3 = 6/30 = 1/5 = 0.2",
+        "text": "交叉弹性为正（0.2 > 0），说明当另一商品价格 q 上涨时本商品需求 Q 随之上升，二者互为替代品。",
+        "formula": "E_q=\\frac{2}{30}\\times 3=\\frac{1}{5}=0.2"
+      }
+    ],
+    "teaching": {
+      "target": "掌握需求交叉价格偏弹性 E_q = (q/Q)(∂Q/∂q) 的完整计算流程，分清两个价格变量并先算准该点需求量 Q。",
+      "prerequisites": [
+        "偏弹性无量纲，用 (自变量 / 因变量) 乘以对应偏导数构成相对变化率之比",
+        "计算前必须在给定价格点先求全对总需求量 Q，不要错用截距常数 30 未验算直接代"
+      ],
+      "strategy": "cross-price-partial-elasticity",
+      "referenceAnswer": 0.2,
+      "solution": "\\begin{gathered}\\frac{\\partial Q}{\\partial q}=3\\\\[4pt]Q(3,2)=30-2(3)+3(2)=30\\\\[4pt]E_q=\\frac{q}{Q}\\frac{\\partial Q}{\\partial q}\\\\[4pt]=\\frac{2}{30}\\times 3=0.2\\end{gathered}",
+      "solutionExplanation": "求得 ∂Q/∂q = 3 与 Q(3, 2) = 30，代入偏弹性公式 E_q = (q/Q)(∂Q/∂q) = (2/30)×3 = 1/5 = 0.2。",
+      "steps": [
+        {
+          "id": "p73-1",
+          "goal": "第一步：选对交叉价格偏弹性的数学公式结构",
+          "plain": "线性需求函数里同时有自身价格 p 和另一种商品价格 q。只看偏导 ∂Q/∂q = 3 还带着单位、会受计价货币和斤两影响；为了去掉单位，得拿相对增量比例来衡量——看看题目要的“对 q 的偏弹性”应该怎么乘比值系数！",
+          "formula": "E_q=\\frac{q}{Q}\\frac{\\partial Q}{\\partial q}",
+          "detail": "在交叉弹性分析中不额外加负号：正号表示替代品（别人涨价我卖得更多），负号表示互补品。",
+          "check": {
+            "prompt": "需求量 Q(p, q) 在点 (3, 2) 处关于另一商品价格 q 的交叉价格偏弹性公式是？",
+            "choices": [
+              "直接等于 ∂Q/∂q，不需要乘上坐标比值",
+              "(q / Q) · (∂Q/∂q)，将偏导乘以价格与需求之比",
+              "−(p / Q) · (∂Q/∂p)，必须对自身价格求导并加负号"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只算 ∂Q/∂q 是绝对边际效应，偏弹性必须再乘上 q/Q 消掉量纲变成百分比之比。",
+              "对！弹性等于 (∂Q/Q)/(∂q/q) = (q/Q)(∂Q/∂q)，这里考察的是 q 变动对 Q 的影响。",
+              "题目明确求的是对另一种商品价格 q 的交叉偏弹性，不能换成对自身价格 p 的弹性。"
+            ],
+            "prerequisite": "由相对变化率之比 (ΔQ/Q)/(Δq/q) 推出 (q/Q)(∂Q/∂q)。"
+          }
+        },
+        {
+          "id": "p73-2",
+          "goal": "第二步：同时算出 ∂Q/∂q 与指定点的真实需求量 Q(3, 2)",
+          "plain": "记住公式里分母的 Q 是给定点 (3, 2) 处的实际需求量，千万不能偷懒不代入就直接拿前面那个截距数字去算（这题恰好抵消成同样数字只是巧合，换个点立刻就不一样）！先把两个关键数值算齐。",
+          "formula": "\\begin{gathered}\\frac{\\partial Q}{\\partial q}=3\\\\[4pt]Q(3,2)=30-6+6=30\\end{gathered}",
+          "detail": "算齐之后再乘上 q/Q = 2/30，立刻算出干净的正有理数 1/5（或 0.2）。",
+          "check": {
+            "prompt": "对 Q = 30 − 2p + 3q，在 (p, q) = (3, 2) 处算得的偏导 ∂Q/∂q 与总需求量 Q 分别是？",
+            "choices": [
+              "∂Q/∂q = 3，Q = 30",
+              "∂Q/∂q = −2，Q = 30",
+              "∂Q/∂q = 3，Q = 24"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！q 的一次项系数为 +3，且代入 (3, 2) 得 30 − 6 + 6 = 30。",
+              "−2 是对 p 的偏导 ∂Q/∂p，而题目要求对 q 求偏导。",
+              "把 +3q = +6 加回去时漏算了一步，30 − 2×3 + 3×2 等于 30 而不是 24。"
+            ],
+            "prerequisite": "分别读取 q 的系数作为 ∂Q/∂q，再把 p = 3、q = 2 全部代回 Q 式。"
+          }
+        },
+        {
+          "id": "p73-3",
+          "goal": "第三步：换一组截距与价格不抵消的新参数，计算交叉价格偏弹性",
+          "plain": "这次故意把截距和系数改成 −2p + 4q 不会恰好相消！务必把新价格点 (p, q) = (4, 2) 完整代回算出真实的 Q，再代进 (q/Q)(∂Q/∂q) 算出弹性！",
+          "formula": "\\begin{gathered}Q=20-2p+4q\\\\[4pt]E_q=\\frac{q}{Q}\\frac{\\partial Q}{\\partial q}\\end{gathered}",
+          "detail": "核对一步：在正交叉系数 +4 下，两种商品互为替代品，因此算出的交叉弹性必为正数。",
+          "transfer": {
+            "prompt": "迁移练习：设需求函数与价格点如下，求该点处需求对 q 的交叉价格偏弹性（填小数或分数）。",
+            "promptFormula": "\\begin{gathered}Q=20-2p+4q\\\\[4pt](p,q)=(4,2)\\end{gathered}",
+            "answer": 0.4,
+            "signFeedback": "数值大小对了，但在本题中 q > 0、Q > 0 且偏导 ∂Q/∂q = +4 > 0，交叉弹性应为正数。",
+            "remediation": "先算出 (p, q) = (4, 2) 处的实际需求量 Q = 20 − 2×4 + 4×2 以及偏导 ∂Q/∂q，再代入公式 E_q = (q/Q)(∂Q/∂q) 计算。",
+            "solution": "\\begin{gathered}\\frac{\\partial Q}{\\partial q}=4\\\\[4pt]Q(4,2)=20-8+8=20\\\\[4pt]E_q=\\frac{2}{20}\\times 4=\\frac{2}{5}=0.4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p74",
     "lessonId": "double-integrals",
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power",
+      "definite-linearity"
+    ],
     "title": "计算矩形区域上的二重积分",
     "formula": "\\int_0^1\\!\\int_0^2 (x+y)\\,dy\\,dx=?",
     "answer": 3,
@@ -2427,11 +2610,104 @@
     "explanation": "积分为 [x²+2x]₀¹=3。",
     "errorTag": "double_integrals",
     "errorLabel": "二重积分与直角坐标累次积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "按由内向外的顺序先计算内层积分 ∫₀² (x + y) dy，此时把 x 视作常数",
+        "text": "对 y 积分得 [xy + y²/2]₀²；特别注意常数 x 关于 y 积分要多乘一个 y，变成 xy！",
+        "formula": "\\begin{gathered}\\int_0^2(x+y)\\,dy\\\\[4pt]=\\left[xy+\\frac{y^2}{2}\\right]_0^2=2x+2\\end{gathered}"
+      },
+      {
+        "change": "把内层结果 2x + 2 当成新被积函数，放进外层对 x 的定积分 ∫₀¹ (2x + 2) dx",
+        "text": "内层变量 y 在代完上下限 0 和 2 之后彻底消失，外层变成干净的一元定积分。",
+        "formula": "\\begin{gathered}\\int_0^1(2x+2)\\,dx\\\\[4pt]=\\left[x^2+2x\\right]_0^1\\end{gathered}"
+      },
+      {
+        "change": "代入外层上下限 1 与 0，算得二重积分结果 1 + 2 = 3",
+        "text": "因积分区域是 [0, 1] × [0, 2] 且上下限皆为常数，也可拆成 ∫₀¹ x dx · 2 + 1 · ∫₀² y dy = 1 + 2 = 3 验算。",
+        "formula": "\\left[x^2+2x\\right]_0^1=1+2=3"
+      }
+    ],
+    "teaching": {
+      "target": "掌握直角坐标矩形区域上累次积分“由内向外、逐层锁定外变量为常数”的规范计算法。",
+      "prerequisites": [
+        "在矩形累次积分中，内层先对 y 求定积分（视 x 为常数），外层再对 x 求定积分",
+        "常数 x 对 y 积分得到 xy（上限和下限只代进当前积分变量 y 中）"
+      ],
+      "strategy": "double-integral-rectangle-iterated",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}\\int_0^2(x+y)\\,dy\\\\[4pt]=\\left[xy+\\frac{y^2}{2}\\right]_0^2=2x+2\\\\[4pt]\\int_0^1(2x+2)\\,dx\\\\[4pt]=\\left[x^2+2x\\right]_0^1=3\\end{gathered}",
+      "solutionExplanation": "先视 x 为常数对 y 在 [0, 2] 上积分得 2x + 2，再对 x 在 [0, 1] 上积分得 [x² + 2x]₀¹ = 3。",
+      "steps": [
+        {
+          "id": "p74-1",
+          "goal": "第一步：明确“由内向外”顺序，在内层把外变量 x 稳稳当成常数",
+          "plain": "算二重累次积分就像剥两层套娃：最里面跟着的是 dy，所以第一步先算内层对 y 的定积分。这时虽然式子里带着字母 x，但它在内层眼里完全是个固定数字常数，原函数和上下限代值通通只冲着 y 去！",
+          "formula": "\\begin{gathered}\\int_0^2(x+y)\\,dy\\\\[4pt]=\\left[xy+\\frac{y^2}{2}\\right]_0^2\\end{gathered}",
+          "detail": "别犯偏导和积分混淆的错：对 y 积分时常数 x 不能导成 0，它和任何数字 5 一样会积出 xy！",
+          "check": {
+            "prompt": "计算内层积分 ∫₀² (x + y) dy 时，对 x 与 y 处理正确的是？",
+            "choices": [
+              "把 x 视作固定常数，仅对 y 求原函数并代入上下限 0 与 2",
+              "把 y 视作固定常数，仅对 x 从 0 积到 2",
+              "先对 x 和 y 同时各自积分成 x²/2 + y²/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！内层微分元是 dy，因此把 x 锁成常数、只针对 y 积分并用 [0, 2] 代值。",
+              "与积分微元顺序刚好弄反了；外层才是 dx，内层必须先完成对 y 的积分。",
+              "累次积分必须逐层按指定变量积分，不能在一个步骤里同时把两个变量一起升幂。"
+            ],
+            "prerequisite": "紧盯里层紧挨着的微分符号 dy，确认内层积分变量是 y。"
+          }
+        },
+        {
+          "id": "p74-2",
+          "goal": "第二步：算清内层定积分并代入外层 [0, 1] 积分",
+          "plain": "把 y = 2 和 y = 0 分别代进内层原函数，y 就全部退出舞台了！留下的是一条只含 x 的简单一次函数，再放进外层从 0 到 1 积一次就能出最终体积。",
+          "formula": "\\begin{gathered}\\int_0^1(2x+2)\\,dx\\\\[4pt]=\\left[x^2+2x\\right]_0^1=3\\end{gathered}",
+          "detail": "快速验算：矩形 [0, 1]×[0, 2] 中心点在 (1/2, 1)，被积函数 x + y 是线性函数，体积恰好等于底面积 2 乘中心高度 1.5 = 3！",
+          "check": {
+            "prompt": "算完内层定积分 ∫₀² (x + y) dy = [xy + y²/2]₀² 后，得到并送入外层积分的函数是？",
+            "choices": [
+              "2x + 4",
+              "2x + 2",
+              "x² + 2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注意 y²/2 在 y = 2 处是 4/2 = 2，别忘了除以幂次 2。",
+              "找对了！y = 2 代入得 2x + 2²/2 = 2x + 2，随后再对 x 从 0 积到 1。",
+              "x 此时还是常量，不能在内层积分时把 xy 错算成 x²。"
+            ],
+            "prerequisite": "将 y = 2 与 y = 0 代入 xy + y²/2 作差。"
+          }
+        },
+        {
+          "id": "p74-3",
+          "goal": "第三步：交换矩形边长与常数项，独立算一次矩形区域累次积分",
+          "plain": "现在换成积分区域 [0, 2] × [0, 1] 上的 (2x + y)：同样先盯紧内层 dy（把 2x 当常数，算出 2x·1 + 1/2），再对 x 从 0 积到 2！",
+          "formula": "\\begin{gathered}\\int_0^1(2x+y)\\,dy\\\\[4pt]=\\left[2xy+\\frac{y^2}{2}\\right]_0^1\\end{gathered}",
+          "detail": "这次内层对 y 只积到 1，注意 y²/2 在上限 1 处给出分数 1/2，先留着分数带进外层算更准确。",
+          "transfer": {
+            "prompt": "迁移练习：计算矩形区域上的二重累次积分。",
+            "promptFormula": "\\int_0^2\\!\\int_0^1(2x+y)\\,dy\\,dx",
+            "answer": 5,
+            "signFeedback": "数值大小对了，但在第一象限矩形区域上被积函数 2x + y 非负，积分值应为正数。",
+            "remediation": "先视 x 为常数算内层 ∫₀¹ (2x + y) dy = [2xy + y²/2]₀¹ = 2x + 1/2，再把结果放入外层对 x 在 [0, 2] 上求定积分。",
+            "solution": "\\begin{gathered}\\int_0^1(2x+y)\\,dy\\\\[4pt]=2x+\\frac{1}{2}\\\\[4pt]\\int_0^2\\left(2x+\\frac{1}{2}\\right)dx\\\\[4pt]=\\left[x^2+\\frac{x}{2}\\right]_0^2=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p75",
     "lessonId": "double-integrals",
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-power"
+    ],
     "title": "用换序后的累次积分求三角形面积",
     "formula": "\\int_0^2\\!\\int_y^2 1\\,dx\\,dy=?",
     "answer": 2,
@@ -2444,13 +2720,104 @@
     "explanation": "结果为 2，等于直角三角形的面积。",
     "errorTag": "double_integrals",
     "errorLabel": "二重积分与直角坐标累次积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "读懂先 x 后 y（dx dy）的积分上下限：外层 0 ≤ y ≤ 2，内层 y ≤ x ≤ 2",
+        "text": "这正是将 x ∈ [0, 2]、0 ≤ y ≤ x 的三角形换序为 Y 型区域：每条水平切片左起 x = y、右止 x = 2。",
+        "formula": "\\begin{gathered}D:\\;0\\le y\\le 2\\\\[4pt]y\\le x\\le 2\\end{gathered}"
+      },
+      {
+        "change": "先算内层积分 ∫_y² 1 dx = [x]_y² = 2 − y",
+        "text": "内层被积函数是 1，因此积分值恰好等于高度 y 处水平横条的长度 2 − y。",
+        "formula": "\\int_y^2 1\\,dx=2-y"
+      },
+      {
+        "change": "外层对 y 从 0 积到 2：[2y − y²/2]₀² = 4 − 2 = 2",
+        "text": "区域是直角边长均为 2 的直角三角形，面积 2×2/2 = 2，正好印证计算无误。",
+        "formula": "\\begin{gathered}\\int_0^2(2-y)\\,dy\\\\[4pt]=\\left[2y-\\frac{y^2}{2}\\right]_0^2=2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "读懂先 x 后 y（Y 型区域）累次积分的几何切片含义，正确处理带变量 y 的内层下限并求出面积。",
+      "prerequisites": [
+        "先对 x 积分的 Y 型累次积分中，内层下限 h₁(y) 与上限 h₂(y) 对应左右边界曲线",
+        "被积函数为 1 时，二重积分数值等于平面区域 D 的几何面积"
+      ],
+      "strategy": "double-integral-y-type-triangle-area",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}\\int_y^2 1\\,dx=2-y\\\\[4pt]\\int_0^2(2-y)\\,dy\\\\[4pt]=\\left[2y-\\frac{y^2}{2}\\right]_0^2\\\\[4pt]=4-2=2\\end{gathered}",
+      "solutionExplanation": "先对 x 在 [y, 2] 上积分得水平切片宽度 2 − y，再对 y 在 [0, 2] 上积分得 [2y − y²/2]₀² = 2。",
+      "steps": [
+        {
+          "id": "p75-1",
+          "goal": "第一步：从累次积分限还原平面三角形区域的左右与上下边界",
+          "plain": "这里的积分顺序换成了先 dx 后 dy：最外层决定高度 y 的全部跨度 [0, 2]；固定一个高度 y 往水平方向拉一条横条，左边撞到直线 x = y，右边撞到竖线 x = 2。画图认出是哪块三角形，心里就有底啦！",
+          "formula": "\\begin{gathered}0\\le y\\le 2\\\\[4pt]y\\le x\\le 2\\end{gathered}",
+          "detail": "因为 0 ≤ y ≤ x ≤ 2，若换回先 y 后 x（X 型区域）则写作 ∫₀² ∫₀ˣ 1 dy dx。",
+          "check": {
+            "prompt": "累次积分 ∫₀² ∫_y² 1 dx dy 所覆盖的平面积分区域 D 是？",
+            "choices": [
+              "由 0 ≤ x ≤ 2 与 0 ≤ y ≤ 2 围成的正方形",
+              "由 0 ≤ y ≤ 2 与 y ≤ x ≤ 2 围成的直角三角形",
+              "由 0 ≤ x ≤ 2 与 x ≤ y ≤ 2 围成的上方三角形"
+            ],
+            "correct": 1,
+            "feedback": [
+              "正方形内层下限应该是常数 0，而这里的内层下限是变量 y。",
+              "对！外层 0 ≤ y ≤ 2、内层 y ≤ x ≤ 2 正好拼出顶点在 (0, 0)、(2, 0)、(2, 2) 的直角三角形。",
+              "题中内层限是 x 从 y 到 2，即 x ≥ y（落在直线 y = x 右下方），不是 y ≥ x。"
+            ],
+            "prerequisite": "分别读出外层 y 的范围与内层 x 的上下限不等式。"
+          }
+        },
+        {
+          "id": "p75-2",
+          "goal": "第二步：计算内层水平横条宽度并对外层 y 积分",
+          "plain": "内层被积函数是常数 1，对 x 积分后原函数就是 x，上下限一减算出的恰好就是当前高度 y 上横条的长度。别忘了下限不是 0 而是变量 y，减完带着 −y 一并进外层对 y 积分！",
+          "formula": "\\begin{gathered}\\int_y^2 1\\,dx=2-y\\\\[4pt]\\int_0^2(2-y)\\,dy=2\\end{gathered}",
+          "detail": "外层 [2y − y²/2]₀² 算出 4 − 2 = 2，跟小学直角三角形面积底乘高除以二完全一致！",
+          "check": {
+            "prompt": "固定 y ∈ [0, 2]，内层积分 ∫_y² 1 dx 计算出的横条宽度表达式是？",
+            "choices": [
+              "2 + y",
+              "y",
+              "2 − y"
+            ],
+            "correct": 2,
+            "feedback": [
+              "牛顿—莱布尼茨公式是用上限值减去下限值，不能写成加号。",
+              "若只用上限 2 减去 0 才会出错；下限是 y 而不是 0，必须用 2 减去下限 y。",
+              "找对了！上限 2 减下限 y 得到宽度 2 − y，随后对 y 从 0 积到 2 就能算出三角形面积。"
+            ],
+            "prerequisite": "计算 [x]_y²，用上限 2 减去下限 y。"
+          }
+        },
+        {
+          "id": "p75-3",
+          "goal": "第三步：将三角形边长放大到 4，用 Y 型累次积分算面积",
+          "plain": "把上下限里的 2 全部放大成 4：外层 y 从 0 到 4，内层 x 从 y 积到 4。同样先写出水平切片宽度表达式，再对 y 求一次定积分（用三角形面积公式也能口算验算）！",
+          "formula": "\\int_0^4\\!\\int_y^4 1\\,dx\\,dy",
+          "detail": "先用内层算出横条长度再对外层积分，写全原函数后细心代值，最后可拿几何面积互相校核。",
+          "transfer": {
+            "prompt": "迁移练习：计算下列换序后的累次积分（即三角形面积）。",
+            "promptFormula": "\\int_0^4\\!\\int_y^4 1\\,dx\\,dy",
+            "answer": 8,
+            "signFeedback": "数值大小对了，但区域面积非负且上限 4 大于下限 y，积分结果应为正数。",
+            "remediation": "先计算内层 ∫_y⁴ 1 dx = [x]_y⁴ = 4 − y，再求外层定积分 ∫₀⁴ (4 − y) dy = [4y − y²/2]₀⁴。",
+            "solution": "\\begin{gathered}\\int_y^4 1\\,dx=4-y\\\\[4pt]\\int_0^4(4-y)\\,dy\\\\[4pt]=\\left[4y-\\frac{y^2}{2}\\right]_0^4\\\\[4pt]=16-8=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p76",
     "lessonId": "polar-integrals",
     "formulaIds": [
-      "polar-area-element"
+      "polar-area-element",
+      "integral-power",
+      "newton-leibniz"
     ],
     "title": "求单位圆盘上 x²+y² 的积分除以 π",
     "formula": "D:\\ x^2+y^2\\le1",
@@ -2464,13 +2831,104 @@
     "explanation": "积分为 π/2，除以 π 得 1/2。",
     "errorTag": "polar_integrals",
     "errorLabel": "极坐标下的二重积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "换用极坐标描述单位圆盘 D：0 ≤ θ ≤ 2π、0 ≤ r ≤ 1，并将 x² + y² 换成 r²",
+        "text": "极坐标面积微元必须是 dA = r dr dθ，别忘多乘一个雅可比因子 r，于是被积表达式化为 r³ dr dθ。",
+        "formula": "\\begin{gathered}\\iint_D(x^2+y^2)\\,dA\\\\[4pt]=\\int_0^{2\\pi}\\!\\int_0^1 r^2\\cdot r\\,dr\\,d\\theta\\end{gathered}"
+      },
+      {
+        "change": "先算内层径向积分 ∫₀¹ r³ dr = [r⁴/4]₀¹ = 1/4",
+        "text": "被积函数 r² 与面积因子 r 相乘变成三次幂 r³，原函数为 r⁴/4，代入 [0, 1] 得 1/4。",
+        "formula": "\\int_0^1 r^3\\,dr=\\left[\\frac{r^4}{4}\\right]_0^1=\\frac{1}{4}"
+      },
+      {
+        "change": "再乘以极角跨度 2π 得总积分 π/2，最后按题意除以 π 得 1/2（0.5）",
+        "text": "注意题目求的是“积分值除以 π”，最后别漏了把 π 约去。",
+        "formula": "\\frac{1}{\\pi}\\left(2\\pi\\cdot\\frac{1}{4}\\right)=\\frac{1}{2}=0.5"
+      }
+    ],
+    "teaching": {
+      "target": "熟练执行极坐标转换三步（区域限、被积式 x² + y² = r²、面积微元 r dr dθ），警惕漏乘因子 r 的常见失误。",
+      "prerequisites": [
+        "极坐标代换下 x² + y² = r²，且面积微元 dA = r dr dθ 必含因子 r",
+        "整个单位圆盘的扫描范围为 0 ≤ r ≤ 1 与 0 ≤ θ ≤ 2π"
+      ],
+      "strategy": "polar-disk-r2-divided-by-pi",
+      "referenceAnswer": 0.5,
+      "solution": "\\begin{gathered}I=\\int_0^{2\\pi}\\!\\int_0^1 r^3\\,dr\\,d\\theta\\\\[4pt]=2\\pi\\left[\\frac{r^4}{4}\\right]_0^1=\\frac{\\pi}{2}\\\\[4pt]\\frac{I}{\\pi}=\\frac{1}{2}=0.5\\end{gathered}",
+      "solutionExplanation": "转为极坐标得被积式 r²·r dr dθ = r³ dr dθ，径向积出 1/4、角度乘 2π 得 π/2，除以 π 得 1/2。",
+      "steps": [
+        {
+          "id": "p76-1",
+          "goal": "第一步：同时替换被积式 x² + y² 与极坐标面积微元",
+          "plain": "看到圆形区域加上 x² + y²，转成极坐标几乎能直接秒杀！但做极坐标二重积分最经典、最惨痛的失误就是只顾着把 x² + y² 写成 r²，忘了微元本身自带一个额外因子 r——转极坐标必须把这两部分乘在一块儿再积分！",
+          "formula": "\\begin{gathered}(x^2+y^2)\\,dA\\\\[4pt]=r^2\\cdot r\\,dr\\,d\\theta=r^3\\,dr\\,d\\theta\\end{gathered}",
+          "detail": "缺少这个 r 因子相当于用等宽矩形格子硬套圆扇形，径向幂次直接少了一阶，径向积分会偏大成 1/3，整圆再乘 2π 除以 π 后就会错算成 2/3。",
+          "check": {
+            "prompt": "把被积表达式 (x² + y²) dA 转换成极坐标形式后，正确的被积表达式是？",
+            "choices": [
+              "r² dr dθ（只替换 x² + y²，不乘额外因子）",
+              "r dr dθ（仅保留面积微元中的 r）",
+              "r² · (r dr dθ) = r³ dr dθ"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘记乘极坐标面积微元自带的伸缩因子 r 了，dA = r dr dθ 必须带上 r。",
+              "面积微元对了，但把原来的被积函数 x² + y² = r² 弄丢了。",
+              "对！原来的 r² 乘上面积微元里的 r，合起来正是 r³ dr dθ。"
+            ],
+            "prerequisite": "分别写出 x² + y² 的极坐标表达式与面积微元 dA = r dr dθ，然后相乘。"
+          }
+        },
+        {
+          "id": "p76-2",
+          "goal": "第二步：定准整圆盘的半径与角度范围，计算累次积分并除以 π",
+          "plain": "被积函数和微元配齐之后，接下来确定扫描整个单位圆盘的半径 r 与极角 θ 上下限：半径从圆心出发一直扫到边界，角度绕整整一圈。算好径向积分与角宽之积后，再记得按题目要求把 π 除掉。",
+          "formula": "\\begin{gathered}\\frac{1}{\\pi}\\int_0^{2\\pi}\\!\\int_0^1 r^3\\,dr\\,d\\theta\\\\[4pt]=\\frac{1}{\\pi}\\cdot 2\\pi\\cdot\\frac{1}{4}=\\frac{1}{2}\\end{gathered}",
+          "detail": "如果漏了面积微元里的 r 而积分 r² dr dθ，除以 π 后会算出 2/3；记住三次幂 r³ 积分得到分母 4。",
+          "check": {
+            "prompt": "在整个单位圆盘 D: x² + y² ≤ 1 上计算 ∬ r³ dr dθ 时，内层径向积分 ∫₀¹ r³ dr 与外层极角跨度分别是？",
+            "choices": [
+              "径向得 1/4，角度跨度为 2π",
+              "径向得 1/3，角度跨度为 2π",
+              "径向得 1/4，角度跨度为 π"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！r³ 的原函数是 r⁴/4，在 [0, 1] 积得 1/4，整圆角度扫过一圈是 2π。",
+              "r³ 升一次幂是 r⁴/4，1/3 是漏乘面积微元 r（只积 r²）才算出来的错值。",
+              "题中是整个圆盘而非半圆，极角 θ 需要绕满整圈 2π。"
+            ],
+            "prerequisite": "先算 [r⁴/4]₀¹，再看整个圆周对应的极角长度。"
+          }
+        },
+        {
+          "id": "p76-3",
+          "goal": "第三步：把圆盘半径放大成 R = 2，体验高次幂对半径变化极其敏感",
+          "plain": "现在把圆盘半径从 1 放大到 2（注意题目写的是 x² + y² ≤ 4，千万先看清半径是 √4 = 2 而不是 4！）。同样算被积函数 (x² + y²) 在新圆盘上的积分，最后除以 π。",
+          "formula": "\\begin{gathered}D:\\;0\\le r\\le 2\\\\[4pt]0\\le\\theta\\le 2\\pi\\end{gathered}",
+          "detail": "半径翻倍后 r⁴ 增长很快，计算 [r⁴/4]₀² 时细心代入 r = 2 的四次方并化简。",
+          "transfer": {
+            "prompt": "迁移练习：在半径为 2 的整圆盘 D 上，求二重积分除以 π 的比值。",
+            "promptFormula": "\\begin{gathered}D:\\;x^2+y^2\\le 4\\\\[4pt]\\frac{1}{\\pi}\\iint_D(x^2+y^2)\\,dA\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "数值大小对了，但在圆盘上被积函数 x² + y² ≥ 0 且面积为正，积分除以 π 应为正数。",
+            "remediation": "先从 x² + y² ≤ 4 读出半径上限 R = 2（不要误当成 4），再将 (1/π)·2π 乘以径向积分 ∫₀² r³ dr = [r⁴/4]₀²。",
+            "solution": "\\begin{gathered}\\frac{1}{\\pi}\\int_0^{2\\pi}\\!\\int_0^2 r^3\\,dr\\,d\\theta\\\\[4pt]=2\\left[\\frac{r^4}{4}\\right]_0^2=2\\times 4=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p77",
     "lessonId": "polar-integrals",
     "formulaIds": [
-      "polar-area-element"
+      "polar-area-element",
+      "integral-power",
+      "newton-leibniz"
     ],
     "title": "求第一象限单位圆盘面积除以 π",
     "formula": "D:\\ x^2+y^2\\le1,\\quad x,y\\ge0",
@@ -2484,7 +2942,96 @@
     "explanation": "面积为 π/4，除以 π 得 1/4。",
     "errorTag": "polar_integrals",
     "errorLabel": "极坐标下的二重积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "识别第一象限四分之一圆盘在极坐标下的范围：0 ≤ r ≤ 1，0 ≤ θ ≤ π/2",
+        "text": "约束 x ≥ 0 且 y ≥ 0 将极角严格限制在第一象限 [0, π/2]。",
+        "formula": "\\begin{gathered}0\\le r\\le 1\\\\[4pt]0\\le\\theta\\le\\frac{\\pi}{2}\\end{gathered}"
+      },
+      {
+        "change": "算面积即被积函数为 1，换极坐标微元得到被积式 r dr dθ（θ 从 0 到 π/2，r 从 0 到 1）",
+        "text": "内层径向积分 ∫₀¹ r dr = [r²/2]₀¹ = 1/2，外层角度跨度为 π/2。",
+        "formula": "\\begin{gathered}S=\\int_0^{\\pi/2}\\!\\int_0^1 r\\,dr\\,d\\theta\\\\[4pt]=\\frac{\\pi}{2}\\cdot\\frac{1}{2}=\\frac{\\pi}{4}\\end{gathered}"
+      },
+      {
+        "change": "将面积 π/4 除以 π，得到结果 1/4（0.25）",
+        "text": "几何验证：单位圆面积 π 的四分之一正好是 π/4，除以 π 即 0.25。",
+        "formula": "\\frac{S}{\\pi}=\\frac{\\pi/4}{\\pi}=\\frac{1}{4}=0.25"
+      }
+    ],
+    "teaching": {
+      "target": "会在极坐标下由象限限制条件（x ≥ 0, y ≥ 0）正确定出 θ 上下限，并用 ∬ r dr dθ 算出扇形面积。",
+      "prerequisites": [
+        "第一象限 x ≥ 0, y ≥ 0 对应极角范围 0 ≤ θ ≤ π/2",
+        "平面区域面积等于被积函数取 1 的二重积分，即极坐标下 ∬ r dr dθ"
+      ],
+      "strategy": "polar-quarter-disk-area-over-pi",
+      "referenceAnswer": 0.25,
+      "solution": "\\begin{gathered}S=\\int_0^{\\pi/2}\\!\\int_0^1 r\\,dr\\,d\\theta\\\\[4pt]=\\frac{\\pi}{2}\\left[\\frac{r^2}{2}\\right]_0^1=\\frac{\\pi}{4}\\\\[4pt]\\frac{S}{\\pi}=\\frac{1}{4}=0.25\\end{gathered}",
+      "solutionExplanation": "第一象限单位圆盘极坐标范围是 0 ≤ r ≤ 1 与 0 ≤ θ ≤ π/2，积分 r dr dθ 得面积 π/4，除以 π 得 1/4。",
+      "steps": [
+        {
+          "id": "p77-1",
+          "goal": "第一步：把第一象限条件 x, y ≥ 0 翻译成极角 θ 的准确区间",
+          "plain": "跟整圆盘相比，这回多加了两个正号限制 x ≥ 0 且 y ≥ 0。几何上它们把原本一整块圆饼切成了落在右上角第一象限的四分之一扇形——动手积分前，先把半径和极角上下限一并定死！",
+          "formula": "\\begin{gathered}0\\le r\\le 1\\\\[4pt]0\\le\\theta\\le\\frac{\\pi}{2}\\end{gathered}",
+          "detail": "记住常见象限极角：第一象限 [0, π/2]，上半圆盘 [0, π]，右半圆盘 [−π/2, π/2]。",
+          "check": {
+            "prompt": "区域 D: x² + y² ≤ 1 且 x ≥ 0, y ≥ 0 在极坐标 (r, θ) 下的正确范围是？",
+            "choices": [
+              "0 ≤ r ≤ 1 且 0 ≤ θ ≤ π/2",
+              "0 ≤ r ≤ 1 且 0 ≤ θ ≤ 2π",
+              "−1 ≤ r ≤ 1 且 0 ≤ θ ≤ π/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！从原点出发半径非负到 1，x, y 同时非负正好卡出第一象限直角扇形 [0, π/2]。",
+              "0 ≤ θ ≤ 2π 扫过了全部四个象限（整圆），没有体现 x, y ≥ 0 的限制。",
+              "极坐标二重积分中半径 r 必须始终取非负值（r ≥ 0），不能从 −1 开始。"
+            ],
+            "prerequisite": "确认第一象限对应极角在正 x 轴 (0) 与正 y 轴 (π/2) 之间。"
+          }
+        },
+        {
+          "id": "p77-2",
+          "goal": "第二步：用极坐标面积微元 r dr dθ 算出径向积分与扇形面积",
+          "plain": "题目求的是区域面积除以 π，而求面积相当于把被积函数取成常数 1。哪怕被积函数是 1，转换成极坐标也照样要把面积微元里的因子 r 留下来积分！最后别忘记把算出的面积除以 π。",
+          "formula": "\\begin{gathered}\\int_0^{\\pi/2}\\!\\int_0^1 r\\,dr\\,d\\theta\\\\[4pt]=\\frac{\\pi}{2}\\cdot\\frac{1}{2}=\\frac{\\pi}{4}\\end{gathered}",
+          "detail": "顺手用圆面积公式核对：整圆面积 π 除以 4 正是 π/4，两套做法结果丝毫不差。",
+          "check": {
+            "prompt": "计算面积积分 ∫(从 0 到 π/2) ∫(从 0 到 1) r dr dθ 时，内层径向积分的结果等于？",
+            "choices": [
+              "1（把被积函数当作常数 1 积分）",
+              "1/4（错按 r³ 的原函数计算）",
+              "1/2（r 的原函数为 r²/2，在 [0, 1] 取值）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "漏掉了极坐标面积微元自带的 r！如果直接积 1 dr 会得到错误面积 π/2。",
+              "这里是求面积，原函数里只有面积微元 r（一次幂），而不是 r³。",
+              "找对了！∫₀¹ r dr = [r²/2]₀¹ = 1/2，再乘角度跨度 π/2 就给出面积 π/4。"
+            ],
+            "prerequisite": "求 r 的一次幂原函数 r²/2，代入上限 1 与下限 0。"
+          }
+        },
+        {
+          "id": "p77-3",
+          "goal": "第三步：将第一象限四分之一圆半径增至 2，用极坐标积分求面积比值",
+          "plain": "现在把条件改成 x² + y² ≤ 4（第一象限 x, y ≥ 0）：留神半径上限已经变成 √4 = 2，而角度跨度仍然是第一象限长度！算出面积后再除以 π。",
+          "formula": "\\begin{gathered}0\\le r\\le 2\\\\[4pt]0\\le\\theta\\le\\frac{\\pi}{2}\\end{gathered}",
+          "detail": "也可以顺手用几何四分之一圆面积公式检验结果，确保没有把 x² + y² ≤ 4 的半径误当作 4。",
+          "transfer": {
+            "prompt": "迁移练习：求第一象限圆盘区域 D 的面积除以 π 的值。",
+            "promptFormula": "\\begin{gathered}D:\\;x^2+y^2\\le 4\\\\[4pt]x\\ge 0,\\;y\\ge 0\\end{gathered}",
+            "answer": 1,
+            "signFeedback": "数值大小对了，但平面几何面积及其与 π 的比值必须是正数，不能带负号。",
+            "remediation": "从 x² + y² ≤ 4 得出半径范围 0 ≤ r ≤ 2，极角仍在第一象限 [0, π/2]，算 ∫₀² r dr 再乘 (π/2) 后除以 π。",
+            "solution": "\\begin{gathered}\\frac{1}{\\pi}\\int_0^{\\pi/2}\\!\\int_0^2 r\\,dr\\,d\\theta\\\\[4pt]=\\frac{1}{2}\\left[\\frac{r^2}{2}\\right]_0^2=\\frac{1}{2}\\times 2=1\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p78",
@@ -2504,7 +3051,96 @@
     "explanation": "面积倍率为 5。",
     "errorTag": "double_integral_substitution",
     "errorLabel": "一般变量代换与雅可比行列式",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "分别求出新旧坐标变换的四个偏导数：xᵤ = 2, xᵥ = 1, yᵤ = 1, yᵥ = 3",
+        "text": "由于是线性变换，四个一阶偏导数全为常数。",
+        "formula": "\\begin{gathered}x_u=2,\\quad x_v=1\\\\[4pt]y_u=1,\\quad y_v=3\\end{gathered}"
+      },
+      {
+        "change": "按雅可比行列式定义写出二阶行列式 det[∂(x, y)/∂(u, v)] = xᵤ yᵥ − xᵥ yᵤ",
+        "text": "主对角线元素 2 和 3 相乘，减去副对角线元素 1 和 1 的乘积。",
+        "formula": "\\begin{gathered}J=x_u y_v-x_v y_u\\\\[4pt]=2\\times 3-1\\times 1=5\\end{gathered}"
+      },
+      {
+        "change": "对雅可比行列式取绝对值 |J| = 5，即为局部面积放大倍率",
+        "text": "在 uv 平面中面积为 1 的单位小正方形，经该线性变换映射到 xy 平面后会拉伸成面积为 5 的平行四边形。",
+        "formula": "|J|=|5|=5"
+      }
+    ],
+    "teaching": {
+      "target": "掌握平面一般变量代换局部面积倍率公式 |J| = |xᵤyᵥ − xᵥyᵤ|，注意行列式减号和绝对值。",
+      "prerequisites": [
+        "变换 (u, v) ↦ (x, y) 的局部面积缩放倍率为雅可比行列式绝对值 |xᵤyᵥ − xᵥyᵤ|",
+        "二阶行列式展开规则是主对角线乘积减去副对角线乘积"
+      ],
+      "strategy": "coordinate-jacobian-scaling-2x2",
+      "referenceAnswer": 5,
+      "solution": "\\begin{gathered}x_u=2,\\;x_v=1\\\\[4pt]y_u=1,\\;y_v=3\\\\[4pt]|J|=|2\\times 3-1\\times 1|=5\\end{gathered}",
+      "solutionExplanation": "求偏导得 xᵤ = 2、xᵥ = 1、yᵤ = 1、yᵥ = 3，代入面积倍率公式 |xᵤyᵥ − xᵥyᵤ| = |6 − 1| = 5。",
+      "steps": [
+        {
+          "id": "p78-1",
+          "goal": "第一步：算出变换 x(u, v)、y(u, v) 对新变量的四个偏导数",
+          "plain": "做一般坐标变换时，uv 格子映射回 xy 平面常会被斜着拉成平行四边形。要知道面积放大了几倍，第一步先把 x 和 y 分别对新坐标 u 和 v 求偏导数，整齐摆进二乘二矩阵里！",
+          "formula": "\\begin{gathered}x_u=2,\\quad x_v=1\\\\[4pt]y_u=1,\\quad y_v=3\\end{gathered}",
+          "detail": "注意看清题目给出的是由 (u, v) 映到 (x, y) 的表达式，正好直接套用 |∂(x, y)/∂(u, v)|；若只知反变换 u(x, y)、v(x, y) 且其雅可比行列式非零，从 (u, v) 到 (x, y) 的面积倍率则是该反变换雅可比绝对值的倒数。",
+          "check": {
+            "prompt": "对于变换 x = 2u + v 与 y = u + 3v，四个偏导数 xᵤ、xᵥ、yᵤ、yᵥ 依次是？",
+            "choices": [
+              "1、2、3、1",
+              "2、3、1、1",
+              "2、1、1、3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把同一行的系数顺序写反了，x 对 u 的偏导应是 u 前面的系数 2。",
+              "把对 v 的系数 1 与 y 对 v 的系数 3 写反位置了。",
+              "对！第一行读取 x 中 u, v 的系数 (2, 1)，第二行读取 y 中 u, v 的系数 (1, 3)。"
+            ],
+            "prerequisite": "第一行写 (xᵤ, xᵥ)，第二行写 (yᵤ, yᵥ)。"
+          }
+        },
+        {
+          "id": "p78-2",
+          "goal": "第二步：用主对角线乘积减副对角线乘积并取绝对值",
+          "plain": "拿到四个偏导数后，算出二阶雅可比行列式并加上绝对值。谨记两项铁律：行列式展开中间永远是减号不是加号，并且作为面积伸缩因子最终必须带绝对值保正！",
+          "formula": "|J|=|2\\times 3-1\\times 1|=5",
+          "detail": "几何上，uv 单位基向量 (1, 0) 与 (0, 1) 分别被映成 (2, 1) 和 (1, 3)，它们张成的平行四边形面积正好是 |2×3 − 1×1|。",
+          "check": {
+            "prompt": "套用局部面积倍率公式 |xᵤ yᵥ − xᵥ yᵤ| 计算 (xᵤ, xᵥ) = (2, 1)、(yᵤ, yᵥ) = (1, 3) 时，正确的表达式是？",
+            "choices": [
+              "2×1 − 1×3（行内自乘且不取绝对值）",
+              "|2×3 − 1×1|（主对角乘积减副对角乘积取绝对值）",
+              "2×3 + 1×1（错把减号写成加号）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "行列式需要交叉相乘（主对角减副对角），且面积倍率必须取绝对值。",
+              "找对了！主对角 2×3 减去副对角 1×1 并取绝对值，给出非负的面积倍率。",
+              "二阶行列式展开必须是主对角减去副对角，不是两项相加。"
+            ],
+            "prerequisite": "按照主对角线 xᵤyᵥ 减去副对角线 xᵥyᵤ 的顺序套用绝对值。"
+          }
+        },
+        {
+          "id": "p78-3",
+          "goal": "第三步：挑战带负系数的新线性变换，严防符号减错",
+          "plain": "换成带负号的新变换 x = 3u − v、y = u + 2v：写出四个偏导时千万带着 −1 的负号，再算“主对角减副对角”时小心双负号变正！",
+          "formula": "\\begin{gathered}x=3u-v,\\;y=u+2v\\\\[4pt]|J|=|x_u y_v-x_v y_u|\\end{gathered}",
+          "detail": "因为 xᵥ = −1，计算 xᵤyᵥ − xᵥyᵤ 时减号遇到负数会变正，最后再取绝对值。",
+          "transfer": {
+            "prompt": "迁移练习：求线性坐标变换的局部面积倍率（雅可比行列式绝对值）。",
+            "promptFormula": "x=3u-v,\\quad y=u+2v",
+            "answer": 7,
+            "signFeedback": "数值大小对了，但面积缩放倍率必须取雅可比行列式的绝对值，不能带负号。",
+            "remediation": "先读出四个偏导数 xᵤ = 3, xᵥ = −1, yᵤ = 1, yᵥ = 2，再代入 |xᵤyᵥ − xᵥyᵤ| 计算（注意减去负数等于加正数）。",
+            "solution": "\\begin{gathered}x_u=3,\\;x_v=-1\\\\[4pt]y_u=1,\\;y_v=2\\\\[4pt]|J|=|3\\times 2-(-1)\\times 1|=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p79",
@@ -2524,11 +3160,107 @@
     "explanation": "映射后是 2×6 的矩形，面积为 12。",
     "errorTag": "double_integral_substitution",
     "errorLabel": "一般变量代换与雅可比行列式",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "先读准新坐标域：0 ≤ u ≤ 1、0 ≤ v ≤ 2 是边长 1 × 2 的矩形（题名沿用旧称“正方形”，按不等式真实尺寸面积为 2）",
+        "text": "uv 平面区域面积等于宽 1 乘高 2，得 Area(D_uv) = 2；千万别只看题名误算成 1 × 1 = 1。",
+        "formula": "\\begin{gathered}D_{uv}:\\;0\\le u\\le 1,\\;0\\le v\\le 2\\\\[4pt]\\text{Area}(D_{uv})=1\\times 2=2\\end{gathered}"
+      },
+      {
+        "change": "计算线性伸缩变换 x = 2u、y = 3v 的雅可比行列式绝对值 |J| = 6",
+        "text": "由 xᵤ = 2, xᵥ = 0, yᵤ = 0, yᵥ = 3 得 |J| = |2×3 − 0| = 6。",
+        "formula": "|J|=|2\\times 3-0\\times 0|=6"
+      },
+      {
+        "change": "映射后 xy 区域面积 = ∬_{D_uv} |J| du dv = 6 × 2 = 12",
+        "text": "直接验证边界也可看出：0 ≤ x ≤ 2 且 0 ≤ y ≤ 6，正是 2 × 6 的矩形，面积 12。",
+        "formula": "S_{xy}=6\\times 2=12"
+      }
+    ],
+    "teaching": {
+      "target": "掌握用变量代换公式 S_xy = ∬_{D_uv} |J| du dv 求映射图形面积，注意核对真实矩形边界尺寸而不被题名误导。",
+      "prerequisites": [
+        "变量代换后原平面区域面积等于在新坐标域上对雅可比行列式绝对值 |J| 求二重积分",
+        "阅读约束不等式时必须按真实区间长度相乘计算区域面积（0 ≤ u ≤ 1, 0 ≤ v ≤ 2 为 1 × 2 矩形）"
+      ],
+      "strategy": "coordinate-jacobian-mapped-rectangle-area",
+      "referenceAnswer": 12,
+      "solution": "\\begin{gathered}D_{uv}:\\;[0,1]\\times[0,2],\\;S_{uv}=2\\\\[4pt]|J|=|x_u y_v-x_v y_u|=6\\\\[4pt]S_{xy}=\\iint_{D_{uv}}6\\,du\\,dv\\\\[4pt]=6\\times 2=12\\end{gathered}",
+      "solutionExplanation": "坐标域 0 ≤ u ≤ 1、0 ≤ v ≤ 2 实际上是 1 × 2 的矩形（面积 2），变换 x = 2u、y = 3v 的雅可比绝对值为 6，故映射后为 2 × 6 矩形，面积 6×2 = 12。",
+      "steps": [
+        {
+          "id": "p79-1",
+          "goal": "第一步：看清 uv 矩形区域的真实长宽尺寸并算出雅可比面积倍率",
+          "plain": "虽然标题顺口写着“正方形”，但动手算题一定要以数学不等式为准！仔细看原式给出的范围：0 ≤ u ≤ 1 宽为 1，而 0 ≤ v ≤ 2 高为 2，所以 uv 域其实是一块 1 × 2 的矩形。同时我们还要算出变换 (x, y) = (2u, 3v) 把每一块单位面积放大了几倍。",
+          "formula": "\\begin{gathered}S_{uv}=1\\times 2=2\\\\[4pt]|J|=|2\\times 3-0|=6\\end{gathered}",
+          "detail": "横向把 u 拉长 2 倍、纵向把 v 拉长 3 倍，于是每块面积都会统一放大成原来的 6 倍。",
+          "check": {
+            "prompt": "根据题目不等式 0 ≤ u ≤ 1, 0 ≤ v ≤ 2 与变换 x = 2u, y = 3v，面积倍率 |J| 与 uv 域真实形状、面积分别是？",
+            "choices": [
+              "|J| = 5；uv 域面积为 2",
+              "|J| = 6；uv 域实际上是 1 × 2 矩形，面积为 2",
+              "|J| = 6；uv 域是 1 × 1 正方形，面积为 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "面积倍率是伸缩因子相乘 |2×3| = 6，而不是 2 + 3 = 5。",
+              "对！不等式定义的是 1 × 2 矩形（面积 2），再乘上常雅可比倍率 6 就能算出映射后的面积。",
+              "不要只看题目标题而忽略不等式范围：0 ≤ v ≤ 2 的边长是 2 而不是 1。"
+            ],
+            "prerequisite": "分别求出区间 [0, 1] 与 [0, 2] 的长度相乘得到 uv 区域面积，再算 |xᵤyᵥ − xᵥyᵤ|。"
+          }
+        },
+        {
+          "id": "p79-2",
+          "goal": "第二步：用 ∬ |J| du dv 将倍率乘上新坐标域面积，并直接从 xy 边界交叉验算",
+          "plain": "因为本例雅可比绝对值是个常数，对它在新矩形区域上做二重积分就简化成“面积倍率 × uv 区域面积”！顺手还能直接把范围乘系数，看看 xy 平面上的新矩形长宽是多少。",
+          "formula": "\\begin{gathered}0\\le x\\le 2,\\quad 0\\le y\\le 6\\\\[4pt]S_{xy}=6\\times 2=12\\end{gathered}",
+          "detail": "两套方法互相印证：无论是 6 × 2 还是直接算 2 × 6 矩形的面积，答案完全一致。",
+          "check": {
+            "prompt": "用面积代换公式 S_xy = ∬_{D_uv} |J| du dv 计算映射后图形面积时，如何结合常倍率 6 与 uv 矩形面积 2？",
+            "choices": [
+              "把常倍率 6 乘上 uv 矩形面积 2（对应 xy 平面上 2 × 6 的矩形）",
+              "把常倍率 6 除以 uv 矩形面积 2，得到 3",
+              "把常倍率 6 加上 uv 矩形面积 2，得到 8"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！由于 |J| = 6 为常数，可以从二重积分号中提出来，直接乘以 uv 矩形面积 2。",
+              "映射公式 dA = |J| du dv 是乘法关系而不是除法关系。",
+              "面积缩放按比例相乘，不能将雅可比倍数与原面积直接相加。"
+            ],
+            "prerequisite": "将常数 |J| = 6 从二重积分 ∬_{D_uv} |J| du dv 中提出，乘以 ∬ 1 du dv。"
+          }
+        },
+        {
+          "id": "p79-3",
+          "goal": "第三步：在另一块矩形域 [0, 2] × [0, 3] 上应用新伸缩变换求面积",
+          "plain": "换成新矩形 0 ≤ u ≤ 2, 0 ≤ v ≤ 3，变换变为 x = 4u、y = 2v。同时用“|J| × uv 矩形面积”和“先算出 xy 新矩形边长再相乘”两种方法交叉算一遍，确保不出错！",
+          "formula": "\\begin{gathered}x=4u,\\quad y=2v\\\\[4pt]S_{xy}=\\iint_{D_{uv}}|J|\\,du\\,dv\\end{gathered}",
+          "detail": "千万算清两步乘法：新坐标域自己的边长面积，以及变换本身带来的雅可比伸缩倍数，缺一不可。",
+          "transfer": {
+            "prompt": "迁移练习：求下列矩形区域经过线性伸缩变换映射后的图形面积。",
+            "promptFormula": "\\begin{gathered}x=4u,\\quad y=2v\\\\[4pt]0\\le u\\le 2,\\;0\\le v\\le 3\\end{gathered}",
+            "answer": 48,
+            "signFeedback": "数值大小对了，但平面映射后的区域面积必定是非负实数，请取正值。",
+            "remediation": "先算 uv 平面矩形 [0, 2] × [0, 3] 的面积，再求变换 (4u, 2v) 的雅可比面积倍率 |xᵤyᵥ − xᵥyᵤ|，最后将两者相乘。",
+            "solution": "\\begin{gathered}|J|=|4\\times 2-0|=8\\\\[4pt]S_{uv}=2\\times 3=6\\\\[4pt]S_{xy}=8\\times 6=48\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p80",
     "lessonId": "improper-double-integrals",
+    "formulaIds": [
+      "improper-infinite-limit",
+      "polar-area-element",
+      "definite-substitution",
+      "integral-exp",
+      "newton-leibniz"
+    ],
     "title": "求第一象限高斯积分除以 π",
     "formula": "\\int_0^{\\pi/2}\\!\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta",
     "answer": 0.25,
@@ -2541,11 +3273,106 @@
     "explanation": "积分为 π/4，所以所求比值为 1/4。",
     "errorTag": "improper_double_integrals",
     "errorLabel": "无界区域上的反常二重积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "把无界半径区间 [0, ∞) 先截断为有限半径 [0, R]，再准备令 R → ∞ 取极限",
+        "text": "在极坐标中，非负函数可以先在第一象限扇形 [0, R] × [0, π/2] 上算出关于 R 的显式积分。",
+        "formula": "\\begin{gathered}\\lim_{R\\to\\infty}\\int_0^{\\pi/2}\\!\\int_0^R\\\\[4pt]e^{-r^2}r\\,dr\\,d\\theta\\end{gathered}"
+      },
+      {
+        "change": "令 u = r²，则 du = 2r dr 即 r dr = (1/2) du，算出有限径向积分后令 R → ∞",
+        "text": "面积因子 r 正好为高斯函数 e⁻ʳ² 凑出导数，原函数为 −e⁻ʳ²/2，代上下限得 (1 − e⁻ᴿ²)/2，极限为 1/2。",
+        "formula": "\\begin{gathered}u=r^2,\\;r\\,dr=\\frac{1}{2}du\\\\[4pt]\\int_0^R e^{-r^2}r\\,dr=\\frac{1-e^{-R^2}}{2}\\end{gathered}"
+      },
+      {
+        "change": "把径向极限 1/2 乘以第一象限角宽 π/2 得 π/4，再按题意除以 π 得 1/4（0.25）",
+        "text": "别忘了题目要求“积分除以 π”，最后把 π/4 除以 π 得到 0.25。",
+        "formula": "\\begin{gathered}I=\\frac{\\pi}{2}\\cdot\\frac{1}{2}=\\frac{\\pi}{4}\\\\[4pt]\\frac{I}{\\pi}=\\frac{1}{4}=0.25\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握无界区域上反常二重积分的“先在有限穷竭区域 [0, R] 积分，再取 R → ∞”流程，并利用极坐标微元 r 凑微分求高斯积分。",
+      "prerequisites": [
+        "无界区域上的反常二重积分定义为有界递增子区域（如扇形半径 0 ≤ r ≤ R）积分当 R → ∞ 时的极限",
+        "凑微分 u = r² 可将 e⁻ʳ²·r dr 化为 (1/2) e⁻ᵘ du，其从 0 到 ∞ 的极限为 1/2"
+      ],
+      "strategy": "improper-polar-gaussian-over-pi",
+      "referenceAnswer": 0.25,
+      "solution": "\\begin{gathered}\\int_0^R e^{-r^2}r\\,dr=\\frac{1-e^{-R^2}}{2}\\\\[4pt]\\lim_{R\\to\\infty}\\frac{1-e^{-R^2}}{2}=\\frac{1}{2}\\\\[4pt]I=\\frac{\\pi}{2}\\cdot\\frac{1}{2}=\\frac{\\pi}{4}\\\\[4pt]\\frac{I}{\\pi}=\\frac{1}{4}=0.25\\end{gathered}",
+      "solutionExplanation": "先将径向上限截断为 R，换元 u = r² 算得 (1 − e⁻ᴿ²)/2，令 R → ∞ 趋于 1/2，再乘角宽 π/2 得 π/4，除以 π 得 0.25。",
+      "steps": [
+        {
+          "id": "p80-1",
+          "goal": "第一步：截断径向上限到 R，用面积因子 r 为指数函数凑微分",
+          "plain": "一看到 r 趋向无穷的高斯函数 e⁻ʳ²，别慌着直接套一元原函数（一元 e⁻ˣ² 没有初等原函数），幸好极坐标面积微元自带有因子 r！先把无穷上限截断成有限半径 R，再利用 u = r² 把 r dr 凑进微分里。",
+          "formula": "\\begin{gathered}u=r^2,\\;du=2r\\,dr\\\\[4pt]\\int_0^R e^{-r^2}r\\,dr=\\frac{1-e^{-R^2}}{2}\\end{gathered}",
+          "detail": "换元时注意系数 2：因为 d(r²) = 2r dr，所以原式中的 r dr 必须替换为 (1/2) du，千万别漏掉前面的 1/2。",
+          "check": {
+            "prompt": "把径向反常积分截断在 [0, R] 上并用 u = r² 换元计算 ∫(从 0 到 R) e⁻ʳ²·r dr，结果等于？",
+            "choices": [
+              "(1 − e⁻ᴿ²)/2（r dr 换作 (1/2) du）",
+              "1 − e⁻ᴿ²（忘记 du = 2r dr 中的系数 1/2）",
+              "R · e⁻ᴿ²（直接把被积函数代入上限 R）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！d(r²) = 2r dr 带来因子 1/2，e⁻ᵘ 的原函数 −e⁻ᵘ 在 [0, R²] 取值就给出 (1 − e⁻ᴿ²)/2。",
+              "由于 du = 2r dr，替换 r dr 时必须乘以 1/2，不能直接写成 1 − e⁻ᴿ²。",
+              "计算定积分需要找原函数再用牛顿—莱布尼茨公式，不能把端点直接代进被积函数。"
+            ],
+            "prerequisite": "令 u = r² 并把积分上下限 [0, R] 换算成 u 的范围 [0, R²]。"
+          }
+        },
+        {
+          "id": "p80-2",
+          "goal": "第二步：令截断半径 R 趋向正无穷，乘上第一象限角度并除以 π",
+          "plain": "拿到关于有限半径 R 的表达式后，再让 R 奔向无穷大：指数衰减项会迅速归零，内层径向积分稳稳收敛成一个常数。最后别忘了题目限定在第一象限且要求把整块积分除以 π！",
+          "formula": "\\begin{gathered}\\lim_{R\\to\\infty}\\frac{1-e^{-R^2}}{2}=\\frac{1}{2}\\\\[4pt]\\frac{1}{\\pi}\\left(\\frac{\\pi}{2}\\cdot\\frac{1}{2}\\right)=\\frac{1}{4}\\end{gathered}",
+          "detail": "第一象限极角跨度为 π/2，于是二重反常积分本身是 π/4；因为题目问的是“除以 π”，必须把 π 除掉后再填最终小数。",
+          "check": {
+            "prompt": "当 R → ∞ 时径向极限、第一象限积分值以及除以 π 的比值依次是多少？",
+            "choices": [
+              "径向极限为 1/2，总积分为 π/2，除以 π 得 0.5",
+              "径向极限为 1/2，总积分为 π/4，除以 π 得 0.25",
+              "径向极限为 ∞，总积分发散"
+            ],
+            "correct": 1,
+            "feedback": [
+              "第一象限极角跨度是 π/2 而不是 π，(π/2)×(1/2) 应得到 π/4。",
+              "找对了！R → ∞ 时指数项归零得径向极限 1/2，乘第一象限角度 π/2 得 π/4，除以 π 即 0.25。",
+              "指数因子衰减极快，当 R 趋于无穷大时 e⁻ᴿ² 迅速趋近于 0，因此径向极限收敛。"
+            ],
+            "prerequisite": "确认负指数函数在 R → ∞ 时的极限为 0，并核对第一象限角度长度为 π/2。"
+          }
+        },
+        {
+          "id": "p80-3",
+          "goal": "第三步：将第一象限扇形拓展到整个二维平面，求全平面高斯积分与 π 的比值",
+          "plain": "你已经掌握了全套解法，现在把扇形一口气放大成覆盖全平面的完整圆形（极角从 0 扫到 2π）。同样先把径向截断到 R 再让 R 趋于无穷大，最后除以 π，算出全平面高斯积分的归一化结果！",
+          "formula": "\\begin{gathered}\\frac{1}{\\pi}\\int_0^{2\\pi}\\!\\int_0^R e^{-r^2}r\\,dr\\,d\\theta\\\\[4pt]=2\\int_0^R e^{-r^2}r\\,dr\\end{gathered}",
+          "detail": "先保持径向极限方法不变，唯一改变的是外层极角范围扩张到了整圈 2π。",
+          "transfer": {
+            "prompt": "迁移练习：计算全平面上的高斯反常积分除以 π 的数值结果。",
+            "promptFormula": "\\frac{1}{\\pi}\\int_0^{2\\pi}\\!\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta",
+            "answer": 1,
+            "signFeedback": "数值大小方向相反了：被积函数 e⁻ʳ²·r 在积分区域上非负，全平面积分除以正数 π 后必须为正。",
+            "remediation": "复用上一步算出的径向极限（R → ∞ 时积分趋于 1/2），再乘整圆的极角跨度 2π，最后除以 π（注意 2π/π 的倍数）。",
+            "solution": "\\begin{gathered}\\int_0^\\infty e^{-r^2}r\\,dr=\\frac{1}{2}\\\\[4pt]\\frac{1}{\\pi}\\cdot 2\\pi\\cdot\\frac{1}{2}=1\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p81",
     "lessonId": "improper-double-integrals",
+    "formulaIds": [
+      "improper-infinite-limit",
+      "definite-substitution",
+      "integral-exp",
+      "newton-leibniz"
+    ],
     "title": "求第一象限指数衰减函数的积分",
     "formula": "f=e^{-x-2y},\\quad x,y\\ge0",
     "answer": 0.5,
@@ -2558,11 +3385,104 @@
     "explanation": "非负函数的截断积分为 (1−e⁻ᴿ)(1−e⁻²ᴿ)/2，极限为 1/2。",
     "errorTag": "improper_double_integrals",
     "errorLabel": "无界区域上的反常二重积分",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "利用指数律拆分非负被积函数 e⁻ˣ⁻²ʸ = e⁻ˣ · e⁻²ʸ，并选取递增正方形 [0, R] × [0, R] 穷竭第一象限",
+        "text": "由于被积函数恒大于 0 且区域为第一象限，可以用有限正方形上的积分当 R → ∞ 取极限。",
+        "formula": "\\begin{gathered}e^{-x-2y}=e^{-x}\\cdot e^{-2y}\\\\[4pt]D_R=[0,R]\\times[0,R]\\end{gathered}"
+      },
+      {
+        "change": "正方形上的积分拆成两个一元积分乘积，算得 (1 − e⁻ᴿ)·(1 − e⁻²ᴿ)/2",
+        "text": "分别积分得 ∫₀ᴿ e⁻ˣ dx = 1 − e⁻ᴿ，而 ∫₀ᴿ e⁻²ʸ dy 因系数的倒数给出 (1 − e⁻²ᴿ)/2。",
+        "formula": "\\begin{gathered}\\int_0^R e^{-x}\\,dx=1-e^{-R}\\\\[4pt]\\int_0^R e^{-2y}\\,dy=\\frac{1-e^{-2R}}{2}\\end{gathered}"
+      },
+      {
+        "change": "令 R → ∞，两个负指数衰减项都趋于 0，乘积收敛到 1 × (1/2) = 0.5",
+        "text": "两个因子各自收敛到有限极限 1 和 1/2，相乘得到总积分 0.5。",
+        "formula": "\\begin{gathered}\\lim_{R\\to\\infty}(1-e^{-R})\\frac{1-e^{-2R}}{2}\\\\[4pt]=1\\cdot\\frac{1}{2}=0.5\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握第一象限上可分离非负指数函数的反常二重积分：在递增正方形 [0, R] × [0, R] 上拆分成两个一元积分乘积后再令 R → ∞。",
+      "prerequisites": [
+        "指数性质 eᵃ⁺ᵇ = eᵃ · eᵇ 能将二元被积函数拆为仅含 x 与仅含 y 的乘积",
+        "对非负函数在无穷区域 x, y ≥ 0 积分，可先在 [0, R] × [0, R] 上积分再令 R → ∞"
+      ],
+      "strategy": "improper-quadrant-separable-exp",
+      "referenceAnswer": 0.5,
+      "solution": "\\begin{gathered}\\int_0^R e^{-x}\\,dx=1-e^{-R}\\\\[4pt]\\int_0^R e^{-2y}\\,dy=\\frac{1-e^{-2R}}{2}\\\\[4pt]\\lim_{R\\to\\infty}I_R=1\\cdot\\frac{1}{2}=0.5\\end{gathered}",
+      "solutionExplanation": "利用 e⁻ˣ⁻²ʸ = e⁻ˣ · e⁻²ʸ 将正方形 [0, R]² 上的二重积分拆成两个一元积分之积，分别趋向 1 与 1/2，相乘得 0.5。",
+      "steps": [
+        {
+          "id": "p81-1",
+          "goal": "第一步：把二元指数函数按变量分离成乘积，并在截断正方形上拆成乘积形式",
+          "plain": "指数加减法其实是乘法在打暗号：e⁻ˣ⁻²ʸ 就是 e⁻ˣ 乘以 e⁻²ʸ！在有限的正方形区域 [0, R] × [0, R] 上，x 和 y 的取值范围互不纠缠，所以整个正方形上的二重积分可以干净利落地拆成“x 的一元积分 × y 的一元积分”。",
+          "formula": "\\begin{gathered}e^{-x-2y}=e^{-x}\\cdot e^{-2y}\\\\[4pt]I_R=\\int_0^R e^{-x}\\,dx\\int_0^R e^{-2y}\\,dy\\end{gathered}",
+          "detail": "当积分区域为乘积矩形（上下限均为常数）且被积函数可分离为 g(x)·h(y) 时，就可直接拆成两个一元积分的乘积；本题被积函数在无界第一象限上恒非负，由非负函数积分理论（托内利定理）保证可用递增正方形 [0, R] × [0, R] 的极限求出反常二重积分。",
+          "check": {
+            "prompt": "在正方形 [0, R] × [0, R] 上对 e⁻ˣ⁻²ʸ 做变量分离，二重积分等于？",
+            "choices": [
+              "[∫(从 0 到 R) e⁻ˣ dx] + [∫(从 0 到 R) e⁻²ʸ dy]",
+              "[∫(从 0 到 R) e⁻ˣ dx] · [∫(从 0 到 R) e⁻²ʸ dy]",
+              "e⁻²ᴿ · ∫(从 0 到 R) e⁻ˣ dx"
+            ],
+            "correct": 1,
+            "feedback": [
+              "指数幂的求和 e⁻ˣ⁻²ʸ 拆开后是相乘关系而不是相加，因此两个积分之间也必须相乘。",
+              "找对了！因为 e⁻ˣ⁻²ʸ = e⁻ˣ · e⁻²ʸ 且区域为正方形，二重积分正好等于两个独立一元积分的乘积。",
+              "y 是需要从 0 积到 R 的积分变量，不能直接把上限 R 代入后提出来。"
+            ],
+            "prerequisite": "根据指数乘法法则把 e⁻ˣ⁻²ʸ 写成仅含 x 的因子与仅含 y 的因子之积。"
+          }
+        },
+        {
+          "id": "p81-2",
+          "goal": "第二步：算清各自的一元指数积分与系数 1/2，再让 R 趋于无穷",
+          "plain": "拆开以后就是两道送分的一元指数积分——唯一的小陷阱藏在 y 积分的系数里：对 e⁻²ʸ 求原函数会冒出一个倒数因子 1/2。分别求完原函数，最后让截断边长 R 跑到无穷远，看着两项里的负指数慢慢消失！",
+          "formula": "\\begin{gathered}\\int_0^R e^{-2y}\\,dy=\\frac{1-e^{-2R}}{2}\\\\[4pt]\\lim_{R\\to\\infty}(1-e^{-R})\\frac{1-e^{-2R}}{2}=0.5\\end{gathered}",
+          "detail": "因为 (e⁻ᵃʸ)′ = −a e⁻ᵃʸ（a > 0），所以从 0 到 ∞ 积分 e⁻ᵃʸ dy 恒等于 1/a。",
+          "check": {
+            "prompt": "计算 ∫(从 0 到 R) e⁻²ʸ dy 并令 R → ∞，这一因子最终收敛到？",
+            "choices": [
+              "1（漏掉了指数系数 −2 的倒数）",
+              "发散到 ∞（误认为指数在 ∞ 处无限增大）",
+              "1/2（原函数为 −e⁻²ʸ/2，R → ∞ 时 e⁻²ᴿ → 0）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "求 e⁻²ʸ 的原函数时需要除以 −2，不能直接得出和 ∫e⁻ˣ dx 一样的 1。",
+              "由于指数上是负号 −2R，当 R 越大时函数值越接近 0，所以它快速收敛。",
+              "找对了！原函数 −e⁻²ʸ/2 在 [0, R] 上为 (1 − e⁻²ᴿ)/2，取 R → ∞ 得极限 1/2。"
+            ],
+            "prerequisite": "注意当 a > 0 时，从 0 到 ∞ 积分 e⁻ᵃᵗ dt 等于 1/a。"
+          }
+        },
+        {
+          "id": "p81-3",
+          "goal": "第三步：在第一象限上给对称指数衰减函数 f = e⁻²ˣ⁻²ʸ 求二重反常积分",
+          "plain": "换一个对称的新函数 e⁻²ˣ⁻²ʸ，这回 x 和 y 前面都带上了衰减系数 2！照旧拆成两条一维指数积分的乘积，小心算准每一条极限再相乘。",
+          "formula": "\\begin{gathered}e^{-2x-2y}=e^{-2x}\\cdot e^{-2y}\\\\[4pt]I_R=\\int_0^R e^{-2x}\\,dx\\int_0^R e^{-2y}\\,dy\\end{gathered}",
+          "detail": "两条积分都有系数 2，算好各自的倒数极限之后再做乘法。",
+          "transfer": {
+            "prompt": "迁移练习：求非负指数函数 f(x, y) = e⁻²ˣ⁻²ʸ 在第一象限 D 上的反常二重积分。",
+            "promptFormula": "\\begin{gathered}D:\\;x\\ge 0,\\;y\\ge 0\\\\[4pt]\\iint_D e^{-2x-2y}\\,dA\\end{gathered}",
+            "answer": 0.25,
+            "signFeedback": "正负号反了：被积函数 e⁻²ˣ⁻²ʸ 处处严格大于 0，在第一象限上的反常积分必须是正数。",
+            "remediation": "先把 e⁻²ˣ⁻²ʸ 拆成 e⁻²ˣ · e⁻²ʸ，利用指数衰减积分从 0 到 ∞ 等于 1/a（注意这里系数 a = 2）分别算出 x 方向与 y 方向的正极限，然后相乘（不要相加也不要漏掉其中一条的 1/2 因子）。",
+            "solution": "\\begin{gathered}\\int_0^\\infty e^{-2x}\\,dx=\\frac{1}{2}\\\\[4pt]\\int_0^\\infty e^{-2y}\\,dy=\\frac{1}{2}\\\\[4pt]I=\\frac{1}{2}\\cdot\\frac{1}{2}=0.25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p149",
     "lessonId": "partial-derivatives",
+    "formulaIds": [
+      "diff-power",
+      "sum"
+    ],
     "difficulty": "applied",
     "title": "混合偏导的数值",
     "formula": "\\displaystyle f(x,y)=x^3y^2+xy^3,\\quad f_{xy}(1,2)=?",
@@ -2576,11 +3496,105 @@
     "explanation": "在 (1,2) 处，混合偏导为 12+12＝24。",
     "unit": "请输入数值或分数",
     "errorLabel": "一阶与高阶偏导数",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "按混合偏导记号 fₓᵧ 的下标从左往右，先固定 y 对 x 求一阶偏导 fₓ",
+        "text": "求 fₓ 时把 y²、y³ 看作普通数字常数，对 x³y² + xy³ 求导得到 3x²y² + y³。",
+        "formula": "\\begin{gathered}f_x=\\frac{\\partial}{\\partial x}(x^3y^2+xy^3)\\\\[4pt]=3x^2y^2+y^3\\end{gathered}"
+      },
+      {
+        "change": "再对刚求出的 fₓ 固定 x 对 y 求偏导，得到二阶混合偏导 fₓᵧ",
+        "text": "把 3x² 看作常数求对 y 的导数，两项一起对 y 求导得到 6x²y + 3y²。",
+        "formula": "\\begin{gathered}f_{xy}=\\frac{\\partial}{\\partial y}(3x^2y^2+y^3)\\\\[4pt]=6x^2y+3y^2\\end{gathered}"
+      },
+      {
+        "change": "将目标点 (x, y) = (1, 2) 代入混合偏导公式，得到 12 + 12 = 24",
+        "text": "所有偏导数都求完之后再代具体数值 (1, 2)：6×1²×2 + 3×2² = 24。",
+        "formula": "\\begin{gathered}f_{xy}(1,2)=6\\cdot 1^2\\cdot 2+3\\cdot 2^2\\\\[4pt]=12+12=24\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握二阶混合偏导数 fₓᵧ = (fₓ)ᵧ 的逐层求导顺序：严格按符号顺序求导，先求全部分量表达式再代点计算。",
+      "prerequisites": [
+        "混合偏导 fₓᵧ 表示先对 x 求一阶偏导得 fₓ，再将结果对 y 求一阶偏导",
+        "对某一个自变量求偏导时，另一自变量及其幂次全部视作不变的常数系数"
+      ],
+      "strategy": "mixed-partial-derivative-polynomial",
+      "referenceAnswer": 24,
+      "solution": "\\begin{gathered}f_x=3x^2y^2+y^3\\\\[4pt]f_{xy}=6x^2y+3y^2\\\\[4pt]f_{xy}(1,2)=12+12=24\\end{gathered}",
+      "solutionExplanation": "先对 x 求偏导得 fₓ = 3x²y² + y³，再对 y 求偏导得 fₓᵧ = 6x²y + 3y²，代入 (1, 2) 算出 12 + 12 = 24。",
+      "steps": [
+        {
+          "id": "p149-1",
+          "goal": "第一步：读懂混合偏导下标顺序，先固定 y 求出 fₓ",
+          "plain": "题目要算的是二阶混合偏导 fₓᵧ，也就是把函数连续“剥两层皮”：下标从左往右读是先 x 后 y（多项式任意次偏导连续，其实先 y 后 x 也同值）。第一刀先锁死 y 当成背景常数，专门对 x 求导！",
+          "formula": "\\begin{gathered}f_x=\\frac{\\partial}{\\partial x}(x^3y^2+xy^3)\\\\[4pt]=3x^2y^2+y^3\\end{gathered}",
+          "detail": "千万别看见纯 y 项就顺手导成 0：xy³ 里乘着一次幂 x，对 x 求导后留下的是整项 y³，不是 0！",
+          "check": {
+            "prompt": "对于多项式 f(x, y) = x³y² + xy³，第一步求出一阶偏导 fₓ(x, y) 等于？",
+            "choices": [
+              "3x²y²（错把 xy³ 视作与 x 无关而丢掉）",
+              "2x³y + 3xy²（误求成了关于 y 的偏导 fᵧ）",
+              "3x²y² + y³（把 y 视作常数对 x 逐项求导）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "第二项 xy³ 含有一次幂的 x，固定 y 对 x 求偏导时会留下常数系数 y³，不会变成 0。",
+              "这是固定 x 关于 y 求偏导得到的 fᵧ；算 fₓᵧ 第一步应当先固定 y 对 x 求导。",
+              "对！x³ 导成 3x²、x 导成 1，分别乘上视为常数的 y² 和 y³ 就得到 3x²y² + y³。"
+            ],
+            "prerequisite": "确认求 fₓ 时 y² 与 y³ 都当作常数系数保留。"
+          }
+        },
+        {
+          "id": "p149-2",
+          "goal": "第二步：保持 x 固定，继续关于 y 求偏导得 fₓᵧ 后再代点 (1, 2)",
+          "plain": "第一刀拿到了 fₓ = 3x²y² + y³，千万别急着停手！现在切换视角：反过来把 x 锁死当常数，对这个新式子关于 y 求偏导，算出真正的混合偏导公式，最后把 (1, 2) 代进去收尾。",
+          "formula": "\\begin{gathered}f_{xy}=6x^2y+3y^2\\\\[4pt]f_{xy}(1,2)=12+12=24\\end{gathered}",
+          "detail": "一定记住“先完全求出二阶偏导函数，最后一步再代数字”，切忌求一阶的时候就提前把 x = 1 塞进去！",
+          "check": {
+            "prompt": "把 fₓ = 3x²y² + y³ 再关于 y 求偏导，得到的混合偏导函数 fₓᵧ(x, y) 是？",
+            "choices": [
+              "6x²y + 3y²",
+              "6xy²（又求了一次关于 x 的偏导 fₓₓ）",
+              "3x²y + 3y²（对 y² 求导时漏乘了幂次 2）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！y² 导成 2y 乘以 3x² 得 6x²y，y³ 导成 3y²，代入 (1, 2) 就得 12 + 12 = 24。",
+              "第二步需要针对 y 求偏导，否则算出的结果是 fₓₓ 而不是混合偏导 fₓᵧ。",
+              "求 3x²y² 关于 y 的导数时，y² 导成 2y，系数 3 与 2 相乘应变成 6。"
+            ],
+            "prerequisite": "对 3x²y² + y³ 中的每一项按幂函数求导法则对 y 求导。"
+          }
+        },
+        {
+          "id": "p149-3",
+          "goal": "第三步：换一道指数互换的新二元多项式，独立走完求混合偏导两步",
+          "plain": "把两个字母的次数对调一下试试手感：新函数是 f(x, y) = x²y³ + x³y。老规矩，先锁死 y 求出完整的 fₓ，再锁死 x 对 y 求导算出 fₓᵧ，最后再代点 (1, 2)！",
+          "formula": "\\begin{gathered}f(x,y)=x^2y^3+x^3y\\\\[4pt]f_{xy}=\\frac{\\partial}{\\partial y}(f_x)\\end{gathered}",
+          "detail": "算最后一步代值时注意第一项里是 y 的平方而第二项只剩 x 的平方，千万别把 x = 1 和 y = 2 代反位置。",
+          "transfer": {
+            "prompt": "迁移练习：求新函数 f(x, y) 在点 (1, 2) 处的二阶混合偏导数值。",
+            "promptFormula": "\\begin{gathered}f(x,y)=x^2y^3+x^3y\\\\[4pt]f_{xy}(1,2)\\end{gathered}",
+            "answer": 27,
+            "signFeedback": "数值算得不对正负号反了：在正坐标 (1, 2) 处，正系数多项式的混合偏导各项全为正，结果必为正数。",
+            "remediation": "请按两步依次检查：先算 fₓ = 2xy³ + 3x²y（两项都要保留 y 的原次数）；再把 x 当常数对 y 求导得 fₓᵧ；最后仔细把 x = 1、y = 2 代回两项相加（注意第一项的 y 要平方，第二项的 x 要平方）。",
+            "solution": "\\begin{gathered}f_x=2xy^3+3x^2y\\\\[4pt]f_{xy}=6xy^2+3x^2\\\\[4pt]f_{xy}(1,2)=24+3=27\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p150",
     "lessonId": "multivariable-chain",
+    "formulaIds": [
+      "multivariate-chain-rule",
+      "diff-power",
+      "sum"
+    ],
     "difficulty": "challenge",
     "title": "沿参数曲线求变化率",
     "formula": "\\begin{gathered}z=x^2y+y^2,\\quad x=t^2,\\quad y=1+t\\\\\\left.\\frac{dz}{dt}\\right|_{t=1}=?\\end{gathered}",
@@ -2594,7 +3608,96 @@
     "explanation": "dz/dt＝zₓx′+zᵧy′＝8+5＝13。",
     "unit": "请输入数值或分数",
     "errorLabel": "多元链式法则与隐函数求导",
-    "chapter": 6
+    "chapter": 6,
+    "guidedHints": [
+      {
+        "change": "写出多元链式法则全导数公式 dz/dt = zₓ x′(t) + zᵧ y′(t)，并先求偏导 zₓ = 2xy、zᵧ = x² + 2y",
+        "text": "参数 t 同时经由 x(t) 与 y(t) 两条支路影响 z，必须把两路贡献全部加起来。",
+        "formula": "\\begin{gathered}\\frac{dz}{dt}=z_x x'+z_y y'\\\\[4pt]z_x=2xy,\\;z_y=x^2+2y\\end{gathered}"
+      },
+      {
+        "change": "在 t = 1 时分别算出中间变量坐标 (x, y) = (1, 2) 与曲线速度 x′(1) = 2、y′(1) = 1",
+        "text": "切忌把 t = 1 误当成 y = 1：由 y = 1 + t 在 t = 1 时算出的是 y = 2！",
+        "formula": "\\begin{gathered}t=1:\\;x=1,\\;y=2\\\\[4pt]x'(1)=2,\\;y'(1)=1\\end{gathered}"
+      },
+      {
+        "change": "由 (x, y) = (1, 2) 算出 zₓ = 4、zᵧ = 5，代入两条路径之和得 4×2 + 5×1 = 13",
+        "text": "x 路贡献 4×2 = 8，y 路贡献 5×1 = 5，总变化率为 13。",
+        "formula": "\\begin{gathered}z_x=4,\\;z_y=5\\\\[4pt]\\frac{dz}{dt}=4\\cdot 2+5\\cdot 1=13\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "熟练用依赖关系树列出多元链式法则全导数公式，并在参数时刻 t₀ 正确换算对应坐标 (x(t₀), y(t₀)) 后配对相乘相加。",
+      "prerequisites": [
+        "当 z = f(x, y) 且 x = x(t), y = y(t) 时，全导数等于两条路径贡献之和 dz/dt = zₓx′ + zᵧy′",
+        "在指定参数 t₀ 处求值，必须先由参数方程算出坐标 (x(t₀), y(t₀)) 再代入偏导数"
+      ],
+      "strategy": "multivariate-chain-rule-parametric-rate",
+      "referenceAnswer": 13,
+      "solution": "\\begin{gathered}z_x=2xy,\\;z_y=x^2+2y\\\\[4pt]t=1:\\;x=1,\\;y=2\\\\[4pt]x'=2,\\;y'=1\\\\[4pt]\\frac{dz}{dt}=4\\cdot 2+5\\cdot 1=13\\end{gathered}",
+      "solutionExplanation": "由链式法则 dz/dt = zₓx′ + zᵧy′，其中 zₓ = 2xy、zᵧ = x² + 2y；t = 1 时对应坐标为 (1, 2) 且 (x′, y′) = (2, 1)，故 4×2 + 5×1 = 13。",
+      "steps": [
+        {
+          "id": "p150-1",
+          "goal": "第一步：画清 t → (x, y) → z 的依赖树，列出两条路径相加的链式法则",
+          "plain": "参数 t 就像操纵机器人手臂的两根控制杆：t 一变，横坐标 x 和纵坐标 y 都会跟着动，从而两条路线同时把变化传给最终高度 z。因此总变化率 dz/dt 必须把 x 路径和 y 路径的影响一并算全、加到一起！",
+          "formula": "\\begin{gathered}\\frac{dz}{dt}=z_x x'(t)+z_y y'(t)\\\\[4pt]z_x=2xy,\\;z_y=x^2+2y\\end{gathered}",
+          "detail": "多元链式法则是对“每一条通往 t 的分支各做一次乘法，然后把全部支路求和”；三条变量也是同理。",
+          "check": {
+            "prompt": "对于复合函数 z = x²y + y²（其中 x = t², y = 1 + t），总变化率 dz/dt 对应的链式法则结构是？",
+            "choices": [
+              "dz/dt = (∂z/∂x)·(dx/dt) + (∂z/∂y)·(dy/dt)",
+              "dz/dt = (∂z/∂x)·(dx/dt)（只算关于 x 的变化率）",
+              "dz/dt = ∂z/∂x + ∂z/∂y（直接把两个偏导数相加）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！t 通过 x(t) 与 y(t) 两条独立支路同时改变 z，两条路的链式乘积必须相加。",
+              "漏掉了 y 随 t 变化的那条支路，只有在 y 为常数时才能忽略第二项。",
+              "偏导数还需要各自乘上对应路径的导数 dx/dt 与 dy/dt 才能合成全导数。"
+            ],
+            "prerequisite": "确认 z 通过中间变量 x 与 y 两条分支共同依赖参数 t。"
+          }
+        },
+        {
+          "id": "p150-2",
+          "goal": "第二步：先用 t = 1 算出曲线上的位置坐标 (x, y)，再代偏导与速度并配对相乘",
+          "plain": "最容易阴沟翻船的一步来啦：偏导数 zₓ、zᵧ 里写的是 x 和 y，而题目给的只是 t = 1！务必先把 t = 1 塞进参数方程求出点 (x, y) = (1, 2)——千万别偷懒把 t = 1 当成 y = 1！算好位置和速度之后，别把两条路交叉配错了。",
+          "formula": "\\begin{gathered}t=1:\\;x=1,\\;y=2\\\\[4pt]z_x=4,\\;z_y=5\\\\[4pt]x'(1)=2,\\;y'(1)=1\\end{gathered}",
+          "detail": "也可以先把 x = t²、y = 1 + t 全部代入原式化简成 t 的一元函数再求导，这种先代入后求导的做法完全正确、适合互相验算；但面对更复杂的多变量复合函数时，直接用链式法则更省力也不易展开出错。",
+          "check": {
+            "prompt": "当 t = 1 时，中间坐标 (x, y) 与两条路径乘积 zₓ·x′ + zᵧ·y′ 分别是多少？",
+            "choices": [
+              "坐标为 (1, 1)，配对乘积得 2×2 + 3×1",
+              "坐标为 (1, 2)，交叉误乘得 4×1 + 5×2",
+              "坐标为 (1, 2)，对应路径之和得 4×2 + 5×1"
+            ],
+            "correct": 2,
+            "feedback": [
+              "错把 t = 1 直接当成了 y 值！由 y = 1 + t 在 t = 1 时应得 y = 2。",
+              "坐标 (1, 2) 和偏导 (4, 5) 算对了，但把 x 路的 zₓ 和 y 路的速度 y′ 交叉配反了。",
+              "找对了！t = 1 对应 (x, y) = (1, 2)，算出 zₓ = 4, zᵧ = 5 与 x′ = 2, y′ = 1，各路配对相加。"
+            ],
+            "prerequisite": "分别计算 x(1), y(1) 与 x′(1), y′(1)，再核对 zₓ 配 x′、zᵧ 配 y′。"
+          }
+        },
+        {
+          "id": "p150-3",
+          "goal": "第三步：沿着新的抛物线参数曲线，用两条路径的链式法则算清 t = 1 时的变化率",
+          "plain": "换条新曲线练一次手：z = x² + xy，参数为 x = 2t、y = t²。按刚才的节奏，在 t = 1 时刻先算出位置 (x, y)，再把 x 路径和 y 路径各自的贡献稳稳加起来！",
+          "formula": "\\begin{gathered}z_x=2x+y,\\;z_y=x\\\\[4pt]\\frac{dz}{dt}=z_x x'(t)+z_y y'(t)\\end{gathered}",
+          "detail": "注意在 t = 1 时，x = 2t 算出的横坐标与 t 并不相等，务必老老实实先把 (x, y) 算出来。",
+          "transfer": {
+            "prompt": "迁移练习：已知二元函数 z 及参数曲线 x(t), y(t)，求 t = 1 处的全导数。",
+            "promptFormula": "\\begin{gathered}z=x^2+xy\\\\[4pt]x=2t,\\;y=t^2\\\\[4pt]\\left.\\frac{dz}{dt}\\right|_{t=1}\\end{gathered}",
+            "answer": 14,
+            "signFeedback": "正负号错了：在 t = 1 时 x, y 与两路径偏导及速度全为正数，相加结果应当为正。",
+            "remediation": "按四小步逐一排查：先由 t = 1 算出 (x, y) = (2, 1)（别把 x 错当成 1）；再代入偏导 zₓ = 2x + y 和 zᵧ = x；然后算出速度 x′(1) 和 y′(1)；最后按 zₓx′ + zᵧy′ 配对相加。",
+            "solution": "\\begin{gathered}t=1:\\;x=2,\\;y=1\\\\[4pt]z_x=2x+y=5,\\;z_y=x=2\\\\[4pt]x'=2,\\;y'=2\\\\[4pt]\\frac{dz}{dt}=5\\cdot 2+2\\cdot 2=14\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p151",
