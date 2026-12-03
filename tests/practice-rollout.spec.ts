@@ -35,12 +35,23 @@ const chapterThree = Object.fromEntries(
     .map((p) => [p.id, teachingByProblem[p.id]!]),
 );
 for (const problem of [...batch, ...problems.filter(({ id, chapter, teaching }) =>
-  expandedExamples.has(id) || Object.hasOwn(chapterThree, id) || ((chapter === 4 || chapter === 5) && teaching))]) {
+  expandedExamples.has(id) || Object.hasOwn(chapterThree, id) || (chapter >= 4 && teaching))]) {
   const lesson = focusedPracticeLesson(problem)!;
-  const batchTag = problem.chapter === 4 || problem.chapter === 5 ? ` @ch0${problem.chapter}` : "";
+  const batchTag = problem.chapter >= 4 ? ` @ch0${problem.chapter}` : "";
   test(problem.id + " completes the four-state flow" + batchTag, async ({ page, isMobile }) => {
     const desktopChapterThree = !isMobile && Object.hasOwn(chapterThree, problem.id);
     await page.setViewportSize(desktopChapterThree ? { width: 1280, height: 860 } : { width: 360, height: 740 });
+    if (problem.chapter >= 6) {
+      await page.goto("/#/practice?ui=classic&problem=" + problem.id);
+      const hints = page.getByRole("list", { name: "已展开的提示" });
+      for (const [index, hint] of (problem.guidedHints ?? []).entries()) {
+        await page.getByRole("button", { name: /^看下一步/ }).click();
+        await expect(hints.getByRole("listitem")).toHaveCount(index + 1);
+        await expect(hints.getByRole("listitem").nth(index).locator("annotation")).toHaveText(hint.formula);
+      }
+      await expect(hints.getByRole("listitem")).toHaveCount(3);
+      await checkFormulas(page);
+    }
     await page.goto("/#/practice?problem=" + problem.id);
     const paper = page.locator(".practice-focus-paper");
     const initialFormula = await paper.locator(".formula annotation").first().textContent();

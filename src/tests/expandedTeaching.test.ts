@@ -28,7 +28,7 @@ it("registers all 797 exercises across chapters one, two, and three", () => {
   expect(problems.filter(isSection32)).toHaveLength(23);
   expect(problems.filter(isSection33)).toHaveLength(15);
   expect(problems.filter(isSection34)).toHaveLength(38);
-  const authored = problems.filter((p) => (p.chapter === 4 || p.chapter === 5) && p.teaching);
+  const authored = problems.filter((p) => p.chapter >= 4 && p.teaching);
   const registeredIds = new Set([...expected, ...authored.map(({ id }) => id)]);
   expect(Object.keys(teachingByProblem).sort()).toEqual([...registeredIds].sort());
   for (const problem of problems) {
