@@ -4184,7 +4184,101 @@
     ],
     "solution": "y=e^{Cx^2},\\quad C\\in\\mathbb R",
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integrating-factor",
+      "diff-log",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "因 y > 0，先令 u = ln y 并按链式法则把 y'/y 改写成 u'",
+        "text": "直接除以 ln y 会在 ln y = 0（即 y ≡ 1）处失去常数解；令 u = ln y 只需在正值域 y > 0 上除以 y，就能把常数解自然留在通解里。",
+        "formula": "\\begin{gathered}u=\\ln y,\\quad u'=\\frac{y'}{y}\\\\[4pt]\\implies xu'=2u\\quad(x>0)\\end{gathered}"
+      },
+      {
+        "change": "把 xu' = 2u 化为标准形并乘积分因子 x^{-2}，得到 (x^{-2}u)' = 0",
+        "text": "在 x > 0 上除以 x 得 u' − (2/x)u = 0，其积分因子 μ = e^{−∫(2/x)dx} = x^{-2}，进而积分出 u = C x²。",
+        "formula": "\\begin{gathered}(x^{-2}u)'=0\\\\[4pt]\\implies u=Cx^2\\;(x>0)\\end{gathered}"
+      },
+      {
+        "change": "做指数运算 y = e^u 换回原变量，并检验 C = 0 对应的常数解 y ≡ 1",
+        "text": "在 x > 0 上得通解 y = e^{Cx²}（C ∈ ℝ）；当 C = 0 时恰给出常数解 y ≡ 1，因此无需另外补写孤立解。",
+        "formula": "\\begin{gathered}y=e^{Cx^2}\\\\[4pt]C\\in\\mathbb{R},\\quad x>0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在方程 xy' = 2y ln y（x > 0, y > 0）中学会用 u = ln y 化线性的技巧保住常数解 y ≡ 1，同时分清“直接分离变量除零丢解”与“在 x > 0 同一分支上还原 y = e^{Cx²}”的边界。",
+      "prerequisites": [
+        "知道当 y > 0 时 (ln y)' = y'/y 处处有定义",
+        "明白分离变量两边同时除以含 y 的因子前必须先检查零点处的常数解"
+      ],
+      "strategy": "log-subst-preserve-constant-solution-p243",
+      "solution": "\\begin{gathered}u=\\ln y,\\;u'=\\frac{y'}{y}\\\\[4pt]xu'=2u\\;(x>0)\\\\[4pt](x^{-2}u)'=0\\implies u=Cx^2\\\\[4pt]y=e^{Cx^2}\\;(C\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "由 y > 0，除以 y 并在 (0, +∞) 上令 u = ln y，得线性齐次方程 u' − (2/x)u = 0。乘积分因子 x^{-2} 得 (x^{-2}u)' = 0，故 u = Cx²（C ∈ ℝ），换回得通解 y = e^{Cx²}（x > 0），其中 C = 0 自然包含常数解 y ≡ 1。",
+      "steps": [
+        {
+          "id": "p243-1",
+          "goal": "第一步：用对数换元 u = ln y 消去 y ln y，避免除以 ln y 丢掉常数解",
+          "plain": "如果习惯性把 xy' = 2y ln y 一股脑分离成 dy/(y ln y) = 2dx/x，当 y = 1 时分母 ln y 恰好等于 0，一不小心就把 y ≡ 1 这条如假包换的常数解除没了！其实题目已经保底给出了 y > 0，只除以正数 y 是完全安全的——再把 y'/y 记作新未知函数 u = ln y 的导数，方程瞬间变温顺了。",
+          "formula": "\\begin{gathered}y>0\\implies \\frac{y'}{y}=(\\ln y)'\\\\[4pt]u=\\ln y\\implies xu'=2u\\end{gathered}",
+          "detail": "若按普通分离变量求解，应在 y ≠ 1 时得 ln|ln y| = 2ln x + c ⇒ ln y = Cx²（C ≠ 0），最后再手工检验 y ≡ 1 对应 C = 0 并合并。",
+          "check": {
+            "prompt": "把 xy' = 2y ln y 直接分离变量写成 dy/(y ln y) = (2/x)dx 时，必须先单独核验哪一个容易漏掉的常数解（在 y > 0 内）？",
+            "choices": [
+              "y ≡ 0（ln y 在零点处仍可定义）",
+              "y ≡ 1（对应 ln y = 0 的零点常数解）",
+              "y ≡ e（对应 ln y = 1）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "题设已限定 y > 0，而 ln y 在 y → 0⁺ 时无意义，y ≡ 0 不在所讨论的正值域内。",
+              "对！代入 y ≡ 1，左边为 0、右边 2·1·ln 1 = 0 恒成立，而除过去时恰好因 ln 1 = 0 被排除了，必须验明并由 C = 0 并回通解。",
+              "把 y ≡ e 代入，左边为 0 而右边等于 2e ≠ 0，它不是方程的解。"
+            ],
+            "prerequisite": "令右端 2y ln y = 0 在 y > 0 范围内找零点并代回原方程。"
+          }
+        },
+        {
+          "id": "p243-2",
+          "goal": "第二步：在 x > 0 上用积分因子解出 u，并完整写回指数通解",
+          "plain": "对 x > 0 上的新方程 u' − (2/x)u = 0 乘积分因子 μ = x^{-2}，左端恰好收成乘积导数 (x^{-2}u)' = 0。这样解出来 u = Cx² 中常数 C 可以正、可以负、也可以是零，连带着最后取指数 y = e^u 就把所有情况一次性装进了同一个式子里。千万注意系数 C 在指数里面还是外面！",
+          "formula": "\\begin{gathered}(x^{-2}u)'=0\\implies u=Cx^2\\\\[4pt]\\ln y=Cx^2\\\\[4pt]\\implies y=e^{Cx^2}\\;(C\\in\\mathbb{R})\\end{gathered}",
+          "detail": "代回原方程校验：xy' = x·2Cx·e^{Cx²} = 2y·(Cx²) = 2y ln y，对任意实数 C（包括 C = 0 时 y ≡ 1）在 x > 0 上恒成立。",
+          "check": {
+            "prompt": "积分求得 ln y = Cx²（C ∈ ℝ，x > 0）后，关于写回 y 与区间 x > 0 的说法哪一项准确？",
+            "choices": [
+              "指数运算得 y = Ce^{x²}，常数 C 乘在底数外面",
+              "必须限定 C > 0 才能保证 y > 0",
+              "写回得 y = e^{Cx²}，由于任意实数指数值恒正且包含了 C = 0 的 y ≡ 1，对一切 C ∈ ℝ 在 (0, +∞) 成立"
+            ],
+            "correct": 2,
+            "feedback": [
+              "从 ln y = Cx² 取指数是把整个右边放进指数幂次里得到 e^{Cx²}，若写成 Ce^{x²} 则 ln y = x² + ln C 并不等价。",
+              "不管 C 取正数、零还是负数，实数指数 e^{Cx²} 永远严格大于 0；若强行丢掉 C ≤ 0 会遗漏减函数解与常数解 y ≡ 1。",
+              "找对了！取以 e 为底的指数把相加常数或指数幂乘变成指数上的系数 C，同时 C ∈ ℝ 既保住 y > 0 也涵盖了 y ≡ 1。"
+            ],
+            "prerequisite": "使用对数与指数的互逆定义 ln y = w ⇔ y = e^w（w ∈ ℝ）。"
+          }
+        },
+        {
+          "id": "p243-3",
+          "goal": "第三步：用同一对数换元法求解 x > 0 上指数增阶的新初值问题",
+          "plain": "把原方程右端的系数从 2 改成 3：xy' = 3y ln y（x > 0, y > 0），并加上初值条件 y(1) = e²。先在 x > 0 上用 u = ln y 把方程化成 u' − (3/x)u = 0，乘对应的负三次幂积分因子求出 u = Cx³，代入初始对数值后算出 ln y(2)。",
+          "formula": "\\begin{gathered}(x^{-3}u)'=0\\implies u=Cx^3\\\\[4pt]u(1)=2\\implies u=2x^3\\\\[4pt]\\ln y(2)=2\\cdot 8=16\\end{gathered}",
+          "detail": "此处 y(x) = e^{2x³} 在 (0, +∞) 上单调递增且满足 y(1) = e²，取对数即得 ln y(2) = 16。",
+          "transfer": {
+            "prompt": "迁移练习：令 u = ln y 求解下列 x > 0 上的初值问题，求 ln y(2) 的值：",
+            "promptFormula": "\\begin{gathered}xy'=3y\\ln y\\\\[4pt]x>0,\\;y>0,\\;y(1)=e^2\\\\[4pt]\\ln y(2)=?\\end{gathered}",
+            "answer": 16,
+            "signFeedback": "绝对值对了，但符号反了！由于初值 y(1) = e² > 1，对应的 u(1) = ln y(1) 为正，在 x > 0 上常数 C 与 ln y(2) 都保持正号。",
+            "remediation": "令 u = ln y 化为 xu' = 3u（即 u' − (3/x)u = 0），乘积分因子 x^{-3} 得 u = Cx³，再用 u(1) = ln(e²) 定出 C 后代入 x = 2。",
+            "solution": "\\begin{gathered}u=\\ln y\\implies xu'=3u\\\\[4pt](x^{-3}u)'=0\\implies u=Cx^3\\\\[4pt]u(1)=\\ln(e^2)=2\\\\[4pt]\\implies \\ln y(2)=2\\cdot 2^3=16\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p244",
@@ -4208,7 +4302,100 @@
     ],
     "solution": "(y+2)^3=C-3x^4",
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "把左端 (y + 2)²y' 逆用链式法则合成整体导数 d/dx[(y + 2)³/3 + x⁴] = 0",
+        "text": "乘上 3 后积分立即得到隐式通解 (y + 2)³ = C − 3x⁴（C ∈ ℝ），其中常函数 y ≡ −2 代入得 4x³ = 0 并非解。",
+        "formula": "\\begin{gathered}\\frac{1}{3}(y+2)^3+x^4=C_1\\\\[4pt]\\implies (y+2)^3=C-3x^4\\end{gathered}"
+      },
+      {
+        "change": "取实立方根写成显式表达 y = −2 + ∛(C − 3x⁴)，按 C < 0、C = 0、C > 0 分三类讨论可导区间",
+        "text": "C < 0 时被开方式恒负无零点，全轴可导；C > 0 时在 x = ±(C/3)^{1/4} 处 C − 3x⁴ = 0 且 y = −2、x ≠ 0，与 4x³ = 0 矛盾且切线竖直，可导区间被截断为三个开区间。",
+        "formula": "\\begin{gathered}C>0:\\;x=\\pm(C/3)^{1/4}\\\\[4pt]4x^3\\ne 0\\\\[4pt]\\text{与原方程矛盾（不可导）}\\end{gathered}"
+      },
+      {
+        "change": "重点验证 C = 0 的特殊情形：y = −2 − ∛3·x^{4/3} 在原点 x = 0 处依然可导",
+        "text": "当 C = 0 且 x = 0 时，差商 (y(h) − y(0))/h = −∛3·h^{1/3} → 0，因此 y'(0) = 0 存在且满足原方程，此时整条实轴 (−∞, +∞) 都可导！",
+        "formula": "\\begin{gathered}C=0:\\;y=-2-\\sqrt[3]{3}\\,x^{4/3}\\\\[4pt]\\lim_{h\\to 0}(-\\sqrt[3]{3}\\,h^{1/3})=0\\\\[4pt]\\implies y'(0)=0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过逆用链式法则把 (y + 2)²y' + 4x³ = 0 整合为 (y + 2)³ = C − 3x⁴，并严格分辨奇异零点 C − 3x⁴ = 0 在 C > 0（非零奇点截断为三段开区间）与 C = 0（x = 0 处 x^{4/3} 仍一阶连续可导、全轴成立）两种截然不同的边界行为。",
+      "prerequisites": [
+        "能认出 (y + a)²y' = [(y + a)³]'/3 并配凑常数系数 3",
+        "懂得判断实立方根函数 g(x)^{1/3} 在 g(x₀) = 0 处是否可导要看差商极限是否有限"
+      ],
+      "strategy": "implicit-cubic-c0-origin-differentiability-p244",
+      "solution": "\\begin{gathered}(y+2)^3=C-3x^4\\\\[4pt]C\\le 0:\\text{ 在 }\\mathbb{R}\\text{ 上可导}\\\\[4pt]C>0:\\;a=(C/3)^{1/4}\\\\[4pt]\\text{在 }(-\\infty,-a),(-a,a),\\\\[4pt](a,+\\infty)\\text{ 上可导}\\end{gathered}",
+      "solutionExplanation": "将原方程乘 3 识别为 [(y+2)³ + 3x⁴]' = 0，得隐式通解 (y+2)³ = C − 3x⁴。常函数 y ≡ −2 代入得 4x³ = 0 不是解。当 C < 0 时 C − 3x⁴ 恒负无零点，全实轴可导；当 C = 0 时 y = −2 − ∛3·x^{4/3} 在原点有 y'(0) = 0 且满足方程，故也在全实轴 (−∞, +∞) 可导；当 C > 0 时在 x = ±a（a = (C/3)^{1/4}）处 y = −2 而 x ≠ 0 导致竖直切线，故仅在 (−∞, −a)、(−a, a) 与 (a, +∞) 三个开区间上解出可导函数 y。",
+      "steps": [
+        {
+          "id": "p244-1",
+          "goal": "第一步：识别整体立方导数，先把 3 乘上去求隐式通解并排除 y ≡ −2",
+          "plain": "看到 (y + 2)² y'，是不是很像把 [(y + 2)³] 用链式法则展开时漏掉了前面的系数 3？给整个方程两边乘上 3，左边变成 [(y + 2)³]'，右边 12x³ 刚好就是 (3x⁴)'，直接一眼积出 (y + 2)³ = C − 3x⁴！顺便用原方程检查一下常函数 y ≡ −2 能不能作解，别被平方项藏住错误。",
+          "formula": "\\begin{gathered}3(y+2)^2y'+12x^3=0\\\\[4pt]\\implies (y+2)^3=C-3x^4\\\\[4pt]y\\equiv -2\\implies 4x^3=0\\text{（舍）}\\end{gathered}",
+          "detail": "也可写成标准分离变量积分 ∫(y + 2)² dy = ∫−4x³ dx ⇒ (y + 2)³/3 = −x⁴ + C₁，令 C = 3C₁ 即得同一通解。",
+          "check": {
+            "prompt": "将方程 (y + 2)²y' + 4x³ = 0 化为隐式通解并用原方程检验常函数 y ≡ −2 时，下面哪一组结论正确？",
+            "choices": [
+              "隐式通解是 (y + 2)³ = C − 3x⁴，且 y ≡ −2 代入得 4x³ = 0 在任何开区间不成立，故不是解",
+              "隐式通解是 (y + 2)³ = C − 4x⁴，且 y ≡ −2 是奇解",
+              "隐式通解是 (y + 2)³ = C − x⁴，仅缺一个常数倍数不影响结论"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！[(y+2)³]'/3 + (x⁴)' = 0 乘 3 后 x⁴ 要乘 3 成 3x⁴；同时把 y ≡ −2 代回原方程得到 0 + 4x³ = 0，无法在任意非空开区间满足方程。",
+              "因为对 x⁴ 求导是 4x³，不要忘记还要乘立方导数带来的 3 倍变成 3x⁴；且 4x³ = 0 不能在开区间恒成立，y ≡ −2 不是解。",
+              "丢掉乘积系数 3 会让 3x⁴ 少算三倍，后续奇点位置也会跟着错。"
+            ],
+            "prerequisite": "分别对 (y + 2)³ 与 3x⁴ 求导并对照原方程 3(y + 2)²y' + 12x³ = 0。"
+          }
+        },
+        {
+          "id": "p244-2",
+          "goal": "第二步：彻底辨明 C > 0 截断与 C = 0 原点可导的本质差别",
+          "plain": "拿到实立方根 y(x) = −2 + ∛(C − 3x⁴) 后，很多人只要看见开立方里的东西等于 0 就全盘判“不可导”，这回可要栽跟头了！当 C > 0 时，零点在 x = ±(C/3)^{1/4} ≠ 0，这里分子 4x³ ≠ 0，导数直接冲向无穷；但到了极其特殊的 C = 0 时，零点偏偏缩到原点 x = 0，被开方数是 −3x⁴，开立方根出来变成了 x^{4/3}——指数 4/3 比 1 大，在 x = 0 反而光滑得斜率刚好等于 0！",
+          "formula": "\\begin{gathered}C=0:\\;y+2=-\\sqrt[3]{3}\\,x^{4/3}\\\\[4pt]\\frac{y(h)-y(0)}{h}\\\\[4pt]=-\\sqrt[3]{3}\\,h^{1/3}\\to 0\\\\[4pt]C>0:\\;x=\\pm(C/3)^{1/4}\\;\\text{截断}\\end{gathered}",
+          "detail": "总结全部三类：C < 0 在 ℝ 上全轴可导；C = 0 虽在 x = 0 有 (y + 2)³ = 0，但 y'(0) = 0 存在且连续并满足 0 + 0 = 0，故同样在整条实轴 (−∞, +∞) 上可导；仅 C > 0 时必须剔除 ±a（a = (C/3)^{1/4}），形成 (−∞, −a)、(−a, a) 与 (a, +∞) 三个开区间。",
+          "check": {
+            "prompt": "对于隐式通解 (y + 2)³ = C − 3x⁴ 解出的实立方根显式解，关于其最大可导开区间的精准判断是？",
+            "choices": [
+              "无论 C 取何值，在实数轴上总能处处连续可导",
+              "只要 C − 3x⁴ = 0 就一定不可导，因此 C = 0 时也不能在 x = 0 处可导",
+              "C ≤ 0（含特例 C = 0 在 x = 0 处 y'(0) = 0）时在 (−∞, +∞) 全轴可导；只有 C > 0 时在 x = ±(C/3)^{1/4} 处切线竖直且原方程矛盾，分割成三个开区间"
+            ],
+            "correct": 2,
+            "feedback": [
+              "当 C > 0 时在 x = ±(C/3)^{1/4} 处 y = −2 而 4x³ ≠ 0，由原方程 (y + 2)²y' = −4x³ 不可能满足且导数发散到无穷，无法在零点可导。",
+              "注意 C = 0 的特例！此时 y + 2 = −∛3·x^{4/3} 的指数 4/3 > 1，计算原点导数极限 h^{4/3}/h = h^{1/3} → 0，恰好满足 y'(0) = 0 与原方程 0 + 0 = 0。",
+              "找对了！C < 0 无零点，C = 0 在原点 x^{4/3} 依然 C¹ 可导，因此 C ≤ 0 全轴可导；唯独 C > 0 的两个非零根导致 −4x³ ≠ 0，截断为三段开区间。"
+            ],
+            "prerequisite": "检验 C = 0 时差商极限 lim_{h→0} x^{4/3}/x 与 C > 0 时 x = ±(C/3)^{1/4} 是否使 4x³ = 0。"
+          }
+        },
+        {
+          "id": "p244-3",
+          "goal": "第三步：利用同样的整体立方结构确定初值解的最大可导区间长度",
+          "plain": "换一道系数更大的同类方程：(y + 1)²y' + 36x³ = 0，加上初值 y(0) = 2。先把 3 乘上去写成 [(y + 1)³ + 27x⁴]' = 0 定出 C，再看包含 x = 0 的那一段最大开可导区间 (−a, a) 在哪个点撞上 C − 27x⁴ = 0 的竖直奇点，最后算出这段开区间的总长度。",
+          "formula": "\\begin{gathered}(y+1)^3=27-27x^4\\\\[4pt]27-27x^4=0\\implies x=\\pm 1\\\\[4pt](-1,1)\\text{ 的总长度为 }2\\end{gathered}",
+          "detail": "因 y(0) = 2 ⇒ C = 3³ = 27 > 0，奇点在 x = ±1 处（此时 y = −1 但 36(±1)³ ≠ 0，矛盾），故包含原点的最大可导开区间是 (−1, 1)，长度为 1 − (−1) = 2。",
+          "transfer": {
+            "prompt": "迁移练习：下面初值解在区间 (−a, a) 上一阶可导但在端点 x = ±a 处不可导，求此最大开可导区间 (−a, a) 的总长度：",
+            "promptFormula": "\\begin{gathered}(y+1)^2y'+36x^3=0\\\\[4pt]y(0)=2\\\\[4pt]\\text{最大区间 }(-a,a)\\text{ 长度}=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小对了，但区间长度必须严格为正！由对称端点计算右端点减去左端点，结果为正值。",
+            "remediation": "先乘上立方导数所需的倍数合成 [(y + 1)³]'，积分并用所给 x = 0 处的初值条件定出右端常数；再令 (y + 1)³ = 0 找出距原点最近的正负边界点（此处 x ≠ 0 故原方程必矛盾），用右端点减左端点即得区间总长度。",
+            "solution": "\\begin{gathered}(y+1)^3=C-27x^4\\\\[4pt]y(0)=2\\implies C=27\\\\[4pt]27(1-x^4)=0\\implies x=\\pm 1\\\\[4pt]\\text{长度}=1-(-1)=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p245",
@@ -4232,7 +4419,100 @@
     ],
     "solution": "y=(x+C)e^{-2x}",
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "product",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 y' + 2y = e^{-2x} 为全实轴上连续的一阶线性方程，P(x) = 2 为常数",
+        "text": "计算积分因子 μ(x) = e^{∫2 dx} = e^{2x}，该因子在 (−∞, +∞) 上严格正且无奇点。",
+        "formula": "\\begin{gathered}P(x)=2\\\\[4pt]\\mu(x)=e^{\\int 2\\,dx}=e^{2x}\\end{gathered}"
+      },
+      {
+        "change": "两边同乘 e^{2x}，左端合成 (e^{2x}y)' 且右端指数 e^{2x}·e^{-2x} 正好抵消为 1",
+        "text": "积分得 e^{2x}y = x + C（千万不能漏掉常数 C，且后面要一起除以 e^{2x}）。",
+        "formula": "\\begin{gathered}(e^{2x}y)'=e^{2x}\\cdot e^{-2x}=1\\\\[4pt]\\implies e^{2x}y=x+C\\end{gathered}"
+      },
+      {
+        "change": "两边同除以 e^{2x}（即乘以 e^{-2x}）写出在 ℝ 上的全局通解",
+        "text": "积分常数 C 也处在分子上，因此最终是 y = (x + C)e^{-2x}，而不是 x e^{-2x} + C。",
+        "formula": "y=(x+C)e^{-2x},\\;x\\in\\mathbb{R}"
+      }
+    ],
+    "teaching": {
+      "target": "在右端指数与积分因子互为倒数（共振式抵消成常数 1）的一阶线性方程 y' + 2y = e^{-2x} 中，掌握积分因子合成乘积导数与“把自由常数 C 一并乘上 e^{-2x}”的完整求解链。",
+      "prerequisites": [
+        "会求常系数一阶线性方程 y' + ay = Q(x) 的积分因子 μ = e^{ax}",
+        "记住两边除以 e^{ax} 时必须同时作用于右端积出的表达式和积分常数 C"
+      ],
+      "strategy": "integrating-factor-canceling-forcing-p245",
+      "solution": "\\begin{gathered}\\mu(x)=e^{\\int 2\\,dx}=e^{2x}\\\\[4pt](e^{2x}y)'=1\\\\[4pt]e^{2x}y=x+C\\\\[4pt]\\implies y=(x+C)e^{-2x}\\end{gathered}",
+      "solutionExplanation": "由于 P(x) = 2 与 Q(x) = e^{-2x} 在整条实轴上连续，取积分因子 μ = e^{2x} > 0 两边同乘，得 (e^{2x}y)' = 1。积分得 e^{2x}y = x + C，两端同乘 e^{-2x} 即得在 ℝ 上的通解 y = (x + C)e^{-2x}（注意 C 必须乘在 e^{-2x} 上）。",
+      "steps": [
+        {
+          "id": "p245-1",
+          "goal": "第一步：乘积分因子 e^{2x}，把左边收成一整个乘积导数",
+          "plain": "方程 y' + 2y = e^{-2x} 已经是最标准的一阶线性格式了，而且 P(x) = 2、右端 e^{-2x} 在整条实数轴上光滑连续，没有任何除零奇点。乘上积分因子 e^{2x} 的神奇之处不止在于把左边 y' + 2y 变成一整项 (e^{2x}y)'，还会把右边那个讨厌的 e^{-2x} 刚好约成干干净净的数字 1！",
+          "formula": "\\begin{gathered}(e^{2x}y)'=e^{2x}y'+2e^{2x}y\\\\[4pt]=e^{2x}\\cdot e^{-2x}=1\\end{gathered}",
+          "detail": "也可从特征方程 r + 2 = 0 与非齐次特解角度呼应：齐次通解为 Ce^{-2x}，右端指数 −2 恰好重合于特征根，故特解含 x 因子成为 x e^{-2x}。",
+          "check": {
+            "prompt": "给方程 y' + 2y = e^{-2x} 两边同时乘以积分因子 e^{2x} 并化简右端后，等价的新方程是？",
+            "choices": [
+              "(e^{2x}y)' = e^{-4x}",
+              "(e^{2x}y)' = 1",
+              "(e^{-2x}y)' = 1"
+            ],
+            "correct": 1,
+            "feedback": [
+              "是乘上 e^{+2x} 不是乘 e^{-2x}；e^{2x}·e^{-2x} 指数相加等于 e⁰ = 1，不会变成 e^{-4x}。",
+              "对！验证左端 (e^{2x}y)' = e^{2x}y' + 2e^{2x}y，右端 e^{2x}·e^{-2x} = 1，直接积分一次就出结果。",
+              "(e^{-2x}y)' 展开会带负号 −2e^{-2x}y，和原方程里的 +2y 对不上号。"
+            ],
+            "prerequisite": "计算 ∫P(x)dx = ∫2 dx 定出积分因子 e^{2x}，并应用指数幂法则 e^{2x}e^{-2x} = e⁰。"
+          }
+        },
+        {
+          "id": "p245-2",
+          "goal": "第二步：对常数 1 积分后再整体除以 e^{2x}，保住 Ce^{-2x}",
+          "plain": "积分 (e^{2x}y)' = 1 得到 e^{2x}y = x + C。这里几乎每届学生都有人踩坑：写完 x + C，接着把 e^{2x} 除过去时只给 x 乘了 e^{-2x}，却把常数 C 孤零零地留在外头写成 x e^{-2x} + C！记住：自由常数 C 是在积分那一步就已经并肩站在 x 旁边的，除回去时谁也逃不掉！",
+          "formula": "\\begin{gathered}e^{2x}y=x+C\\\\[4pt]\\implies y=xe^{-2x}+Ce^{-2x}\\\\[4pt]=(x+C)e^{-2x}\\end{gathered}",
+          "detail": "反证检错：若写成 xe^{-2x} + C（C ≠ 0），代入左边 y' + 2y 会多出 +2C ≠ 0，因为常数 C 不是 y' + 2y = 0 的解。",
+          "check": {
+            "prompt": "从 e^{2x}y = x + C 解出 y 的显式通解时，下列写法与检验完全正确的是？",
+            "choices": [
+              "y = (x + C)e^{-2x}，C 是被整合进来的常数故与 x 同乘 e^{-2x}，且 Ce^{-2x} 确为齐次解",
+              "y = x e^{-2x} + C，因为常数 +C 永远放在通解最后面独立吸收系数",
+              "y = x e^{2x} + C e^{-2x}，除到另一边指数正负不变"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！C 是对 (e^{2x}y)' 积分时就已产生的常数，两边同除以 e^{2x} 后变成 Ce^{-2x}，且代入可知整个表达式在 ℝ 上恒满足原方程。",
+              "如果在乘过 e^{2x} 后才产生常数 C，除回去时必须同步除以 e^{2x}；直接留成 +C 代回原方程会多出 2C 无法消去。",
+              "从左边移到右边是乘以 e^{2x} 的倒数 e^{-2x}，两项都必须改负指数。"
+            ],
+            "prerequisite": "将等式 e^{2x}y = x + C 两端严格同乘以 e^{-2x} 展开右端括号。"
+          }
+        },
+        {
+          "id": "p245-3",
+          "goal": "第三步：改换指数系数与强迫常数，积分因子求解后读出 e⁶ y(2)",
+          "plain": "把指数 2 换成 3、右端系数加上 2：y' + 3y = 2e^{-3x}，且已知 y(0) = 4。乘积分因子 e^{3x} 把左边合成 (e^{3x}y)' = 2，积分再用 y(0) = 4 定出 C，最后代入 x = 2 直接算出 e⁶ y(2)（其实就是把 x = 2 处的 e^{3x}y 值读出来！）。",
+          "formula": "\\begin{gathered}(e^{3x}y)'=2\\implies e^{3x}y=2x+C\\\\[4pt]y(0)=4\\implies C=4\\\\[4pt]e^6y(2)=2(2)+4=8\\end{gathered}",
+          "detail": "因 y(x) = (2x + 4)e^{-3x} 在 ℝ 上光滑成立，令 x = 2 得 y(2) = 8e^{-6}，故 e⁶y(2) = 8。",
+          "transfer": {
+            "prompt": "迁移练习：用积分因子求解下面全实轴上的初值问题，并计算 e⁶y(2) 的精确值：",
+            "promptFormula": "\\begin{gathered}y'+3y=2e^{-3x}\\\\[4pt]y(0)=4,\\quad e^6y(2)=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "大小对了，但符号反了！由于初值 y(0) = 4 与右端系数都是正的，在 x = 2 处 2x + C 仍保持严格正值，e⁶y(2) 也为正。",
+            "remediation": "先乘积分因子 e^{3x} 把左端写成 (e^{3x}y)'，积分后把 y(0) = 4 代入确定常数 C（记住在 x = 0 处 e⁰ = 1），再代入 x = 2 算出 2x + C（即 e⁶y(2)）。",
+            "solution": "\\begin{gathered}(e^{3x}y)'=2\\implies e^{3x}y=2x+C\\\\[4pt]y(0)=4\\implies C=4\\\\[4pt]y=(2x+4)e^{-3x}\\\\[4pt]\\implies e^6y(2)=4+4=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p246",
@@ -4256,7 +4536,100 @@
     ],
     "solution": "y=x^2+2x+5+\\frac Cx",
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "product",
+      "integrating-factor",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "逆用乘积法则直接识别左端 xy' + y 就是 (xy)'，避免重复兜圈",
+        "text": "若先除以 x（x ≠ 0）化为标准形 y' + (1/x)y = 3x + 4 + 5/x，其积分因子正是 x，两边乘回同样得到 (xy)' = 3x² + 4x + 5。",
+        "formula": "(xy)'=xy'+y=3x^2+4x+5"
+      },
+      {
+        "change": "对多项式右端逐项积分，并注意 x = 0 是除回 x 时的奇点",
+        "text": "积分得 xy = x³ + 2x² + 5x + C；由于题目限定 x ≠ 0，可以在各自的连通区间 (0, +∞) 或 (−∞, 0) 内除以 x。",
+        "formula": "\\begin{gathered}xy=x^3+2x^2+5x+C\\\\[4pt]x\\ne 0\\end{gathered}"
+      },
+      {
+        "change": "除以 x 得通解 y = x² + 2x + 5 + C/x，并分辨 C ≠ 0 与 C = 0 在 x = 0 处的边界",
+        "text": "当 C ≠ 0 时，C/x 在 x → 0 处发散，解分别定义于 (−∞, 0) 或 (0, +∞)（两区间常数可独立取值）；唯有 C = 0 时得到多项式特解 y = x² + 2x + 5，可光滑延拓过 x = 0。",
+        "formula": "\\begin{gathered}y=x^2+2x+5+\\frac{C}{x}\\\\[4pt]x\\in(-\\infty,0)\\text{ 或 }(0,+\\infty)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在变系数线性方程 xy' + y = 3x² + 4x + 5（x ≠ 0）中一眼认出左端即乘积导数 (xy)'，并在奇点 x = 0 处区分“一般 C ≠ 0 分支只在正半轴或负半轴各自成立”与“特例 C = 0 光滑穿过原点”。",
+      "prerequisites": [
+        "能一眼逆向识别 xy' + y = (xy)'（同样对应标准形积分因子 μ = x）",
+        "理解除回 x 时会产生奇点 x = 0，因此一般解定义在单侧连通区间 (−∞, 0) 或 (0, +∞)"
+      ],
+      "strategy": "recognize-product-rule-odd-singularity-p246",
+      "solution": "\\begin{gathered}(xy)'=3x^2+4x+5\\\\[4pt]xy=x^3+2x^2+5x+C\\\\[4pt]y=x^2+2x+5+\\frac{C}{x}\\\\[4pt](x\\in(-\\infty,0)\\text{ 或 }(0,+\\infty))\\end{gathered}",
+      "solutionExplanation": "逆用乘积求导得 (xy)' = 3x² + 4x + 5，积分出 xy = x³ + 2x² + 5x + C。在 x ≠ 0 的每个连通区间 (−∞, 0) 或 (0, +∞) 上除以 x，得通解 y = x² + 2x + 5 + C/x；当 C ≠ 0 时 x = 0 为极点（左右半轴互相独立），而特例 C = 0 给出全局光滑的多项式解 x² + 2x + 5。",
+      "steps": [
+        {
+          "id": "p246-1",
+          "goal": "第一步：识别 (xy)' 并一次积分右端，顺便体会标准形积分因子的统一性",
+          "plain": "有些题目看似没让你除首项，反而给你留了一道现成的彩蛋：看左边 xy' + y，把前面那项当成 x·(y')，后面当成 (x')·y，这不就是乘法求导公式 (xy)' 嘛！就算你老老实实先在 x ≠ 0 上除以 x 化成 y' + (1/x)y = ... 再乘积分因子 e^{∫(1/x)dx} = |x|，绕一圈回来还是得把 xy 乘到一起，所以直接一步识别最省事！",
+          "formula": "\\begin{gathered}(xy)'=3x^2+4x+5\\\\[4pt]\\implies xy=x^3+2x^2+5x+C\\end{gathered}",
+          "detail": "逐项核对幂积分系数：∫3x² dx = x³，∫4x dx = 2x²，∫5 dx = 5x，最后加上任意常数 C。",
+          "check": {
+            "prompt": "若按标准线性方程做法，先在 x ≠ 0 上把 xy' + y = 3x² + 4x + 5 除以 x 化为标准形，再求积分因子，得到的等效结果与哪一项吻合？",
+            "choices": [
+              "标准形是 y' + y = 3x + 4 + 5/x，积分因子是 eˣ",
+              "积分因子是 1/x，乘回后得到 (y/x)'",
+              "在 x > 0 或 x < 0 单侧上积分因子分别取 ±x，乘回后都等价于直接合成 (xy)'"
+            ],
+            "correct": 2,
+            "feedback": [
+              "除以 x 时 y 的系数也必须跟着除以 x 变成 1/x，不能把 xy' + y 写成 y' + y。",
+              "标准形中 P(x) = +1/x（正号），积出来 e^{+ln|x|} = |x|，不是 1/x；1/x 对应的是 −1/x。",
+              "对！因为 P(x) = 1/x，于是在每一侧连通区间内积分因子与常数符号合并恰好还原成 (xy)' = 3x² + 4x + 5。"
+            ],
+            "prerequisite": "计算 e^{∫(1/x)dx} 并在 x > 0 与 x < 0 分别去绝对值。"
+          }
+        },
+        {
+          "id": "p246-2",
+          "goal": "第二步：除以 x 得通解，看清奇点 x = 0 处 C ≠ 0 与 C = 0 的分野",
+          "plain": "把 xy = x³ + 2x² + 5x + C 两边除以 x，右边每一项都要跟着降一次幂，最重要的是末尾那个自由常数也要变成 C/x！这时候注意 x = 0 的角色：如果 C 不等于 0，靠近 x = 0 时 C/x 会直冲正负无穷，根本连不过去，所以左半轴 (−∞, 0) 和右半轴 (0, +∞) 各自算各自的；只有当你非常巧地取 C = 0 时，那项极点消失，多项式解才能一路顺畅地跨过 x = 0！",
+          "formula": "\\begin{gathered}y=x^2+2x+5+\\frac{C}{x}\\\\[4pt]C\\ne 0:\\;(-\\infty,0)\\text{ 或 }(0,+\\infty)\\\\[4pt]C=0:\\;\\mathbb{R}\\text{ 上光滑}\\end{gathered}",
+          "detail": "当 C = 0 时 y = x² + 2x + 5 在原点有 y(0) = 5、y'(0) = 2，代入原方程得 0·2 + 5 = 5 精确成立。",
+          "check": {
+            "prompt": "对于通解 y = x² + 2x + 5 + C/x，关于奇点 x = 0 与定义区间的准确结论是？",
+            "choices": [
+              "常数 C 本身就已经在右端，除以 x 时应该保留为 +C 而不是 +C/x",
+              "C ≠ 0 时 x = 0 是无穷奇点（左右半轴各自取独立常数），唯独特例 C = 0 时多项式解 x² + 2x + 5 可光滑跨越 x = 0",
+              "所有解都只能定义在 x > 0，负数一侧不可能有解"
+            ],
+            "correct": 1,
+            "feedback": [
+              "常数 C 是积分 xy 时得到的，除回 x 必须作用于等式右边的每一项，因此成为 C/x。",
+              "找对了！C ≠ 0 时 C/x 在原点无界发散，每个解严格落在单侧区间 (−∞, 0) 或 (0, +∞)；当且仅当 C = 0 时极点项消失，在 ℝ 上可微并满足 0·y'(0)+y(0) = 5。",
+              "负半轴 x < 0 同样非零，方程与通解在 (−∞, 0) 上完全合法存在，只是若 C ≠ 0 则不能跨越 x = 0 与正半轴相连。"
+            ],
+            "prerequisite": "分别代入 C ≠ 0（观察 x → 0 时 C/x 极限）和 C = 0（检验 y(0) 与方程在 x = 0 的等式）。"
+          }
+        },
+        {
+          "id": "p246-3",
+          "goal": "第三步：用乘积逆认法求解 x > 0 上新多项式右端的初值问题",
+          "plain": "保持左端 xy' + y 不变、区间仍限制在 x > 0 上，把右边多项式换成 6x² + 2x + 3，并给初值 y(1) = 8。直接写成 (xy)' = 6x² + 2x + 3 积分定出 C，再除回 x 在正半轴 (0, +∞) 内算出 y(2)。",
+          "formula": "\\begin{gathered}xy=2x^3+x^2+3x+C\\\\[4pt]y(1)=8\\implies C=2\\\\[4pt]y(2)=8+2+3+1=14\\end{gathered}",
+          "detail": "在 (0, +∞) 上特解为 y = 2x² + x + 3 + 2/x，代入 x = 1 得 8 吻合初值，代入 x = 2 得 14。",
+          "transfer": {
+            "prompt": "迁移练习：识别左端为乘积导数求解下列 x > 0 上的初值问题，计算 y(2)：",
+            "promptFormula": "\\begin{gathered}xy'+y=6x^2+2x+3\\\\[4pt]x>0,\\;y(1)=8,\\;y(2)=?\\end{gathered}",
+            "answer": 14,
+            "signFeedback": "数值大小对了，但符号有误！多项式 2x² + x + 3 与正分式项在 x = 2 ∈ (0, +∞) 处均为正，叠加结果必为正数。",
+            "remediation": "把左边识别为 (xy)' 并逐项积分右端（记得每项次数加 1 后除以新幂次，别漏常数项 +C）；先代入 x = 1 与 y(1) = 8 定出 C，最后全部除以 x = 2（常数 C 也要除以 2）。",
+            "solution": "\\begin{gathered}(xy)'=6x^2+2x+3\\\\[4pt]xy=2x^3+x^2+3x+C\\\\[4pt]y(1)=8\\implies 6+C=8\\implies C=2\\\\[4pt]y(2)=2(4)+2+3+\\frac{2}{2}=14\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p247",
@@ -4280,7 +4653,100 @@
     ],
     "solution": "y=3+Ce^{-2x^2}",
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-substitution",
+      "integral-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "写出 y' + 4xy = 12x 的积分因子，并注意 P(x) = 4x 在全实轴上连续",
+        "text": "积分 ∫4x dx = 2x²，因此积分因子 μ(x) = e^{2x²} > 0 在 ℝ 上处处正。",
+        "formula": "\\mu(x)=e^{\\int 4x\\,dx}=e^{2x^2}"
+      },
+      {
+        "change": "两边同乘 e^{2x²} 后识别右边 12xe^{2x²} 恰好等于 3·(e^{2x²})'",
+        "text": "左端为 (e^{2x²}y)'，右端不用分部积分就能通过第一类换元 u = 2x² 直接积成 3e^{2x²} + C。",
+        "formula": "\\begin{gathered}(e^{2x^2}y)'=12xe^{2x^2}\\\\[4pt]=3(e^{2x^2})'\\end{gathered}"
+      },
+      {
+        "change": "两边同乘 e^{-2x²} 得全实轴通解 y = 3 + C e^{-2x²}",
+        "text": "C 同样必须乘上 e^{-2x²}；当 C = 0 时恰对应平衡常数解 y ≡ 3（代入 0 + 12x = 12x）。",
+        "formula": "\\begin{gathered}e^{2x^2}y=3e^{2x^2}+C\\\\[4pt]\\implies y=3+Ce^{-2x^2}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握二次指数积分因子 e^{2x²} 在含一次变系数线性方程 y' + 4xy = 12x 中的运用，借右端恰好配成 3(e^{2x²})' 直接换元积分并得到全局通解 y = 3 + Ce^{-2x²}。",
+      "prerequisites": [
+        "会对多项式 P(x) = kx 求原函数并正确计算积分因子 μ(x) = e^{kx²/2}",
+        "会用第一类换元 ∫(k x)e^{ax²} dx 把指数导数直接凑回原函数"
+      ],
+      "strategy": "gaussian-integrating-factor-p247",
+      "solution": "\\begin{gathered}\\mu=e^{\\int 4x\\,dx}=e^{2x^2}\\\\[4pt](e^{2x^2}y)'=12xe^{2x^2}\\\\[4pt]e^{2x^2}y=3e^{2x^2}+C\\\\[4pt]\\implies y=3+Ce^{-2x^2}\\end{gathered}",
+      "solutionExplanation": "方程系数 4x 与 12x 在 ℝ 上连续，计算积分因子 μ(x) = e^{∫4x dx} = e^{2x²} > 0。两边同乘 e^{2x²} 合成 (e^{2x²}y)' = 12xe^{2x²} = 3(e^{2x²})'，积分得 e^{2x²}y = 3e^{2x²} + C，除回即得全局通解 y = 3 + Ce^{-2x²}（C ∈ ℝ，其中 C = 0 包含常数解 y ≡ 3）。",
+      "steps": [
+        {
+          "id": "p247-1",
+          "goal": "第一步：算出正确的高斯积分因子 e^{2x²}（别忘记 ∫4x dx 要除以 2）",
+          "plain": "一看到 P(x) = 4x，求积分因子 μ = e^{∫4x dx} 时可千万别手一滑直接写成 e^{4x²} 或 e^{4x}！对 4x 积分得 2x²，因此积分因子才是 e^{2x²}。而且好消息是：P(x) = 4x 和 Q(x) = 12x 在整条实轴上处处连续、e^{2x²} 永远严格大于零，没有任何奇点麻烦！",
+          "formula": "\\begin{gathered}\\int 4x\\,dx=2x^2\\\\[4pt]\\implies\\mu(x)=e^{2x^2}>0\\;(\\forall x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "快速验算求导：(e^{2x²})' = 4x·e^{2x²}，正好等于 y' + 4xy 乘 e^{2x²} 后第二项前面的系数 4x e^{2x²}。",
+          "check": {
+            "prompt": "对方程 y' + 4xy = 12x 计算积分因子 μ(x) = e^{∫P(x)dx}，正确表达式是？",
+            "choices": [
+              "e^{2x²}",
+              "e^{4x²}",
+              "e^{4x}"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！P(x) = 4x 的原函数是 2x²，因此积分因子为 e^{2x²}，求导刚好掉下系数 4x。",
+              "把 4x 直接放到指数当成 4x² 忘除以 2，求导会冒出 8x 而不是 4x。",
+              "P(x) 是一次函数 4x 不是常数 4，必须先把 4x 积分后再放到指数上。"
+            ],
+            "prerequisite": "计算 ∫4x dx = 4·(x²/2) 并写成 e^{∫P(x)dx}。"
+          }
+        },
+        {
+          "id": "p247-2",
+          "goal": "第二步：配凑右端成 3(e^{2x²})' 积分，并在除回因子后得到 y = 3 + Ce^{-2x²}",
+          "plain": "乘完 e^{2x²} 以后右端出现 12x e^{2x²}。乍一看要积分指数乘 x，其实不用费力想别的——把 12x 拆成 3·(4x)，其中 4x e^{2x²} 正好是刚才那个积分因子 e^{2x²} 自己的导数！积分出来 e^{2x²}y = 3e^{2x²} + C，接下来记住两边除 e^{2x²} 时，3 前面的指数消掉成纯常数 3，反而是 +C 要乘上 e^{-2x²}！",
+          "formula": "\\begin{gathered}12xe^{2x^2}=3(e^{2x^2})'\\\\[4pt]\\implies e^{2x^2}y=3e^{2x^2}+C\\\\[4pt]\\implies y=3+Ce^{-2x^2}\\end{gathered}",
+          "detail": "当 C = 0 时得到常数解 y ≡ 3（因为 12x/(4x) = 3）；当 C ≠ 0 时也有 x → ±∞ ⇒ Ce^{-2x²} → 0，所有解都趋近水平渐近线 y = 3。",
+          "check": {
+            "prompt": "在得到 e^{2x²}y = 3e^{2x²} + C 之后，关于最终通解及常数解的结论哪一项正确？",
+            "choices": [
+              "通解为 y = 3e^{-2x²} + C，常数 C 不必改变",
+              "本题也可分离变量为 y' = 4x(3 − y)，但必须用积分因子才会丢掉常数解 y ≡ 3",
+              "除回得 y = 3 + Ce^{-2x²}（C ∈ ℝ），其中常数解 y ≡ 3 恰好对应 C = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 e^{2x²} 和 C 弄反啦！3e^{2x²} 除以 e^{2x²} 变成常数 3，而 C 除以 e^{2x²} 才是 Ce^{-2x²}。",
+              "正好说反了：直接分离变量除以 (3 − y) 才有可能丢失 y ≡ 3，积分因子线性解法直接得出 y = 3 + Ce^{-2x²}，取 C = 0 就自然带着 y ≡ 3。",
+              "找对了！除以 e^{2x²} 把第一项消成常数 3、第二项化作 Ce^{-2x²}，代回原方程 0 + 4x·3 = 12x 也立即证实 C = 0 就是平衡解。"
+            ],
+            "prerequisite": "把 (3e^{2x²} + C) 每一项都除以 e^{2x²}，再令 C = 0 检查。"
+          }
+        },
+        {
+          "id": "p247-3",
+          "goal": "第三步：改换高斯指数系数求解初值，并在 x = √(ln 2) 处精准取值",
+          "plain": "换成方程 y' + 2xy = 10x，给定初值 y(0) = 1。先算出积分因子 e^{x²}，把右边 10xe^{x²} 写成 5(e^{x²})' 积出通解 y = 5 + Ce^{-x²}。用 y(0) = 1 定出 C = −4 后，注意代进 x = √(ln 2) 时 e^{-x²} 正好化简成 e^{-ln 2} = 1/2，答案十分整洁！",
+          "formula": "\\begin{gathered}(e^{x^2}y)'=5(e^{x^2})'\\\\[4pt]y=5+Ce^{-x^2}\\\\[4pt]y(0)=1\\implies C=-4\\\\[4pt]y(\\sqrt{\\ln 2})=5-\\frac{4}{2}=3\\end{gathered}",
+          "detail": "当 x = √(ln 2) 时 x² = ln 2，从而 e^{-x²} = e^{-ln 2} = 1/2，因此 y(√(ln 2)) = 5 − 4·(1/2) = 3。",
+          "transfer": {
+            "prompt": "迁移练习：用积分因子求解下面全实轴上的初值问题，并计算指定点处的函数值：",
+            "promptFormula": "\\begin{gathered}y'+2xy=10x\\\\[4pt]y(0)=1,\\;y(\\sqrt{\\ln 2})=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "大小对了，但符号不对！通解中常数项大于指数项衰减量，在给定自变量处常数部分减去负系数的结果一定为正。",
+            "remediation": "先计算 μ = e^{∫2x dx} = e^{x²} 并写成 (e^{x²}y)' = 10xe^{x²}，配凑成因子导数的常数倍积分出 y(x)；用 y(0) = 1 定出常数 C（此时 e⁰ = 1），最后利用 e^{-ln 2} = 1/2 求值。",
+            "solution": "\\begin{gathered}\\mu=e^{x^2}\\\\[4pt](e^{x^2}y)'=10xe^{x^2}=5(e^{x^2})'\\\\[4pt]y=5+Ce^{-x^2}\\\\[4pt]y(0)=1\\implies C=-4\\\\[4pt]y(\\sqrt{\\ln 2})=5-4e^{-\\ln 2}\\\\[4pt]=5-2=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p248",
@@ -4304,7 +4770,101 @@
     ],
     "solution": "y=x^3-4\\sin x+C_1x+C_2",
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-power",
+      "integral-sin",
+      "integral-cos",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "因右端仅含 x 的连续函数 6x + 4 sin x，直接连续两次不定积分（全实轴 ℝ 成立）",
+        "text": "第一次对 y'' = 6x + 4 sin x 积分得到一阶导数 y'，尤其注意 ∫sin x dx = −cos x 的负号与第一个任意常数 C₁。",
+        "formula": "y'=3x^2-4\\cos x+C_1"
+      },
+      {
+        "change": "对一阶导数再次逐项积分，注意常数 C₁ 积分变成 C₁x 而非消失",
+        "text": "由 ∫−4cos x dx = −4sin x，再新添第二个自由常数 C₂。",
+        "formula": "\\begin{gathered}y=\\int(3x^2-4\\cos x+C_1)\\,dx\\\\[4pt]=x^3-4\\sin x+C_1 x+C_2\\end{gathered}"
+      },
+      {
+        "change": "检验二阶导数确认无奇点、通解含两个独立自由常数 C₁, C₂",
+        "text": "求导 y' = 3x² − 4cos x + C₁，再求导 y'' = 6x + 4sin x，对一切 x ∈ ℝ 恒成立。",
+        "formula": "y=x^3-4\\sin x+C_1x+C_2"
+      }
+    ],
+    "teaching": {
+      "target": "在最典型的可逐次积分型二阶方程 y'' = 6x + 4sin x 中严防两类高频错误：三角正负号反转（sin→−cos→−sin）与把第一次积分常数 C₁ 忘掉积成 C₁x。",
+      "prerequisites": [
+        "熟记 ∫sin x dx = −cos x + C 与 ∫cos x dx = sin x + C 的正负号",
+        "知道二阶方程通解必须带两个彼此独立的积分常数 C₁, C₂，且第一次常数 C₁ 再次积分时变成 C₁x"
+      ],
+      "strategy": "successive-integration-trig-constants-p248",
+      "solution": "\\begin{gathered}y''=6x+4\\sin x\\\\[4pt]y'=3x^2-4\\cos x+C_1\\\\[4pt]y=x^3-4\\sin x+C_1x+C_2\\end{gathered}",
+      "solutionExplanation": "由于右端 6x + 4sin x 在 ℝ 上连续，对 y'' = 6x + 4sin x 第一次积分得 y' = 3x² − 4cos x + C₁；再对三项和常数 C₁ 积分一次（注意 C₁ 积成 C₁x 且 ∫−cos x dx = −sin x），得在 ℝ 上全局成立的通解 y = x³ − 4sin x + C₁x + C₂。",
+      "steps": [
+        {
+          "id": "p248-1",
+          "goal": "第一步：首次积分求出 y'，盯紧 sin x 的负号与常数 C₁",
+          "plain": "方程 y'' = 6x + 4sin x 右端压根没出现 y 和 y'，简直是白送分的逐次积分题！但越容易的题越容易丢符号：很多人微分积分串了门，把 ∫sin x dx 算成 +cos x。动手前默念一句“求导正弦才出正余弦，反过来积分正弦必定掉出负余弦”，再加好第一道任意常数 C₁。",
+          "formula": "\\begin{gathered}y'=\\int(6x+4\\sin x)\\,dx\\\\[4pt]=3x^2-4\\cos x+C_1\\end{gathered}",
+          "detail": "检查导数确保回得去：(−4cos x)' = −4(−sin x) = +4sin x，(3x²)' = 6x，符号严丝合缝。",
+          "check": {
+            "prompt": "对 y'' = 6x + 4sin x 进行第一次不定积分得到的 y'(x) 等于？",
+            "choices": [
+              "3x² + 4cos x + C₁",
+              "3x² − 4cos x + C₁",
+              "6x² − 4cos x + C₁"
+            ],
+            "correct": 1,
+            "feedback": [
+              "求导才是 (sin x)' = cos x，不定积分把 4sin x 积回去要带负号变成 −4cos x！",
+              "对！6x 积出 3x²，4sin x 积出 −4cos x，还要立刻补上代表初始斜率的常数 C₁。",
+              "把 x 积分升次到 x² 时记得除以新幂次 2，所以是 6/2 = 3 而不是 6。"
+            ],
+            "prerequisite": "分别对 6x 和 4sin x 求原函数，并检查求导能否还原符号。"
+          }
+        },
+        {
+          "id": "p248-2",
+          "goal": "第二步：第二次积分保住线性项 C₁x，理解双常数的全局独立性",
+          "plain": "拿着 y' = 3x² − 4cos x + C₁ 再往回积分一次就能见到 y 了！注意第一遍留下的那个自由常数 C₁ 现在成了被积函数里实打实的一项，积分出来一定要长成一个正比例一次项 C₁x，然后再添上代表初始高度的 C₂。如果只写一个合并大常数 +C，二阶方程就会痛失一个自由度！",
+          "formula": "\\begin{gathered}y=\\int(3x^2-4\\cos x+C_1)\\,dx\\\\[4pt]=x^3-4\\sin x+C_1x+C_2\\end{gathered}",
+          "detail": "由于右端连续无奇点，通解在整条实轴 (−∞, +∞) 上处处二阶可导；C₁、C₂ 各自独立，缺一不可。",
+          "check": {
+            "prompt": "把 y' = 3x² − 4cos x + C₁ 再次积分得到原函数 y(x) 时，哪一项说明为什么必须保留两个独立常数？",
+            "choices": [
+              "每次积分都写成 +C 即可，所以通解其实就是 x³ − 4sin x + C",
+              "再积一次 −4cos x 负负得正会变成 +4sin x",
+              "第一次积分的常数 C₁ 经第二次积分后成为一次项 C₁x，再加上新常数 C₂，恰匹配二阶方程的两个自由度"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两次积分产生的常数角色完全不同，把 C₁ 并入 C₂ 会漏掉线性项 C₁x，无法满足任意初始速度 y'(0)。",
+              "因为 (sin x)' = +cos x，所以 ∫−4cos x dx = −4sin x 仍然保留负号！千万不要在第二遍积分时再次变号。",
+              "找对了！C₁ 变成斜率项 C₁x，C₂ 是截距常数项，合起来 x³ − 4sin x + C₁x + C₂ 才能完整张成二维仿射解空间。"
+            ],
+            "prerequisite": "把常数 C₁ 当成被积项 ∫C₁ dx 来积，并回顾 ∫cos x dx = sin x 的正负号。"
+          }
+        },
+        {
+          "id": "p248-3",
+          "goal": "第三步：用同一逐次积分法解带 π 倍三角频率与双初值的新问题",
+          "plain": "换成 y'' = 12x + π²cos(πx)，给定双初值 y(0) = 1，y'(0) = 3。第一步积分记得 cos(πx) 要除以链式频率 π 变成 +π sin(πx)，用 y'(0) = 3 定出 C₁；第二步再积分同样除以 π 且 ∫sin(πx) dx 出负号变成 −cos(πx)，特别小心在 x = 0 处 cos 0 = 1（不是 0！），算出 C₂ 后求 y(1)。",
+          "formula": "\\begin{gathered}y'=6x^2+\\pi\\sin(\\pi x)+3\\\\[4pt]y=2x^3-\\cos(\\pi x)+3x+2\\\\[4pt]y(1)=2-(-1)+3+2=8\\end{gathered}",
+          "detail": "验算：y(0) = 0 − 1 + 0 + 2 = 1，y'(0) = 0 + 0 + 3 = 3；令 x = 1 时 cos π = −1，故 2 − (−1) + 3 + 2 = 8。",
+          "transfer": {
+            "prompt": "迁移练习：逐次两次积分求解下面二阶初值问题，并计算 y(1) 的精确值：",
+            "promptFormula": "\\begin{gathered}y''=12x+\\pi^2\\cos(\\pi x)\\\\[4pt]y(0)=1,\\;y'(0)=3\\\\[4pt]y(1)=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "绝对值对了，但符号不对！由初值 y(0) = 1 > 0 且 y'(0) = 3 > 0，而二阶导数在 x ∈ [0, 1] 上虽后半段余弦变负但多项式 2x³ 与 3x 以及 −cos π = +1 均为正，y(1) 必定为正。",
+            "remediation": "先积分一次并用 y'(0) = 3 定出 C₁（注意 ∫π²cos(πx)dx = πsin(πx)）；再对所得 y' 逐项积分并用 y(0) = 1 定出 C₂（特别留心在 x = 0 处 cos 0 = 1、而在 x = 1 处 cos π = −1 的符号！）。",
+            "solution": "\\begin{gathered}y'=6x^2+\\pi\\sin(\\pi x)+C_1\\\\[4pt]y'(0)=3\\implies C_1=3\\\\[4pt]y=2x^3-\\cos(\\pi x)+3x+C_2\\\\[4pt]y(0)=-1+C_2=1\\implies C_2=2\\\\[4pt]y(1)=2-(-1)+3+2=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p249",
@@ -4328,7 +4888,101 @@
     ],
     "solution": "y=-\\tfrac12\\ln|\\cos(2x+C_1)|+C_2",
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-arctan",
+      "integral-tan",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别方程 y'' = 2(1 + (y')²) 缺显含函数 y，令斜率 p = y' 化为一阶方程 p' = 2(1 + p²)",
+        "text": "因 1 + p² ≥ 1 > 0 在 ℝ 上恒不为零，分离变量除以 (1 + p²) 不会丢失任何常数解或奇异解。",
+        "formula": "\\begin{gathered}p=y',\\quad p'=2(1+p^2)\\\\[4pt]\\frac{dp}{1+p^2}=2\\,dx\\;(1+p^2>0)\\end{gathered}"
+      },
+      {
+        "change": "积分得到 arctan p = 2x + C₁ 并反解出局部斜率 p = tan(2x + C₁)",
+        "text": "关键边界：正切函数在 2x + C₁ = ±π/2 + kπ 处发散，因此单支局部解的最大存在开区间满足 cos(2x + C₁) ≠ 0（区间长度限死为 π/2）。",
+        "formula": "\\begin{gathered}\\arctan p=2x+C_1\\\\[4pt]\\implies p=\\tan(2x+C_1)\\end{gathered}"
+      },
+      {
+        "change": "在 cos(2x + C₁) ≠ 0 的局部开区间上积分 ∫tan(2x + C₁) dx，别忘记内层导数因子 1/2",
+        "text": "配凑 d(2x + C₁) = 2dx 后应用 ∫tan u du = −ln|cos u| + C，得到局部通解。",
+        "formula": "\\begin{gathered}y=-\\frac{1}{2}\\ln|\\cos(2x+C_1)|\\\\[4pt]+C_2\\\\[4pt]\\cos(2x+C_1)\\ne 0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握缺 y 型高阶方程（p = y', y'' = dp/dx）的降阶流程，理解为何 1 + p² ≥ 1 使分离变量零失解、为何斜率正切 tan(2x + C₁) 必导致有限宽 π/2 的局部可导区间，以及积分 tan(kx) 时不可丢掉外系数 1/k。",
+      "prerequisites": [
+        "会按方程是否缺 y 选择替换 p = y', y'' = p'（区别于缺 x 的自主替换 p·dp/dy）",
+        "熟记 ∫(1/(1+p²))dp = arctan p + C 及 ∫tan u du = −ln|cos u| + C"
+      ],
+      "strategy": "missing-y-tan-local-solution-p249",
+      "solution": "\\begin{gathered}p=y',\\;\\frac{dp}{1+p^2}=2\\,dx\\\\[4pt]\\arctan p=2x+C_1\\\\[4pt]y'=\\tan(2x+C_1)\\;(\\cos\\ne 0)\\\\[4pt]y=-\\frac{1}{2}\\ln|\\cos(2x+C_1)|\\\\[4pt]+C_2\\end{gathered}",
+      "solutionExplanation": "方程不显含 y，设 p = y' 后得 p' = 2(1 + p²)。由于 1 + p² ≥ 1 恒正无零点，分离变量后积分无漏解：arctan p = 2x + C₁，反解得 y' = tan(2x + C₁)（仅在满足 cos(2x + C₁) ≠ 0、宽度为 π/2 的某个局部开区间内存在）。再次换元积分并乘以内层倒数 1/2，得局部通解 y = −(1/2)ln|cos(2x + C₁)| + C₂。",
+      "steps": [
+        {
+          "id": "p249-1",
+          "goal": "第一步：选对缺 y 降阶法 p = y'，并看清为何正切斜率只能在局部区间存在",
+          "plain": "方程 y'' = 2(1 + (y')²) 里只有 x 的导数 y'' 和斜率 y'，完全没有出现 y！这时候把斜率打包成新函数 p = y'，二阶导数立刻降回一阶导数 p' = 2(1 + p²)。因为 1 + p² 最小也得是 1，放心大胆分离变量绝对不会除零漏解；不过反解出一阶斜率 p = tan(2x + C₁) 后，正切函数天生隔 π 就爆一次渐近线，所以题目才老老实实只问“局部通解”！",
+          "formula": "\\begin{gathered}p=y'\\implies \\arctan p=2x+C_1\\\\[4pt]\\implies p=\\tan(2x+C_1)\\end{gathered}",
+          "detail": "取局部区间 (-(π/4)−C₁/2, (π/4)−C₁/2) 等宽度为 π/2 的区间时，|2x + C₁ − kπ| < π/2 保证解光滑；超出边界即在有限自变量处爆向正无穷。",
+          "check": {
+            "prompt": "对 y'' = 2(1 + (y')²) 用 p = y' 降阶求得局部斜率 y' = tan(2x + C₁) 后，为何题干特别要求写“局部通解”而非全实轴通解？",
+            "choices": [
+              "因为 tan(2x + C₁) 在余弦为零的点（2x + C₁ = π/2 + kπ）处斜率发散无穷，单支解只能在 cos(2x + C₁) ≠ 0 的局部开区间存在",
+              "因为 1 + p² = 0 在实数范围内丢掉了一组奇异常数解",
+              "因为 y 缺项所以只能用缺 x 的替换 p·dp/dy 来求全轴解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！尽管右端本身 2(1 + p²) 光滑定义在全平面，但非线性平方导致解在有限时间冲出垂直渐近线，每个极大切割区间宽度恰好为 π/2。",
+              "实数域上 1 + p² ≥ 1 严格为正，不存在实零点，因此分母绝对不会除掉任何实解。",
+              "缺 x 才用 y'' = p·dp/dy，本题缺 y 而无 x 显项限制，直接令 p = y' 化为关于 x 的一阶方程最快，无法改变正切渐近线的事实。"
+            ],
+            "prerequisite": "分析正切函数 tan θ 在 θ → ±π/2 时的定义域间断点。"
+          }
+        },
+        {
+          "id": "p249-2",
+          "goal": "第二步：积分 tan(2x + C₁) 别漏外系数 1/2 与负号，写出最终局部解",
+          "plain": "接下来从 y' = tan(2x + C₁) 再积最后一步就能救出原函数 y。遇到 ∫tan(2x + C₁) dx 时把公式拆分稳当：首先 ∫tan u du = −ln|cos u| + C 自带一个负号（因为 (cos u)' = −sin u）；其次内层 u = 2x + C₁ 求导会吐出因子 2，凑微分 dx = du/2 所以外面一定要乘 1/2！",
+          "formula": "\\begin{gathered}\\int\\tan(2x+C_1)\\,dx\\\\[4pt]=\\frac{1}{2}\\int\\tan u\\,du\\\\[4pt]=-\\frac{1}{2}\\ln|\\cos(2x+C_1)|\\\\[4pt]+C_2\\end{gathered}",
+          "detail": "代回二次验证：y' = −(1/2)·(−2sin(2x+C₁))/cos(2x+C₁) = tan(2x+C₁)，y'' = 2sec²(2x+C₁) = 2(1 + (y')²) 完美契合。",
+          "check": {
+            "prompt": "在局部区间 cos(2x + C₁) ≠ 0 上求 ∫tan(2x + C₁) dx + C₂，正确系数与符号组合是？",
+            "choices": [
+              "2 ln|cos(2x + C₁)| + C₂",
+              "−(1/2) ln|cos(2x + C₁)| + C₂",
+              "−(1/2) ln|sin(2x + C₁)| + C₂"
+            ],
+            "correct": 1,
+            "feedback": [
+              "既漏了余弦求导产生的负号，又把凑微分应当乘上的 1/2 反过来乘成了 2！",
+              "找对了！因为 tan u = −(cos u)'/cos u 且 du = 2dx，合起来既有负号又需乘上内层系数倒数 1/2。",
+              "把分子分母弄反了！tan = sin/cos 的分母是余弦 cos 而不是正弦 sin，所以积分对数里装的是 |cos|。"
+            ],
+            "prerequisite": "把 tan(2x + C₁) 写成 −(d/dx cos(2x + C₁)) / [2 cos(2x + C₁)] 再套对数微分形式。"
+          }
+        },
+        {
+          "id": "p249-3",
+          "goal": "第三步：在系数 3 与零初值局部区间上用同一降阶法计算 e^{3y(π/9)}",
+          "plain": "把外部系数 2 改成 3：y'' = 3(1 + (y')²)，加上初值 y(0) = 0, y'(0) = 0。由初始斜率 y'(0) = 0 瞬间算出 C₁ = 0，此时局部正切支 y' = tan(3x) 安全存在的最大开区间是 (−π/6, π/6)；目标点 x = π/9 稳稳落在这个开区间里，用 1/3 替换原题的 1/2 积分后再算 cos(π/3) = 1/2 即可求值。",
+          "formula": "\\begin{gathered}y'=\\tan(3x)\\;(|x|<\\pi/6)\\\\[4pt]y=-\\frac{1}{3}\\ln\\cos(3x)\\\\[4pt]e^{3y(\\pi/9)}=\\frac{1}{\\cos(\\pi/3)}=2\\end{gathered}",
+          "detail": "因 x = π/9 ∈ (−π/6, π/6)，cos(3·π/9) = cos(π/3) = 1/2 > 0，故 y(π/9) = (1/3)ln 2，进而 e^{3y(π/9)} = 2。",
+          "transfer": {
+            "prompt": "迁移练习：用缺 y 降阶法在其局部存在开区间上求解下列初值问题，并求 e^{3y(π/9)}：",
+            "promptFormula": "\\begin{gathered}y''=3(1+(y')^2)\\\\[4pt]y(0)=0,\\;y'(0)=0\\\\[4pt]e^{3y(\\pi/9)}=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "数值大小对了，但指数结果必定严格为正！实数指数函数值永远大于零，不可能取负值。",
+            "remediation": "设 p = y' 得 dp/(1+p²) = 3dx，利用 y'(0) = 0 定出 C₁ 后写出局部最大开区间 |3x| < π/2；再积分得局部解并确保 y(0) = 0 定出 C₂，化简 cos(π/3) 时留意前面系数 −1/3 的负号把分母翻到分子上来！",
+            "solution": "\\begin{gathered}p=y',\\;\\arctan p=3x+C_1\\\\[4pt]p(0)=0\\implies y'=\\tan(3x)\\\\[4pt]y=-\\frac{1}{3}\\ln\\cos(3x)\\\\[4pt](|x|<\\pi/6)\\\\[4pt]e^{3y(\\pi/9)}=(\\cos(\\pi/3))^{-1}\\\\[4pt]=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p250",
@@ -4352,7 +5006,100 @@
     ],
     "solution": "y=\\frac Ax+B",
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "product",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别方程 xy'' + 2y' = 0（x > 0）缺 y，令斜率 p = y' 后即为一阶线性齐次方程 xp' + 2p = 0",
+        "text": "直接乘上正数 x（等价于先除 x 得 p' + (2/x)p = 0 再乘积分因子 μ = x²），左端立即合并成整项导数 (x²y')' = 0，无需对 p 做除法。",
+        "formula": "\\begin{gathered}x(xy''+2y')=(x^2y')'=0\\\\[4pt]\\implies x^2y'=C_1\\;(x>0)\\end{gathered}"
+      },
+      {
+        "change": "在 x > 0 上除以 x² 得 y' = C₁x^{-2}，逐项积分注意负号并重命名常数",
+        "text": "由 ∫x^{-2} dx = −1/x + C₂，令 A = −C₁、B = C₂，即得在正半轴 (0, +∞) 上的通解。",
+        "formula": "\\begin{gathered}y'=-A x^{-2}\\;(\\text{令 }A=-C_1)\\\\[4pt]\\implies y=\\frac{A}{x}+B\\end{gathered}"
+      },
+      {
+        "change": "检查奇点 x = 0 与常函数解（A = 0）：在 x > 0 上全部合法，其中 y ≡ B 可跨原点光滑延拓",
+        "text": "当 A ≠ 0 时 x = 0 是极点不可跨越（若在 x < 0 考察则各自独立存在）；当 A = 0 时 p ≡ 0，常数解 y ≡ B 由乘积合成法完整保留下来。",
+        "formula": "y=\\frac{A}{x}+B\\quad(x>0)"
+      }
+    ],
+    "teaching": {
+      "target": "将缺 y 高阶方程 xy'' + 2y' = 0（x > 0）通过积分因子视角一步认成 (x²y')' = 0，熟练完成积分负幂 x^{-2} 的两次降阶计算，并厘清奇点 x = 0 与常函数支 A = 0 的存在边界。",
+      "prerequisites": [
+        "看懂变系数方程乘以适当幂次 x^k 后可凑成 (x^{k+1}y')' 的全导数",
+        "掌握负整数次幂积分公式 ∫x^{-2} dx = −x^{-1} + C 及常数重命名简化"
+      ],
+      "strategy": "missing-y-product-integrating-factor-p250",
+      "solution": "\\begin{gathered}(x^2y')'=0\\;(x>0)\\\\[4pt]x^2y'=C_1\\implies y'=\\frac{C_1}{x^2}\\\\[4pt]y=-\\frac{C_1}{x}+C_2=\\frac{A}{x}+B\\end{gathered}",
+      "solutionExplanation": "方程不显含 y 且题设限定 x > 0。乘 x 把左端化为 (x²y')' = 0（等价于先令 p = y' 化标准形后乘积分因子 x²），积分一次得 y' = C₁/x²（其中 C₁ = 0 直接保住常函数支），再次积分并在 x > 0 上化简为 y = −C₁/x + C₂ = A/x + B（A, B ∈ ℝ）；若无 x > 0 限定，A ≠ 0 时左右半轴在 x = 0 断开，而 A = 0 即 y ≡ B 全轴光滑。",
+      "steps": [
+        {
+          "id": "p250-1",
+          "goal": "第一步：把 xy'' + 2y' = 0 合成 (x²y')' = 0，并理解为何不除 y' 更安全",
+          "plain": "看到 xy'' + 2y' = 0（x > 0），当然可以按部就班令 p = y' 再分离变量 dp/p = −2dx/x；但要是那样除掉 p，常函数 y ≡ B（也就是斜率恒为零的 p ≡ 0）就差点没了！不如直接从线性积分因子下手：在正半轴 x > 0 上除以 x 得 p' + (2/x)p = 0，积分因子正是 μ = x²——其实就是给原方程直接再乘一个 x，左端顺滑收拢为 (x²y')' = 0！",
+          "formula": "\\begin{gathered}x^2y''+2xy'=(x^2y')'=0\\\\[4pt]\\implies y'=\\frac{C_1}{x^2}\\;(x>0)\\end{gathered}",
+          "detail": "直接对比：((x²)' = 2x)，乘积法则 (x²·y')' = x²y'' + 2xy'，当且仅当 C₁ = 0 时对应斜率恒零的常数解 p ≡ 0。",
+          "check": {
+            "prompt": "针对方程 xy'' + 2y' = 0（x > 0），若两边除以 y' 分离变量得 y''/y' = −2/x，对比直接合成 (x²y')' = 0 的关键差异是？",
+            "choices": [
+              "除以 y' 会导致少积出第二个任意常数 B",
+              "没有差异，两者都能自动同时覆盖 x < 0 的连续解而跨过 x = 0",
+              "合成 (x²y')' = 0 既无需在 C₁ = 0 处除零（自然保留常函数解 y ≡ B），又能一次性用 μ = x² 解出 y' = C₁/x²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "只要后面再积分 y' 都会产生第二个常数 B，真正的差别在除零检查与奇点处的常数解处理。",
+              "当系数 C₁ ≠ 0 时，无论哪种方法得到的解 A/x 都在 x = 0 发散无穷，绝不能跨过奇点 x = 0。",
+              "找对了！乘 x（即对一阶线性方程 p' + (2/x)p = 0 乘积分因子 x²）避免除以可能为零的 y'，C₁ = 0 无缝给出水平常数解 y ≡ B。"
+            ],
+            "prerequisite": "分别对 (x²y')' 与分离变量除 y' 时 y' = 0 的情况做检验。"
+          }
+        },
+        {
+          "id": "p250-2",
+          "goal": "第二步：对 C₁x^{-2} 再积分，把负号吸进常数 A 里写成 A/x + B",
+          "plain": "得到一阶斜率 y' = C₁x^{-2} 后，再在 (0, +∞) 上积最后一次就可以交卷啦。把幂次 −2 加上 1 变成 −1，再除以新指数 −1 会翻出一个负号：∫x^{-2} dx = −x^{-1}。于是通解本来长成 −C₁/x + C₂，因为 C₁ 可以取遍所有正负实数，干脆把 −C₁ 顺手改名叫做 A、把 C₂ 改名成 B，写起来就干净极了！",
+          "formula": "\\begin{gathered}\\int C_1x^{-2}\\,dx=-\\frac{C_1}{x}+C_2\\\\[4pt]\\xrightarrow{A=-C_1,\\;B=C_2}\\\\[4pt]y=\\frac{A}{x}+B\\end{gathered}",
+          "detail": "代回检验：y' = −Ax^{-2}，y'' = 2Ax^{-3}，则 xy'' + 2y' = 2Ax^{-2} − 2Ax^{-2} = 0 恒成立。",
+          "check": {
+            "prompt": "对 y' = C₁x^{-2}（x > 0）积分得到 y = −C₁/x + C₂ 后，关于通解改写 y = A/x + B 以及奇点边界的说法正确的是？",
+            "choices": [
+              "因 −C₁ 仍是遍历 ℝ 的任意常数故可重命名为 A，并在 x > 0 上成立（仅当 A = 0 时可光滑延拓过 x = 0）",
+              "因为 ∫x^{-2} dx = ln(x²)，所以通解实际上含对数函数",
+              "重命名时必须要求 A ≤ 0，否则不能反映原本的负号"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！C₁ ∈ ℝ ⇒ −C₁ ∈ ℝ，重命名等价不失任何解；且 A ≠ 0 时 x = 0 为极点被题目条件 x > 0 规避，A = 0 则回归全局常数 y ≡ B。",
+              "只有幂次 −1 才积分出对数 ln|x|！对于 n = −2 ≠ −1，必须严格用幂函数积分公式 x^{n+1}/(n+1)。",
+              "当自由常数 C₁ 取一切实数时，−C₁ 同样取遍正数、负数和零，没有任何符号限制。"
+            ],
+            "prerequisite": "确认 n = −2 ≠ −1 的幂积分法则，并检查 C₁ 取遍 ℝ 时 −C₁ 的值域。"
+          }
+        },
+        {
+          "id": "p250-3",
+          "goal": "第三步：把斜率系数 2 换成 3（对应 (x³y')' = 0），双初值求解 y(2)",
+          "plain": "来看看变式：xy'' + 3y' = 0（x > 0），给出初始高度 y(1) = 7 和初始斜率 y'(1) = −8。把左边乘以 x² 凑成 (x³y')' = 0（或者先化标准形求积分因子 x³），先用 y'(1) = −8 定出 x³y' 的常数，再积分一次 x^{-3}（注意新指数 −2，负负抵消符号别搞反！），最后由 y(1) = 7 求出常数并算出 x = 2 处的函数值。",
+          "formula": "\\begin{gathered}(x^3y')'=0\\implies y'=-8x^{-3}\\\\[4pt]y=4x^{-2}+3\\;(x>0)\\\\[4pt]y(2)=\\frac{4}{4}+3=4\\end{gathered}",
+          "detail": "由 ∫(−8x^{-3})dx = −8·(x^{-2}/(−2)) + C₂ = 4x^{-2} + C₂，结合 y(1) = 4 + C₂ = 7 得 C₂ = 3，于是 y(2) = 1 + 3 = 4。",
+          "transfer": {
+            "prompt": "迁移练习：用凑乘积导数（或积分因子）降阶求解下面 x > 0 上的初值问题，求 y(2)：",
+            "promptFormula": "\\begin{gathered}xy''+3y'=0\\\\[4pt]x>0,\\;y(1)=7,\\;y'(1)=-8\\\\[4pt]y(2)=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "大小对了，但符号不对！由于 y'(1) 为负而 ∫x^{-3}dx 的负指数又带来一个负号，负负得正使 x^{-2} 项系数及常数值叠合在 x = 2 处全为正。",
+            "remediation": "先在 x > 0 上乘 x² 把方程写成 (x³y')' = 0，用初值斜率 y'(1) 定出 x³y' 里的常数；接着对 y' 按幂函数积分（注意 x^{-3} 积分后指数升到 −2 并且要除以 −2 变号），再用 y(1) 定出外层常数，最后代入 x = 2。",
+            "solution": "\\begin{gathered}(x^3y')'=0\\implies x^3y'=C_1\\\\[4pt]y'(1)=-8\\implies y'=-8x^{-3}\\\\[4pt]y=4x^{-2}+C_2\\\\[4pt]y(1)=7\\implies C_2=3\\\\[4pt]y(2)=4\\cdot\\frac{1}{4}+3=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p251",
@@ -4376,7 +5123,98 @@
     ],
     "solution": "y=C_1e^{3x}+C_2e^{4x}",
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-characteristic"
+    ],
+    "guidedHints": [
+      {
+        "change": "代试探解 y = e^{rx} 并约去处处非零的 e^{rx} > 0，得到特征方程",
+        "text": "将 y' = r e^{rx}、y'' = r² e^{rx} 代入 y'' − 7y' + 12y = 0，因 e^{rx} > 0 可安全约去，化为代数方程 r² − 7r + 12 = 0。",
+        "formula": "\\begin{gathered}e^{rx}(r^2-7r+12)=0\\\\[4pt]\\implies r^2-7r+12=0\\end{gathered}"
+      },
+      {
+        "change": "十字相乘因式分解特征二次式，求出两个相异实特征根",
+        "text": "寻找乘积为 +12 且之和为 −7 的两个数：−3 与 −4，解得 r₁ = 3, r₂ = 4（记得括号变号读根）。",
+        "formula": "\\begin{gathered}(r-3)(r-4)=0\\\\[4pt]\\implies r_1=3,\\;r_2=4\\end{gathered}"
+      },
+      {
+        "change": "由 e^{3x} 与 e^{4x} 在 ℝ 上线性无关，线性组合成全局通解",
+        "text": "验证朗斯基行列式 W(e^{3x}, e^{4x}) = e^{7x} ≠ 0，故在 (−∞, +∞) 上通解为 y = C₁e^{3x} + C₂e^{4x}。",
+        "formula": "y=C_1e^{3x}+C_2e^{4x},\\;x\\in\\mathbb{R}"
+      }
+    ],
+    "teaching": {
+      "target": "在相异实根二阶常系数齐次方程 y'' − 7y' + 12y = 0 中完整走通“代入 e^{rx} 约正得特征方程 → 因式分解防符号反错 → 确认线性无关写出全局通解 y = C₁e^{3x} + C₂e^{4x}”的核心链路。",
+      "prerequisites": [
+        "掌握二阶常系数齐次方程 y'' + py' + qy = 0 与特征多项式 r² + pr + q = 0 的对应",
+        "知道两个不同实根 r₁ ≠ r₂ 对应的指数函数 e^{r₁x} 与 e^{r₂x} 线性无关"
+      ],
+      "strategy": "char-eq-two-distinct-real-roots-p251",
+      "solution": "\\begin{gathered}r^2-7r+12=0\\\\[4pt](r-3)(r-4)=0\\\\[4pt]\\implies r_1=3,\\;r_2=4\\\\[4pt]y=C_1e^{3x}+C_2e^{4x}\\end{gathered}",
+      "solutionExplanation": "令 y = e^{rx} 代入原方程并约去严格正因子 e^{rx} > 0，得特征方程 r² − 7r + 12 = 0。因式分解为 (r − 3)(r − 4) = 0 得两相异实根 r₁ = 3 与 r₂ = 4。由于朗斯基行列式 W(e^{3x}, e^{4x}) = e^{7x} ≠ 0 在 ℝ 上处处成立，e^{3x} 与 e^{4x} 线性无关，从而在整条实轴上的通解为 y = C₁e^{3x} + C₂e^{4x}（C₁, C₂ ∈ ℝ）。",
+      "steps": [
+        {
+          "id": "p251-1",
+          "goal": "第一步：从 e^{rx} > 0 安全导出特征方程，分解求出相异双正根",
+          "plain": "指数函数 e^{rx} 求导后永远留着自身，所以用它去试解常系数齐次方程 y'' − 7y' + 12y = 0 时，公因式 e^{rx} 整个能提出来！而且别小看这步“约去 e^{rx}”的合法性——正因为 e^{rx} 严格大于 0 永不为零，才放心地等价化成二次代数方程 r² − 7r + 12 = 0。分解成 (r − 3)(r − 4) = 0 时注意原方程中间是负号 −7y'，两个根可都是正的！",
+          "formula": "\\begin{gathered}(r^2-7r+12)e^{rx}=0\\\\[4pt](r-3)(r-4)=0\\\\[4pt]\\implies r_1=3,\\;r_2=4\\end{gathered}",
+          "detail": "也可用韦达定理速核：r₁ + r₂ = −(−7) = 7，r₁·r₂ = 12，立即对应 3 和 4。",
+          "check": {
+            "prompt": "求解 y'' − 7y' + 12y = 0 的特征方程后，关于两根的符号与得出过程哪项正确？",
+            "choices": [
+              "特征方程为 r² − 7r + 12 = 0，两根是 r = −3 和 r = −4",
+              "特征方程为 r² + 7r + 12 = 0，因 3×4 = 12 得两正根",
+              "因 e^{rx} > 0 约去公因子后得 (r − 3)(r − 4) = 0，由两正根 3 与 4 得到特解 e^{3x}, e^{4x}"
+            ],
+            "correct": 2,
+            "feedback": [
+              "括号里是 (r − 3)(r − 4) = 0，令每个括号为零移项得正数 +3 与 +4；代入 −3 会得到 9 + 21 + 12 = 42 ≠ 0。",
+              "原方程一阶导数系数是 −7 不是 +7，特征方程一次项必须原样保持 −7r。",
+              "对！因子 (r − 3)(r − 4) = 0 的零点恰为正根 3 和 4，且因 e^{rx} 处处非零不会漏掉有效代数关系。"
+            ],
+            "prerequisite": "令每个一次因子 r − 3 = 0 与 r − 4 = 0 解出实根并代回检验。"
+          }
+        },
+        {
+          "id": "p251-2",
+          "goal": "第二步：理解为何必须将两者线性组合（而非单独相加或用同根重数）",
+          "plain": "手头拿到了 e^{3x} 和 e^{4x} 这两块积木，接下来就能借齐次线性叠加原理把它们乘上任意常数 C₁, C₂ 加在一起组成全实轴通解。为什么这俩刚好够用、不需要再像重根那样额外乘 x 呢？一算朗斯基行列式 W = e^{3x}·(4e^{4x}) − (3e^{3x})·e^{4x} = e^{7x} > 0，非零即证明它俩方向彻底独立！",
+          "formula": "\\begin{gathered}W(e^{3x},e^{4x})=e^{7x}>0\\\\[4pt]\\implies y=C_1e^{3x}+C_2e^{4x}\\;(\\mathbb{R})\\end{gathered}",
+          "detail": "只有在 r₁ = r₂ 的重根退化情形才需要引入 x e^{rx}；相异实根时直接得二维线性无关基解组。",
+          "check": {
+            "prompt": "由相异特征根 r₁ = 3, r₂ = 4 写出方程 y'' − 7y' + 12y = 0 的通解，并检验其独立性，准确结论是？",
+            "choices": [
+              "y = (C₁ + C₂x)e^{3x}，因为只需要保留较小的那一个根并乘 x",
+              "y = C₁e^{3x} + C₂e^{4x}（C₁, C₂ ∈ ℝ），且比值 e^{4x}/e^{3x} = eˣ 非常数说明在 ℝ 上线性无关",
+              "y = C₁e^{3x} + C₂e^{4x} 只在 x > 0 成立，负数处没有定义"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只有特征方程出现重根时才需要乘 x 来造第二个线性无关解；相异两根本身就提供了两个独立的指数函数。",
+              "对！两个不同指数之比 eˣ 显然不是常数（朗斯基行列式 e^{7x} ≠ 0），在整条实轴 ℝ 上线性无关地张成二维通解空间。",
+              "常系数方程的系数与指数解 e^{3x}, e^{4x} 在 (−∞, +∞) 全实轴上处处无穷次可微。"
+            ],
+            "prerequisite": "检验 e^{4x}/e^{3x} 是否为常数函数，以及指数函数在整个实轴上的定义域。"
+          }
+        },
+        {
+          "id": "p251-3",
+          "goal": "第三步：对相异双正根 2 和 3 的齐次初值问题联立定常并计算 y(ln 2)",
+          "plain": "换一道系数稍微缩小一圈的同伴方程：y'' − 5y' + 6y = 0，给定初值 y(0) = 5 与 y'(0) = 13。特征根是 2 和 3，代入 x = 0 列二元一次方程组 C₁ + C₂ = 5、2C₁ + 3C₂ = 13 解出两个待定系数；最后代进 x = ln 2 时记住 e^{2 ln 2} = 2² = 4、e^{3 ln 2} = 2³ = 8！",
+          "formula": "\\begin{gathered}y=C_1e^{2x}+C_2e^{3x}\\\\[4pt]C_1+C_2=5,\\;2C_1+3C_2=13\\\\[4pt]\\implies C_1=2,\\;C_2=3\\\\[4pt]y(\\ln 2)=2(4)+3(8)=32\\end{gathered}",
+          "detail": "利用初值方程组相减得 C₂ = 13 − 10 = 3，从而 C₁ = 2；进而 y(ln 2) = 2·2² + 3·2³ = 8 + 24 = 32。",
+          "transfer": {
+            "prompt": "迁移练习：求出下面二阶常系数齐次初值问题的特解，并计算 y(ln 2) 的值：",
+            "promptFormula": "\\begin{gathered}y''-5y'+6y=0\\\\[4pt]y(0)=5,\\;y'(0)=13\\\\[4pt]y(\\ln 2)=?\\end{gathered}",
+            "answer": 32,
+            "signFeedback": "数值大小对了，但符号反了！由特征根联立解出的两个叠加系数均为正数，且在任何实数点 e^{rx} > 0，故函数值必定为正。",
+            "remediation": "先分解特征方程 r² − 5r + 6 = 0 写出通解 C₁e^{2x} + C₂e^{3x}；再代入 x = 0 的函数值与一阶导数值联立解出 C₁、C₂，最后用指数对数恒等式 e^{k ln 2} = 2^k 求值。",
+            "solution": "\\begin{gathered}(r-2)(r-3)=0\\\\[4pt]y=C_1e^{2x}+C_2e^{3x}\\\\[4pt]C_1+C_2=5,\\;2C_1+3C_2=13\\\\[4pt]\\implies C_1=2,\\;C_2=3\\\\[4pt]y(\\ln 2)=2\\cdot 2^2+3\\cdot 2^3=32\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p252",
@@ -4400,7 +5238,98 @@
     ],
     "solution": "\\begin{gathered}y=e^{-2x}[C_1\\cos(3x)\\\\+C_2\\sin(3x)]\\end{gathered}",
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-characteristic"
+    ],
+    "guidedHints": [
+      {
+        "change": "写出特征方程 r² + 4r + 13 = 0 并配方识别共轭复根",
+        "text": "将 13 拆成 4 + 9，化为 (r + 2)² + 9 = 0，解得共轭复根 α ± βi = −2 ± 3i。",
+        "formula": "\\begin{gathered}r^2+4r+13=0\\\\[4pt](r+2)^2=-9\\implies r=-2\\pm 3i\\end{gathered}"
+      },
+      {
+        "change": "认清实部 α = −2 与虚部 β = 3（勿把判别式负部 9 误写成频率）",
+        "text": "由欧拉公式提取复指数 e^{(−2+3i)x} 的实部与虚部，得到两个线性无关实解 e^{-2x}cos(3x) 与 e^{-2x}sin(3x)。",
+        "formula": "\\begin{gathered}\\alpha=-2,\\quad\\beta=\\sqrt{9}=3\\\\[4pt]e^{-2x}\\cos(3x),\\\\[4pt]e^{-2x}\\sin(3x)\\end{gathered}"
+      },
+      {
+        "change": "线性组合成整条实轴 ℝ 上处处成立的实通解（朗斯基行列式 3e^{-4x} > 0）",
+        "text": "实部 −2 控制整体指数衰减包络，虚部 3 控制三角振荡角频率，在 (−∞, +∞) 上成立。",
+        "formula": "\\begin{gathered}y=e^{-2x}[C_1\\cos(3x)\\\\[4pt]+C_2\\sin(3x)]\\;(x\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在共轭复根情形下精准求解特征方程 r² + 4r + 13 = 0，用欧拉公式拆出实部 α（控制衰减因子 e^{αx}）与虚部 β = √9 = 3（控制三角频率，严防直接套 9x），写出全实轴实通解。",
+      "prerequisites": [
+        "会用配方法或求根公式解出判别式 Δ < 0 的共轭复根 α ± βi",
+        "理解欧拉公式 e^{(α+iβ)x} = e^{αx}(cos βx + i sin βx) 把复解转化为两个实基解"
+      ],
+      "strategy": "complex-conjugate-roots-euler-real-basis-p252",
+      "solution": "\\begin{gathered}r^2+4r+13=(r+2)^2+9=0\\\\[4pt]\\implies r=-2\\pm 3i\\\\[4pt](\\alpha=-2,\\;\\beta=3)\\\\[4pt]y=e^{-2x}[C_1\\cos(3x)\\\\[4pt]+C_2\\sin(3x)]\\end{gathered}",
+      "solutionExplanation": "写出特征方程 r² + 4r + 13 = 0，配方为 (r + 2)² + 9 = 0，得共轭复根 r = −2 ± 3i（注意实部 α = −2，虚部 β = 3 而非 9）。取复指数解 e^{(−2+3i)x} 的实部与虚部，由于朗斯基行列式 W = 3e^{-4x} > 0 在 ℝ 上恒正，实通解为 y = e^{-2x}[C₁cos(3x) + C₂sin(3x)]（x ∈ ℝ）。",
+      "steps": [
+        {
+          "id": "p252-1",
+          "goal": "第一步：配方解出共轭复根 r = −2 ± 3i，认准 β = 3 而不是 9",
+          "plain": "遇到特征方程 r² + 4r + 13 = 0 十字相乘配不出整数，一算判别式 Δ = 16 − 52 = −36 < 0——这不，共轭复根来敲门啦！配平方最不容易算错：(r + 2)² = −9。这里藏着一个特别容易顺手写错的小坑：看到右边是 −9，开平方后三角函数里的频率 β 是 3 而不是 9！",
+          "formula": "\\begin{gathered}(r+2)^2+9=0\\\\[4pt]\\implies r=-2\\pm\\sqrt{-9}=-2\\pm 3i\\end{gathered}",
+          "detail": "也可用求根公式验算：r = (−4 ± √(−36))/2 = −2 ± (6i)/2 = −2 ± 3i。",
+          "check": {
+            "prompt": "对特征方程 r² + 4r + 13 = 0 求解得到的实部 α 与用于正弦、余弦自变量角频率的虚部 β 分别是？",
+            "choices": [
+              "α = −2，β = 3（即 e^{-2x} 配 cos(3x), sin(3x)）",
+              "α = −2，β = 9（直接把配方常数 9 放进三角函数里）",
+              "α = +2，β = 3（正实部对应 e^{2x}）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！(r + 2)² = −9 开平方得到 ±3i，因此实部 α = −2 落在指数衰减上，虚部 β = 3 控制振荡频率。",
+              "9 是 β² 不是 β！就像解 x² + 9 = 0 得 ±3i 一样，务必先对 9 开根号再写进三角函数括号内。",
+              "从 r + 2 = ±3i 移项过去实部要变负号得 α = −2，所以包络线是衰减的 e^{-2x} 而非发散的 e^{2x}。"
+            ],
+            "prerequisite": "把特征方程改写为 (r − α)² + β² = 0 对照读出 α 与正数 β。"
+          }
+        },
+        {
+          "id": "p252-2",
+          "goal": "第二步：理解为何去掉虚数单位 i 直接写实组合（线性叠加取实虚部）",
+          "plain": "初学者常会困惑：明明算出来的复根带着虚数单位 i，为什么最后实通解 C₁cos(3x) + C₂sin(3x) 里突然见不着 i 了？奥秘在欧拉公式：一个复值解 e^{(−2+3i)x} 的实部 u(x) = e^{-2x}cos(3x) 和虚部 v(x) = e^{-2x}sin(3x)，自己各自就是原实系数微分方程的真·实值解，且在整条实轴 ℝ 上线性无关！",
+          "formula": "\\begin{gathered}e^{(-2+3i)x}\\\\[4pt]=e^{-2x}(\\cos 3x+i\\sin 3x)\\\\[4pt]W(u,v)=3e^{-4x}>0\\\\[4pt](\\forall x\\in\\mathbb{R})\\\\[4pt]\\implies y=e^{-2x}[C_1\\cos 3x\\\\[4pt]+C_2\\sin 3x]\\end{gathered}",
+          "detail": "因实线性组合 e^{-2x}cos 3x = (e^{r₁x} + e^{r₂x})/2 与 e^{-2x}sin 3x = (e^{r₁x} − e^{r₂x})/(2i)，故与复基底完全等价并保持任意初值为实数。",
+          "check": {
+            "prompt": "从共轭复根 r = −2 ± 3i 构造实系数方程 y'' + 4y' + 13y = 0 的实通解时，下列解释与表达式最严谨的是？",
+            "choices": [
+              "实通解是 e^{-2x}[C₁cos(3x) + i C₂sin(3x)]，必须保留 i 才能抵消二阶导数的负号",
+              "因为复根相同所以是 e^{-2x}(C₁ + C₂x)cos(3x)",
+              "复解的实部 e^{-2x}cos(3x) 与虚部 e^{-2x}sin(3x) 各自满足原实方程且朗斯基行列式 3e^{-4x} > 0，故组合出全部实轴上的实通解"
+            ],
+            "correct": 2,
+            "feedback": [
+              "如果留着虚数单位 i，取实数 C₂ 就会算出非实数值，违背实通解要求；利用两共轭复解作线性组合即消去 i。",
+              "±3i 是互不相等的两个共轭复根（β = 3 ≠ 0），根本不是重根，不能乱乘 x。",
+              "找对了！因实系数线性齐次算子满足 L(u + iv) = L(u) + iL(v) = 0，故 u 与 v 分别是独立实解，合起来在 ℝ 上构成实通解。"
+            ],
+            "prerequisite": "使用欧拉公式展开复指数解，并验证实部与虚部分别满足实系数齐次线性方程。"
+          }
+        },
+        {
+          "id": "p252-3",
+          "goal": "第三步：用减幅振荡实通解定出双初值系数，并在 π/4 处求精确值",
+          "plain": "换成方程 y'' + 2y' + 5y = 0，给定初值 y(0) = 2 与 y'(0) = 4。先写出特征根 −1 ± 2i 对应的通解 y = e^{-x}(C₁cos 2x + C₂sin 2x)；用 y(0) = 2 秒出 C₁ = 2；接下来求导 y'(0) 别忘乘积法则对前面的衰减因子 e^{-x} 求导还会掉出 −C₁ 这一项！算出 C₂ 后直接算 e^{π/4}y(π/4)。",
+          "formula": "\\begin{gathered}y=e^{-x}(C_1\\cos 2x\\\\[4pt]+C_2\\sin 2x)\\\\[4pt]y(0)=C_1=2\\\\[4pt]y'(0)=-C_1+2C_2=4\\\\[4pt]\\implies C_2=3\\\\[4pt]e^{\\pi/4}y(\\pi/4)=3\\end{gathered}",
+          "detail": "当 x = π/4 时 2x = π/2，从而 cos(π/2) = 0、sin(π/2) = 1，故 e^{π/4}y(π/4) = 2·0 + 3·1 = 3。",
+          "transfer": {
+            "prompt": "迁移练习：求出下面欠阻尼二阶初值问题的实特解，并计算 e^{π/4}y(π/4) 的值：",
+            "promptFormula": "\\begin{gathered}y''+2y'+5y=0\\\\[4pt]y(0)=2,\\;y'(0)=4\\\\[4pt]e^{\\pi/4}y(\\pi/4)=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "数值大小对了，但符号反了！由初值及正弦系数可知在第一四分之一周期端点 x = π/4 处正弦值为 +1，该项系数与 y(π/4) 同为正数。",
+            "remediation": "先配方 (r + 1)² + 4 = 0 求共轭复根并写出含实部指数衰减与倍角三角函数的实通解；用 y(0) 先定余弦系数，再对通解应用乘积法则（勿漏对负指数求导多出的负实部项）代入 x = 0 定出正弦系数，最后令 2x = π/2 化简。",
+            "solution": "\\begin{gathered}r=-1\\pm 2i\\\\[4pt]y=e^{-x}(C_1\\cos 2x\\\\[4pt]+C_2\\sin 2x)\\\\[4pt]y(0)=2\\implies C_1=2\\\\[4pt]y'(0)=-C_1+2C_2=4\\\\[4pt]\\implies C_2=3\\\\[4pt]e^{\\pi/4}y(\\pi/4)=2(0)+3(1)=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p253",
@@ -4424,7 +5353,99 @@
     ],
     "solution": "y=e^{-3x}(C_1+C_2x)",
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-characteristic",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "写出特征方程 r² + 6r + 9 = (r + 3)² = 0，得到二重实根 r = −3",
+        "text": "这只给了一个基础解 e^{-3x}，若硬写成 C₁e^{-3x} + C₂e^{-3x} 只能合并成一条曲线。",
+        "formula": "(r+3)^2=0\\implies r_1=r_2=-3"
+      },
+      {
+        "change": "用降阶试换 y = e^{-3x}u(x) 代入原方程验证消项奇迹",
+        "text": "用乘积法则算 y' = e^{-3x}(u' − 3u) 与 y'' = e^{-3x}(u'' − 6u' + 9u)，代回 y'' + 6y' + 9y 后 u 与 u' 恰好全抵消，剩下 e^{-3x}u'' = 0。",
+        "formula": "\\begin{gathered}y=e^{-3x}u\\\\[4pt]y''+6y'+9y=e^{-3x}u''=0\\end{gathered}"
+      },
+      {
+        "change": "因 e^{-3x} > 0 在 ℝ 上处处成立，故 u'' = 0 ⇒ u = C₁ + C₂x，写出全局通解",
+        "text": "由此严格推出第二个线性无关解 x e^{-3x}（W(e^{-3x}, xe^{-3x}) = e^{-6x} ≠ 0），通解全轴成立。",
+        "formula": "y=e^{-3x}(C_1+C_2x),\\;x\\in\\mathbb{R}"
+      }
+    ],
+    "teaching": {
+      "target": "在重根二阶常系数齐次方程 y'' + 6y' + 9y = 0 中，亲手走通 y = e^{-3x}u(x) 消去一阶与零阶项化为 e^{-3x}u'' = 0 的推导本质，明白为什么必须补乘因子 x（以及朗斯基非零保障）而不是重复同一指数。",
+      "prerequisites": [
+        "会用乘积求导两次计算 (e^{rx}u(x))' 与 (e^{rx}u(x))''",
+        "理解两个解能否张成二维通解取决于它们在 ℝ 上是否线性无关（非常数比）"
+      ],
+      "strategy": "double-root-reduction-derivation-p253",
+      "solution": "\\begin{gathered}(r+3)^2=0\\implies r=-3\\\\[4pt]y=e^{-3x}u\\\\[4pt]y''+6y'+9y=e^{-3x}u''=0\\\\[4pt]u''=0\\implies u=C_1+C_2x\\\\[4pt]\\implies y=e^{-3x}(C_1+C_2x)\\end{gathered}",
+      "solutionExplanation": "特征方程 r² + 6r + 9 = (r + 3)² = 0 给出二重特征根 r = −3。作降阶代换 y = e^{-3x}u(x)，求导代入原方程后含 u 与 u' 的系数分别为 (−3)² + 6(−3) + 9 = 0 与 2(−3) + 6 = 0，恰好全数抵消而化为 e^{-3x}u'' = 0。因 e^{-3x} > 0 在 ℝ 上处处不为零，u'' = 0 ⇒ u = C₁ + C₂x，即得通解 y = e^{-3x}(C₁ + C₂x)（W(e^{-3x}, xe^{-3x}) = e^{-6x} ≠ 0，全实轴成立）。",
+      "steps": [
+        {
+          "id": "p253-1",
+          "goal": "第一步：用 y = e^{-3x}u 代入化简，亲眼见证为何一阶导和零阶项全归零",
+          "plain": "重根公式大家都会背，可为什么偏偏要给第二个解乘一个 x（不是 x² 也不是 sin x）？设 y = e^{-3x}u(x) 代回去算一遍就全亮堂了！求导两次代入 y'' + 6y' + 9y 时，u 前面的系数正好是特征多项式 F(−3) = 0，而 u' 前面的系数正好是特征多项式的导数 F'(−3) = 2(−3) + 6 = 0——重根恰恰是 F 和 F' 同时为零的唯一时刻，把繁琐方程瞬间削薄成 e^{-3x}u'' = 0！",
+          "formula": "\\begin{gathered}y'=e^{-3x}(u'-3u)\\\\[4pt]y''=e^{-3x}(u''-6u'+9u)\\\\[4pt]\\implies y''+6y'+9y\\\\[4pt]=e^{-3x}u''=0\\end{gathered}",
+          "detail": "如果特征根不是重根（比如 F'(r) ≠ 0），u' 的系数便不为零，就不会化出 u'' = 0。",
+          "check": {
+            "prompt": "对于 y'' + 6y' + 9y = 0（二重特征根 r = −3），作变换 y = e^{-3x}u(x) 并代回原方程整理后，化简得到的关于 u 的方程是？",
+            "choices": [
+              "e^{-3x}u' = 0，故 u 只能取常数 C₁",
+              "e^{-3x}u'' = 0，由于 e^{-3x} > 0 在 ℝ 上恒正，等价于 u'' = 0",
+              "e^{-3x}(u'' − 3u') = 0，因此必须再添一项指数 e^{3x}"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只有一阶方程才得到 u' = 0；二阶齐次重根令 u 与 u' 的系数 F(−3)、F'(−3) 双双归零后，留下的最高导数是 u''。",
+              "对！代入验证 (u'' − 6u' + 9u) + 6(u' − 3u) + 9u = u''，再由 e^{-3x} 处处大于 0 除以它便得到 u'' = 0。",
+              "一阶导数 u' 的系数合起来是 (−6 + 6) = 0 已经彻底抵消，不可能再留下 −3u'。"
+            ],
+            "prerequisite": "分别计算 (−6 + 6)u' 与 (9 − 18 + 9)u 并合并同类项。"
+          }
+        },
+        {
+          "id": "p253-2",
+          "goal": "第二步：两次积分 u'' = 0 写出通解 e^{-3x}(C₁ + C₂x)，确认朗斯基非零",
+          "plain": "拿到这么清爽的 u'' = 0，在整条实轴上连续积分两次直接给出全部一次多项式 u(x) = C₁ + C₂x！把 e^{-3x} 乘回去，便从根子上彻底推导出了重根通解 y = e^{-3x}(C₁ + C₂x)。算出朗斯基行列式 W(e^{-3x}, xe^{-3x}) = e^{-6x} > 0，更直接说明 e^{-3x} 和 xe^{-3x} 是两条全实轴上真正线性无关的基石。",
+          "formula": "\\begin{gathered}u''=0\\implies u=C_1+C_2x\\\\[4pt]W(e^{-3x},xe^{-3x})=e^{-6x}>0\\\\[4pt]\\implies y=e^{-3x}(C_1+C_2x)\\end{gathered}",
+          "detail": "也可直观判断：比值 (xe^{-3x})/e^{-3x} = x 非常数，因而两解在 (−∞, +∞) 上必定线性无关，刚好覆盖二阶方程全部两个初值自由度。",
+          "check": {
+            "prompt": "积分 u'' = 0 写出 y = e^{-3x}(C₁ + C₂x) 后，关于该通解的以下判断哪个最准确？",
+            "choices": [
+              "该通解等价于用独立基底 e^{-3x} 与 xe^{-3x} 组合（比值为 x 非常数），在整条实轴 ℝ 上覆盖全部二维解空间",
+              "因为出现因子 x，所以必须在 x = 0 处断开，通解只能分别定义在 x > 0 与 x < 0",
+              "也可以写成 y = C₁e^{-3x} + C₂x²e^{-3x} 作为等价通解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！多项式 (C₁ + C₂x) 与指数 e^{-3x} 在 ℝ 上处处光滑无奇点，两个基函数之比为 x 非常数（W = e^{-6x} ≠ 0），线性无关。",
+              "x 出现在分子多项式里而不是分母里，xe^{-3x} 在原点完全光滑可微，没有任何奇点。",
+              "把 x²e^{-3x} 代入原方程可得 e^{-3x}(x²e^{-3x})'' 因子剩 2e^{-3x} ≠ 0（正如同另一道验证残差题那样），它根本不是齐次方程的解！"
+            ],
+            "prerequisite": "计算比值 (xe^{-3x}) / e^{-3x} 以及检查函数 e^{-3x}(C₁ + C₂x) 在 x = 0 处是否有定义。"
+          }
+        },
+        {
+          "id": "p253-3",
+          "goal": "第三步：对二重根 −2 的同类初值问题代入求导定常并计算 e² y(1)",
+          "plain": "把 3 换成 2：方程 y'' + 4y' + 4y = 0（二重特征根 r = −2），给定初值 y(0) = 1，y'(0) = 3。写出通解 y = (C₁ + C₂x)e^{-2x}，先由 y(0) = 1 定出 C₁ = 1；再用乘积法则求导代入 x = 0 时格外留神 y'(0) = C₂ − 2C₁（别漏掉那个 −2C₁！），解出 C₂ = 5 即可求得 e² y(1)。",
+          "formula": "\\begin{gathered}y=(C_1+C_2x)e^{-2x}\\\\[4pt]y(0)=1\\implies C_1=1\\\\[4pt]y'(0)=C_2-2C_1=3\\implies C_2=5\\\\[4pt]e^2y(1)=1+5=6\\end{gathered}",
+          "detail": "因 y = (1 + 5x)e^{-2x} 在 ℝ 上处处成立，令 x = 1 得 y(1) = 6e^{-2}，故 e²y(1) = 6。",
+          "transfer": {
+            "prompt": "迁移练习：求解下面二重特征根二阶齐次初值问题，并计算 e² y(1) 的精确值：",
+            "promptFormula": "\\begin{gathered}y''+4y'+4y=0\\\\[4pt]y(0)=1,\\;y'(0)=3\\\\[4pt]e^2y(1)=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "数值大小对了，但符号反了！由初值 y(0) = 1 > 0 与 y'(0) = 3 > 0 在求导反推后所得两个系数均为正数，故在 x = 1 处乘积结果必为正。",
+            "remediation": "先配成 (r + 2)² = 0 并用重根形式 (C₁ + C₂x)e^{-2x} 写出全局通解；代入 x = 0 定出 C₁ 后，务必按乘积法则算 y'(0) = C₂ + rC₁（不可直接把 C₂ 当成初斜率！）求出 C₂，最后代入 x = 1 消掉 e^{-2}。",
+            "solution": "\\begin{gathered}(r+2)^2=0\\\\[4pt]\\implies y=(C_1+C_2x)e^{-2x}\\\\[4pt]y(0)=1\\implies C_1=1\\\\[4pt]y'(0)=C_2-2(1)=3\\\\[4pt]\\implies C_2=5\\\\[4pt]e^2y(1)=1+5(1)=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p254",
@@ -4448,7 +5469,100 @@
     ],
     "solution": "y=C_1e^x+C_2e^{-x}+3xe^x",
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "先解对应的齐次方程 y'' − y = 0，得到特征根 r₁ = 1, r₂ = −1 与齐次通解",
+        "text": "由 r² − 1 = 0 解得 ±1，因此齐次通解 y_h = C₁eˣ + C₂e^{-x}。",
+        "formula": "\\begin{gathered}r^2-1=0\\implies r=\\pm 1\\\\[4pt]y_h=C_1e^x+C_2e^{-x}\\end{gathered}"
+      },
+      {
+        "change": "因右端指数 1 恰为单特征根，试设共振特解 y_p = A x eˣ 代入求解系数 A",
+        "text": "右端为常数乘指数 6eˣ 且 r = 1 为单根，故代入 y_p'' − y_p 后含 xeˣ 项完全抵消，只剩下 2Aeˣ = 6eˣ，解得 A = 3。",
+        "formula": "\\begin{gathered}y_p=Axe^x\\\\[4pt]y_p''-y_p=2Ae^x=6e^x\\\\[4pt]\\implies A=3\\end{gathered}"
+      },
+      {
+        "change": "按线性叠加原理将齐次通解与非齐次特解相加，写出在 ℝ 上的完整通解",
+        "text": "务必把特解 3xeˣ 加上齐次通解 C₁eˣ + C₂e^{-x}，两者合起来才是通解。",
+        "formula": "\\begin{gathered}y=C_1e^x+C_2e^{-x}\\\\[4pt]+3xe^x\\quad(x\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在单重共振非齐次方程 y'' − y = 6eˣ 中，走通“先找齐次通解查重特征根 → 因 λ = 1 为单根设 y_p = Axeˣ 求出 A = 3 → 叠加 y = y_h + y_p 构成全局通解”的完整流程，并明确何时 xe^{λx} 项会完全抵消。",
+      "prerequisites": [
+        "会求常系数齐次方程通解 y_h 并核对右端强迫指数 λ 是否撞上特征根",
+        "会套用共振规则在单重特征根处将试探特解升一阶乘 x 并在最后叠加 y_h + y_p"
+      ],
+      "strategy": "resonance-full-general-solution-p254",
+      "solution": "\\begin{gathered}r^2-1=0\\implies r=\\pm 1\\\\[4pt]y_h=C_1e^x+C_2e^{-x}\\\\[4pt]y_p=Axe^x\\implies 2Ae^x=6e^x\\\\[4pt]A=3\\implies y=y_h+3xe^x\\end{gathered}",
+      "solutionExplanation": "先解齐次方程 y'' − y = 0，特征方程 r² − 1 = 0 给两相异根 r = ±1，故 y_h = C₁eˣ + C₂e^{-x}。右端强迫项为常数乘指数 6eˣ，其指数 λ = 1 恰好等于单特征根（F(1) = 0 且 F'(1) = 2 ≠ 0），因此试设 y_p = Axeˣ。代入算得 y_p'' − y_p = A(x+2)eˣ − Axeˣ = 2Aeˣ = 6eˣ（因为右端无高次 x 因子，xeˣ 项刚好全部抵消），解得 A = 3。按叠加原理得全实轴通解 y = C₁eˣ + C₂e^{-x} + 3xeˣ。",
+      "steps": [
+        {
+          "id": "p254-1",
+          "goal": "第一步：先解齐次方程并比对指数，看懂为什么要乘一个 x（不是直接设 Aeˣ）",
+          "plain": "求非齐次方程 y'' − y = 6eˣ 的通解，可千万别直接跳进去蒙一个 y_p = Aeˣ！先解左边齐次式 r² − 1 = 0，得出齐次基解里本来就躺着一个 eˣ（和 e^{-x}）。你要是再设 Aeˣ 代入左边，只会被直接消成 0 = 6eˣ 无解！正因为 λ = 1 是特征方程的单根，把试探解升一阶乘上 x 设为 Axeˣ 才恰好避开抵消。",
+          "formula": "\\begin{gathered}y_h=C_1e^x+C_2e^{-x}\\\\[4pt]F(1)=1^2-1=0\\\\[4pt]F'(1)=2\\ne 0\\\\[4pt]\\implies\\text{设 }y_p=Axe^x\\end{gathered}",
+          "detail": "只有当 λ 是二重特征根（F(λ) = F'(λ) = 0）时才需要乘 x²；本题 1 是单根，乘一次 x 足够。",
+          "check": {
+            "prompt": "对于非齐次方程 y'' − y = 6eˣ，先求齐次通解并确定特解形式时，为何必须设 y_p = Axeˣ 而不是 Aeˣ？",
+            "choices": [
+              "因为 eˣ 对任意阶求导都必须固定乘上 x",
+              "因为 Aeˣ 只能用来处理右端等于 0 的情况，所有非齐次项都要乘 x",
+              "因为 1 是特征方程 r² − 1 = 0 的单根，Aeˣ 是齐次解代入左端必得 0，需升阶乘 x 设为 Axeˣ 才能留下 eˣ 项"
+            ],
+            "correct": 2,
+            "feedback": [
+              "只有当右端指数撞上齐次特征根时才乘 x；例如若右端改为 6e^{2x}，就只需直接设 Ae^{2x}。",
+              "若右端指数不是特征根，Ae^{λx} 代入左端就会直接留下 F(λ)Ae^{λx} ≠ 0，根本不用乘 x。",
+              "找对了！特征值重合重数为 1（单根 r = 1），故需把常系数特解乘以 x¹ 避开齐次零化核。"
+            ],
+            "prerequisite": "把 λ = 1 代入特征多项式 F(r) = r² − 1 检验其值与导数值是否为零。"
+          }
+        },
+        {
+          "id": "p254-2",
+          "goal": "第二步：算准特解系数 A = 3，并记得叠加齐次通解才是“通解”",
+          "plain": "对 y_p = Axeˣ 求导两次：y_p' = A(x+1)eˣ、y_p'' = A(x+2)eˣ。代入左端 y_p'' − y_p 时，因为右端属于纯粹的“常数 × 指数”强迫项，所有含 xeˣ 的项自然抵消光，仅剩下 2Aeˣ = 6eˣ，解出 A = 3。最后一步最忌只交 3xeˣ 当答案——特解只是其中一条曲线，叠加上齐次通解 C₁eˣ + C₂e^{-x} 才组成全部解族！",
+          "formula": "\\begin{gathered}y_p'=A(x+1)e^x\\\\[4pt]y_p''=A(x+2)e^x\\\\[4pt]y_p''-y_p=2Ae^x=6e^x\\\\[4pt]\\implies A=3\\\\[4pt]y=C_1e^x+C_2e^{-x}+3xe^x\\end{gathered}",
+          "detail": "请注意适用边界：仅因右端 6eˣ 为常数乘指数，代入后 xeˣ 才会完全抵消；若右端为多项式乘指数 P_m(x)eˣ（m ≥ 1），则仍需保留低次 x 幂项匹配 P_m(x)。",
+          "check": {
+            "prompt": "求得共振特解 y_p = 3xeˣ 并写出原方程的完整通解后，下面哪项说法既准确又严谨？",
+            "choices": [
+              "任意方程只要设 y_p = Axeˣ 代入，含 xeˣ 项一定会全部抵消，不管右端是不是带多项式",
+              "y = C₁eˣ + C₂e^{-x} + 3xeˣ 在整条实轴 ℝ 上构成全部通解，且因为右端是常数乘指数 6eˣ 才使 xeˣ 项刚好全抵消",
+              "由于 3xeˣ 自己已经满足原方程，因此通解就是 y = 3xeˣ（不含自由常数）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "若右端是 x eˣ（多项式次数 m ≥ 1），特征根仍满足 F(1) = 0 会消掉最高次 x^{m+1} 项，但必须设 x(Ax + B)eˣ 保留低次 x 项，不会把所有含 x 的项全消掉。",
+              "对！线性叠加 y_h + y_p 缺一不可，且明确限定常数乘指数右端下含 xeˣ 项必全消。",
+              "y = 3xeˣ 只是满足非齐次方程的一条特解（对应 C₁ = C₂ = 0），无法满足任意初值条件。"
+            ],
+            "prerequisite": "确认线性非齐次通解结构 y = y_h + y_p（含两个自由常数），并对比常数乘指数与多项式乘指数的差异。"
+          }
+        },
+        {
+          "id": "p254-3",
+          "goal": "第三步：在对称根 ±2 的非齐次初值问题中求解共振特解后再联立定出 C₁",
+          "plain": "来看看完整的双初值迁移题：y'' − 4y = 12e^{2x}，已知 y(0) = 5 与 y'(0) = 9，把解写成 y = C₁e^{2x} + C₂e^{-2x} + Axe^{2x}。第一步先把共振系数 A 算准（y_p = Axe^{2x} 代入得 4Ae^{2x} = 12e^{2x} ⇒ A = 3）；第二步在 x = 0 求导 y'(0) 时，特解 3xe^{2x} 的导数在 x = 0 处会额外吐出 +A = +3！千万别漏了这一项，再联立方程组求 C₁。",
+          "formula": "\\begin{gathered}y_p=3xe^{2x}\\\\[4pt]C_1+C_2=5\\\\[4pt]2C_1-2C_2+3=9\\implies C_1=4\\end{gathered}",
+          "detail": "由 C₁ + C₂ = 5 与 C₁ − C₂ = 3 相加得 2C₁ = 8 ⇒ C₁ = 4（同时 C₂ = 1），特解检验：y(0) = 5, y'(0) = 8 − 2 + 3 = 9。",
+          "transfer": {
+            "prompt": "迁移练习：求出下面单重共振非齐次初值问题的完整特解 y = C₁e^{2x} + C₂e^{-2x} + Axe^{2x}，并求系数 C₁：",
+            "promptFormula": "\\begin{gathered}y''-4y=12e^{2x}\\\\[4pt]y(0)=5,\\;y'(0)=9\\\\[4pt]y=C_1e^{2x}+C_2e^{-2x}\\\\[4pt]+Axe^{2x},\\;C_1=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "数值大小对了，但符号反了！从初始条件联立解得的正向指数系数在原初值处为主导正贡献，故 C₁ 为正数。",
+            "remediation": "先确认 r = 2 是特征方程 r² − 4 = 0 的单根，代 y_p = Axe^{2x} 算出非齐次特解系数 A；接着连同齐次通解写出完整的 y(x) 并套用乘积法则求 y'(0)（千万别漏掉特解在 x = 0 处贡献的 +A！），最后联立方程组解出 C₁。",
+            "solution": "\\begin{gathered}y_h=C_1e^{2x}+C_2e^{-2x}\\\\[4pt]y_p=Axe^{2x}\\\\[4pt]\\implies 4Ae^{2x}=12e^{2x}\\\\[4pt]\\implies A=3\\\\[4pt]y(0)=C_1+C_2=5\\\\[4pt]y'(0)=2C_1-2C_2+3=9\\\\[4pt]\\implies C_1-C_2=3\\implies C_1=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p255",
