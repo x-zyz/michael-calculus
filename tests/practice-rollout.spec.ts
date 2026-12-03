@@ -47,7 +47,7 @@ for (const problem of [...batch, ...problems.filter(({ id, chapter, teaching }) 
       for (const [index, hint] of (problem.guidedHints ?? []).entries()) {
         await page.getByRole("button", { name: /^看下一步/ }).click();
         await expect(hints.getByRole("listitem")).toHaveCount(index + 1);
-        await expect(hints.getByRole("listitem").nth(index).locator("annotation")).toHaveText(hint.formula);
+        await expect(hints.getByRole("listitem").nth(index).locator(":scope > .formula annotation")).toHaveText(hint.formula);
       }
       await expect(hints.getByRole("listitem")).toHaveCount(3);
       await checkFormulas(page);
