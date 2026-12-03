@@ -1131,7 +1131,7 @@
       ],
       "strategy": "geometric-derivative-evaluate-x-half",
       "referenceAnswer": 4,
-      "solution": "\\begin{gathered}\\sum_{n=1}^{\\infty}n x^{n-1}=\\frac{1}{(1-x)^2}\\quad(|x|<1)\\\\[4pt]x=\\frac{1}{2}\\implies\\sum_{n=1}^{\\infty}\\frac{n}{2^{n-1}}=\\frac{1}{(1-1/2)^2}=4\\end{gathered}",
+      "solution": "\\begin{gathered}\\sum_{n=1}^{\\infty}n x^{n-1}=\\frac{1}{(1-x)^2}\\quad(|x|<1)\\\\[4pt]x=\\frac{1}{2}\\implies\\sum_{n=1}^{\\infty}\\frac{n}{2^{n-1}}\\\\=\\frac{1}{(1-1/2)^2}=4\\end{gathered}",
       "solutionExplanation": "先在收敛开区间 |x| < 1 上将 ∑ xⁿ 逐项求导得 ∑ n xⁿ⁻¹ = 1/(1 − x)²，核验 |1/2| < 1 后代入 x = 1/2 得 1/(1/4) = 4。",
       "steps": [
         {
@@ -1904,7 +1904,7 @@
       ],
       "strategy": "limit-comparison-critical-exponent-p1",
       "referenceAnswer": 2,
-      "solution": "\\begin{gathered}\\lim_{n\\to\\infty}\\frac{n^a/(n^3+1)}{1/n^{3-a}}=\\lim_{n\\to\\infty}\\frac{n^3}{n^3+1}=1\\\\[4pt]p=3-a\\le 1\\iff a\\ge 2\\implies a_{\\min}=2\\end{gathered}",
+      "solution": "\\begin{gathered}\\lim_{n\\to\\infty}\\frac{n^a/(n^3+1)}{1/n^{3-a}}\\\\=\\lim_{n\\to\\infty}\\frac{n^3}{n^3+1}=1\\\\[4pt]p=3-a\\le 1\\iff a\\ge 2\\\\\\implies a_{\\min}=2\\end{gathered}",
       "solutionExplanation": "对一切正整数 n 通项恒正；由极限比较法，原级数与 1/n³⁻ᵃ（通项比极限为 1）同敛散。p 级数在 p ≤ 1（含 p = 1 调和级数）时发散，故 3 − a ≤ 1 即 a ≥ 2，最小整数为 2。",
       "steps": [
         {
@@ -2236,7 +2236,7 @@
       ],
       "strategy": "cauchy-product-exp-cos-x4-coeff",
       "referenceAnswer": -0.16666666666666666,
-      "solution": "\\begin{gathered}e^x\\cos x=\\left(1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+\\frac{x^4}{24}+\\cdots\\right)\\\\[4pt]\\cdot\\left(1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\cdots\\right)\\\\[4pt][x^4]=\\frac{1}{24}-\\frac{1}{4}+\\frac{1}{24}=-\\frac{1}{6}\\end{gathered}",
+      "solution": "\\begin{gathered}e^x\\cos x=\\Bigl(1+x+\\frac{x^2}{2}\\\\+\\frac{x^3}{6}+\\frac{x^4}{24}+\\cdots\\Bigr)\\\\[4pt]\\cdot\\Bigl(1-\\frac{x^2}{2}+\\frac{x^4}{24}-\\cdots\\Bigr)\\\\[4pt][x^4]=\\frac{1}{24}-\\frac{1}{4}+\\frac{1}{24}=-\\frac{1}{6}\\end{gathered}",
       "solutionExplanation": "eˣ 与 cos x 均对一切实数收敛；截断至四次做乘积时，因 cos x 仅含偶次项，x⁴ 仅由 (4, 0)、(2, 2)、(0, 4) 贡献，三者系数相乘累加得 1/24 − 1/4 + 1/24 = −1/6。",
       "steps": [
         {
