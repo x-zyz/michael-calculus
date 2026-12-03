@@ -14,7 +14,96 @@
     "explanation": "式中最高阶导数为 y″，因此是二阶。",
     "errorTag": "ode_basics",
     "errorLabel": "微分方程、阶数与初值",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "逐项扫描方程 y″ + 3y′ + 2y = x 里 y 出现的最高求导次数",
+        "text": "阶数只看未知函数 y 最高求了几次导，与系数大小、幂次或右端项 x 无关。",
+        "formula": "\\begin{gathered}y''\\text{（2阶）},\\;y'\\text{（1阶）},\\\\[4pt]y\\text{（0阶）}\\end{gathered}"
+      },
+      {
+        "change": "对比三项求导阶数：2 阶 > 1 阶 > 0 阶",
+        "text": "系数 3 和 2、右端的 x 都不是导数阶数，最高阶导数项是 y″。",
+        "formula": "\\max\\{2,\\,1,\\,0\\}=2"
+      },
+      {
+        "change": "写出微分方程的阶数为 2",
+        "text": "方程中出现最高为二阶导数 y″，因此它是二阶常系数线性非齐次微分方程。",
+        "formula": "\\begin{gathered}\\text{最高阶导数 }y''\\\\[4pt]\\implies\\text{阶数为 }2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "准确区分“导数阶数”与“项数、系数、幂次”，从 y″ + 3y′ + 2y = x 中直接读出未知函数 y 的最高求导阶数。",
+      "prerequisites": [
+        "分清 y（原函数/零阶）、y′（一阶导数）与 y″（二阶导数）的记号",
+        "知道方程阶数等于未知函数最高阶导数的阶数，与系数和自由项无关"
+      ],
+      "strategy": "read-highest-derivative-order-p98",
+      "referenceAnswer": 2,
+      "solution": "\\begin{gathered}y''+3y'+2y=x\\\\[4pt]\\text{最高阶导数 }y''\\\\[4pt]\\implies\\text{阶数为 }2\\end{gathered}",
+      "solutionExplanation": "方程中未知函数 y 的最高阶导数是二阶导数 y″，与前面的系数 3、2 及右端的 x 无关，因此该方程是 2 阶微分方程。",
+      "steps": [
+        {
+          "id": "p98-1",
+          "goal": "第一步：把方程里所有含 y 的导数项逐一标出阶数",
+          "plain": "判断微分方程的阶数，就像点名看家里辈分最高的人是谁。盯着方程 y″ + 3y′ + 2y = x 左边这三项，先别管前面的系数 3 和 2，也别看等号右边的 x，只看每项里的 y 头上有几撇！",
+          "formula": "\\begin{gathered}y''\\text{（2阶）},\\;3y'\\text{（1阶）}\\\\[4pt]2y\\text{（0阶，未求导）}\\end{gathered}",
+          "detail": "如果方程里出现 (y′)³ 这样的幂次，阶数依然看的是 y′（1 阶）而不是次数 3；次数 3 决定代数次幂，不是导数阶数。",
+          "check": {
+            "prompt": "判断微分方程的阶数时，真正需要统计的是方程中的哪一个量？",
+            "choices": [
+              "未知函数 y 出现的最高求导阶数",
+              "方程左端包含的项数总和",
+              "未知函数各项前面的最大系数"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！微分方程的阶数定义为未知函数最高阶导数的阶数。",
+              "项数多少不会改变最高求导次数，比如 y″ = 0 只有一项但仍是二阶。",
+              "系数 3 或 2 只影响线性组合权重，不改变求导阶数。"
+            ],
+            "prerequisite": "记住阶数只看未知函数 y 最多求了几次导数。"
+          }
+        },
+        {
+          "id": "p98-2",
+          "goal": "第二步：排除系数和右端函数干扰，比出最高阶数",
+          "plain": "有些同学看到右边的 x，或者看到 y′ 前面的数字 3，会忍不住猜是不是受它们影响。其实右端项 x 连 y 的影子都没有，属于已知非齐次项；前面乘的 3 和 2 也只是常系数。我们来考一道结构更花哨的小题检验一下眼力！",
+          "formula": "\\begin{gathered}\\text{最高阶导数项：}y''\\\\[4pt]\\implies\\text{二阶微分方程}\\end{gathered}",
+          "detail": "二阶线性方程一般需要两个独立初值（如 y(0) 与 y′(0)）才能确定通解中的两个任意常数。",
+          "check": {
+            "prompt": "下列方程中，与原题“系数和幂次不影响阶数”同一道理的是：方程 5(y′)⁴ + y = eˣ 的阶数是几阶？",
+            "choices": [
+              "四阶（因为有四次幂）",
+              "一阶（最高只求到一阶导数 y′）",
+              "五阶（因为首项系数是 5）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "4 是 y′ 的代数幂次（称为方程的“次数”），不是求导阶数。",
+              "找对了！括号里只有一阶导数 y′，所以它是一阶非线性微分方程。",
+              "5 只是乘在最前面的常数系数，和导数阶数无关。"
+            ],
+            "prerequisite": "区分 (y′)⁴（一阶的四次幂）和 y⁽⁴⁾（四阶导数）。"
+          }
+        },
+        {
+          "id": "p98-3",
+          "goal": "第三步：用同样方法判断更高阶线性方程的阶数",
+          "plain": "现在把同一招用到一条带有更高阶导数和指数右端的新方程上。记住：只数未知函数 y 最高求了几次导，不要被指数 2x 或系数 −4、−5 带偏。",
+          "formula": "\\begin{gathered}y'''-4y''+y'-5y=e^{2x}\\\\[4pt]\\text{最高阶导数 }y'''\\\\[4pt]\\implies\\text{阶数为 }3\\end{gathered}",
+          "detail": "一般记法中，一到三阶用撇号 y′, y″, y‴，四阶及以上改写为括号上标 y⁽⁴⁾ 以免数撇数错。",
+          "transfer": {
+            "prompt": "迁移练习：判断下面这个微分方程的阶数：",
+            "promptFormula": "y'''-4y''+y'-5y=e^{2x}",
+            "answer": 3,
+            "signFeedback": "微分方程的阶数只取正整数，方向相反的负号不可能是求导次数。",
+            "remediation": "请忽略各项系数与右端的 e^{2x}，只数左端未知函数 y 头顶上最多出现了几个求导撇号。",
+            "solution": "\\begin{gathered}y'''(3),\\;y''(2),\\\\[4pt]y'(1),\\;y(0)\\\\[4pt]\\implies\\text{阶数为 }3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p99",
@@ -31,7 +120,96 @@
     "explanation": "C×1=4，所以 C=4。",
     "errorTag": "ode_basics",
     "errorLabel": "微分方程、阶数与初值",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把初值点横坐标 x = 0 代入通解 y = Ce^{3x}",
+        "text": "通解里的 C 是任意常数，代入一对给定的 (x₀, y₀) 就能把 C 唯一锁死。",
+        "formula": "y(0)=Ce^{3\\cdot 0}=Ce^0"
+      },
+      {
+        "change": "利用任何非零数的零次幂 e⁰ = 1 化简左端",
+        "text": "千万别把 e⁰ 算成 0，指数为 0 时 e⁰ = 1。",
+        "formula": "y(0)=C\\cdot 1=C"
+      },
+      {
+        "change": "令其等于初值 y(0) = 4，得出 C = 4",
+        "text": "对比得 C = 4，于是满足初值的特解是 y = 4e^{3x}。",
+        "formula": "C=4\\implies y=4e^{3x}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“把初值条件代入通解反求任意常数 C”的标准收尾动作，避开 e⁰ 误算成 0 的常见失误。",
+      "prerequisites": [
+        "知道 e⁰ = 1 而不是 0",
+        "理解通解含任意常数 C，而代入初值 y(x₀) = y₀ 会从解曲线族里挑出唯一一条特解"
+      ],
+      "strategy": "solve-constant-from-ic-exp-p99",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}y(0)=Ce^{3\\cdot 0}=C\\cdot 1=C\\\\[4pt]y(0)=4\\implies C=4\\end{gathered}",
+      "solutionExplanation": "将 x = 0 代入通解 y = Ce^{3x}，因 e⁰ = 1，得 y(0) = C；再结合初值条件 y(0) = 4 即知 C = 4。",
+      "steps": [
+        {
+          "id": "p99-1",
+          "goal": "第一步：把初值点 x = 0 准确代进指数通解中",
+          "plain": "方程通解 y = Ce^{3x} 代表一整个曲线家族，每换一个 C 就画出一条新曲线。题目给出 y(0) = 4，意思是“曲线必须穿过点 (0, 4)”。第一步先把横坐标代进表达式，先算算指数因子在 x = 0 时的值。",
+          "formula": "y(0)=Ce^{3\\times 0}=Ce^0=C\\cdot 1",
+          "detail": "如果初值给的是 y(1) = 4，代入后就会出现 Ce³ = 4，从而 C = 4e⁻³；只有在 x = 0 时指数因子恰好变成 1。",
+          "check": {
+            "prompt": "将 x = 0 代入通解中的指数因子 e^{3x} 后，e^{3·0} 的结果等于多少？",
+            "choices": [
+              "0",
+              "1",
+              "3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注意！任何非零底数的 0 次幂都等于 1，如果算成 0 就得不出常数 C 了。",
+              "对！e^{3·0} = e⁰ = 1，所以 y(0) 直接简化成 C·1。",
+              "3 是指数里的系数，当 x = 0 时 3x = 0，不是 3。"
+            ],
+            "prerequisite": "计算 3×0 = 0 后回忆指数性质 e⁰ = 1。"
+          }
+        },
+        {
+          "id": "p99-2",
+          "goal": "第二步：建立关于 C 的一次方程并提醒“带常数加项”时的边界",
+          "plain": "利用 e⁰ = 1，左边的 y(0) 就缩成了干干净净的 C，再对照右边给定的数值就能解出 C。但很多题目通解里不止一项，比如后面还跟着一个加减常数。来试试当通解自带加项时怎么定 C！",
+          "formula": "\\begin{gathered}y(0)=C=4\\\\[4pt]\\implies \\text{特解为 }y=4e^{3x}\\end{gathered}",
+          "detail": "代回原方程检验：y′ = 12e^{3x} = 3y，且 y(0) = 4e⁰ = 4，两项条件全部满足。",
+          "check": {
+            "prompt": "若通解形式为 y = Ce^{2x} − 3，且已知初值 y(0) = 5，那么解出的常数 C 应该满足什么方程？",
+            "choices": [
+              "C = 5（只看指数前面）",
+              "C·e² − 3 = 5",
+              "C − 3 = 5（故 C = 8）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "不能忽略后面的 −3！x = 0 时整个右边是 C·1 − 3。",
+              "把 x = 0 代入后指数是 2×0 = 0，所以 e⁰ = 1，不是 e²。",
+              "找对了！代入 x = 0 得 C·1 − 3 = 5，一定要把所有含与不含 x 的项都算进去。"
+            ],
+            "prerequisite": "把 x = 0 同时代入通解右端的所有项再令它等于初值。"
+          }
+        },
+        {
+          "id": "p99-3",
+          "goal": "第三步：在带常数项的指数通解中独立定出常数 C",
+          "plain": "沿用刚才检查过的完整代入法：把 x = 0 代进新通解的每一项，别忘了指数后面的常数加项，再令它等于初值 6 求出 C。",
+          "formula": "\\begin{gathered}y(0)=Ce^0+1=C+1=6\\\\[4pt]\\implies C=5\\end{gathered}",
+          "detail": "求得特解 y = 5e^{-2x} + 1；它在 x = 0 处取 5 + 1 = 6，且当 x → +∞ 时趋向 1。",
+          "transfer": {
+            "prompt": "迁移练习：已知某微分方程的通解和初值条件如下，求常数 C 的值：",
+            "promptFormula": "y=Ce^{-2x}+1,\\quad y(0)=6",
+            "answer": 5,
+            "signFeedback": "大小算对了，但注意移项方向：由 C + 1 = 6 把 +1 移到右边时是减 1，结果应为正数。",
+            "remediation": "先把 x = 0 代入 Ce^{-2x} + 1 并化简 e⁰ = 1，列出含常数项 +1 的一次方程再求解 C。",
+            "solution": "\\begin{gathered}y(0)=Ce^{-2\\cdot 0}+1=C+1=6\\\\[4pt]\\implies C=6-1=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p100",
@@ -51,13 +229,104 @@
     "explanation": "要对整个区间成立，须 y−5=0。",
     "errorTag": "separable_odes",
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "因为 y 是常数函数，它的导数恒等于 0",
+        "text": "先把常函数的导数 y′ = 0 代入微分方程左端，方程立刻退化成代数方程。",
+        "formula": "y\\text{ 为常数}\\implies y'=0"
+      },
+      {
+        "change": "写出恒等式 0 = x(y − 5)，分析 x 可以任意变化",
+        "text": "要使 x(y − 5) = 0 对区间内所有 x 都成立，不能靠 x = 0，只能让与 x 无关的因子 y − 5 为零。",
+        "formula": "x(y-5)=0\\quad(\\forall x)"
+      },
+      {
+        "change": "令 y − 5 = 0，解得常数平衡解 y = 5",
+        "text": "这也正是分离变量除以 (y − 5) 之前必须单独检查的奇异/常数解，防止漏解。",
+        "formula": "y-5=0\\implies y=5"
+      }
+    ],
+    "teaching": {
+      "target": "学会在分离变量除法前先找出“令右边为零的常数平衡解”，理解为何“对任意 x 恒成立”必须令 y − 5 = 0。",
+      "prerequisites": [
+        "知道常数的导数恒为 0",
+        "了解分离变量 y′ = g(x)h(y) 除以 h(y) 时可能丢失满足 h(y) = 0 的常数解"
+      ],
+      "strategy": "find-constant-equilibrium-separable-p100",
+      "referenceAnswer": 5,
+      "solution": "\\begin{gathered}y'=0\\implies x(y-5)=0\\quad(\\forall x)\\\\[4pt]\\implies y-5=0\\implies y=5\\end{gathered}",
+      "solutionExplanation": "常数函数的导数 y′ 恒为 0，代入得 x(y − 5) = 0；要对区间内所有 x 成立，必须满足 y − 5 = 0，从而得到常数平衡解 y = 5。",
+      "steps": [
+        {
+          "id": "p100-1",
+          "goal": "第一步：利用“常数函数导数为零”消去方程左端",
+          "plain": "题目问的是哪一个常数函数 y ≡ c 能满足 y′ = x(y − 5)。只要 y 在整个区间上保持常数值不变，它的斜率就处处是水平的，也就是说左边 y′ 直接等于 0！别急着把 y − 5 除到左边，因为一旦除过去就默认了 y ≠ 5，反而把真正要找的解除丢了。",
+          "formula": "\\begin{gathered}y\\equiv c\\implies y'=0\\\\[4pt]\\implies 0=x(y-5)\\end{gathered}",
+          "detail": "可分离变量方程 y′ = g(x)h(y) 中，凡是使 h(c) = 0 的常数 y ≡ c 都是天然的平衡解。",
+          "check": {
+            "prompt": "用分离变量法解 y′ = x(y − 5) 时，为什么把 (y − 5) 除到左端分母之前必须先单独讨论？",
+            "choices": [
+              "因为 (y − 5) 在 x = 0 时会自动消失",
+              "因为做除法要求分母 y − 5 ≠ 0，可能漏掉让 y − 5 = 0 的常数解",
+              "因为除过去之后右端 x 无法再求不定积分"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x = 0 不会让 (y − 5) 消失，真正受限的是能否除以 y − 5。",
+              "对！任何时候做除法都必须排除分母为零，而使分母为零的常数恰好可能是原方程的解。",
+              "右端 ∫x dx 非常容易积，问题在于除法把分母为零的解排除了。"
+            ],
+            "prerequisite": "回想分离变量 dy/h(y) = g(x)dx 成立的隐含前提：h(y) ≠ 0。"
+          }
+        },
+        {
+          "id": "p100-2",
+          "goal": "第二步：从 0 = x(y − 5) 推出必须由含 y 因子归零",
+          "plain": "现在方程变成了 0 = x(y − 5)。因为等号必须对定义域内所有 x 都成立，不能指望 x 永远停在 0，所以唯一能让乘积处处等于 0 的办法就是另一个因子为零！再检验一下如果 y − 5 换成一个二次因子会有几个常数解？",
+          "formula": "\\begin{gathered}\\forall x,\\;x(y-5)=0\\\\[4pt]\\implies y-5=0\\implies y=5\\end{gathered}",
+          "detail": "代回原方程验证：y = 5 时左端 y′ = 0，右端 x(5 − 5) = 0，对一切实数 x 恒成立。",
+          "check": {
+            "prompt": "若把原方程改为 y′ = (x² + 1)(y² − 4)，那么它有几个常数平衡解？",
+            "choices": [
+              "0 个，因为 x² + 1 永远大于 0",
+              "1 个，只有 y = 2",
+              "2 个，分别是 y = 2 和 y = −2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x² + 1 恒正反而更好：乘积为零只能完全由 y² − 4 = 0 负责。",
+              "别漏掉负平方根！y = −2 代入同样使 y² − 4 = 0。",
+              "找对了！令 y² − 4 = 0 解得 y = 2 和 y = −2 两条水平平衡直线。"
+            ],
+            "prerequisite": "令右端关于 y 的因子 h(y) = 0 求解全部实根。"
+          }
+        },
+        {
+          "id": "p100-3",
+          "goal": "第三步：把平衡解判断迁移到带正号和恒正 x 因子的方程上",
+          "plain": "再试一道结构完全一样的题：把右端换成 (x² + 1)(y + 3)。先令常函数的导数为零，再小心括号里的符号别移反！",
+          "formula": "\\begin{gathered}0=(x^2+1)(y+3)\\\\[4pt]\\implies y+3=0\\implies y=-3\\end{gathered}",
+          "detail": "由于 x² + 1 ≥ 1 > 0 永不为零，y = −3 是唯一让右端恒等于 0 的常数解。",
+          "transfer": {
+            "prompt": "迁移练习：求下面可分离变量微分方程的常数平衡解 y：",
+            "promptFormula": "\\begin{gathered}y'=(x^2+1)(y+3)\\\\[4pt]y\\text{ 为常数}\\end{gathered}",
+            "answer": -3,
+            "signFeedback": "大小对了，但符号反了！常数平衡解要让括号内的 (y + 3) 等于零，移项后必须变号。",
+            "remediation": "先用常数函数满足 y′ = 0 消去左端，再因 x² + 1 恒正而令含 y 的因子等于 0，解出常数 y。",
+            "solution": "\\begin{gathered}y'=0\\implies (x^2+1)(y+3)=0\\\\[4pt]\\because x^2+1\\ge 1>0,\\;\\therefore y=-3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p101",
     "lessonId": "separable-odes",
     "formulaIds": [
-      "separation-rule"
+      "separation-rule",
+      "integral-power",
+      "integral-family"
     ],
     "title": "求初值解 y(2)",
     "formula": "y'=2x,\\quad y(0)=1",
@@ -71,13 +340,104 @@
     "explanation": "C=1，故 y(2)=5。",
     "errorTag": "separable_odes",
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把 y′ = 2x 写成 dy = 2x dx，两边同时求不定积分",
+        "text": "这是一个最直接的可分离变量方程，积分后务必在右端加上任意常数 C。",
+        "formula": "y=\\int 2x\\,dx=x^2+C"
+      },
+      {
+        "change": "代入初值条件 y(0) = 1 定出积分常数 C",
+        "text": "令 x = 0, y = 1 得 0² + C = 1，所以 C = 1，特解为 y = x² + 1。",
+        "formula": "y(0)=0^2+C=1\\implies C=1"
+      },
+      {
+        "change": "把 x = 2 代入特解 y = x² + 1 计算 y(2)",
+        "text": "算得 y(2) = 2² + 1 = 5（也可用定积分 y(2) = y(0) + ∫₀² 2x dx = 1 + 4 = 5 检验）。",
+        "formula": "y(2)=2^2+1=5"
+      }
+    ],
+    "teaching": {
+      "target": "走通“直接积分得通解 → 初值定常数 C → 回代求指定点函数值”的三步初值问题全流程。",
+      "prerequisites": [
+        "会计算幂函数的不定积分 ∫xⁿ dx = xⁿ⁺¹/(n+1) + C",
+        "知道先由初值确定 C，再代入目标横坐标求函数值"
+      ],
+      "strategy": "integrate-power-ic-evaluate-p101",
+      "referenceAnswer": 5,
+      "solution": "\\begin{gathered}y=\\int 2x\\,dx=x^2+C\\\\[4pt]y(0)=1\\implies C=1\\\\[4pt]\\implies y(2)=2^2+1=5\\end{gathered}",
+      "solutionExplanation": "两边积分得通解 y = x² + C，代入 y(0) = 1 确定 C = 1，最后令 x = 2 求得 y(2) = 5。",
+      "steps": [
+        {
+          "id": "p101-1",
+          "goal": "第一步：分离微元并积分出含常数 C 的通解族",
+          "plain": "方程 y′ = 2x 已经帮你把变量天然分好了：把 y′ 改写成 dy/dx 再把 dx 乘过去，就变成 dy = 2x dx。两边挂上积分号，右边先写出 2x 的一个原函数，最容易漏掉的就是尾巴上的任意常数 C。",
+          "formula": "\\int dy=\\int 2x\\,dx\\implies y=x^2+C",
+          "detail": "另一种等价写法是直接用微积分基本定理：y(2) − y(0) = ∫₀² 2x dx，连常数 C 都不用单独写。",
+          "check": {
+            "prompt": "对 dy = 2x dx 两边积分后，为了代表方程的全部解，正确的写法是哪一项？",
+            "choices": [
+              "y = x²",
+              "y = 2x² + C",
+              "y = x² + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "漏掉 + C 就只剩下过原点那一条抛物线，无法满足 y(0) = 1。",
+              "∫2x dx = 2·(x²/2) + C = x² + C，前面系数 2 已经和分母 2 约掉了。",
+              "对！x² 求导正好是 2x，加上任意常数 C 才得到完整的通解族。"
+            ],
+            "prerequisite": "计算 ∫2x dx = 2·(x²/2) + C 并约去系数 2。"
+          }
+        },
+        {
+          "id": "p101-2",
+          "goal": "第二步：用初值点确定特解后再代入目标点，谨防“非零初值点直接把 y(x₀) 当 C”",
+          "plain": "把 x = 0, y = 1 代入 y = x² + C 立刻算出 C = 1，于是特解是 y = x² + 1，最后再代 x = 2 即可。注意：当题目的初值不是在 x = 0 给出（比如给出 x = 1 处的函数值）时，千万别顺手把初值直接当成 C！下面来练一练非零初值点定 C。",
+          "formula": "\\begin{gathered}y(0)=0^2+C=1\\implies C=1\\\\[4pt]\\implies y=x^2+1,\\;y(2)=5\\end{gathered}",
+          "detail": "代回检验：(x² + 1)′ = 2x，且 y(0) = 0 + 1 = 1，结果无误。",
+          "check": {
+            "prompt": "假如某个方程的通解是 y = x³ + C，初值条件变成 y(1) = 2，那么定出来的常数 C 等于多少？",
+            "choices": [
+              "1",
+              "2",
+              "3"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！把 x = 1 代入得 1³ + C = 2，所以 C = 2 − 1 = 1。",
+              "2 是 y(1) 的函数值，当 x = 1 时 1³ = 1 不是 0，不能直接把 2 当成 C。",
+              "移项方向反了！是 2 − 1 = 1，不是 2 + 1 = 3。"
+            ],
+            "prerequisite": "把 x = 1, y = 2 逐一代入方程 y = x³ + C 求解 C。"
+          }
+        },
+        {
+          "id": "p101-3",
+          "goal": "第三步：独立完成一次积分并从非零初值点求 y(2)",
+          "plain": "现在自己走一遍完整流程：解下面带非零初值 x = 1 的方程，先积出幂函数通解，再用 y(1) = 2 算出 C，最后代入 x = 2 算出 y(2)。",
+          "formula": "\\begin{gathered}y=\\int 3x^2\\,dx=x^3+C\\\\[4pt]y(1)=1+C=2\\implies C=1\\\\[4pt]\\implies y(2)=2^3+1=9\\end{gathered}",
+          "detail": "用定积分检验：y(2) = y(1) + ∫₁² 3x² dx = 2 + (8 − 1) = 9。",
+          "transfer": {
+            "prompt": "迁移练习：求解下面的初值问题，求特解在 x = 2 处的函数值 y(2)：",
+            "promptFormula": "y'=3x^2,\\quad y(1)=2",
+            "answer": 9,
+            "signFeedback": "因导数 3x² ≥ 0 且起点 y(1) = 2 > 0，从 x = 1 往右走到 x = 2 时函数只增不减，结果必定为正。",
+            "remediation": "先对 3x² 求不定积分写出 y = x³ + C，再把初值 x = 1, y = 2 代入求出常数 C，最后把 x = 2 代进特解。",
+            "solution": "\\begin{gathered}y=x^3+C\\\\[4pt]1^3+C=2\\implies C=1\\\\[4pt]y(2)=2^3+1=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p102",
     "lessonId": "homogeneous-first-order",
     "formulaIds": [
-      "homogeneous-substitution"
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-reciprocal"
     ],
     "title": "求初值解 y(2)",
     "formula": "y'=\\frac{2y}{x},\\quad y(1)=1,\\quad x>0",
@@ -91,7 +451,96 @@
     "explanation": "u=x，因此 y(2)=2²=4。",
     "errorTag": "homogeneous_first_order",
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "在 x > 0 上设 u = y/x（即 y = xu），利用乘积法则写出 y′ = u + xu′",
+        "text": "右端只依赖比值 y/x，是标准一阶齐次方程；记得对 xu 求导要用乘积法则，不能只写 u′。",
+        "formula": "y=xu\\implies y'=u+xu'"
+      },
+      {
+        "change": "代回 y′ = 2y/x 化简并分离变量，注意先排除 u = 0 并保留绝对值",
+        "text": "得 u + xu′ = 2u ⇒ xu′ = u；由初值 y(1) = 1 知 u(1) = 1 > 0，在连续解枝上 u > 0。",
+        "formula": "\\begin{gathered}\\frac{du}{u}=\\frac{dx}{x}\\\\[4pt]\\implies\\ln u=\\ln x+\\ln C_1\\end{gathered}"
+      },
+      {
+        "change": "由 u(1) = 1 定出 u = x，还原 y = x² 并计算 y(2)",
+        "text": "代回原方程检验：y = x² ⇒ y′ = 2x = 2(x²)/x 且 y(1) = 1，故 y(2) = 4。",
+        "formula": "u=x\\implies y=x^2\\implies y(2)=4"
+      }
+    ],
+    "teaching": {
+      "target": "熟练完成“设 y = xu → 乘积求导得 u + xu′ → 分离变量定初值 → 还原 y”的一阶齐次方程标准解法。",
+      "prerequisites": [
+        "会在 x ≠ 0 区间使用齐次代换 u = y/x 并对 y = xu 做乘积求导",
+        "会在初值点处直接由 u(x₀) = y(x₀)/x₀ 确定符号并定出积分常数"
+      ],
+      "strategy": "homogeneous-sub-ux-ic-p102",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}y=xu\\implies u+xu'=2u\\\\[4pt]\\implies xu'=u\\\\[4pt]\\frac{du}{u}=\\frac{dx}{x}\\implies u=Cx\\\\[4pt]u(1)=1\\implies u=x\\\\[4pt]y=x^2\\implies y(2)=4\\end{gathered}",
+      "solutionExplanation": "在 x > 0 上令 y = xu，化简得 xu′ = u；结合初值 u(1) = y(1)/1 = 1 解得 u = x，故 y = x²，从而 y(2) = 4。",
+      "steps": [
+        {
+          "id": "p102-1",
+          "goal": "第一步：识别齐次结构 y/x，用 y = xu 正确展开导数 y′",
+          "plain": "方程 y′ = 2y/x 既可以直接分离变量，也能当作标准齐次方程用 u = y/x 来拆解。这里题干提示在 x > 0 上用 y = xu 代换。动手之前，先卡准第一步：y 是 x 与 u(x) 的乘积，对 x 求导可得留心两个乘积项！",
+          "formula": "\\begin{gathered}y=xu\\implies y'=u+x\\frac{du}{dx}\\\\[4pt]\\implies u+xu'=2u\\end{gathered}",
+          "detail": "最常错的是直接写成 y′ = u′ 或 y′ = xu′，漏掉了把 u 对 x 看作常量那一拍的 +u。",
+          "check": {
+            "prompt": "把 y = xu(x) 对自变量 x 求导，并代入 y′ = 2y/x 后，化简出来的关于 u 的微分方程是哪一个？",
+            "choices": [
+              "xu′ = u",
+              "xu′ = 2u",
+              "u′ = 2u"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！y′ = u + xu′ = 2u，移项减去一个 u 就得 xu′ = u。",
+              "这多半是求导时写成了 y′ = xu′，把乘积法则里的第一项 u 丢掉了。",
+              "把 x 和 u 都漏了，记住 y′ = u + xu′ 而不是 u′。"
+            ],
+            "prerequisite": "应用乘积法则 (xu)′ = x′u + xu′ = u + xu′ 再令其等于 2u。"
+          }
+        },
+        {
+          "id": "p102-2",
+          "goal": "第二步：分离变量积分并由 u(1) = 1 定出特解",
+          "plain": "有了 xu′ = u，先检查 x > 0 且初值给出 y(1) = 1，所以 u(1) = 1 ≠ 0，在初值附近 u 与 x 同为正数，可以直接分离变量两边除以 ux 再积分。如果把右端 2y/x 换成 3y/x，求出来的指数幂次会变成几？",
+          "formula": "\\begin{gathered}\\int\\frac{du}{u}=\\int\\frac{dx}{x}\\implies \\ln|u|=\\ln|x|+C\\\\[4pt]u(1)=1\\implies u=x\\implies y=x^2\\end{gathered}",
+          "detail": "不要忘记还原回 y = xu：算完 u(x) 只是中间步骤，题目要求的是 y(2) 而不是 u(2)。",
+          "check": {
+            "prompt": "如果把方程中的系数 2 改成 3，即 y′ = 3y/x（x > 0，y(1) = 1），令 y = xu 化简分离后，得到的 u(x) 与 y(x) 分别是？",
+            "choices": [
+              "u = x³，因此 y = x⁴",
+              "u = x²，因此 y = x³",
+              "u = 3x，因此 y = 3x²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "别忘了左边乘积求导会抵消一个 u：3u − u = 2u，不是 3u。",
+              "找对了！u + xu′ = 3u ⇒ xu′ = 2u ⇒ ln u = 2ln x + C，由 u(1) = 1 得 u = x²，还原 y = xu = x³。",
+              "xu′ = 2u 分离变量后是 ∫du/u = 2∫dx/x，2 会变成对数里的幂次而不是系数。"
+            ],
+            "prerequisite": "算完 u + xu′ = 3u 得到 xu′ = 2u，再积分 ∫du/u = ∫(2/x)dx。"
+          }
+        },
+        {
+          "id": "p102-3",
+          "goal": "第三步：用同样的一阶齐次代换解出新系数方程的 y(2)",
+          "plain": "刚才你已经推演过新系数的代换规律：记住求导减去一个 u 后指数变化，积分时系数变成幂次，还原时再乘一个 x。现在独立算出它在 x = 2 处的函数值。",
+          "formula": "\\begin{gathered}u+xu'=3u\\implies xu'=2u\\\\[4pt]\\implies u=x^2,\\;y=x^3\\\\[4pt]\\implies y(2)=2^3=8\\end{gathered}",
+          "detail": "用分离变量法直接验证：dy/y = 3dx/x ⇒ ln|y| = 3ln x + C，由 y(1) = 1 得 y = x³，y(2) = 8。",
+          "transfer": {
+            "prompt": "迁移练习：用齐次代换 y = xu 解下面的初值问题，求 y(2) 的值：",
+            "promptFormula": "\\begin{gathered}y'=\\frac{3y}{x},\\quad x>0\\\\[4pt]y(1)=1\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "大小对了，但符号反了！因为 x > 0 且初值 y(1) = 1 > 0，解曲线不会穿越零点变成负数。",
+            "remediation": "令 y = xu 并利用 u + xu′ = 3u 化为 xu′ = 2u；分离变量结合 u(1) = 1 解出 u(x)，别忘了最后还原 y = xu 再代 x = 2。",
+            "solution": "\\begin{gathered}u+xu'=3u\\implies\\frac{du}{u}=\\frac{2\\,dx}{x}\\\\[4pt]u(1)=1\\implies u=x^2\\\\[4pt]y=x^3\\implies y(2)=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p103",
@@ -111,7 +560,96 @@
     "explanation": "k=2k+3，故 k=−3。",
     "errorTag": "homogeneous_first_order",
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把试探直线解 y = kx（k 为常数）同时代入等式左右两端",
+        "text": "在 x > 0 上，直线 y = kx 的导数是常数 y′ = k，比值 y/x 也等于常数 k。",
+        "formula": "y=kx\\implies y'=k,\\quad \\frac{y}{x}=k"
+      },
+      {
+        "change": "列出关于斜率 k 的代数方程 k = 2k + 3",
+        "text": "这相当于一阶齐次方程 y′ = f(y/x) 寻找满足 f(k) = k 的常数特解 u ≡ k。",
+        "formula": "k=2k+3"
+      },
+      {
+        "change": "移项合并同类项，解得直线斜率 k = −3",
+        "text": "得 k = −3，即 y = −3x 是原齐次方程在 x > 0（实际上全实轴除原点外）的一条直线解。",
+        "formula": "2k-k=-3\\implies k=-3"
+      }
+    ],
+    "teaching": {
+      "target": "理解一阶齐次方程 y′ = f(y/x) 的过原点直线解 y = kx 本质上就是找让 f(k) = k 成立的不动点斜率 k。",
+      "prerequisites": [
+        "知道过原点直线 y = kx 的斜率导数为 y′ = k，且在 x ≠ 0 时比值 y/x = k",
+        "了解在齐次代换 xu′ = f(u) − u 中，直线解恰好对应让 f(u) − u = 0 的常数解 u ≡ k"
+      ],
+      "strategy": "homogeneous-line-solution-fixed-point-p103",
+      "referenceAnswer": -3,
+      "solution": "\\begin{gathered}y=kx\\implies y'=k,\\quad \\frac{y}{x}=k\\\\[4pt]k=2k+3\\implies k=-3\\end{gathered}",
+      "solutionExplanation": "将直线解 y = kx（其导数 y′ = k，且 x > 0 时 y/x = k）代入方程，得到代数方程 k = 2k + 3，解出 k = −3。",
+      "steps": [
+        {
+          "id": "p103-1",
+          "goal": "第一步：把直线 y = kx 的导数和比值都用斜率 k 替换出来",
+          "plain": "题目已经告诉你存在一条过原点的直线解 y = kx，让你倒推它的斜率 k。先别去硬积通解！在 x > 0 的射线上一旦确定 y = kx，整个方程里的 y′ 和 y/x 立刻全部变成只含常数 k 的简单代数式。",
+          "formula": "\\begin{gathered}y=kx\\implies y'=k,\\;\\frac{y}{x}=k\\\\[4pt]\\implies k=2k+3\\end{gathered}",
+          "detail": "从齐次代换视角看，y = kx 正好对应 u = y/x ≡ k（常数），这正是分离变量前必须单挑出的常数平衡解 u′ = 0。",
+          "check": {
+            "prompt": "把直线试探解 y = kx（k 为常数，x > 0）代入方程 y′ = 2y/x + 3 后，原微分方程会直接化简成哪条代数方程？",
+            "choices": [
+              "k = 2k + 3",
+              "k = 2k + 3x",
+              "0 = 2k + 3"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！左端 y′ = k，右端 2(kx)/x + 3 = 2k + 3，自变量 x 完全消掉。",
+              "左端与右端的 y/x 都只是 k，只有常数项 3 后面没有乘 x。",
+              "直线 y = kx 当 k ≠ 0 时导数是 k 不是 0，只有水平直线导数才是 0。"
+            ],
+            "prerequisite": "分别计算 (kx)′ 与 (kx)/x，代入方程两边。"
+          }
+        },
+        {
+          "id": "p103-2",
+          "goal": "第二步：解出斜率并检验“一般齐次方程何时没有直线解”",
+          "plain": "从 k = 2k + 3 移项就拿到斜率 k，还能顺便知道：做齐次方程分离变量 ∫du/[f(u)−u] = ∫dx/x 时，分母的零点正是这些直线解！考考你：是不是每个一阶齐次方程都一定有直线解？",
+          "formula": "\\begin{gathered}k=2k+3\\implies k=-3\\\\[4pt]\\text{直线解为 }y=-3x\\end{gathered}",
+          "detail": "代回检验：若 y = −3x，左端 y′ = −3，右端 2(−3) + 3 = −3，两边完全吻合。",
+          "check": {
+            "prompt": "下列哪一个一阶齐次方程在实数范围内“不存在”过原点的直线解 y = kx？",
+            "choices": [
+              "y′ = 2y/x − 1",
+              "y′ = 3y/x − 5",
+              "y′ = y/x + 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "代入得 k = 2k − 1 ⇒ k = 1，所以存在直线解 y = x。",
+              "代入得 k = 3k − 5 ⇒ k = 2.5，存在直线解 y = 2.5x。",
+              "找对了！代入得 k = k + 2 即 0 = 2，没有任何实数 k 能成立，因此不存在直线解。"
+            ],
+            "prerequisite": "把 y = kx 代入判断是否有实数解 k。"
+          }
+        },
+        {
+          "id": "p103-3",
+          "goal": "第三步：用同样的方法求新齐次方程的直线解斜率",
+          "plain": "换一个带不同系数和常数项的一阶齐次方程：照旧直接把 y′ = k 和 y/x = k 代入，别弄混移项后的正负号。",
+          "formula": "\\begin{gathered}k=3k+4\\implies -2k=4\\\\[4pt]\\implies k=-2\\end{gathered}",
+          "detail": "注意看清把 k 移到右边得 0 = 2k + 4 ⇒ k = −2；此时直线 y = −2x 也对应齐次代换中的常数平衡解。",
+          "transfer": {
+            "prompt": "迁移练习：已知下面齐次微分方程有一条直线解 y = kx，求斜率 k：",
+            "promptFormula": "\\begin{gathered}y'=\\frac{3y}{x}+4\\\\[4pt]y=kx,\\quad x>0\\end{gathered}",
+            "answer": -2,
+            "signFeedback": "绝对值算对了，但移项时正负号反了：要使 k 和 3k+4 相等，合并同类项后斜率必须抵消右端的 +4。",
+            "remediation": "令 y′ = k 与 y/x = k 同时代入方程，得到关于 k 的一次代数方程后再移项合并求解。",
+            "solution": "\\begin{gathered}y'=k,\\;\\frac{y}{x}=k\\implies k=3k+4\\\\[4pt]\\implies 2k=-4\\implies k=-2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p104",
@@ -131,13 +669,103 @@
     "explanation": "解 3y=12 得 4。",
     "errorTag": "linear_first_order",
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别一阶常系数线性方程 y′ + 3y = 12 中常数解对应 y′ = 0",
+        "text": "也可以乘积分因子 e^{3x} 求出通解 y = 4 + Ce^{-3x}，其中令 C = 0 的特解正是常数解。",
+        "formula": "y\\text{ 为常数}\\implies y'=0"
+      },
+      {
+        "change": "把 y′ = 0 代入 y′ + 3y = 12 消去导数项",
+        "text": "方程瞬间退化成简单的一次代数方程 3y = 12。",
+        "formula": "0+3y=12"
+      },
+      {
+        "change": "两边除以 3 得到常数特解 y = 4",
+        "text": "由于前面系数 3 > 0，当 x → +∞ 时任意解 Ce^{-3x} + 4 都会渐近趋于这条平衡线 y = 4。",
+        "formula": "y=\\frac{12}{3}=4"
+      }
+    ],
+    "teaching": {
+      "target": "在常系数一阶线性方程 y′ + py = q 中直接利用“常数特解导数为零”秒算平衡特解 y* = q/p，并联系通解结构 y = y* + Ce^{-px}。",
+      "prerequisites": [
+        "知道常函数的导数恒等于 0",
+        "理解一阶线性非齐次方程的通解由“对应齐次通解 + 一个非齐次特解”构成"
+      ],
+      "strategy": "linear-ode-constant-particular-p104",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}y\\text{ 为常数}\\implies y'=0\\\\[4pt]0+3y=12\\implies y=4\\end{gathered}",
+      "solutionExplanation": "常数特解的导数 y′ = 0，直接代入原方程得 3y = 12，解得唯一常数特解 y = 4（通解为 y = 4 + Ce^{-3x}）。",
+      "steps": [
+        {
+          "id": "p104-1",
+          "goal": "第一步：利用常数特解 y′ = 0 绕开繁琐的积分因子计算",
+          "plain": "看到一阶线性方程 y′ + 3y = 12，第一反应通常是套积分因子 μ = e^{3x}，两边乘完再积分。完全没错，但如果题目只问“通解里那个常数特解是多少”，其实根本不用积分！因为只要函数是常数，它的导数 y′ 就等于 0，一瞬间微分方程就变成了简单的一次代数方程。",
+          "formula": "\\begin{gathered}\\text{设 }y\\equiv A\\text{（常数）}\\implies y'=0\\\\[4pt]\\implies 0+3A=12\\end{gathered}",
+          "detail": "用积分因子同样能验证：μ = e^{3x}，(ye^{3x})′ = 12e^{3x} ⇒ ye^{3x} = 4e^{3x} + C ⇒ y = 4 + Ce^{-3x}，常数项正是 4。",
+          "check": {
+            "prompt": "对于任意常数非齐次一阶线性方程 y′ + py = q（p ≠ 0，q 为常数），直接求其常数特解 y = A 的最简依据是？",
+            "choices": [
+              "常数的导数 A′ = 0，代入得 pA = q",
+              "常数的积分因子恒等于 1",
+              "只需把右端 q 直接当成特解 y = q"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！导数归零后左端只剩 pA，因此常数特解总是 y = q/p。",
+              "积分因子仍为 e^{px}，只是求单个常数特解时不必大动干戈去求全通解。",
+              "千万别忘记左边还有系数 p！只有 p = 1 时特解才等于 q。"
+            ],
+            "prerequisite": "把试探解 y = A 和 y′ = 0 同时代回 y′ + py = q。"
+          }
+        },
+        {
+          "id": "p104-2",
+          "goal": "第二步：看清常系数平衡解与整个通解族的关系",
+          "plain": "算出 3y = 12 的解之后，这个数不仅仅是孤零零的一个答案，它还藏在通解公式的固定位置里，决定着当时间 x 很大时所有解曲线最终往哪里收敛（或发散）。考考你通解里另一个关键的指数符号！",
+          "formula": "\\begin{gathered}y=4+Ce^{-3x}\\\\[4pt]\\text{当 }x\\to+\\infty\\text{ 时，}y\\to 4\\end{gathered}",
+          "detail": "如果左端是 y′ − 3y = 12，常数特解是 y = −4，且齐次部分变为 Ce^{+3x}，曲线会远离平衡线。",
+          "check": {
+            "prompt": "已知 y_p = 4 是 y′ + 3y = 12 的特解，那么这个方程的全部通解（不含未化简的积分号）应该写成哪一种？",
+            "choices": [
+              "y = 4 + Ce^{3x}",
+              "y = 4Ce^{-3x}",
+              "y = 4 + Ce^{-3x}"
+            ],
+            "correct": 2,
+            "feedback": [
+              "指数符号反了！y′ + 3y = 0 的指数系数是 −3 而不是 +3。",
+              "非齐次特解 4 与齐次通解 Ce^{-3x} 是相加关系，不是相乘。",
+              "找对了！非齐次通解 = 齐次通解 Ce^{-3x} + 非齐次特解 4。"
+            ],
+            "prerequisite": "回忆线性方程叠加原理 y = y_h + y_p，并检查 y′ + 3y = 0 的指数符号。"
+          }
+        },
+        {
+          "id": "p104-3",
+          "goal": "第三步：快速求新常系数线性方程的常数特解",
+          "plain": "换一组系数再来练一次：看到下面方程里求常数特解，别被“通解”两个字吓到，直接令导数为零算出平衡值！",
+          "formula": "\\begin{gathered}0+4y=20\\implies y=5\\end{gathered}",
+          "detail": "对应的完整通解为 y = 5 + Ce^{-4x}。",
+          "transfer": {
+            "prompt": "迁移练习：求下面一阶线性微分方程的常数特解：",
+            "promptFormula": "y'+4y=20,\\quad y\\text{ 为常数}",
+            "answer": 5,
+            "signFeedback": "大小对了，但符号有误：左端系数 +4 与右端常数 +20 同号，商必须为正。",
+            "remediation": "常函数的导数 y′ 恒等于 0，代入方程消去 y′ 后，解剩下的一元一次方程即可。",
+            "solution": "\\begin{gathered}y'=0\\implies 4y=20\\implies y=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p105",
     "lessonId": "linear-first-order",
     "formulaIds": [
-      "integrating-factor"
+      "integrating-factor",
+      "ode-superposition"
     ],
     "title": "求初值给出的通解系数 C",
     "formula": "y'+2y=4,\\quad y=2+Ce^{-2x},\\quad y(0)=7",
@@ -151,13 +779,103 @@
     "explanation": "由 2+C=7 得 C=5。",
     "errorTag": "linear_first_order",
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把 x = 0 代入给定的通解表达式 y = 2 + Ce^{-2x}",
+        "text": "题目已经写出了通解，不需要重复求解微分方程，直接用初值 y(0) = 7 定常数 C。",
+        "formula": "y(0)=2+Ce^{-2\\cdot 0}"
+      },
+      {
+        "change": "化简指数 e⁰ = 1，得到方程 2 + C = 7",
+        "text": "一定不要漏掉前面的常数特解 2，也不能把 Ce⁰ 错看成 0。",
+        "formula": "2+C\\cdot 1=7"
+      },
+      {
+        "change": "移项解出常数系数 C = 5",
+        "text": "将 y = 2 + 5e^{-2x} 代回检验：y′ + 2y = −10e^{-2x} + (4 + 10e^{-2x}) = 4 且 y(0) = 7。",
+        "formula": "C=7-2=5"
+      }
+    ],
+    "teaching": {
+      "target": "在含非齐次特解的通解 y = y_p + Ce^{rx} 中代入初值定出系数 C，牢记“不能直接把 y(0) 当成 C”。",
+      "prerequisites": [
+        "区分非齐次方程通解中的固定特解（如 2）与带任意常数 C 的齐次部分",
+        "掌握 e⁰ = 1 并在初值点处完整代入全部项"
+      ],
+      "strategy": "linear-ode-ic-coefficient-p105",
+      "referenceAnswer": 5,
+      "solution": "\\begin{gathered}y(0)=2+Ce^0=2+C\\\\[4pt]2+C=7\\implies C=5\\end{gathered}",
+      "solutionExplanation": "令 x = 0 代入通解 y = 2 + Ce^{-2x} 得 y(0) = 2 + C；结合初值 y(0) = 7，解得 C = 5。",
+      "steps": [
+        {
+          "id": "p105-1",
+          "goal": "第一步：把 x = 0 代入通解，避免把初值直接当成 C",
+          "plain": "很多同学做到最后一步最容易手滑：一看到 y(0) = 7 就直接填 C = 7！等等，回头看看通解式子 y = 2 + Ce^{-2x}，前面还有个常数特解 2 站在那儿呢！x = 0 的时候只是指数变成 1，前面的 2 可不会跟着消失。",
+          "formula": "\\begin{gathered}y(0)=2+Ce^{-2\\cdot 0}=2+C\\\\[4pt]\\implies 2+C=7\\end{gathered}",
+          "detail": "这个通解其实是齐次通解 Ce^{-2x} 加上特解 2：因此 C 测量的是初值 y(0) 偏离长期平衡值 2 有多远。",
+          "check": {
+            "prompt": "将 x = 0 代入通解 y = 2 + Ce^{-2x} 并结合 y(0) = 7 后，关于 C 的方程应该怎么写？",
+            "choices": [
+              "2 + C = 7",
+              "C = 7",
+              "2C = 7"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！e⁰ = 1 使指数项变为 C，与常数项 2 相加等于初值 7。",
+              "漏掉了通解前面的特解项 2，只有当特解为 0 时 C 才等于 y(0)。",
+              "2 和 Ce^{-2x} 之间是加号不是乘号，代入后不能把加变成乘。"
+            ],
+            "prerequisite": "代入 x = 0 到 2 + Ce^{-2x} 的每一部分并注意运算符号。"
+          }
+        },
+        {
+          "id": "p105-2",
+          "goal": "第二步：定出系数 C 并从“特解 + 衰减偏差”理解几何意义",
+          "plain": "算出 C 之后，我们甚至可以自己顺手验证：一阶方程 y′ + 2y = 4 的长期稳态是 2，当 x = 0 起点被抬高时，多出来的那部分偏差正是指数衰减项 Ce^{-2x} 的初始大小。试试如果题目不直接给出通解、只给方程和初值，能不能先自己写出常数特解？",
+          "formula": "\\begin{gathered}C=7-2=5\\\\[4pt]\\implies y=2+5e^{-2x}\\end{gathered}",
+          "detail": "代回原方程检验：y′ = −10e^{-2x}，y′ + 2y = −10e^{-2x} + 4 + 10e^{-2x} = 4，且 y(0) = 7。",
+          "check": {
+            "prompt": "在方程 y′ + 3y = 12（通解为 y = A + Ce^{-3x}）中，无需初值就能先唯一确定的那一项是？",
+            "choices": [
+              "任意常数 C（一定等于 12）",
+              "常数特解 A = 4（由 3A = 12 确定）",
+              "指数里的系数一定是 +3"
+            ],
+            "correct": 1,
+            "feedback": [
+              "C 必须依赖初值条件才能确定，方程本身只能定出结构。",
+              "找对了！代入常数解得 3A = 12 ⇒ A = 4，它由方程本身唯一锁定，与初值无关。",
+              "方程为 y′ + 3y = 0 时齐次指数项为 e^{-3x}，符号为负。"
+            ],
+            "prerequisite": "区分方程本身决定的特解 y_p 与初值条件决定的任意常数 C。"
+          }
+        },
+        {
+          "id": "p105-3",
+          "goal": "第三步：用同一代入法求新非齐次方程初值解的系数 C",
+          "plain": "现在用完全一样的步骤处理新方程 y′ + 3y = 12：通解已经给你写好了，只要在 x = 0 处把常数特解 4 从初值 10 里减去，就能一步锁定 C。",
+          "formula": "\\begin{gathered}y(0)=4+Ce^{-3\\cdot 0}=4+C=10\\\\[4pt]\\implies C=6\\end{gathered}",
+          "detail": "特解为 y = 4 + 6e^{-3x}，当 x → +∞ 时指数衰减归零，y 逐渐回到平衡位置 4。",
+          "transfer": {
+            "prompt": "迁移练习：根据下面的方程、通解与初值条件，求常数系数 C：",
+            "promptFormula": "\\begin{gathered}y'+3y=12\\\\[4pt]y=4+Ce^{-3x},\\;y(0)=10\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "大小对了，但符号不对：初始值 10 高于平衡特解 4，因此偏差系数 C 的符号应该让 4 + C 达到 10。",
+            "remediation": "把 x = 0 代入通解 y = 4 + Ce^{-3x}，用 e⁰ = 1 化简后，从初值 10 中减去常数特解 4 即可。",
+            "solution": "\\begin{gathered}y(0)=4+Ce^0=4+C=10\\\\[4pt]\\implies C=10-4=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p106",
     "lessonId": "bernoulli-ode",
     "formulaIds": [
-      "bernoulli-substitution"
+      "bernoulli-substitution",
+      "chain"
     ],
     "title": "求线性化方程中 v 的系数",
     "formula": "y'+2y=3y^3,\\quad v=y^{-2}",
@@ -171,13 +889,103 @@
     "explanation": "(1−3)×2=−4。",
     "errorTag": "bernoulli_ode",
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "两边同除 y³（先留意 y = 0 是常数解），再令 v = y^{1−3} = y^{-2}",
+        "text": "原方程是 m = 3 的伯努利方程 y′ + 2y = 3y³，需将其化成关于 v(x) 的一阶线性方程。",
+        "formula": "y^{-3}y'+2y^{-2}=3,\\quad v=y^{-2}"
+      },
+      {
+        "change": "对 v = y^{-2} 求导：dv/dx = −2 y^{-3} y′，所以 y^{-3} y′ = −(1/2) v′",
+        "text": "千万记住链式求导会产生系数 (1 − m) = −2，不能直接把 y^{-3}y′ 写成 v′。",
+        "formula": "\\begin{gathered}v'=-2y^{-3}y'\\\\[4pt]\\implies y^{-3}y'=-\\frac{1}{2}v'\\end{gathered}"
+      },
+      {
+        "change": "代回方程两边同乘 (1 − m) = −2，化为标准线性方程 v′ + av = b",
+        "text": "得 −(1/2)v′ + 2v = 3 ⇒ v′ − 4v = −6，故线性化后 v 的系数为 (1 − 3)·2 = −4。",
+        "formula": "v'+(1-3)\\cdot 2v=v'-4v=-6"
+      }
+    ],
+    "teaching": {
+      "target": "彻底搞清伯努利方程代换 v = y^{1−m} 之后为什么方程里 P(x) 和 Q(x) 都要同时乘上系数 (1 − m)，绝不背错或漏掉负号。",
+      "prerequisites": [
+        "记住伯努利方程 y′ + P(x)y = Q(x)yᵐ 的标准代换 v = y^{1−m}",
+        "熟练使用复合函数求导 (y^{1−m})′ = (1 − m)y^{-m}y′"
+      ],
+      "strategy": "bernoulli-linearize-v-coeff-p106",
+      "referenceAnswer": -4,
+      "solution": "\\begin{gathered}y^{-3}y'+2y^{-2}=3,\\;v=y^{-2}\\\\[4pt]v'=-2y^{-3}y'\\\\[4pt]\\implies -\\frac{1}{2}v'+2v=3\\\\[4pt]\\implies v'-4v=-6\\\\[4pt](\\text{系数为 }-4)\\end{gathered}",
+      "solutionExplanation": "将方程两边同除 y³ 并设 v = y^{-2}，由链式法则 v′ = −2y^{-3}y′ 代入得 −(1/2)v′ + 2v = 3，两边同乘 −2 即得线性方程 v′ − 4v = −6，v 的系数为 −4。",
+      "steps": [
+        {
+          "id": "p106-1",
+          "goal": "第一步：识别幂次 m = 3，用链式法则把 v′ 和原导数 y′ 连起来",
+          "plain": "伯努利方程 y′ + 2y = 3y³ 只比一阶线性方程多了一个右端幂次 y³。为了把这个讨厌的 y³ 变没，我们先在 y ≠ 0 时两边同除 y³（注意先留心 y = 0 也是解！），把左端变成 y^{-3}y′ + 2y^{-2} = 3，然后设新未知数 v = y^{-2}。关键一步来了：对 v 求导时别忘了它是 y 的复合函数，里面还藏着系数！",
+          "formula": "\\begin{gathered}y^{-3}y'+2y^{-2}=3\\\\[4pt]v=y^{-2}\\implies v'=-2y^{-3}y'\\end{gathered}",
+          "detail": "一般而言，对 v = y^{1−m} 求导总有 v′ = (1 − m)y^{-m}y′，这正是后续两边乘以 (1 − m) 的全部来历。",
+          "check": {
+            "prompt": "若设 v = y^{-2}，用复合函数求导法则算出 dv/dx 的结果是？",
+            "choices": [
+              "2 y^{-3} y′",
+              "−2 y^{-3} y′",
+              "−2 y^{-1} y′"
+            ],
+            "correct": 1,
+            "feedback": [
+              "求导幂函数 (y^{-2})′ 时指数 −2 拿到前面要保留负号！",
+              "对！指数 −2 落到前面，幂次减 1 变成 −3，再乘内层导数 y′。",
+              "幂次是减 1 而不是加 1：−2 − 1 = −3，不是 −1。"
+            ],
+            "prerequisite": "利用幂函数链式法则 (yⁿ)′ = n yⁿ⁻¹ y′ 计算 n = −2。"
+          }
+        },
+        {
+          "id": "p106-2",
+          "goal": "第二步：两边乘以 (1 − m) 把 v′ 首项系数化为 1",
+          "plain": "把 y^{-3}y′ = v′/(−2) 代回去，方程就成了 −(1/2)v′ + 2v = 3。为了化成标准一阶线性形式 v′ + P₁v = Q₁，必须把 v′ 前面的 −1/2 消掉！记住：两边同时乘以 −2 时，不光 v 项要变，右端常数项也一起跟着乘！",
+          "formula": "\\begin{gathered}-\\frac{1}{2}v'+2v=3\\\\[4pt]\\xrightarrow{\\times(-2)} v'-4v=-6\\end{gathered}",
+          "detail": "记忆检验口诀：伯努利标准式两边同乘 (1 − m) 得 v′ + (1 − m)P(x)v = (1 − m)Q(x)，注意 (1 − m) 的符号！",
+          "check": {
+            "prompt": "在把 −(1/2)v′ + 2v = 3 整理为标准线性方程 v′ + av = b 时，右端的常数 b 应该等于多少？",
+            "choices": [
+              "3",
+              "−1.5",
+              "−6"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两边同乘 −2 时右端也必须同时乘 −2，不能只乘左边。",
+              "为了消去 −1/2 应该两边乘 −2，而不是除以 −2。",
+              "找对了！左右两边同乘 −2，左端 v′ − 4v，右端 3×(−2) = −6。"
+            ],
+            "prerequisite": "对等式 −(1/2)v′ + 2v = 3 左右两边各项同乘 −2。"
+          }
+        },
+        {
+          "id": "p106-3",
+          "goal": "第三步：对更高幂次 m = 4 的伯努利方程算线性化后 v 的系数",
+          "plain": "把右端幂次提高一档换成新方程 y′ + 3y = 5y⁴（设 v = y^{-3}）。先算出代换求导产生的系数 1 − m，再乘上原方程里 y 的系数 3 化成首一标准形式。",
+          "formula": "\\begin{gathered}v=y^{-3}\\implies v'=-3y^{-4}y'\\\\[4pt]v'+(-3)\\cdot 3v=-15\\\\[4pt]\\implies v'-9v=-15\\end{gathered}",
+          "detail": "求得线性化方程 v′ − 9v = −15 后，即可用积分因子 μ = e^{-9x} 解出 v(x)，最后由 y⁻³ = v 还原 y。",
+          "transfer": {
+            "prompt": "迁移练习：用伯努利代换将下面的方程化为标准线性方程 v′ + av = b，求系数 a：",
+            "promptFormula": "y'+3y=5y^4,\\quad v=y^{-3}",
+            "answer": -9,
+            "signFeedback": "大小对了，但符号反了！v = y^{-3} 求导带出负指数 −3，把 v′ 首项系数化成 +1 时必须乘这个负因子，因此系数会带负号。",
+            "remediation": "先对 v = y^{-3} 用链式法则求出 v′ 与 y^{-4}y′ 的关系，再将方程两边同除 y⁴ 并把 v′ 前的系数化为 +1，读出此时 v 的系数 (1 − m)P。",
+            "solution": "\\begin{gathered}y^{-4}y'+3y^{-3}=5\\\\[4pt]v'=-3y^{-4}y'\\\\[4pt]\\implies -\\frac{1}{3}v'+3v=5\\\\[4pt]\\implies v'-9v=-15\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p107",
     "lessonId": "bernoulli-ode",
     "formulaIds": [
-      "bernoulli-substitution"
+      "bernoulli-substitution",
+      "chain"
     ],
     "title": "求线性化方程的右端常数",
     "formula": "y'+y=4y^2,\\quad v=y^{-1}",
@@ -191,13 +999,103 @@
     "explanation": "(1−2)×4=−4。",
     "errorTag": "bernoulli_ode",
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别 m = 2（二次幂），设线性化变量 v = y^{1−2} = y^{-1}",
+        "text": "先考虑分母不为零的分支 y ≠ 0（同时注意 y = 0 也是方程的常数解）。",
+        "formula": "y^{-2}y'+y^{-1}=4,\\quad v=y^{-1}"
+      },
+      {
+        "change": "求导替换：v′ = −y^{-2}y′，即 y^{-2}y′ = −v′",
+        "text": "代入后得 −v′ + v = 4，注意 v′ 前面带着负号，还不是标准形式。",
+        "formula": "v'=-y^{-2}y'\\implies -v'+v=4"
+      },
+      {
+        "change": "两边同乘 −1 化成标准形 v′ − v = −4，读出右端常数 −4",
+        "text": "一定要把 v′ 的系数化成 +1 后再读右端常数，千万别直接答成 +4。",
+        "formula": "\\begin{gathered}v'-v=-4\\\\[4pt]\\implies\\text{右端常数为 }-4\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在最经典的二次幂伯努利方程（m = 2，v = 1/y）中，养成“先将 v′ 化为正系数 +1 再读右端 Q₁”的严谨习惯。",
+      "prerequisites": [
+        "知道当 m = 2 时伯努利代换为倒数 v = 1/y = y⁻¹",
+        "明白标准一阶线性方程要求最高阶导数 v′ 系数必须是 +1"
+      ],
+      "strategy": "bernoulli-linearize-rhs-const-p107",
+      "referenceAnswer": -4,
+      "solution": "\\begin{gathered}y^{-2}y'+y^{-1}=4,\\;v=y^{-1}\\\\[4pt]v'=-y^{-2}y'\\implies -v'+v=4\\\\[4pt]\\implies v'-v=-4\\\\[4pt](\\text{右端常数为 }-4)\\end{gathered}",
+      "solutionExplanation": "两边同除 y²（并保留常数解 y = 0）后令 v = y⁻¹，因 v′ = −y⁻²y′，方程化为 −v′ + v = 4；两边同乘 −1 得标准线性方程 v′ − v = −4，故右端常数为 −4。",
+      "steps": [
+        {
+          "id": "p107-1",
+          "goal": "第一步：把倒数代换 v = y⁻¹ 的求导负号交代清楚",
+          "plain": "当右端出现 y² 时（比如常见的逻辑斯谛方程），伯努利代换特别清爽，就是取倒数 v = 1/y！不过倒数求导会天生带出一个负号：(1/y)′ = −y′/y²。千万别急着把原方程右边那个 4 直接当成新方程右端。",
+          "formula": "\\begin{gathered}y^{-2}y'+y^{-1}=4\\\\[4pt]v=y^{-1}\\implies v'=-y^{-2}y'\\end{gathered}",
+          "detail": "很多学生把 (y⁻¹)′ 漏掉负号写成 y⁻²y′，导致整道题解出的指数全部变反。",
+          "check": {
+            "prompt": "把 y′ + y = 4y²（y ≠ 0）两边同除 y² 并代入 v = y⁻¹，在还没有乘 −1 消去 v′ 负号之前，方程长什么样？",
+            "choices": [
+              "v′ + v = 4",
+              "−v′ + v = 4",
+              "−v′ − v = 4"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏掉了 (y⁻¹)′ 求导自带的负号！",
+              "对！y⁻²y′ 变成 −v′，y⁻¹ 变成 +v，右端还是 4。",
+              "y⁻¹ 正是 +v，它的前面本来是 +号，代换后不该变成 −v。"
+            ],
+            "prerequisite": "只把 y⁻²y′ 换成 −v′，其余两项保持不变。"
+          }
+        },
+        {
+          "id": "p107-2",
+          "goal": "第二步：消去 v′ 前的负号得到标准形，顺便检查是否遗漏常数解",
+          "plain": "把 −v′ + v = 4 两边同时乘以 −1 化为 v′ − v = −4，这才算真正进入“一阶线性方程标准格式”！除了化标准形，解完整道伯努利方程还有一个高频扣分坑——原方程有没有某个常数解被除以 y² 丢掉了？",
+          "formula": "\\begin{gathered}v'-v=-4\\\\[4pt]\\text{且 }y=0\\text{ 也是平衡解}\\end{gathered}",
+          "detail": "凡是伯努利幂次 m > 0，y ≡ 0 代入 y′ + P(x)y = Q(x)yᵐ 恒得 0 = 0，因此 y = 0 永远是一个解。",
+          "check": {
+            "prompt": "针对原方程 y′ + y = 4y²，我们在第一步两边除以 y² 时前提是 y ≠ 0；那么 y ≡ 0 本身是不是原方程的解？",
+            "choices": [
+              "是原方程的解，应单独检验并保留",
+              "不是解，因为代入 y = 0 会让分母为零",
+              "只有当 x = 0 时才是解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！把 y ≡ 0 代入原方程 y′ + y = 4y² 得 0 + 0 = 0，完全满足原方程，只在做除法时被人为剔除了。",
+              "原方程 y′ + y = 4y² 里根本没有分母！分母 y² 是我们为了做代换自己除出来的。",
+              "常数函数 y ≡ 0 在所有 x 上导数都是 0，所以处处满足原方程。"
+            ],
+            "prerequisite": "直接将常数函数 y ≡ 0 代入原始未变形的方程 y′ + y = 4y² 左右两边。"
+          }
+        },
+        {
+          "id": "p107-3",
+          "goal": "第三步：练习在三倍幂伯努利方程中求线性化后的右端常数",
+          "plain": "换一个右端含三次幂的新方程（代换 v = y⁻²），算一算把 v′ 前的系数化为 +1 以后，等号右边的常数项会变成多少。",
+          "formula": "\\begin{gathered}v'=-2y^{-3}y'\\\\[4pt]\\implies -\\frac{1}{2}v'+2v=3\\\\[4pt]\\implies v'-4v=-6\\end{gathered}",
+          "detail": "记忆公式：右端新项等于 (1 − m)Q(x) = (1 − 3)×3 = −6。",
+          "transfer": {
+            "prompt": "迁移练习：设 v = y⁻² 将下面伯努利方程化为标准形 v′ + av = b，求右端常数 b：",
+            "promptFormula": "y'+2y=3y^3,\\quad v=y^{-2}",
+            "answer": -6,
+            "signFeedback": "绝对值算对了，但右端不能保留正号！由 v = y⁻² 求导产生负号，把 v′ 首项系数变为 +1 时右端也必须同乘这个负因子。",
+            "remediation": "两边先同除 y³，再用 v′ = −2y⁻³y′ 代入，最后左右两端同乘 (1 − m) = −2 消去 v′ 前的分母和负号即可看出右端常数。",
+            "solution": "\\begin{gathered}y^{-3}y'+2y^{-2}=3\\\\[4pt]\\implies -\\frac{1}{2}v'+2v=3\\\\[4pt]\\implies v'-4v=-6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p108",
     "lessonId": "ode-order-reduction",
     "formulaIds": [
-      "ode-autonomous-reduction"
+      "integral-power",
+      "integral-family"
     ],
     "title": "逐次积分并求 y(1)",
     "formula": "y''=6x,\\quad y'(0)=2,\\quad y(0)=0",
@@ -211,13 +1109,103 @@
     "explanation": "再得到 y=x³+2x，令 x=1 得 3。",
     "errorTag": "ode_order_reduction",
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别 y″ = 6x 是 y″ = f(x) 型高阶方程，只需对 x 逐次直接积分两次",
+        "text": "第一次积分求出导数 y′ = ∫6x dx = 3x² + C₁，并用初值 y′(0) = 2 定出 C₁。",
+        "formula": "\\begin{gathered}y'=\\int 6x\\,dx=3x^2+C_1\\\\[4pt]y'(0)=2\\implies C_1=2\\end{gathered}"
+      },
+      {
+        "change": "把已确定 C₁ 的 y′ = 3x² + 2 再次积分求出 y，加入新常数 C₂",
+        "text": "第二次积分得 y = ∫(3x² + 2) dx = x³ + 2x + C₂；利用 y(0) = 0 定出 C₂ = 0。",
+        "formula": "\\begin{gathered}y=x^3+2x+C_2\\\\[4pt]y(0)=0\\implies C_2=0\\end{gathered}"
+      },
+      {
+        "change": "将 x = 1 代入特解 y = x³ + 2x 求出 y(1) = 3",
+        "text": "如果第二次忘记把 C₁ = 2 积成 2x，或两次共用了同一个常数 C，结果都会算错。",
+        "formula": "y(1)=1^3+2\\cdot 1=3"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 y″ = f(x) 型最简可降阶方程的逐次积分法，做到每次积分各自补一个独立常数、及时代入对应初值。",
+      "prerequisites": [
+        "知道二阶方程 y″ = f(x) 不含 y 与 y′，直接积分两次即可降回原函数",
+        "记住每一次不定积分都要引入新的任意常数（C₁、C₂ 彼此独立）"
+      ],
+      "strategy": "double-integration-ivp-p108",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}y'=3x^2+C_1\\\\[4pt]y'(0)=2\\implies y'=3x^2+2\\\\[4pt]y=x^3+2x+C_2\\\\[4pt]y(0)=0\\implies y=x^3+2x\\\\[4pt]\\implies y(1)=1^3+2\\cdot 1=3\\end{gathered}",
+      "solutionExplanation": "第一次积分得 y′ = 3x² + C₁，由 y′(0) = 2 定出 C₁ = 2；第二次积分得 y = x³ + 2x + C₂，由 y(0) = 0 定出 C₂ = 0，故 y(1) = 3。",
+      "steps": [
+        {
+          "id": "p108-1",
+          "goal": "第一步：第一次积分求一阶导数 y′，并用斜率初值定出 C₁",
+          "plain": "方程 y″ = 6x 右边只跟 x 有关，连 y 和 y′ 都没有出现！这意味着我们可以像剥洋葱一样从二阶导数逐层积回来。先积分一次拿到 y′，趁热把题里给的斜率条件 y′(0) = 2 代进去，立刻把第一个常数定死！",
+          "formula": "\\begin{gathered}y'=\\int 6x\\,dx=3x^2+C_1\\\\[4pt]y'(0)=2\\implies C_1=2\\\\[4pt]\\implies y'=3x^2+2\\end{gathered}",
+          "detail": "先把 C₁ 定出来再做第二次积分，比留着 C₁x + C₂ 到最后一起解更不容易看花眼。",
+          "check": {
+            "prompt": "第一次积分得到 y′ = 3x² + C₁ 并代入初值 y′(0) = 2 后，y′ 的完整表达式是？",
+            "choices": [
+              "y′ = 3x²",
+              "y′ = 6x² + 2",
+              "y′ = 3x² + 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "丢掉了积分常数 C₁ = 2，漏了斜率初值。",
+              "∫6x dx = 6·(x²/2) + C₁ = 3x² + C₁，系数要除以 2。",
+              "对！3·0² + C₁ = 2 给出 C₁ = 2，所以 y′ = 3x² + 2。"
+            ],
+            "prerequisite": "计算 ∫6x dx + C₁ 并在 x = 0 处令其等于 2。"
+          }
+        },
+        {
+          "id": "p108-2",
+          "goal": "第二步：第二次积分并警惕“两次积分只留一个常数”的错误",
+          "plain": "拿到 y′ = 3x² + 2 后再积一次，这次别忘了刚才定出来的常数 2 积分后会长出 2x，而且还要添上第二个独立常数 C₂！下面用一道没有给初值的二阶方程来检查通解有几个独立常数。",
+          "formula": "\\begin{gathered}y=\\int(3x^2+2)\\,dx\\\\[4pt]=x^3+2x+C_2\\\\[4pt]y(0)=0\\implies y=x^3+2x\\end{gathered}",
+          "detail": "物理意义：若加速度 a(t) = 6t，初始速度 v(0) = 2，初始位置 s(0) = 0，则 1 秒末位置就是 s(1) = 3。",
+          "check": {
+            "prompt": "如果只给出方程 y″ = 12x（暂不给任何初值条件），逐次积分两次后得到的通解应该写成哪一种？",
+            "choices": [
+              "y = 2x³ + C₁x + C₂（两个独立常数）",
+              "y = 2x³ + C（只加一个常数）",
+              "y = 6x³ + C₁x + C₂"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！第一次积分 ∫12x dx = 6x² + C₁，第二次积分 6(x³/3) + C₁x + C₂ = 2x³ + C₁x + C₂。",
+              "二阶方程通解必须含有两个相互独立的任意常数，只加一个 C 就少掉了一整族一次线性项。",
+              "再对 6x² 积分一次要除以新次数 3，6/3 = 2 不是 6。"
+            ],
+            "prerequisite": "分两步计算：先 ∫12x dx = 6x² + C₁，再对 6x² + C₁ 逐项积分。"
+          }
+        },
+        {
+          "id": "p108-3",
+          "goal": "第三步：套用刚才验算过的 y″ = 12x 配合新初值求 y(1)",
+          "plain": "沿用刚才已经积分过的 y″ = 12x，现在配上具体初值 y′(0) = 1 和 y(0) = 3（注意这回 y(0) 不是零！），逐层定出两个常数后再算出 y(1)。",
+          "formula": "\\begin{gathered}y'=6x^2+1,\\;y=2x^3+x+3\\\\[4pt]\\implies y(1)=2+1+3=6\\end{gathered}",
+          "detail": "最后一步代回检查：y(0) = 3，y′(0) = 1，y″ = 12x，三个条件全部严丝合缝。",
+          "transfer": {
+            "prompt": "迁移练习：逐次积分求解下面的二阶初值问题，并计算 y(1) 的值：",
+            "promptFormula": "\\begin{gathered}y''=12x\\\\[4pt]y'(0)=1,\\quad y(0)=3\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "因 x ≥ 0 时各项积分增量与两个非负初值相加都为正，y(1) 必定大于零，检查加减号。",
+            "remediation": "先对 12x 积分一次并用 y′(0) = 1 定出 C₁；再把所得 y′ 整体积分（别忘了把常数 C₁ 积成 C₁x），用 y(0) = 3 定出 C₂，最后代入 x = 1。",
+            "solution": "\\begin{gathered}y'=6x^2+1,\\quad y=2x^3+x+3\\\\[4pt]\\implies y(1)=2(1)^3+1+3=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p109",
     "lessonId": "ode-order-reduction",
     "formulaIds": [
-      "ode-autonomous-reduction"
+      "ode-autonomous-reduction",
+      "chain"
     ],
     "title": "缺少 x 时求 p 对 y 的导数",
     "formula": "y''=3y',\\quad p=p(y)\\ne0",
@@ -231,7 +1219,96 @@
     "explanation": "p dp/dy=3p，除以 p 得 dp/dy=3。",
     "errorTag": "ode_order_reduction",
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "由于方程 y″ = 3y′ 显含导数和因变量（不显含自变量 x），令 p = y′ 并把 p 看作 y 的函数",
+        "text": "关键降阶链式转化：y″ = dp/dx = (dp/dy)·(dy/dx) = p·(dp/dy)。",
+        "formula": "\\begin{gathered}p=y',\\;y''=\\frac{dp}{dx}\\\\[4pt]=\\frac{dp}{dy}\\frac{dy}{dx}=p\\frac{dp}{dy}\\end{gathered}"
+      },
+      {
+        "change": "代入原方程得 p(dp/dy) = 3p",
+        "text": "题干明确限定 p = p(y) ≠ 0（排除了常数解 y ≡ C 对应的 p = 0 分支）。",
+        "formula": "p\\frac{dp}{dy}=3p"
+      },
+      {
+        "change": "两边同除以非零的 p，得出 dp/dy = 3",
+        "text": "进而可知 p = 3y + C₁（若允许 p = 0，还须补上常数解 y ≡ C）。",
+        "formula": "p\\ne 0\\implies \\frac{dp}{dy}=3"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含自变量 x 的二阶方程核心降阶技巧：把 p = y′ 视为 y 的函数，利用链式法则将 y″ 改写成 p·(dp/dy)。",
+      "prerequisites": [
+        "区分“缺 y 型（y′ = p(x), y″ = dp/dx）”与“缺 x 型（y′ = p(y), y″ = p·dp/dy）”",
+        "记住在除以 p 之前必须确认或讨论 p = 0（对应常函数解 y ≡ C）"
+      ],
+      "strategy": "missing-x-autonomous-p-dp-dy-p109",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}p=y',\\;y''=p\\frac{dp}{dy}\\\\[4pt]p\\frac{dp}{dy}=3p\\\\[4pt]\\xrightarrow{p\\ne 0}\\frac{dp}{dy}=3\\end{gathered}",
+      "solutionExplanation": "因方程 y″ = 3y′ 不显含自变量 x，令 p = y′ = p(y)，则 y″ = p(dp/dy)；代入原方程得 p(dp/dy) = 3p，结合题设 p ≠ 0 两边除以 p 得 dp/dy = 3。",
+      "steps": [
+        {
+          "id": "p109-1",
+          "goal": "第一步：识别“缺 x”特征，写出 y″ 关于 y 的链式降阶公式",
+          "plain": "方程 y″ = 3y′ 里看不见自变量 x 的踪影。遇到这种“自治”二阶方程（缺 x 型），最绝的一招是把斜率 p = y′ 改当成位置 y 的函数，也就是不再问“x 时刻斜率是多少”，而是问“高度为 y 时斜率是多少”。这样用一次链式法则，二阶导数 y″ 就能立刻写成含 p 和 dp/dy 的一阶式！",
+          "formula": "\\begin{gathered}y'=p(y)\\\\[4pt]y''=\\frac{dp}{dy}\\frac{dy}{dx}=p\\frac{dp}{dy}\\end{gathered}",
+          "detail": "万一搞混成“缺 y 型”（y″ = dp/dx）就变不出 dp/dy 了；记住看缺谁：缺 x 就换用 y 当新自变量，从而多出一个因子 p = dy/dx。",
+          "check": {
+            "prompt": "对于不显含自变量 x 的二阶方程，设 p = y′ = p(y) 时，二阶导数 y″ 等于？",
+            "choices": [
+              "dp/dy",
+              "p·(dp/dy)",
+              "p + dp/dy"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注意导数是对 x 求的而不是对 y 求的！少乘了内层导数 dy/dx = p。",
+              "对！由链式法则 dp/dx = (dp/dy)·(dy/dx) = p·(dp/dy)。",
+              "复合求导是相乘关系，不是相加关系。"
+            ],
+            "prerequisite": "写出复合求导链 (d/dx)[p(y(x))] = p′(y)·y′(x)。"
+          }
+        },
+        {
+          "id": "p109-2",
+          "goal": "第二步：约去非零因子 p 并辨析“p = 0 分支代表什么解”",
+          "plain": "把 y″ = p(dp/dy) 和 y′ = p 代进 y″ = 3y′，得到 p(dp/dy) = 3p。题目专门补充了一句 p ≠ 0，就是为了放心地把两边同除 p！顺便想想，如果不写 p ≠ 0，那么 p = 0 对应的原函数 y 是什么样的解？",
+          "formula": "\\begin{gathered}p\\frac{dp}{dy}=3p\\\\[4pt]\\xrightarrow{p\\ne 0}\\frac{dp}{dy}=3\\end{gathered}",
+          "detail": "其实这题缺 y 也缺 x，既能按缺 x 用 y″ = p dp/dy，也能按缺 y 设 y′ = p(x) ⇒ p′ = 3p；两种都能通向通解 y = C₁ + C₂e^{3x}。",
+          "check": {
+            "prompt": "如果在方程 p(dp/dy) = 3p 中不限制 p ≠ 0，那么另一支 p ≡ 0 对应原始二阶方程 y″ = 3y′ 的什么解？",
+            "choices": [
+              "零函数唯一解 y ≡ 0",
+              "线性函数 y = 3x",
+              "所有常数函数 y ≡ C（C 为任意常数）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "太窄了！任意常数 y ≡ C 的一阶导数都是 p = 0，不只限 C = 0。",
+              "y = 3x 的斜率是 p = 3 ≠ 0，而且它并不满足 y″ = 3y′。",
+              "找对了！p = y′ = 0 等价于 y ≡ C，确实满足 y″ = 0 = 3·0。"
+            ],
+            "prerequisite": "解一阶方程 p = y′ = 0 写出对应的全部 y(x)。"
+          }
+        },
+        {
+          "id": "p109-3",
+          "goal": "第三步：用同样的缺 x 降阶方法算出新方程的 dp/dy",
+          "plain": "换一个系数来亲自操作一遍：把方程改成 y″ = 5y′，同样记 p = p(y) ≠ 0，先写成 p(dp/dy) = 5p，再安全约去非零因子 p。",
+          "formula": "\\begin{gathered}p\\frac{dp}{dy}=5p\\implies \\frac{dp}{dy}=5\\end{gathered}",
+          "detail": "若继续积分得 p = 5y + C₁，分离变量 ∫dy/(5y + C₁) = ∫dx 即可解出指数通解。",
+          "transfer": {
+            "prompt": "迁移练习：对下面不显含 x 的方程设 p = y′ = p(y) ≠ 0 降阶，求 dp/dy 的值：",
+            "promptFormula": "y''=5y',\\quad p=p(y)\\ne 0",
+            "answer": 5,
+            "signFeedback": "大小对了，但约去两边同号的 p 时不会凭空冒出负号，结果应保持与右端系数同号。",
+            "remediation": "利用缺 x 降阶公式把 y″ 换成 p(dp/dy)、把 y′ 换成 p，因 p ≠ 0 两边同时约去 p 即可直接看出 dp/dy。",
+            "solution": "\\begin{gathered}p\\frac{dp}{dy}=5p\\\\[4pt]\\xrightarrow{p\\ne 0}\\frac{dp}{dy}=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p110",
@@ -251,7 +1328,96 @@
     "explanation": "(r−2)(r−3)=0，较大根为 3。",
     "errorTag": "homogeneous_second_order",
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把常系数齐次方程 y″ − 5y′ + 6y = 0 改写为特征方程 r² − 5r + 6 = 0",
+        "text": "对应规则是 y″ → r²、y′ → r、y → 1（注意最后一项没有 r，不要错写成 6r）。",
+        "formula": "r^2-5r+6=0"
+      },
+      {
+        "change": "对二次特征多项式因式分解：(r − 2)(r − 3) = 0",
+        "text": "找两个和为 5、乘积为 6 的数（即 2 和 3），别把符号配反成 (r + 2)(r + 3)。",
+        "formula": "\\begin{gathered}(r-2)(r-3)=0\\\\[4pt]\\implies r_1=2,\\;r_2=3\\end{gathered}"
+      },
+      {
+        "change": "比较两个实根 2 与 3，选出较大的根 r = 3",
+        "text": "对应方程的通解为 y = C₁e^{2x} + C₂e^{3x}；两根不相等，无需额外乘 x。",
+        "formula": "\\max\\{2,\\,3\\}=3"
+      }
+    ],
+    "teaching": {
+      "target": "熟练完成“常系数二阶齐次方程 → 特征方程 r² + pr + q = 0 → 因式分解求根 → 写出指数通解”的核心流程。",
+      "prerequisites": [
+        "知道试探解 y = e^{rx} 代入 y″ + py′ + qy = 0 会约掉 e^{rx} 留下特征方程 r² + pr + q = 0",
+        "会用十字相乘因式分解一元二次方程并分清正负号"
+      ],
+      "strategy": "char-eq-distinct-real-roots-p110",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}r^2-5r+6=0\\\\[4pt](r-2)(r-3)=0\\\\[4pt]\\implies r_1=2,\\;r_2=3\\\\[4pt]\\text{较大实根为 }3\\end{gathered}",
+      "solutionExplanation": "写出方程的特征方程 r² − 5r + 6 = 0，因式分解得 (r − 2)(r − 3) = 0，解得两实根 r₁ = 2、r₂ = 3，其中较大者为 3。",
+      "steps": [
+        {
+          "id": "p110-1",
+          "goal": "第一步：把微分方程“降维”为代数特征方程",
+          "plain": "解 y″ − 5y′ + 6y = 0 时，我们猜它的解长成指数函数 y = e^{rx}，因为 e^{rx} 求多少次导都只掉下来一个因子 r！代进去把恒正的 e^{rx} 约掉，微积分立刻变成初中二次方程！注意看准最后一项 6y 变过去之后是什么。",
+          "formula": "\\begin{gathered}y=e^{rx}\\\\[4pt]\\implies (r^2-5r+6)e^{rx}=0\\\\[4pt]\\implies r^2-5r+6=0\\end{gathered}",
+          "detail": "若是 y″ − 5y = 0（缺 y′ 项），特征方程是 r² − 5 = 0 而不是 r² − 5r = 0，阶数对应 r 的幂次：0 阶导数对应 r⁰ = 1。",
+          "check": {
+            "prompt": "在把二阶常系数齐次方程 y″ − 5y′ + 6y = 0 写成特征方程时，下列哪个写法最易犯的错误已经被你避开了？",
+            "choices": [
+              "写成 r² − 5r + 6r = 0（误把 y 也变成 r）",
+              "写成 r² − 5r + 6 = 0（零阶 y 对应常数项 6）",
+              "写成 r² + 5r + 6 = 0（把减号抄成加号）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "这是典型错法！y 本身求零次导，对应 r⁰ = 1，所以 6y 对应常数 6。",
+              "对！二阶对应 r²，一阶对应 r，零阶 y 对应常数 1。",
+              "中间项的负号 −5y′ 在特征方程里也要原封不动保持为 −5r。"
+            ],
+            "prerequisite": "记住对应法则：y⁽ᵏ⁾ 对应 rᵏ，因此 y 对应 r⁰ = 1。"
+          }
+        },
+        {
+          "id": "p110-2",
+          "goal": "第二步：分解因式并由根的特征写出通解结构",
+          "plain": "解特征方程算出两个根之后，顺便把整道题的终点看清楚：不同的实根、相等的重根、共轭复根，写出来的通解模样截然不同。现在两根是相异的实数，通解该怎么拼？",
+          "formula": "\\begin{gathered}(r-2)(r-3)=0\\\\[4pt]\\implies r_1=2,\\;r_2=3\\\\[4pt]y=C_1e^{2x}+C_2e^{3x}\\end{gathered}",
+          "detail": "如果分解时误写成 (r+2)(r+3)=0，符号全部反掉变成 −2 和 −3，代入验证一次就能当场抓包：2²−5·2+6=0 而 (−2)²−5(−2)+6=20≠0。",
+          "check": {
+            "prompt": "求出两个相异实根 r₁ = 2、r₂ = 3 后，原微分方程的通解应当写成？",
+            "choices": [
+              "y = C₁e^{2x} + C₂e^{3x}",
+              "y = (C₁ + C₂x)e^{2x}",
+              "y = C₁e^{-2x} + C₂e^{-3x}"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！两个相异实根各自贡献一个线性无关的指数解 e^{2x} 和 e^{3x}。",
+              "乘 x 是重根（r₁ = r₂）才用的形式，这里两个根不相等。",
+              "特征根直接放在指数上，不能额外加负号。"
+            ],
+            "prerequisite": "套用相异实根通解模板 y = C₁e^{r₁x} + C₂e^{r₂x}。"
+          }
+        },
+        {
+          "id": "p110-3",
+          "goal": "第三步：用同样方法求出新特征方程的较大实根",
+          "plain": "趁热再来一道系数稍大一点的方程。先写出对应特征方程并拆成两个一次因式，再挑出两个实根中较大的那一个（小心因子符号别配反）。",
+          "formula": "\\begin{gathered}r^2-7r+12=(r-3)(r-4)=0\\\\[4pt]\\implies r_1=3,\\;r_2=4\\\\[4pt]\\text{较大根为 }4\\end{gathered}",
+          "detail": "两根和为 3 + 4 = 7，两根积为 3×4 = 12，韦达定理一秒验算无误。",
+          "transfer": {
+            "prompt": "迁移练习：写出下面常系数齐次微分方程的特征方程并求其中较大的实根：",
+            "promptFormula": "y''-7y'+12y=0",
+            "answer": 4,
+            "signFeedback": "大小对了，但符号有误：特征方程一次项为 −7r，因式分解后两根之和 r₁ + r₂ = +7 且乘积为 +12，所以两根都为正数。",
+            "remediation": "写出特征方程 r² − 7r + 12 = 0 后做因式分解，把两个实根代回方程验算是否为零，再取较大者。",
+            "solution": "\\begin{gathered}r^2-7r+12=0\\\\[4pt]\\implies (r-3)(r-4)=0\\\\[4pt]\\implies r=3,\\,4\\quad(\\max=4)\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p111",
@@ -271,13 +1437,103 @@
     "explanation": "r=±3i，所以 β=3。",
     "errorTag": "homogeneous_second_order",
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "写出 y″ + 9y = 0 的特征方程 r² + 9 = 0（注意中间缺 y′，没有 r 项）",
+        "text": "先看清符号是加 9 而不是减 9：若是 r² − 9 = 0 则是实根 ±3，这里是 r² + 9 = 0。",
+        "formula": "r^2+9=0\\implies r^2=-9"
+      },
+      {
+        "change": "在复数范围内开方得一对共轭纯虚根 r = ±3i（即 α = 0, β = 3）",
+        "text": "注意把 9 开方得 3，而不是直接照抄 9。",
+        "formula": "r=0\\pm 3i\\implies \\alpha=0,\\;\\beta=3"
+      },
+      {
+        "change": "写出振荡通解 y = C₁cos(3x) + C₂sin(3x)，确定正频率 β = 3",
+        "text": "实部 α = 0 所以没有指数衰减因子 e^{αx}，只保留纯三角振荡，且 β > 0 取 3。",
+        "formula": "\\begin{gathered}\\beta=3\\\\[4pt]y=C_1\\cos 3x+C_2\\sin 3x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握常系数方程出现共轭复根 r = α ± βi 时如何正确读出振荡频率 β（记得开方！）并写出三角实通解。",
+      "prerequisites": [
+        "知道当特征方程 Δ < 0 时出现复根 r = α ± βi",
+        "理解欧拉公式把 e^{iβx} 化为实数形式 e^{αx}(C₁cos βx + C₂sin βx)"
+      ],
+      "strategy": "char-eq-complex-beta-p111",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}r^2+9=0\\implies r=\\pm 3i\\\\[4pt]y=C_1\\cos 3x+C_2\\sin 3x\\\\[4pt]\\implies \\beta=3\\end{gathered}",
+      "solutionExplanation": "方程 y″ + 9y = 0 的特征方程为 r² + 9 = 0，解得共轭虚根 r = ±3i；因此振荡通解的角频率参数 β = 3（勿忘记对 9 开平方）。",
+      "steps": [
+        {
+          "id": "p111-1",
+          "goal": "第一步：正确写出缺一次导数项的特征方程并求解复根",
+          "plain": "盯着方程 y″ + 9y = 0：里面没有 y′ 项，所以特征方程里也没有一次项 r！得到 r² + 9 = 0 之后，有的同学一慌会把 9 当成实根，或者忘记开根号直接写 β = 9。记牢了：r² = −9 在复数里开平方，才得到角频率！",
+          "formula": "\\begin{gathered}r^2+9=0\\implies r^2=-9\\\\[4pt]\\implies r=\\pm\\sqrt{9}\\,i=\\pm 3i\\end{gathered}",
+          "detail": "对比谐振子物理模型 y″ + ω²y = 0：弹簧固有圆频率永远是 ω（平方根），不是 ω²。",
+          "check": {
+            "prompt": "特征方程 r² + 9 = 0 的两个根 r 与实部 α、正虚部 β 分别是多少？",
+            "choices": [
+              "r = ±9i（α = 0, β = 9）",
+              "r = ±3i（α = 0, β = 3）",
+              "r = ±3（两个实根，无振荡）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "移项后 r² = −9，必须对 9 开平方才能求出 r，不能直接拿 9 当 β。",
+              "对！r = 0 ± 3i，实部 α = 0，正虚部 β = 3。",
+              "3² + 9 = 18 ≠ 0！因为是加 9 而不是减 9，所以没有实根。"
+            ],
+            "prerequisite": "把 r² = −9 写成 r = ±i√9 计算平方根。"
+          }
+        },
+        {
+          "id": "p111-2",
+          "goal": "第二步：掌握带有非零实部 α 时的通用复根实通解形式",
+          "plain": "由于这里实部 α = 0，外层的 e^{0·x} = 1 隐身了，只留下一对纯粹的正弦余弦振荡。但在大多数常系数齐次方程里，实部 α 往往不是 0！考考你：当特征根是一般复根 r = α ± βi 时，实部和虚部各自管哪个位置？",
+          "formula": "\\begin{gathered}r=\\alpha\\pm\\beta i\\\\[4pt]y=e^{\\alpha x}(C_1\\cos\\beta x\\\\[4pt]+C_2\\sin\\beta x)\\end{gathered}",
+          "detail": "注意 cos(βx) 和 sin(βx) 里面绝不能带虚数单位 i；任意常数 C₁、C₂ 已经把 i 吸收掉了。",
+          "check": {
+            "prompt": "如果特征方程算出一对共轭复根 r = −2 ± 5i，那么对应微分方程的实通解应当写成？",
+            "choices": [
+              "y = e^{-2x}(C₁cos 5x + C₂sin 5x)",
+              "y = e^{5x}(C₁cos 2x + C₂sin 2x)",
+              "y = C₁cos(−2x) + C₂sin(5x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！实部 α = −2 管指数衰减 e^{-2x}，虚部大小 β = 5 管三角振荡角频率。",
+              "把 α 和 β 弄反啦：实部才放在 e 的指数里，虚部才进三角函数。",
+              "实部不能塞进 cos 里，必须作为实指数因子 e^{αx} 乘在外面。"
+            ],
+            "prerequisite": "套用复根通解公式 y = e^{αx}(C₁cos βx + C₂sin βx) 对照 α = −2, β = 5。"
+          }
+        },
+        {
+          "id": "p111-3",
+          "goal": "第三步：快速求新简谐方程振荡因子里的角频率 β",
+          "plain": "换一道和原题结构一模一样的方程，写出特征方程并对常数项开平方（千万别忘开方！），求出振荡因子 cos(βx) 的正参数 β。",
+          "formula": "\\begin{gathered}r^2+16=0\\implies r=\\pm 4i\\\\[4pt]\\implies \\beta=4\\end{gathered}",
+          "detail": "代回检验：(cos 4x)″ + 16 cos 4x = −16 cos 4x + 16 cos 4x = 0。",
+          "transfer": {
+            "prompt": "迁移练习：对下面常系数齐次方程求振荡因子 cos(βx) 中的正参数 β：",
+            "promptFormula": "y''+16y=0,\\quad \\beta>0",
+            "answer": 4,
+            "signFeedback": "大小对了，但题目明确限定 β > 0，而共轭虚根的正虚部应当取正值。",
+            "remediation": "写出特征方程 r² + 16 = 0 并求出共轭纯虚根（记得对 16 开平方），正虚部即为角频率 β。",
+            "solution": "\\begin{gathered}r^2+16=0\\implies r=\\pm 4i\\\\[4pt]\\implies \\beta=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p112",
     "lessonId": "nonhomogeneous-second-order",
     "formulaIds": [
-      "ode-superposition"
+      "ode-superposition",
+      "ode-characteristic"
     ],
     "title": "求常数特解",
     "formula": "y''+2y'+3y=12,\\quad y_p=A",
@@ -291,13 +1547,104 @@
     "explanation": "代入得到 3A=12，所以 A=4。",
     "errorTag": "nonhomogeneous_second_order",
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别右端 12 是零次多项式，且 0 不是特征方程 r² + 2r + 3 = 0 的根，因此直接设常数特解 y_p = A",
+        "text": "只要常数函数的系数 q ≠ 0（这里是 3 ≠ 0），就不需要乘共振因子 x。",
+        "formula": "\\begin{gathered}0^2+2(0)+3=3\\ne 0\\\\[4pt]\\implies y_p=A\\end{gathered}"
+      },
+      {
+        "change": "计算常数特解的一阶、二阶导数：y_p′ = 0，y_p″ = 0",
+        "text": "代入原方程左端，前面两项导数全归零，只留下常数项 3A。",
+        "formula": "\\begin{gathered}y_p'=0,\\;y_p''=0\\\\[4pt]\\implies 0+0+3A=12\\end{gathered}"
+      },
+      {
+        "change": "解代数方程 3A = 12 得 A = 4",
+        "text": "因此非齐次特解为 y_p = 4，注意不要把特征根跟右端常数项混为一谈。",
+        "formula": "A=\\frac{12}{3}=4"
+      }
+    ],
+    "teaching": {
+      "target": "熟练用待定系数法求常数右端二阶非齐次方程的特解 y_p = A，并理解“何时会撞上共振根 r = 0 需要乘 x”。",
+      "prerequisites": [
+        "知道常数的各阶导数都等于 0",
+        "理解待定系数法设特解前需检查指数因子 λ（此处为 0）是否为特征方程的根"
+      ],
+      "strategy": "undetermined-coeff-constant-p112",
+      "referenceAnswer": 4,
+      "solution": "\\begin{gathered}y_p=A\\implies y_p'=0,\\;y_p''=0\\\\[4pt]0+2(0)+3A=12\\implies A=4\\end{gathered}",
+      "solutionExplanation": "因常数 12 对应指数 λ = 0 不是特征根（0² + 2·0 + 3 = 3 ≠ 0），直接设常数特解 y_p = A；由 y_p′ = y_p″ = 0 代入得 3A = 12，故 A = 4。",
+      "steps": [
+        {
+          "id": "p112-1",
+          "goal": "第一步：确认“零是不是特征根”，再放心地设 y_p = A",
+          "plain": "右端是一个干脆利落的常数 12（可以看成 12·e^{0·x}，指数系数 λ = 0）。设特解之前养成肌肉记忆先验一眼：把 λ = 0 塞进左边的特征式 r² + 2r + 3，算出来等于 3 ≠ 0！没撞上特征根，就可以坦然设最朴素的常数特解 y_p = A。",
+          "formula": "\\begin{gathered}r^2+2r+3\\Big|_{r=0}=3\\ne 0\\\\[4pt]\\implies \\text{可设 }y_p=A\\end{gathered}",
+          "detail": "万一原方程没有 y 项（比如 y″ + 2y′ = 12），此时 r = 0 是特征单根，常数 A 求导全变成 0 永远凑不出 12，就必须升阶设为 y_p = Ax！",
+          "check": {
+            "prompt": "如果把方程中的 3y 去掉，改成 y″ + 2y′ = 12，此时还适合直接设常数特解 y_p = A 吗？为什么？",
+            "choices": [
+              "适合，代入后同样能解出 A",
+              "不适合，应该设 y_p = A + Bx + Cx²",
+              "不适合，因为 0 是特征方程 r² + 2r = 0 的单根，常数代入左端恒为 0 ≠ 12，应改设 y_p = Ax"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 y_p = A 代入 y″ + 2y′ 得 0 + 0 = 0，绝对不可能等于 12！",
+              "乘一次 x 已经足够打破共振：y_p = Ax 代入得 0 + 2A = 12 ⇒ A = 6。",
+              "对！左端缺 y 意味着 r = 0 是单特征根，必须乘一个共振因子 x 设成 Ax。"
+            ],
+            "prerequisite": "把 y_p = A 代入 y″ + 2y′ 看看左端会变成什么。"
+          }
+        },
+        {
+          "id": "p112-2",
+          "goal": "第二步：把 y_p = A 代入方程解出系数 A",
+          "plain": "验证了直接设 y_p = A 没问题之后，求导简直不要太轻松：常数的一阶导、二阶导全部是零！把它们代入原方程，左端瞬间只剩 3A，一步算出特解。顺便用完整的线性叠加结构检查一下通解怎么写。",
+          "formula": "\\begin{gathered}y_p=A\\implies 0+0+3A=12\\\\[4pt]\\implies A=4,\\;y_p=4\\end{gathered}",
+          "detail": "注意区分：左端特征方程 r² + 2r + 3 = 0 给出复根 r = −1 ± √2 i，因此通解是 y = e^{-x}(C₁cos√2x + C₂sin√2x) + 4。",
+          "check": {
+            "prompt": "对于非齐次线性方程 y″ + 2y′ + 3y = 12，已知特解 y_p = 4 且齐次通解为 y_h，下面哪个操作是错误的？",
+            "choices": [
+              "完整通解等于 y_h + 4",
+              "若有初值 y(0) = 5，应先在 y_h 中定常数再加 4",
+              "4 本身就已经满足 y″ + 2y′ + 3y = 12"
+            ],
+            "correct": 1,
+            "feedback": [
+              "通解结构确实是 y = y_h + y_p，没错。",
+              "找对了！这正是典型错误操作——确定任意常数 C₁、C₂ 时，必须把初值代入完整通解 y_h + 4，绝不能先用 y_h 定常数后再加特解！",
+              "把常函数 y = 4 代入得 0 + 0 + 12 = 12，确实成立。"
+            ],
+            "prerequisite": "回忆非齐次初值问题的硬规则：必须先拼出全通解 y = y_h + y_p，最后才能代初值。"
+          }
+        },
+        {
+          "id": "p112-3",
+          "goal": "第三步：用同样待定系数法求新常数右端方程的特解 A",
+          "plain": "现在用完全一致的方法处理另一道二阶常系数方程：先在心里确认 0 不是特征根，再让各阶导数全部归零，求出常数特解 A。",
+          "formula": "\\begin{gathered}y_p=A\\implies 0+4(0)+5A=30\\\\[4pt]\\implies A=6\\end{gathered}",
+          "detail": "验算：特征方程 r² + 4r + 5 = 0 在 r = 0 处值为 5 ≠ 0，故 y_p = 6 唯一确定。",
+          "transfer": {
+            "prompt": "迁移练习：用待定系数法求下面方程常数特解 y_p = A 中的常数 A：",
+            "promptFormula": "y''+4y'+5y=30,\\quad y_p=A",
+            "answer": 6,
+            "signFeedback": "大小对了，但符号反了：左端 5A 与右端 30 同号，除法后 A 应保持正号。",
+            "remediation": "常数的各阶导数 y_p′、y_p″ 都等于 0，把 y_p = A 代入左端只留下一项 5A，再与右端常数对比即可。",
+            "solution": "\\begin{gathered}y_p'=0,\\;y_p''=0\\\\[4pt]\\implies 5A=30\\implies A=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p113",
     "lessonId": "nonhomogeneous-second-order",
     "formulaIds": [
-      "ode-superposition"
+      "ode-superposition",
+      "ode-characteristic",
+      "product"
     ],
     "title": "求共振试探解的系数 A",
     "formula": "y''-y=6e^x,\\quad y_p=Axe^x",
@@ -311,7 +1658,96 @@
     "explanation": "比较系数得 A=3。",
     "errorTag": "nonhomogeneous_second_order",
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "特征方程 r² − 1 = 0 的根为 r = ±1，右端指数 λ = 1 恰好是特征单根，故题中已设共振特解 y_p = Axeˣ",
+        "text": "重点：对 Axeˣ 求一阶导数和二阶导数时务必用乘积法则，绝对不能漏掉对 x 求导的那一项。",
+        "formula": "\\begin{gathered}y_p=Axe^x\\\\[4pt]y_p'=A(x+1)e^x\\\\[4pt]y_p''=A(x+2)e^x\\end{gathered}"
+      },
+      {
+        "change": "将 y_p 和 y_p″ 代入方程左端 y″ − y，因右端是常数乘指数 6eˣ，其中的 Axeˣ 项必然抵消",
+        "text": "若右端为常数乘指数 ce^{λx} 而含 xe^{λx} 项没能消掉，说明求导算错了；本题正好消光并留下 2Aeˣ。",
+        "formula": "\\begin{gathered}y_p''-y_p=A(x+2)e^x-Axe^x\\\\[4pt]=2Ae^x\\end{gathered}"
+      },
+      {
+        "change": "比较两端 eˣ 的系数 2A = 6，解出共振特解系数 A = 3",
+        "text": "也可以记住通用速算公式：对于 ce^{λx} 且 λ 是单特征根时，F′(λ)·A = c，这里 F′(1) = 2(1) = 2。",
+        "formula": "2Ae^x=6e^x\\implies 2A=6\\implies A=3"
+      }
+    ],
+    "teaching": {
+      "target": "熟练完成共振试探解 y_p = Axe^{λx} 的一阶与二阶乘积求导，并懂得利用“常数乘指数强迫项 ce^{λx} 下 xe^{λx} 项必相互抵消”自我检查计算正误。",
+      "prerequisites": [
+        "明白为什么 λ 是特征单根时试探解要多乘一个因子 x",
+        "熟练利用乘积法则写出 (xe^{λx})′ 和 (xe^{λx})″"
+      ],
+      "strategy": "resonance-single-root-axe-p113",
+      "referenceAnswer": 3,
+      "solution": "\\begin{gathered}y_p=Axe^x\\\\[4pt]y_p'=A(x+1)e^x\\\\[4pt]y_p''=A(x+2)e^x\\\\[4pt]y_p''-y_p=2Ae^x=6e^x\\\\[4pt]\\implies A=3\\end{gathered}",
+      "solutionExplanation": "由乘积法则求导得 y_p′ = A(x+1)eˣ、y_p″ = A(x+2)eˣ；代入方程左端 y″ − y 时 Axeˣ 项正好抵消，剩下 2Aeˣ = 6eˣ，因此 A = 3。",
+      "steps": [
+        {
+          "id": "p113-1",
+          "goal": "第一步：解释为何乘 x，并用乘积法则求准 y_p″",
+          "plain": "方程 y″ − y = 6eˣ 的特征方程是 r² − 1 = 0，根是 +1 和 −1。好巧不巧，右端指数 eˣ 的参数 λ = 1 正好撞进了特征单根里！要是还傻傻设 Aeˣ，代进去只会算出 0 = 6。所以必须乘一个 x 破除共振，设成 y_p = Axeˣ。接下来最关键的是用乘积法则算两遍导数，可千万别丢了中间系数！",
+          "formula": "\\begin{gathered}y_p=Axe^x\\\\[4pt]y_p'=A(x+1)e^x\\\\[4pt]y_p''=A(x+2)e^x\\end{gathered}",
+          "detail": "记忆捷径：每多求一次导，(x + k)eˣ 里面的常数就加 1；但当指数是 e^{λx} 时要先提 λ，更稳妥的做法是老老实实用乘积法则。",
+          "check": {
+            "prompt": "用乘积法则正确求出共振试探解 y_p = Axeˣ 的二阶导数 y_p″，结果等于哪一个？",
+            "choices": [
+              "A(x + 2)eˣ",
+              "A(x + 1)eˣ",
+              "Axeˣ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！一阶导数得 A(x+1)eˣ，再求一次导得 A[1·eˣ + (x+1)eˣ] = A(x+2)eˣ。",
+              "A(x + 1)eˣ 是一阶导数 y_p′，还要再求一次导才行！",
+              "这把 x 当成常数求导了，实际上每次求导都会生出多一个 Aeˣ。"
+            ],
+            "prerequisite": "分两步求乘积导数：先算 (xeˣ)′，再对结果求导一次。"
+          }
+        },
+        {
+          "id": "p113-2",
+          "goal": "第二步：代入化简，看准常数乘指数强迫下 xe^{λx} 的抵消规律",
+          "plain": "把 y_p″ = A(x+2)eˣ 代进 y″ − y，你会看到一个令人安心的自检信号：带 x 的项 Axeˣ 和 −Axeˣ 一正一负完美消掉，只剩下纯指数项 2Aeˣ！记住这条规律成立的边界：只有当右端是“常数 × e^{λx}”这种形式时，单根试探解里的 xe^{λx} 项才一定彻底消光；如果右端是带 x 的多项式乘指数（例如 P_m(x)e^{λx}，m ≥ 1），那么消掉的只是最高次幂 x^{m+k}e^{λx}，低次 x 项必须留下来去配对右端多项式！顺便考考你二重共振该怎么办！",
+          "formula": "\\begin{gathered}y_p''-y_p=A(x+2)e^x-Axe^x\\\\[4pt]=2Ae^x=6e^x\\implies A=3\\end{gathered}",
+          "detail": "若是 λ = 1 恰好是特征方程的重根（例如 y″ − 2y′ + y = 6eˣ），则不仅 F(1)=0 而且 F′(1)=0，必须乘 x² 设成 y_p = Ax²eˣ。",
+          "check": {
+            "prompt": "如果把左端换成特征方程为 (r − 1)² = 0（r = 1 为二重根）的方程 y″ − 2y′ + y = 6eˣ，这时共振试探解应该设成？",
+            "choices": [
+              "y_p = Aeˣ",
+              "y_p = Axeˣ",
+              "y_p = Ax²eˣ"
+            ],
+            "correct": 2,
+            "feedback": [
+              "Aeˣ 是齐次通解第一项，代进去等于 0。",
+              "Axeˣ 在二重根时也是齐次通解的第二项！代进去同样等于 0。",
+              "找对了！r = 1 是重根（重数 k = 2），因此试探解前必须乘上 x²。"
+            ],
+            "prerequisite": "依据特征根重数 k 决定共振因子 xᵏ。"
+          }
+        },
+        {
+          "id": "p113-3",
+          "goal": "第三步：把共振系数计算迁移到 λ = 2 的单根方程中",
+          "plain": "现在把特征根从 ±1 换成 ±2，并换一个新指数右端（仍是常数乘指数，所以含 xe^{2x} 项依然会全部抵消）。注意指数是 2x，求导时链式法则每求一次就会多乘一个 2！仔细算准 y_p = Axe^{2x} 的一阶、二阶导数再对比右端系数。",
+          "formula": "\\begin{gathered}y_p'=A(2x+1)e^{2x}\\\\[4pt]y_p''=A(4x+4)e^{2x}\\\\[4pt]y_p''-4y_p=4Ae^{2x}=8e^{2x}\\\\[4pt]\\implies A=2\\end{gathered}",
+          "detail": "也可直接套用一阶导速算校验：特征多项式 F(r) = r² − 4，F′(2) = 4，故 4A = 8 ⇒ A = 2。",
+          "transfer": {
+            "prompt": "迁移练习：下面方程右端指数与单特征根重合，求试探解 y_p = Axe^{2x} 中的系数 A：",
+            "promptFormula": "\\begin{gathered}y''-4y=8e^{2x}\\\\[4pt]y_p=Axe^{2x}\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小对了，但符号反了！对 xe^{2x} 求二阶导时多出来的是 +4Ae^{2x}，与右端 +8e^{2x} 同号，A 不能取负值。",
+            "remediation": "用乘积法则配合链式法则先后求出 (Axe^{2x})′ 与 (Axe^{2x})″（注意 e^{2x} 求导每次乘 2），代入 y″ − 4y 消去 xe^{2x} 项后再令 e^{2x} 系数与 8 相等。",
+            "solution": "\\begin{gathered}y_p'=A(1+2x)e^{2x}\\\\[4pt]y_p''=A(4+4x)e^{2x}\\\\[4pt]4Ae^{2x}=8e^{2x}\\implies A=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p114",
@@ -328,7 +1764,96 @@
     "explanation": "200×0.03=6 个单位每期。",
     "errorTag": "growth_models",
     "errorLabel": "国内生产总值预测与逻辑斯谛增长",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别模型 Y′ = gY（指数增长模型）把 GDP 的瞬时增长量 Y′ 表达为当前水平 Y 与瞬时增长率 g 的乘积",
+        "text": "这里的 Y′ 就是 dY/dt（每期增加的绝对量），而 g = Y′/Y 才是相对百分比增长率。",
+        "formula": "Y'=gY"
+      },
+      {
+        "change": "把百分比形式（或小数形式）的 g = 0.03 与当前水平 Y = 200 对齐代入",
+        "text": "若题目给的是百分数 3%，一定要先除以 100 换成小数 0.03 再相乘，否则会放大 100 倍。",
+        "formula": "Y'=0.03\\times 200"
+      },
+      {
+        "change": "计算乘积 200 × 0.03 = 6",
+        "text": "注意这题问的是瞬时增长“量” Y′ = 6（单位每期），而不是下一期经过整整一期指数复利后的总增量。",
+        "formula": "200\\times 0.03=6"
+      }
+    ],
+    "teaching": {
+      "target": "在常数比例增长模型 Y′ = gY 中分清“相对增长率 g”与“瞬时绝对增长量 Y′”，并熟练将百分率化为小数计算。",
+      "prerequisites": [
+        "区分变化量 dY/dt 与相对变化率 (dY/dt)/Y",
+        "知道常数相对增长率模型 Y′ = gY 的解为无上限指数增长函数 Y(t) = Y₀e^{gt}"
+      ],
+      "strategy": "gdp-exponential-instant-rate-p114",
+      "referenceAnswer": 6,
+      "solution": "\\begin{gathered}Y'=gY=0.03\\times 200=6\\end{gathered}",
+      "solutionExplanation": "在连续指数增长模型 Y′ = gY 中，瞬时增长量等于瞬时相对增长率 g 与当前存量 Y 的乘积，代入 g = 0.03、Y = 200 得 Y′ = 6。",
+      "steps": [
+        {
+          "id": "p114-1",
+          "goal": "第一步：区分“瞬时变化量 Y′”与“相对增长率 g”",
+          "plain": "新闻里常说“GDP 年增长率 3%”，对应的正是比例常数 g = 0.03。指数增长模型 Y′ = gY 把它翻译成微分方程：左边 Y′ = dY/dt 是每期实打实涨了多少“绝对数量”，右边则是百分比乘上当前的基数规模 Y。别把 g 和 Y′ 两个概念搞混！",
+          "formula": "g=\\frac{Y'}{Y}\\iff Y'=gY",
+          "detail": "从量纲上看：Y 的单位是经济总额（元），g 的单位是 1/期，乘在一起 Y′ 的单位恰好是“元/期”。",
+          "check": {
+            "prompt": "在连续指数增长微分方程 Y′ = gY 中，符号 g 和 Y′ 各自代表的经济含义是？",
+            "choices": [
+              "g 是瞬时增长量，Y′ 是相对增长率",
+              "g 是相对增长率，Y′ 是每期的瞬时增长量 dY/dt",
+              "g 和 Y′ 都表示总产出水平"
+            ],
+            "correct": 1,
+            "feedback": [
+              "反了！Y′ 才是导数（增量变化率 dY/dt），g = Y′/Y 是相对增长比率。",
+              "对！相对变化率 g 乘上基数 Y，得到的 Y′ 就是当期瞬时增长量。",
+              "总产出水平由函数 Y(t) 本身表示，而带撇的 Y′ 表示变化快慢。"
+            ],
+            "prerequisite": "把方程改写为 g = Y′/Y，对照分子分母理解“相对”与“绝对”。"
+          }
+        },
+        {
+          "id": "p114-2",
+          "goal": "第二步：算出瞬时增长量并理解它与无上限指数解的联系",
+          "plain": "代入 g = 0.03 和 Y = 200，乘法非常直接。不过顺着这颗好奇心多想半步：如果按连续指数模型 Y′ = gY 一直跑下去，当时间推进到 t 时 Y(t) 的解析表达式长什么样？它与有限容量的逻辑斯谛模型有何本质不同？",
+          "formula": "\\begin{gathered}Y'=0.03\\times 200=6\\\\[4pt]\\text{方程通解：}Y(t)=Y_0e^{gt}\\end{gathered}",
+          "detail": "若某问题给定增长率为“3%”，计算时必须写成 0.03，切忌直接乘 3；由于此模型不含容量限制 (1 − Y/K)，故属于纯粹指数增长。",
+          "check": {
+            "prompt": "假如初始时刻 t = 0 时经济总量 Y(0) = 200 且满足 Y′ = 0.03Y，下面哪条公式给出了任意时刻 t ≥ 0 的精确产出 Y(t)？",
+            "choices": [
+              "Y(t) = 200e^{0.03t}",
+              "Y(t) = 200 + 0.03t",
+              "Y(t) = 200(1 − e^{-0.03t})"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！dY/Y = 0.03 dt 分离变量积分再定初值，正是指数复利增长 200e^{0.03t}。",
+              "200 + 0.03t 的导数是常数 0.03，不是 0.03Y。",
+              "当 t 增大时这会趋向于 200 上限，符合一阶线性回归而不符合持续复利增长。"
+            ],
+            "prerequisite": "分离变量求解 Y′ = 0.03Y 并满足 Y(0) = 200。"
+          }
+        },
+        {
+          "id": "p114-3",
+          "goal": "第三步：用同一关系式算新规模与新增长率下的瞬时增长量",
+          "plain": "现在把基数调成 Y = 300，增长率调成 g = 0.04（即 4%），直接由比例乘法算出此时的 GDP 瞬时增长量。",
+          "formula": "\\begin{gathered}Y'=0.04\\times 300=12\\end{gathered}",
+          "detail": "在连续复利下，经过整 1 期后的实际增长量为 300(e^{0.04} − 1) ≈ 12.24，略大于起点的瞬时增速 12。",
+          "transfer": {
+            "prompt": "迁移练习：根据下面的连续指数增长模型与当期参数，求 GDP 的瞬时增长量 Y′：",
+            "promptFormula": "\\begin{gathered}Y=300,\\quad g=0.04\\\\[4pt]Y'=gY\\end{gathered}",
+            "answer": 12,
+            "signFeedback": "规模 Y = 300 与增长率 g = 0.04 都是正数，正数相乘结果必定为正。",
+            "remediation": "先确认 0.04 已经是小数形式的相对增长率，再用比例关系 Y′ = gY 把当期水平与增长率相乘即可。",
+            "solution": "Y'=gY=0.04\\times 300=12"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p115",
@@ -348,7 +1873,96 @@
     "explanation": "在 P=50 取最大值 0.4×50×0.5=10。",
     "errorTag": "growth_models",
     "errorLabel": "国内生产总值预测与逻辑斯谛增长",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "把增长速度 P′ 看成当前存量 P 的二次函数：f(P) = 0.4P(1 − P/100)",
+        "text": "这个二次速率多项式在 P = 0 与环境容量 P = K = 100 两端都等于 0，图像开口向下。",
+        "formula": "\\begin{gathered}P'=0.4P\\left(1-\\frac{P}{100}\\right)\\\\[4pt]=-0.004P^2+0.4P\\end{gathered}"
+      },
+      {
+        "change": "由速率二次函数的对称轴（或令 df/dP = 0）确定其最大值点（顶点）在 P* = K/2 = 50",
+        "text": "注意区分：P* = 50 是速率多项式 f(P) 自身的抛物线顶点（最大化点）；由于 P″ = f′(P)·P′，在解曲线 P(t) 上恰好因此出现时间二阶导变号（S 形曲线拐点），但 P* = 50 本身是 f(P) 的顶点而不是 f(P) 的拐点。",
+        "formula": "P^*=\\frac{K}{2}=\\frac{100}{2}=50"
+      },
+      {
+        "change": "把 P* = 50 代入速度式计算最大增速：0.4 × 50 × (1 − 0.5) = 10",
+        "text": "也可以记住通用结论：逻辑斯谛最大增长速度恒等于 rK/4 = 0.4×100/4 = 10。",
+        "formula": "P'_{\\max}=0.4\\times 50\\times\\frac{1}{2}=10"
+      }
+    ],
+    "teaching": {
+      "target": "将逻辑斯谛方程的右端视为关于存量 P 的开口向下抛物线 f(P)，准确定位速率多项式的顶点/最大值点 P* = K/2 并算出最大增速 rK/4（同时理清它与解曲线 P(t) 拐点的区别）。",
+      "prerequisites": [
+        "知道逻辑斯谛方程 P′ = rP(1 − P/K) 中 r 为内在增长率、K 为环境承载容量",
+        "会用对称轴或对 P 求导令零求开口向下二次函数 f(P) 的顶点最大值"
+      ],
+      "strategy": "logistic-max-growth-rate-half-k-p115",
+      "referenceAnswer": 10,
+      "solution": "\\begin{gathered}K=100\\implies P^*=\\frac{K}{2}=50\\\\[4pt]P'_{\\max}=0.4\\times 50\\times 0.5=10\\end{gathered}",
+      "solutionExplanation": "将增速 f(P) = 0.4P(1 − P/100) 看作以 P 为自变量的开口向下抛物线，零点为 0 与 100，故速率多项式在顶点（argmax）P* = 50 处取得最大值 0.4 × 50 × 0.5 = 10。",
+      "steps": [
+        {
+          "id": "p115-1",
+          "goal": "第一步：把速率 P′ = f(P) 看成开口向下的抛物线，找出顶点 P*",
+          "plain": "题目问的是“最大增长速度”——注意！这问的不是环境能养活多少总人口（那是容量 K = 100），而是数量 P 涨得最快的那一瞬间速度有多大！把 f(P) = 0.4P(1 − P/100) 当成以 P 为横坐标的二次函数：在 P = 0 时基数为零所以增速是 0，顶到满容 P = 100 时资源耗尽增速也回到 0。猜猜看这条速率抛物线的顶点（最大值点）正对着哪个 P 值？",
+          "formula": "\\begin{gathered}f(P)=0.4P\\left(1-\\frac{P}{100}\\right)\\\\[4pt]\\text{零点 }0,\\,100\\implies P^*=50\\end{gathered}",
+          "detail": "概念辨析：P* = 50 是速率抛物线 f(P) 的顶点（argmax，即 f′(P*) = 0 且 f″(P*) < 0）；把 P(t) 看成时间 t 的 S 形解曲线时，因为 d²P/dt² = f′(P)P′，此时恰好也是解曲线 P(t) 经过高度 50 处的拐点，二者对象不同不可混为一谈。",
+          "check": {
+            "prompt": "在逻辑斯谛方程 P′ = rP(1 − P/K)（0 ≤ P ≤ K，r > 0）中，速率多项式 f(P) 达到最大值时对应的顶点（argmax）P* 是多少？",
+            "choices": [
+              "P* = K（容量上限）",
+              "P* = K/2（容量的一半）",
+              "P* = 0（初始点）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 P = K 时括号 1 − P/K = 0，种群增长已经彻底停滞，速度降为 0。",
+              "对！两个零点 0 和 K 的正中点 P* = K/2 正是速率抛物线的对称轴顶点，此时增速最快。",
+              "P = 0 时虽然资源充裕，但基数为 0，所以 P′ = 0。"
+            ],
+            "prerequisite": "找出抛物线 f(P) = rP(1 − P/K) 两个零点的平均数作为顶点横坐标。"
+          }
+        },
+        {
+          "id": "p115-2",
+          "goal": "第二步：导出最大增长率 rK/4，防止把顶点 P* = K/2 当成答案本身",
+          "plain": "确定了高峰在速率抛物线的顶点 P* = 50 之后，千万别急着交 50——50 是“达到最快速度时的规模 P*”，题目问的是“最大增长速度 P′ 本身”！把它代回公式里乘一乘，你还能顺便发现一个极其优美的万能公式。",
+          "formula": "\\begin{gathered}P'_{\\max}=r\\cdot\\frac{K}{2}\\cdot\\left(1-\\frac{1}{2}\\right)=\\frac{rK}{4}\\\\[4pt]=\\frac{0.4\\times 100}{4}=10\\end{gathered}",
+          "detail": "生物资源捕捞管理中，常把资源存量维持在速率抛物线顶点 P* = K/2 附近以获得最大持续可捕捞产量 rK/4。",
+          "check": {
+            "prompt": "假设容量 K 依然是 100，若一个物种初始时数量超过容量达到 P = 120（在模型适用域外延思考），此时方程 P′ = 0.4P(1 − P/100) 给出的变化率方向是？",
+            "choices": [
+              "正值（继续高速增长）",
+              "零（恰好停在 120）",
+              "负值（数量随时间下降回到 100）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "1 − 120/100 = −0.2 < 0，乘上正的 0.4P 会得到负数而不是正数。",
+              "只有在平衡点 P = 0 或 P = 100 处 P′ 才等于零。",
+              "找对了！超过承载极限 100 时资源不足，P′ < 0 促使种群回落向平衡上限 K = 100。"
+            ],
+            "prerequisite": "把 P = 120 代入因子 (1 − P/100) 判断正负号。"
+          }
+        },
+        {
+          "id": "p115-3",
+          "goal": "第三步：利用 rK/4 或顶点代入法计算新参数逻辑斯谛模型的最大速度",
+          "plain": "换一个内在增长率更旺的模型：把 r 提高到 0.6，容量 K 保持 100 不变。先找出速率二次函数的顶点 P*（千万别把 P* 本身直接填进答案！），再代入算出最大增长速度 P′_max。",
+          "formula": "\\begin{gathered}P^*=\\frac{100}{2}=50\\\\[4pt]P'_{\\max}=0.6\\times 50\\times 0.5=15\\end{gathered}",
+          "detail": "也可直接用速率抛物线峰值公式 rK/4 = 0.6 × 100 / 4 = 15 快速核对。",
+          "transfer": {
+            "prompt": "迁移练习：求下面逻辑斯谛增长模型的最大增长速度：",
+            "promptFormula": "\\begin{gathered}P'=0.6P\\left(1-\\frac{P}{100}\\right)\\\\[4pt]0\\le P\\le 100\\end{gathered}",
+            "answer": 15,
+            "signFeedback": "大小对了，但要注意符号：在区间 [0, 100] 内 P 与 (1 − P/100) 都非负，因此最大增长速度必定大于零。",
+            "remediation": "先由对称轴算出速率抛物线达到最高点时的容量位置 P* = K/2，再把 P* 代回右端或直接用峰值公式 rK/4 计算最大增速。",
+            "solution": "\\begin{gathered}P^*=\\frac{100}{2}=50\\\\[4pt]P'_{\\max}=0.6\\times 50\\times 0.5=15\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p116",
@@ -365,7 +1979,99 @@
     "explanation": "解 12=0.3C 得 40。",
     "errorTag": "rate_and_pollution_models",
     "errorLabel": "无风险利率与污染累积模型",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别稳定存量（平衡状态）的数学含义：存量不再变化，即 C′ = 0",
+        "text": "方程 C′ = 12 − 0.3C 表示污染存量的净变化率等于“恒定排放输入 12”减去“按存量比例自然降解清除 0.3C”。",
+        "formula": "\\text{稳定存量}\\iff C'=0"
+      },
+      {
+        "change": "令净变化率为零：12 − 0.3C = 0",
+        "text": "物理直观上就是“每秒钟排进来的污染物恰好等于每秒钟清除掉的污染物”。",
+        "formula": "12-0.3C=0\\implies 0.3C=12"
+      },
+      {
+        "change": "解出稳定存量 C* = 12 / 0.3 = 40",
+        "text": "小数除法时把分子分母同乘 10 变成 120 ÷ 3 = 40，不要算成 4 或 3.6。",
+        "formula": "C^*=\\frac{12}{0.3}=\\frac{120}{3}=40"
+      }
+    ],
+    "teaching": {
+      "target": "掌握线性存量模型 C′ = I − kC 的平衡点与稳定收敛机制：令净变化率为零即得“输入 = 清除”稳态值 I/k。",
+      "prerequisites": [
+        "知道动态系统的平衡态（稳态）对应变化率为零 C′ = 0",
+        "会处理带小数除法的线性方程并检验长期稳定性"
+      ],
+      "strategy": "pollution-steady-state-equilibrium-p116",
+      "referenceAnswer": 40,
+      "solution": "\\begin{gathered}C'=0\\implies 12-0.3C=0\\\\[4pt]\\implies C^*=\\frac{12}{0.3}=40\\end{gathered}",
+      "solutionExplanation": "当污染存量处于稳定平衡时变化率 C′ = 0，即排放率 12 等于清除率 0.3C，解得稳定污染存量为 12 / 0.3 = 40。",
+      "steps": [
+        {
+          "id": "p116-1",
+          "goal": "第一步：把“稳定存量”翻译成数学等式 C′ = 0",
+          "plain": "湖泊里每天稳定倒进 12 吨污染物，同时湖水按当前总存量 C 的 30% 速度降解净化（即 0.3C）。净变化速度 C′ = 12 − 0.3C。什么时候湖里的污染存量既不增加也不减少、保持稳定？正是新排进来的和清走的打平手的时候！",
+          "formula": "\\begin{gathered}C'=0\\iff 12-0.3C=0\\\\[4pt]\\text{（输入速率 = 清除速率）}\\end{gathered}",
+          "detail": "注意看这里变量 C(t) 代表污染物存量，而不是一阶线性方程中常见的任意常数 C！符号含义要从模型本身读取。",
+          "check": {
+            "prompt": "在污染累积方程 C′ = 12 − 0.3C 中，“稳定存量”对应的准确数学条件是？",
+            "choices": [
+              "存量本身 C = 0",
+              "变化率 C′ = 0（输入 12 与清除 0.3C 平衡）",
+              "时间 t = 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "每天都在持续排污 12，存量不可能稳定在 0。",
+              "对！存量不再随时间变化，意味着时间导数 C′(t) = 0。",
+              "t = 0 是初始时刻，稳定存量是指任意时刻（或 t → ∞）维持不变的平衡值。"
+            ],
+            "prerequisite": "记住平衡态的定义是状态量不再随时间变化（导数为零）。"
+          }
+        },
+        {
+          "id": "p116-2",
+          "goal": "第二步：算准小数除法并确认初值高低不同时都会收向稳态",
+          "plain": "算出 0.3C = 12 时手算小数除法别粗心：把 12 ÷ 0.3 写成 120 ÷ 3 就绝对不会把 40 错算成 4。再想一想：如果今天湖里污染只有 C(0) = 10，或者已经超标到 C(0) = 60，随着时间推移都会往稳态走吗？",
+          "formula": "\\begin{gathered}0.3C=12\\implies C^*=40\\\\[4pt]C(t)=40+(C_0-40)e^{-0.3t}\\end{gathered}",
+          "detail": "因为清除率系数 −0.3 < 0，无论初始存量 C₀ 高于还是低于 40，指数项都会衰减归零，使存量长期逼近 40。",
+          "check": {
+            "prompt": "若某时刻湖泊中的污染存量 C = 50（高于稳态 40），此时模型 C′ = 12 − 0.3C 预示污染存量接下来会如何变化？",
+            "choices": [
+              "C′ = −3 < 0，存量逐步下降并趋向 40",
+              "C′ > 0，存量继续增加到无穷",
+              "立即跳变到 40"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！C = 50 时清除率 0.3×50 = 15 超过排放率 12，净变化率 −3 为负，存量逐渐回落到 40。",
+              "只有在低于稳态 40 时净变化率才为正，高于 40 时清除速度比排放更快。",
+              "微分方程描述的是连续平滑变化，需要时间以指数方式渐近逼近 40。"
+            ],
+            "prerequisite": "把 C = 50 直接代入右端 12 − 0.3C 计算符号。"
+          }
+        },
+        {
+          "id": "p116-3",
+          "goal": "第三步：用“输入 = 清除”求新排放与新降解系数下的稳态存量",
+          "plain": "把排放速率调到 15，清除比例提高到 0.5（即 50%），再次令输入速率等于清除速率，求新的稳定污染存量。",
+          "formula": "\\begin{gathered}15-0.5C=0\\\\[4pt]\\implies C^*=\\frac{15}{0.5}=30\\end{gathered}",
+          "detail": "排放加了一点点（12 → 15），但由于降解效率提高（0.3 → 0.5），稳态污染存量反而降到了 30。",
+          "transfer": {
+            "prompt": "迁移练习：求下面污染累积模型中的稳定污染存量：",
+            "promptFormula": "C'=15-0.5C",
+            "answer": 30,
+            "signFeedback": "大小对了，但污染物存量不可能为负！稳态时输入速率 15 与清除速率 0.5C 相等，商必须是正数。",
+            "remediation": "先令变化率 C′ = 0 建立“排放输入 = 清除率 × 存量”方程，再用输入除以清除系数 0.5 求解稳态存量。",
+            "solution": "\\begin{gathered}C'=0\\implies 15-0.5C=0\\\\[4pt]\\implies C=\\frac{15}{0.5}=30\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p117",
@@ -382,7 +2088,96 @@
     "explanation": "乘回归系数 1/2，得到 0.01。",
     "errorTag": "rate_and_pollution_models",
     "errorLabel": "无风险利率与污染累积模型",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "识别模型为均值回归方程：r′(t) = κ(θ − r(t))，目标求初始时刻 t = 0 的瞬时变化率 r′(0)",
+        "text": "这里不需要先解出通解 r(t) 再求导！直接把 t = 0 的初始利率 r(0) = 0.02 代入方程右端即可。",
+        "formula": "r'(0)=\\frac{1}{2}\\bigl(0.04-r(0)\\bigr)"
+      },
+      {
+        "change": "先算括号内“长期目标利率 − 当前初始利率”的差距",
+        "text": "注意是目标 0.04 减去当前 0.02，得到正的回归差距 +0.02（表示当前偏低，利率将往上回升）。",
+        "formula": "0.04-0.02=0.02"
+      },
+      {
+        "change": "将差距乘以回归速度系数 1/2，得 r′(0) = 0.01",
+        "text": "注意保留正确的小数位数：0.02 的一半是 0.01，不是 0.1。",
+        "formula": "r'(0)=\\frac{1}{2}\\times 0.02=0.01"
+      }
+    ],
+    "teaching": {
+      "target": "在均值回归利率模型 r′ = κ(θ − r) 中，学会直接把当前状态值代入右端读出瞬时调整速度，理解正负号对应的上下拉回方向。",
+      "prerequisites": [
+        "知道一阶微分方程本身的右端就给出任意时刻的瞬时导数值",
+        "能准确计算两位小数减法并乘以简单分数"
+      ],
+      "strategy": "mean-reversion-rate-initial-slope-p117",
+      "referenceAnswer": 0.01,
+      "solution": "\\begin{gathered}r'(0)=\\frac{1}{2}\\bigl(0.04-r(0)\\bigr)\\\\[4pt]=\\frac{1}{2}(0.04-0.02)=0.01\\end{gathered}",
+      "solutionExplanation": "不必先求解函数 r(t)，直接把初始条件 r(0) = 0.02 代入微分方程右端即得初始变化率 r′(0) = (1/2)(0.04 − 0.02) = 0.01。",
+      "steps": [
+        {
+          "id": "p117-1",
+          "goal": "第一步：看穿“不用先解整个函数”，直接由初值代入右端算初始斜率",
+          "plain": "拿到微分方程 r′ = (1/2)(0.04 − r) 和初值 r(0) = 0.02，想求 t = 0 时刻的变化率 r′(0)，难道必须乘积分因子解出 r(t) 再求导吗？完全多此一举！微分方程本身就是一台“由当前值算斜率”的机器，直接把 r(0) 喂进去，右边吐出来的就是 r′(0)！",
+          "formula": "\\begin{gathered}r'(0)=\\frac{1}{2}\\bigl(0.04-r(0)\\bigr)\\\\[4pt]=\\frac{1}{2}(0.04-0.02)\\end{gathered}",
+          "detail": "这种“直接代入求斜率”正是方向场、欧拉折线数值法以及经济均值回归模型最常用的视角。",
+          "check": {
+            "prompt": "为什么在求初始变化率 r′(0) 时，根本不需要先算出通解 r(t)？",
+            "choices": [
+              "因为一阶微分方程右端本身就用当前函数值 r 表达了导数 r′",
+              "因为线性方程的导数永远是常数",
+              "因为初值点处的导数规定等于 r(0) 自身"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！只要知道某时刻的状态 r(t₀)，代入方程右端立即得到该时刻的精确导数 r′(t₀)。",
+              "随着 r(t) 逼近 0.04，变化率 r′(t) 会逐渐衰减到 0，并不是常数。",
+              "r′(0) 并不等于 r(0)，而是由方程右端 (1/2)(0.04 − r(0)) 决定。"
+            ],
+            "prerequisite": "对照方程 r′ = (1/2)(0.04 − r) 的左右两端含义。"
+          }
+        },
+        {
+          "id": "p117-2",
+          "goal": "第二步：核对小数位数与“均值回归”拉回方向",
+          "plain": "算出 0.04 − 0.02 = 0.02 后除以 2，小数点一定要看齐两位小数！接着从金融直觉确认一下符号合理性：长期均衡利率是 4%（0.04），现在只有 2%（0.02），所以短期利率一定会往上爬（变化率为正）。如果现在利率偏高呢？",
+          "formula": "\\begin{gathered}r'(0)=\\frac{1}{2}\\times 0.02=0.01\\\\[4pt]\\text{长期均衡：}r^*=0.04\\end{gathered}",
+          "detail": "此模型的解析解是 r(t) = 0.04 − 0.02e^{-0.5t}，求导 r′(t) = 0.01e^{-0.5t}，在 t = 0 处恰好为 0.01。",
+          "check": {
+            "prompt": "如果在另一笔观察中，初始利率高达 r(0) = 0.06（高于长期均衡水平 0.04），那么方程 r′ = (1/2)(0.04 − r) 算出的 r′(0) 是正还是负？",
+            "choices": [
+              "正值（+0.01），利率将继续冲高",
+              "零（0），利率停留在 0.06",
+              "负值（−0.01），利率将被拉回下降"
+            ],
+            "correct": 2,
+            "feedback": [
+              "0.04 − 0.06 = −0.02 < 0，因此乘 1/2 后是负值，不会继续往上冲。",
+              "只有当 r = 0.04 时 r′ 才为零。",
+              "找对了！均值回归力总是把偏高的利率往下拉（负变化率），把偏低的利率往上拉（正变化率）。"
+            ],
+            "prerequisite": "将 r = 0.06 代入 0.5(0.04 − r) 计算符号和数值。"
+          }
+        },
+        {
+          "id": "p117-3",
+          "goal": "第三步：代新长期水平与初始利率算初始回归变化率",
+          "plain": "把长期均衡利率调成 0.07（7%），初始利率为 0.03（3%），回归速度仍为 1/2。记住两数相减后保留小数点位数再折半！",
+          "formula": "\\begin{gathered}r'(0)=\\frac{1}{2}(0.07-0.03)\\\\[4pt]=\\frac{1}{2}\\times 0.04=0.02\\end{gathered}",
+          "detail": "无论是输入 0.02 还是分数 1/50，系统都会按同等精确数值判分。",
+          "transfer": {
+            "prompt": "迁移练习：根据下面的利率均值回归模型与初值，求初始变化率 r′(0)：",
+            "promptFormula": "\\begin{gathered}r'=\\tfrac12(0.07-r)\\\\r(0)=0.03\\end{gathered}",
+            "answer": 0.02,
+            "signFeedback": "大小对了，但符号反了：初始利率 0.03 低于长期目标 0.07，括号内是目标减初值，利率将向上回升因此变化率为正。",
+            "remediation": "直接把初始状态 r(0) = 0.03 代入右端的回归公式，用长期目标减去当前值再乘以回归系数 1/2 即可。",
+            "solution": "\\begin{gathered}r'(0)=\\frac{1}{2}(0.07-0.03)\\\\[4pt]=\\frac{1}{2}\\times 0.04=0.02\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "p118",
