@@ -12677,7 +12677,100 @@
       "积分得 ye^(cos x) = 2x + C，故 y = e^(-cos x)(2x + C)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-sin",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 P(x) = −sin x（负号归 P(x)！），算出正积分因子 μ(x) = e^(cos x)",
+        "text": "方程已成标准形 y' + P(x)y = Q(x)，这里一次项系数 P(x) = −sin x 别漏负号！积分 ∫(−sin x)dx = +cos x（因为 (cos x)' = −sin x），于是积分因子 μ(x) = e^(cos x) 在整条实轴上恒正且恰与右端 e^(−cos x) 互为倒数！",
+        "formula": "\\begin{gathered}P(x)=-\\sin x\\\\[4pt]\\int(-\\sin x)\\,dx=\\cos x\\\\[4pt]\\mu(x)=e^{\\cos x}>0\\end{gathered}"
+      },
+      {
+        "change": "乘以 e^(cos x) 逆用乘积求导得 (y·e^(cos x))' = 2",
+        "text": "等号两端同乘 μ(x) = e^(cos x) 后，左端 (e^(cos x)y)' 展开正是 y'e^(cos x) − y(sin x)e^(cos x)，完全由链式与乘积法则包揽；右端指数完美抵消只剩常数 2，在实轴 ℝ 上一步积分出 ye^(cos x) = 2x + C。",
+        "formula": "\\begin{gathered}(ye^{\\cos x})'\\\\[4pt]=2e^{-\\cos x}e^{\\cos x}\\\\[4pt]\\implies(ye^{\\cos x})'=2\\\\[4pt]ye^{\\cos x}=2x+C\\end{gathered}"
+      },
+      {
+        "change": "回除以 e^(cos x) 得全域光滑通解 y = e^(−cos x)(2x + C)（含 C 在括号内）",
+        "text": "将 e^(cos x) 移到右端（等同于乘以 e^(−cos x)），务必把任意常数 C 一并放进括号写为 y = e^(−cos x)(2x + C)，否则 C 漏乘因子就不满足原方程！由于系数在整个 ℝ 上连续，对任意实初值皆存在唯一全域光滑特解。",
+        "formula": "\\begin{gathered}y=e^{-\\cos x}(2x+C)\\\\[4pt](x\\in\\mathbb{R},\\;C\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握一阶线性方程 y' − y sin x = 2e^(−cos x) 的积分因子法：认清 P(x) = −sin x 得正指数 μ(x) = e^(cos x)（严防 ∫(−sin x)dx 误带负号），利用指数互逆把右端化为常数并写出全域光滑通解 y = e^(−cos x)(2x + C)。",
+      "prerequisites": [
+        "区分不定积分 ∫(−sin x)dx = cos x + C 与 ∫cos x dx 的正负号",
+        "逆用乘积与链式法则将 μy' + μPy 收拢为 (μy)'，回除时保持常数 C 同乘 μ⁻¹"
+      ],
+      "strategy": "linear-integrating-factor-exp-cos-jc935-7-4-1-3",
+      "solution": "\\begin{gathered}P(x)=-\\sin x\\\\[4pt]\\mu(x)=e^{\\cos x}>0\\\\[4pt](ye^{\\cos x})'=2\\\\[4pt]ye^{\\cos x}=2x+C\\\\[4pt]y=e^{-\\cos x}(2x+C)\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "方程已处于一阶线性标准形 y' + P(x)y = Q(x)，其中 P(x) = −sin x, Q(x) = 2e^(−cos x) 在整条实轴 ℝ 上连续。计算积分因子得 μ(x) = e^(∫(−sin x)dx) = e^(cos x) > 0（务必核对 (cos x)' = −sin x，符号为正）。两边同乘 e^(cos x) 并逆用乘积求导公式，方程化为 (ye^(cos x))' = 2e^(−cos x)·e^(cos x) = 2。对 x 在 ℝ 上积分得 ye^(cos x) = 2x + C，最终两边乘以 e^(−cos x) 得全域光滑通解 y = e^(−cos x)(2x + C)（C ∈ ℝ，不存在奇异断点和丢失解；注意常数 C 必须留在括号内与 e^(−cos x) 相乘）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-3-1",
+          "goal": "第一步：算对 ∫(−sin x)dx = cos x 的符号，求出正积分因子 e^(cos x)",
+          "plain": "一阶线性方程里十有八九的丢分都栽在积分因子的正负号上！这里一次项系数 P(x) 带着减号是 −sin x，而 ∫sin x dx 才等于 −cos x，负负得正所以 ∫(−sin x)dx = +cos x！顺手求导验算一下：(e^(cos x))' = −sin x·e^(cos x)，系数分毫不差正巧撞上方程左端！",
+          "formula": "\\begin{gathered}y'+P(x)y=Q(x)\\\\[4pt]P(x)=-\\sin x\\\\[4pt]\\int P(x)\\,dx=\\cos x\\\\[4pt]\\mu(x)=e^{\\cos x}\\end{gathered}",
+          "detail": "口算验算规律：只要你乘上积分因子 μ(x) 后，求导 (μy)' = μy' + μ'y 中的 μ' 正好等于原方程里 y 的系数乘 μ，积分因子就绝对算对了！",
+          "check": {
+            "prompt": "求 y' − y sin x = 2e^(−cos x) 的积分因子 μ(x) 并验证乘法合并结果，完全正确的是？",
+            "choices": [
+              "P(x) = −sin x 得 ∫P(x)dx = cos x，故 μ(x) = e^(cos x)，方程化为 (ye^(cos x))' = 2",
+              "P(x) = −sin x 得 ∫P(x)dx = −cos x，故 μ(x) = e^(−cos x)，方程化为 (ye^(−cos x))' = 2e^(−2cos x)",
+              "P(x) = sin x 得 μ(x) = e^(sin x)，方程化为 (ye^(sin x))' = 2e^(sin x − cos x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！抓住了 ∫(−sin x)dx = +cos x 这一关键正号，并让右端指数当场约成干净的 2。",
+              "把 ∫sin x dx = −cos x 与 ∫(−sin x)dx 弄反了！若按 −cos x 求导会算出 (ye^(−cos x))' = e^(−cos x)(y' + y sin x)，跟原方程 −y sin x 符号截然相反。",
+              "把原函数代成了三角原样：P(x) 是 −sin x 本身（必须积分一次再放上指数），不是 sin x。"
+            ],
+            "prerequisite": "分别对 e^(cos x) 与 e^(−cos x) 求导，对比哪一项出现 −sin x 系数。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-3-2",
+          "goal": "第二步：对 (ye^(cos x))' = 2 积分并在回除时保住常数 C 的 e^(−cos x) 因子",
+          "plain": "右端乘过积分因子后只剩下纯常数 2，这简直是最贴心的礼物——直接积分就出 ye^(cos x) = 2x + C！紧接着只差最后一步回解 y：两边同时乘以 e^(−cos x) 时，常数 C 跟在括号里面一同乖乖乘上 e^(−cos x)，得 y = e^(−cos x)(2x + C)（千万别单独在外面傻傻写个 + C！）。",
+          "formula": "\\begin{gathered}ye^{\\cos x}=\\int 2\\,dx=2x+C\\\\[4pt]\\implies y=e^{-\\cos x}(2x+C)\\\\[4pt](x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "方程所有系数在实数轴 ℝ 上处处光滑连续、积分因子处处非零，故通解全域有效、任意常数 C 由一点初值即可唯一确定。",
+          "check": {
+            "prompt": "由 (ye^(cos x))' = 2 积分求得原方程在 ℝ 上的完整通解，书写与区间判断完全正确的是？",
+            "choices": [
+              "积分得 y = 2xe^(−cos x) + C，令 C = 0 可去掉未知因子",
+              "积分得 ye^(cos x) = 2x，回代通解必须写成 y = 2xe^(−cos x)",
+              "积分得 ye^(cos x) = 2x + C，两边乘 e^(−cos x) 得 y = e^(−cos x)(2x + C)（在 ℝ 上全域光滑）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "若在外面单写 + C，则 C 求导后仍会给 −y sin x 留出 −C sin x 残余项而不再是解！任意常数 C 必须乘上齐次通解基底 e^(−cos x)。",
+              "一阶微分方程的通解必须包含 1 个独立任意常数 C，丢掉 + C 就只剩下一条特解而漏掉了整族曲线。",
+              "对！常数 C 稳稳乘上 e^(−cos x)，全域光滑通解一步到位。"
+            ],
+            "prerequisite": "检查函数 y = e^(−cos x)(2x + C) 的齐次部分 Ce^(−cos x) 是否满足 y' − y sin x = 0。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-3-3",
+          "goal": "第三步：换成 cos(πx) 指数迁移求解初值问题 y(0) = 3 并算 e·y(1/2)",
+          "plain": "把三角风向转一下试身手：求解 y' + πy cos(πx) = 4e^(−sin(πx))，并加初值 y(0) = 3。先算出 ∫π cos(πx)dx = +sin(πx)（看清是加号哦！），乘上正积分因子 μ(x) = e^(sin(πx)) 后右端又一次完美缩成常数 4！积分定出 C 再代入 x = 1/2 乘上 e，恰好消掉 e^(−1) 露出干净整数！",
+          "formula": "\\begin{gathered}P(x)=\\pi\\cos(\\pi x)\\\\[4pt]\\mu(x)=e^{\\sin(\\pi x)}\\\\[4pt]\\implies(ye^{\\sin(\\pi x)})'=4\\\\[4pt]y=e^{-\\sin(\\pi x)}(4x+C)\\end{gathered}",
+          "detail": "因 x ∈ ℝ 上指数与余弦系数全光滑，由 y(0) = 3 可唯一确定全域特解并在 x = 1/2 处连续光滑取值。",
+          "transfer": {
+            "prompt": "迁移练习：求下列一阶线性初值问题在 ℝ 上的特解，并计算 e · y(1/2)：",
+            "promptFormula": "\\begin{gathered}y'+\\pi y\\cos(\\pi x)\\\\[4pt]=4e^{-\\sin(\\pi x)}\\\\[4pt]y(0)=3\\\\[4pt]e\\cdot y\\!\\left(\\frac{1}{2}\\right)=?\\end{gathered}",
+            "answer": 5,
+            "signFeedback": "数值大小算对了，但符号判反了！由初值 y(0) = 3 定出线性因子为正数，当 x = 1/2 时 4x + 3 > 0 且指数因子恒严格为正，乘上正数 e 后结果必为正数。",
+            "remediation": "先对一次项系数 P(x) = π cos(πx) 积分求正积分因子 μ(x) = e^(sin(πx))；两边同乘并将左端写为 (ye^(sin(πx)))' = 4 积分出通解 y = e^(−sin(πx))(4x + C)，先代入 x = 0（注意 sin 0 = 0！）定出积分常数 C，最后令 x = 1/2（sin(π/2) = 1）并乘上 e 抵消指数即可。",
+            "solution": "\\begin{gathered}\\mu(x)=e^{\\sin(\\pi x)}\\\\[4pt](ye^{\\sin(\\pi x)})'=4\\\\[4pt]y=e^{-\\sin(\\pi x)}(4x+C)\\\\[4pt]y(0)=3\\implies C=3\\\\[4pt]e\\cdot y\\!\\left(\\frac{1}{2}\\right)\\\\[4pt]=e\\cdot e^{-1}(2+3)=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-4",
@@ -12703,7 +12796,101 @@
       "积分得 y/sin x = 2 sin x + C，故 y = 2 sin²x + C sin x。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-cot",
+      "integral-cos",
+      "quotient"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别奇点 x = kπ（cot x 间断），在单个区间 (kπ, (k+1)π) 上求得 μ(x) = 1/sin x",
+        "text": "由于 cot x = cos x / sin x 在所有 x = kπ（k ∈ ℤ）处没有定义，原方程自然只在每个开区间 (kπ, (k+1)π) 上合法。先算 ∫(−cot x)dx = −ln|sin x|；因为在单一开区间内 sin x 恒正或恒负不改号，去掉绝对值直接取正负统一的 μ(x) = 1/sin x 完全等价！",
+        "formula": "\\begin{gathered}x\\in(k\\pi,(k+1)\\pi)\\\\[4pt]\\int(-\\cot x)\\,dx\\\\[4pt]=-\\ln|\\sin x|\\\\[4pt]\\implies\\mu(x)=\\frac{1}{\\sin x}\\end{gathered}"
+      },
+      {
+        "change": "同乘 1/sin x 按商求导收拢为 (y/sin x)' = (sin 2x)/sin x = 2 cos x",
+        "text": "乘上 1/sin x 后正好直接对照商求导法则：(y/sin x)' = (y' sin x − y cos x)/sin²x = (1/sin x)(y' − y cot x)！紧接着右端请出二倍角公式 sin 2x = 2 sin x cos x，分母里的 sin x 刷地一下约得干干净净，只剩极其亲切的 2 cos x！",
+        "formula": "\\begin{gathered}\\left(\\frac{y}{\\sin x}\\right)'=\\frac{\\sin 2x}{\\sin x}\\\\[4pt]=\\frac{2\\sin x\\cos x}{\\sin x}=2\\cos x\\end{gathered}"
+      },
+      {
+        "change": "积分得通解 y = 2 sin²x + C sin x（各区间常数为独立 C），留意延拓特性",
+        "text": "积分得 y/sin x = 2 sin x + C，两边同乘 sin x 时一定别漏乘常数项：y = 2 sin²x + C sin x！原方程在每个开区间 (kπ, (k+1)π) 上各自允许独立常数 C；至于去分母形式 y' sin x − y cos x = sin x sin 2x，则要求跨过 kπ 光滑 C¹ 延拓时两侧必须取同一常数 C。",
+        "formula": "\\begin{gathered}\\frac{y}{\\sin x}=2\\sin x+C\\\\[4pt]\\implies y=2\\sin^2x+C\\sin x\\\\[4pt]x\\in(k\\pi,(k+1)\\pi)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含奇点的余切线性方程 y' − y cot x = sin 2x 中熟练应用积分因子 μ = 1/sin x（严格记牢 ∫cot x dx = +ln|sin x|）与倍角约分 sin 2x / sin x = 2 cos x，掌握多区间 (kπ, (k+1)π) 各自独立的通解 y = 2 sin²x + C sin x 及通分后的 C¹ 跨零粘合规律。",
+      "prerequisites": [
+        "区分 ∫cot x dx = ln|sin x| + C 与 ∫tan x dx = −ln|cos x| + C 及商求导 (y/sin x)' 检验",
+        "依据 cot x 极点 x = kπ 划分最大存在开区间 (kπ, (k+1)π)"
+      ],
+      "strategy": "linear-cot-double-angle-domain-jc935-7-4-1-4",
+      "solution": "\\begin{gathered}x\\in(k\\pi,(k+1)\\pi)\\;(k\\in\\mathbb{Z})\\\\[4pt]\\mu(x)=e^{-\\ln|\\sin x|}\\sim\\frac{1}{\\sin x}\\\\[4pt]\\left(\\frac{y}{\\sin x}\\right)'=\\frac{\\sin 2x}{\\sin x}\\\\[4pt]=2\\cos x\\\\[4pt]\\frac{y}{\\sin x}=2\\sin x+C\\\\[4pt]y=2\\sin^2x+C\\sin x\\end{gathered}",
+      "solutionExplanation": "因为余切函数 cot x = cos x / sin x 在 x = kπ（k ∈ ℤ）处无定义，方程在每个不含端点的开区间 (kπ, (k+1)π) 上分别成为标准一阶线性方程。取积分因子 e^(−∫cot x dx) = e^(−ln|sin x|) = 1/|sin x|；在单一开区间内 sin x 保号不变，去掉绝对值取 μ(x) = 1/sin x 完全等价。乘以 1/sin x 后利用商求导法则整理为 (y/sin x)' = (y' sin x − y cos x)/sin²x = (sin 2x)/sin x = 2 cos x（应用倍角公式 sin 2x = 2 sin x cos x 约分）。积分得 y/sin x = 2 sin x + C，两边同乘 sin x 即得通解 y = 2 sin²x + C sin x（各开区间 (kπ, (k+1)π) 内常数 C 可各自独立选取）。若改写为去分母整式方程 y' sin x − y cos x = sin x sin 2x，则它在 kπ 处强制 y(kπ) = 0 并通过导数 y'(kπ) = (−1)^k C 使只有相邻区间取相同 C 才能构成全域 C¹ 光滑延拓。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-4-1",
+          "goal": "第一步：厘清奇点 x = kπ 并算对 μ(x) = 1/sin x，借商求导与二倍角约分化简",
+          "plain": "最容易看花眼的是 ∫cot x dx 的符号：因为 cot x = (cos x)/(sin x) = (sin x)'/sin x，它自带正号积出 +ln|sin x|；但本题 y 前面是个负号 −cot x，所以积分指数变成 −ln|sin x|，倒下来 μ(x) 刚好等于 1/sin x（在 sin x 不换号的单一区间 (kπ, (k+1)π) 上无需再带绝对值）！一乘上去右端 2 sin x cos x 立刻跟分母约掉！",
+          "formula": "\\begin{gathered}\\int(-\\cot x)\\,dx\\\\[4pt]=-\\ln|\\sin x|\\\\[4pt]\\implies\\mu(x)=\\frac{1}{\\sin x}\\\\[4pt]\\left(\\frac{y}{\\sin x}\\right)'=2\\cos x\\end{gathered}",
+          "detail": "对 (y/sin x) 直接用商法则验证：(y/sin x)' = (y' sin x − y cos x)/sin²x = (1/sin x)(y' − y cot x)，说明当 sin x ≠ 0 时绝对值确可在单一区间内省去且符号分毫不差。",
+          "check": {
+            "prompt": "化简 y' − y cot x = sin 2x 时，关于奇点域、积分因子与右端化简完全正确的是？",
+            "choices": [
+              "因 ∫(−cot x)dx = +ln|sin x|，积分因子为 sin x，化为 (y sin x)' = sin x sin 2x",
+              "因 cot x 在 x = kπ 无定义，在每个开区间 (kπ, (k+1)π) 上取 μ(x) = 1/sin x，化为 (y/sin x)' = 2 cos x",
+              "积分因子 1/sin x 仅对 x > 0 成立，与倍角约分后右端应得 2 sin x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏看了方程里 y cot x 前面的减号！∫(−cot x)dx = −ln|sin x| 而非 +ln|sin x|；若误乘 sin x，左端求导会得出 (y sin x)' = sin x (y' + y cot x)，反号了。",
+              "对！既找对了减号对应倒数积分因子 1/sin x，又严格限定在保号开区间并使用倍角公式消去了分母 sin x。",
+              "sin 2x = 2 sin x cos x 约去 sin x 后剩下的是 2 cos x，而不是 2 sin x；且只要避开全体整数倍 π 的点，在正负轴所有区间都能统一采用 1/sin x。"
+            ],
+            "prerequisite": "回顾 (ln|sin x|)' = cot x 并展开 sin 2x / sin x。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-4-2",
+          "goal": "第二步：积分写全 y = 2 sin²x + C sin x 并理解分区间 C 与全域延拓差异",
+          "plain": "从 (y/sin x)' = 2 cos x 积分得到 y/sin x = 2 sin x + C 后，把 sin x 乘回右边千万盯紧两点：第一，2 sin x·sin x = 2 sin²x（别算成了 sin 2x！）；第二，任意常数 C 也要一齐乘上 sin x 写成 + C sin x！还记得多区间规律吗？因为原方程在 x = kπ 截断，每个 (kπ, (k+1)π) 上的 C 可以彼此独立取不同数值哦！",
+          "formula": "\\begin{gathered}\\frac{y}{\\sin x}=2\\sin x+C\\\\[4pt]\\implies y=2\\sin^2x+C\\sin x\\\\[4pt]x\\in(k\\pi,(k+1)\\pi),\\;k\\in\\mathbb{Z}\\end{gathered}",
+          "detail": "顺带检验去分母方程 y' sin x − y cos x = sin x sin 2x：其在 x = kπ 处导数为 C(−1)^k，因此若要求解曲线在 ℝ 上全域光滑 C¹，则所有相邻区间必须共用同一常数 C。",
+          "check": {
+            "prompt": "积分 y/sin x = 2 sin x + C 后写出原方程 y' − y cot x = sin 2x 的通解并判别其定义域，完全正确的是？",
+            "choices": [
+              "回乘 sin x 得 y = 2 sin²x + C sin x；在每个去极点区间 (kπ, (k+1)π) 上常数 C 可独立选取",
+              "回乘 sin x 时常数 C 不受影响，通解应写为 y = 2 sin²x + C",
+              "y = 2 sin²x + C sin x 在点 x = 0 与 x = π 处不趋零，故只在 (0, π/2) 内有定义"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！C 正确乘上了 sin x，且清晰把握住原方程极点 x = kπ 分割出各段独立常数 C 的区间特性。",
+              "若在外面写单常数 + C，代入原方程 −y cot x 会生出多余项 −C cot x 无法抵消；只有 C sin x 才是齐次方程 y' − y cot x = 0 的通解。",
+              "在 x = 0, π 处 sin x = 0 不会报错于通解公式（它代表极限趋零），真正截断原方程的是 cot x 的奇点 x = kπ，只要在单个 (kπ, (k+1)π) 内处处光滑（包括 π/2）。"
+            ],
+            "prerequisite": "将 y = 2 sin²x + C 和 y = 2 sin²x + C sin x 分别代回 y' − y cot x 验证左端。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-4-3",
+          "goal": "第三步：右端翻倍为 2 sin 2x 并定初值 y(π/6) = 3，迁移求 (0, π) 内的 y(π/2)",
+          "plain": "趁热把右端加倍成 y' − y cot x = 2 sin 2x（在最大区间 (0, π) 上考察），配上初值 y(π/6) = 3。一路乘 1/sin x 约分得到 (y/sin x)' = 4 cos x，积分乘回去注意现在变成 y = 4 sin²x + C sin x。先用 sin(π/6) = 1/2 算出常数 C，再算高点 x = π/2（sin = 1）轻松一击命中！",
+          "formula": "\\begin{gathered}\\left(\\frac{y}{\\sin x}\\right)'=4\\cos x\\\\[4pt]y=4\\sin^2x+C\\sin x\\\\[4pt]y\\!\\left(\\frac{\\pi}{6}\\right)=3:\\;1+\\frac{C}{2}=3\\\\[4pt]y=4\\sin^2x+4\\sin x\\end{gathered}",
+          "detail": "因 x₀ = π/6 ∈ (0, π) 且原方程仅在 x = kπ 存在极点，特解在 (0, π) 内处处光滑有定义，目标点 x = π/2 正居于区间正中。",
+          "transfer": {
+            "prompt": "迁移练习：在最大存在区间 (0, π) 上求解下列初值问题，并计算峰值 y(π/2)：",
+            "promptFormula": "\\begin{gathered}y'-y\\cot x=2\\sin 2x\\\\[4pt]x\\in(0,\\pi),\\;y\\!\\left(\\frac{\\pi}{6}\\right)=3\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "大小算对了，但符号反了！由初值 y(π/6) = 3 算出的系数均为正，且在 (0, π) 上 sin x 恒严格为正（在 π/2 取到正一），平方项与一次正弦项全部取正，和不可能为负。",
+            "remediation": "在区间 (0, π) 上乘以正积分因子 1/sin x 将左端写为 (y/sin x)' 并用 sin 2x = 2 sin x cos x 化简右端为 4 cos x；积分并两边同乘 sin x 得含 + C sin x 的通解，先代入 sin(π/6) = 1/2 算出积分常数，最后将 x = π/2（sin(π/2) = 1）代入求和即可。",
+            "solution": "\\begin{gathered}\\left(\\frac{y}{\\sin x}\\right)'=\\frac{2\\sin 2x}{\\sin x}\\\\[4pt]=4\\cos x\\\\[4pt]y=4\\sin^2x+C\\sin x\\\\[4pt]1+\\frac{C}{2}=3\\implies C=4\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=4+4=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-5",
@@ -12729,7 +12916,100 @@
       "两边除以 x² + 4 得通解 y = (C − cos x)/(x² + 4)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "product",
+      "integral-sin",
+      "integrating-factor"
+    ],
+    "guidedHints": [
+      {
+        "change": "观察 (x² + 4)' = 2x，直接用乘积法则把左端合成为 [(x² + 4)y]'",
+        "text": "这题完全不必先除以 x² + 4 再算积分因子绕大圈！一眼盯住系数规律：(x² + 4) 的导数正好就是 2x！按乘积求导展开 [(x² + 4)y]' = (x² + 4)y' + 2xy，直接把 −sin x 移去右端就凑成了整洁的全导数！",
+        "formula": "\\begin{gathered}(x^2+4)'=2x\\\\[4pt](x^2+4)y'+2xy=\\sin x\\\\[4pt]\\implies[(x^2+4)y]'=\\sin x\\end{gathered}"
+      },
+      {
+        "change": "积分注意 ∫sin x dx = −cos x + C，千万别丢掉余弦前面的负号",
+        "text": "由 [(x² + 4)y]' = sin x 两边对 x 积分时，最隐蔽的坑就在 sin x 的积分号：(cos x)' = −sin x，所以 ∫sin x dx = −cos x + C（带负号！）——写成 + cos x 就全盘皆输。因 x² + 4 ≥ 4 > 0，除过去全实轴毫发无伤！",
+        "formula": "\\begin{gathered}(x^2+4)y=\\int\\sin x\\,dx\\\\[4pt]\\implies(x^2+4)y=-\\cos x+C\\end{gathered}"
+      },
+      {
+        "change": "除以恒正的 x² + 4 ≥ 4 得 ℝ 上全域光滑通解 y = (C − cos x)/(x² + 4)",
+        "text": "直接除以分母 x² + 4 即得通解 y = (C − cos x)/(x² + 4)。因为分母 x² + 4 ≥ 4 在整条实轴 ℝ 上永远严格大于零、找不到半点零点或奇异断层，这条通解在整个 (−∞, +∞) 上全域光滑成立，没有丢失解！",
+        "formula": "\\begin{gathered}y=\\frac{C-\\cos x}{x^2+4}\\\\[4pt](x\\in\\mathbb{R},\\;x^2+4\\ge 4>0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在多项式系数方程 (x² + 4)y' + 2xy − sin x = 0 中快速洞察导数配对 (x² + 4)' = 2x 直接逆用乘积法则收拢为 [(x² + 4)y]' = sin x（并与常规积分因子法相印证），避开 ∫sin x dx 漏负号的陷阱，写出全域光滑通解 (C − cos x)/(x² + 4)。",
+      "prerequisites": [
+        "敏锐识别 f(x)y' + f'(x)y = [f(x)y]' 乘积逆结构并与积分因子 μ(x) = f(x) 互相验证",
+        "牢记基本积分公式 ∫sin x dx = −cos x + C 与实域分母 x² + 4 ≥ 4 恒正性质"
+      ],
+      "strategy": "linear-exact-product-match-poly-jc935-7-4-1-5",
+      "solution": "\\begin{gathered}(x^2+4)y'+2xy=\\sin x\\\\[4pt][(x^2+4)y]'=\\sin x\\\\[4pt](x^2+4)y=-\\cos x+C\\\\[4pt]y=\\frac{C-\\cos x}{x^2+4}\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "将 −sin x 移到等号右端得 (x² + 4)y' + 2xy = sin x。由于 (x² + 4)' = 2x 与 y 前系数完全匹配（等同于化为标准形 y' + [2x/(x² + 4)]y = sin x/(x² + 4) 后取积分因子 μ(x) = x² + 4），由乘积求导法则左端立即可逆向合成为 [(x² + 4)y]' = sin x。在整条实轴 ℝ 上积分（注意 ∫sin x dx = −cos x + C 须带负号），得 (x² + 4)y = C − cos x。因为分母 x² + 4 ≥ 4 处处严格为正无零点，直接两边同除即得在 ℝ 上全域光滑的完整通解 y = (C − cos x)/(x² + 4)（无丢失解、无间断点）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-5-1",
+          "goal": "第一步：识破 (x² + 4)' = 2x 逆用乘积法则（免走弯路），收成 [(x² + 4)y]' = sin x",
+          "plain": "看到 (x² + 4)y' + 2xy 别急着先同除再翻出 e^∫ 一通折腾！先瞄一眼 y' 前的括号求导是不是正巧等于 y 的系数：(x² + 4)' = 2x，分毫不差！这说明原方程已经自己把积分因子 x² + 4 乘好等你了，移走 −sin x 直接打包写成 [(x² + 4)y]' = sin x 省下一半力气！",
+          "formula": "\\begin{gathered}(x^2+4)y'+2xy=\\sin x\\\\[4pt]\\because(x^2+4)'=2x\\\\[4pt]\\therefore[(x^2+4)y]'=\\sin x\\end{gathered}",
+          "detail": "即使先化标准形 y' + [2x/(x² + 4)]y = sin x/(x² + 4) 再求积分因子 μ(x) = e^(ln(x²+4)) = x² + 4，绕一圈回乘后得到的结果依然完全一致。",
+          "check": {
+            "prompt": "化简 (x² + 4)y' + 2xy − sin x = 0 时，下面关于导数结构合并与变形完全正确的是？",
+            "choices": [
+              "两边同除 x² + 4 后方程已可分离变量，可直接把 y 与 x 分到两边",
+              "应先写作 [(x² + 2)y]' = sin x 再积分，因常数求导为零",
+              "识别 (x² + 4)' = 2x 匹配乘积求导结构，移项合并为 [(x² + 4)y]' = sin x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "因为右端含有 sin x/(x² + 4) 而左端同时含有 y' 与 2xy/(x² + 4)，是非齐次一阶线性方程，无法拆成 y 与 x 纯相乘来分离变量。",
+              "若把系数 4 改成 2，则在括号里写 (x² + 2)y 展开后漏掉了原方程中的 2y' 项，不等价于原方程。",
+              "找对了！一眼锁定 (x² + 4)' = 2x，直接由乘积逆法则一步收拢全导数。"
+            ],
+            "prerequisite": "分别展开 [(x² + 4)y]' 与 [(x² + 2)y]' 对照原方程各项系数。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-5-2",
+          "goal": "第二步：保住 ∫sin x dx = −cos x 负号并确认分母恒正的全域通解",
+          "plain": "全导数一凑出来就剩最后临门一脚：积 ∫sin x dx 稳住别手滑写成了 +cos x，牢记它是 −cos x + C！紧接着两边除以 x² + 4 得到 y = (C − cos x)/(x² + 4)。检查一下实域定义域：x² + 4 最小值都是 4，绝不可能踩雷为零，所以解光滑铺满整条实轴！",
+          "formula": "\\begin{gathered}(x^2+4)y=-\\cos x+C\\\\[4pt]y=\\frac{C-\\cos x}{x^2+4}\\\\[4pt](x^2+4\\ge 4>0)\\end{gathered}",
+          "detail": "对 C − cos x 分子再求导回代验算：[(C − cos x)/(x² + 4)]·(x² + 4) 的导数即为 sin x，正负号一清二楚。",
+          "check": {
+            "prompt": "积分 [(x² + 4)y]' = sin x 写出原方程通解及其成立范围，完全正确的是？",
+            "choices": [
+              "由 ∫sin x dx = cos x + C 得 y = (cos x + C)/(x² + 4)，但需剔除 x = ±2",
+              "由 ∫sin x dx = −cos x + C 且 x² + 4 ≥ 4 > 0，得 ℝ 上全域光滑通解 y = (C − cos x)/(x² + 4)",
+              "直接忽略分母变化记作 y = −cos x + C/(x² + 4)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "不仅漏了 ∫sin x dx 的负号（(cos x)' = −sin x 才带负），还误以为 x² + 4 在 ±2 处为零——实数平方加 4 永远至少是 4！",
+              "找对了！稳住积分负号并且看穿 x² + 4 ≥ 4 在实轴上毫无零点障碍。",
+              "通解里 −cos x 跟常数 C 一同都在乘积括号 (x² + 4)y 里面，必须整块一起除以 x² + 4！"
+            ],
+            "prerequisite": "求导检验 y₁ = (−cos x)/(x² + 4) 代入 (x² + 4)y' + 2xy − sin x。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-5-3",
+          "goal": "第三步：把常数与三角周期微调后加初值 y(0) = 1，迁移算 y(1)",
+          "plain": "同样结构换成 2 与 cos(πx) 来实战一遍：(x² + 2)y' + 2xy = 2π sin(πx)，初值 y(0) = 1。照旧一眼抓出 (x² + 2)' = 2x 把左端收成 [(x² + 2)y]'，再小心算出 ∫2π sin(πx)dx = −2 cos(πx) + C（记牢负号和链式系数 π 消去！）。先用 x = 0 定出 C，再带入 x = 1 算出目标值！",
+          "formula": "\\begin{gathered}[(x^2+2)y]'\\\\[4pt]=2\\pi\\sin(\\pi x)\\\\[4pt](x^2+2)y=-2\\cos(\\pi x)+C\\\\[4pt]y(0)=1\\implies 2=-2+C\\\\[4pt]y=\\frac{4-2\\cos(\\pi x)}{x^2+2}\\end{gathered}",
+          "detail": "因 x² + 2 ≥ 2 > 0 在 ℝ 上恒正，初值 y(0) = 1 确定的特解在整条实轴上光滑定义，在 x = 1 处平滑可算。",
+          "transfer": {
+            "prompt": "迁移练习：利用乘积全导数结构求解下列全域初值问题，并计算 y(1)：",
+            "promptFormula": "\\begin{gathered}(x^2+2)y'+2xy\\\\[4pt]=2\\pi\\sin(\\pi x)\\\\[4pt]y(0)=1,\\quad y(1)=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "数值大小对上了，但符号弄反了！分母 1² + 2 > 0 且分子为正数 C 减去 2 cos(π) = −2，负负得正相加必为正，所以结果严格大于零。",
+            "remediation": "认出左端 (x² + 2)y' + 2xy 正是 [(x² + 2)y]' 的乘积导数；对右端积分 ∫2π sin(πx)dx 时务必保留负号写出 −2 cos(πx) + C（注意链式常数 π 已约掉），接着代入 x = 0（cos 0 = 1）和 y = 1 先求得积分常数 C，最后令 x = 1（cos π = −1）求解比值即可。",
+            "solution": "\\begin{gathered}[(x^2+2)y]'\\\\[4pt]=2\\pi\\sin(\\pi x)\\\\[4pt](x^2+2)y=C-2\\cos(\\pi x)\\\\[4pt]y(0)=1\\implies C=4\\\\[4pt]y(1)=\\frac{4-2(-1)}{1+2}=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-6",
@@ -12755,7 +13035,100 @@
       "整理得通解 ρ = 3/2 + Ce^(-4θ)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-exp",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别以 θ 为自变量、ρ 为因变量的线性结构，取积分因子 μ(θ) = e^(4θ)",
+        "text": "字母穿了个极坐标马甲就吓唬人？把 θ 脑补成平时写的 x，把 ρ 脑补成 y，这就是最纯正的一阶常系数线性方程 y' + 4y = 6！积分因子直接写出 μ(θ) = e^(∫4 dθ) = e^(4θ) > 0，全域光滑没有任何间断。",
+        "formula": "\\begin{gathered}\\frac{d\\rho}{d\\theta}+4\\rho=6\\\\[4pt]P(\\theta)=4\\\\[4pt]\\mu(\\theta)=e^{\\int 4\\,d\\theta}=e^{4\\theta}\\end{gathered}"
+      },
+      {
+        "change": "两边乘 e^(4θ) 得 (ρe^(4θ))' = 6e^(4θ)，积分按 6/4 = 3/2 算出系数",
+        "text": "乘以 e^(4θ) 后左端直接打包为 (ρe^(4θ))'，右端为 6e^(4θ)。对 e^(4θ) 积分时千万别忘了除以指数系数 4：6/4 约分成 3/2，并且写全任意积分常数得 ρe^(4θ) = (3/2)e^(4θ) + C。",
+        "formula": "\\begin{gathered}(\\rho e^{4\\theta})'=6e^{4\\theta}\\\\[4pt]\\implies\\rho e^{4\\theta}=\\frac{3}{2}e^{4\\theta}+C\\end{gathered}"
+      },
+      {
+        "change": "同乘 e^(−4θ) 得全域通解 ρ = 3/2 + Ce^(−4θ)（稳态解 ρ ≡ 3/2 在 C = 0）",
+        "text": "同乘 e^(−4θ) 把 (3/2)e^(4θ) 的指数消掉、同时给常数 C 配上衰减指数项，得完整通解 ρ(θ) = 3/2 + Ce^(−4θ)（θ ∈ ℝ）。既可直接看出稳态常数解 ρ ≡ 3/2 恰好落在 C = 0（不需做分离变量除零），又能一眼看出任意偏离随 θ → +∞ 按指数收敛至 3/2。",
+        "formula": "\\begin{gathered}\\rho=\\frac{3}{2}+Ce^{-4\\theta}\\\\[4pt](\\theta\\in\\mathbb{R},\\;C=0\\text{ 得 }\\rho\\equiv\\tfrac{3}{2})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在极坐标记号常系数线性方程 dρ/dθ + 4ρ = 6 中识别自变量 θ 与因变量 ρ 的角色，准确用积分因子 e^(4θ) 算出特解系数 6/4 = 3/2 与指数齐次项 Ce^(−4θ)，得出覆盖平衡态 ρ ≡ 3/2（C = 0）的 ℝ 上全域通解。",
+      "prerequisites": [
+        "看穿字母替换 (x, y) ↔ (θ, ρ) 并不改变一阶线性常系数方程的结构",
+        "正确计算指数积分 ∫e^(aθ)dθ = (1/a)e^(aθ) + C（a ≠ 0）并保持常数项乘以 μ⁻¹"
+      ],
+      "strategy": "linear-constant-coeff-polar-notation-jc935-7-4-1-6",
+      "solution": "\\begin{gathered}\\mu(\\theta)=e^{4\\theta}>0\\\\[4pt](\\rho e^{4\\theta})'=6e^{4\\theta}\\\\[4pt]\\rho e^{4\\theta}=\\frac{3}{2}e^{4\\theta}+C\\\\[4pt]\\rho=\\frac{3}{2}+Ce^{-4\\theta}\\;(\\theta\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "将 θ 视为自变量、ρ 视为未知函数，dρ/dθ + 4ρ = 6 是全实轴 ℝ 上系数全为常数的标准一阶线性方程。积分因子为 μ(θ) = e^(∫4 dθ) = e^(4θ) > 0。两边同乘 e^(4θ) 得 (ρe^(4θ))' = 6e^(4θ)，对 θ 积分得 ρe^(4θ) = (6/4)e^(4θ) + C = (3/2)e^(4θ) + C（须除以系数 4 且加 + C）。最终同乘 e^(−4θ) 得到在 ℝ 上全域光滑的完整通解 ρ(θ) = 3/2 + Ce^(−4θ)（C ∈ ℝ，平衡常解 ρ ≡ 3/2 自动包含于 C = 0，不存在丢失解；亦可直接利用稳态特解 3/2 与齐次通解 Ce^(−4θ) 线性叠加迅速验证）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-6-1",
+          "goal": "第一步：锁定自变量 θ 与因变量 ρ，借积分因子 e^(4θ) 算准特解系数 3/2",
+          "plain": "别被物理或极坐标字母 ρ, θ 晃花眼：因为方程写的是 dρ/dθ，分母里的 θ 就是自变量，分子里的 ρ 才是要求的函数！照常配积分因子 e^(4θ)，把右端 6e^(4θ) 积分时记得指数里的 4 要倒下来做分母，算出 (6/4)e^(4θ) = (3/2)e^(4θ) + C！",
+          "formula": "\\begin{gathered}(\\theta\\text{ 自变量},\\;\\rho\\text{ 因变量})\\\\[4pt](\\rho e^{4\\theta})'=6e^{4\\theta}\\\\[4pt]\\implies\\rho e^{4\\theta}=\\frac{3}{2}e^{4\\theta}+C\\end{gathered}",
+          "detail": "常系数验证最快捷法：假设 ρ 为常数，4ρ = 6 立刻算出平衡稳态特解 ρ* = 3/2，再加齐次衰减解就是通解。",
+          "check": {
+            "prompt": "用积分因子法解 dρ/dθ + 4ρ = 6 时，下面变形与积分完全正确的是？",
+            "choices": [
+              "取积分因子 e^(4θ)，化为 (ρe^(4θ))' = 6e^(4θ)，积分得 ρe^(4θ) = (3/2)e^(4θ) + C",
+              "取积分因子 e^(4θ)，积分右端直接照抄得 ρe^(4θ) = 6e^(4θ) + C",
+              "由于右端为常数 6 与 θ 无关，应取积分因子 θ⁴ 再直接对 ρ 积分"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！准确区分主从变量 θ, ρ 并牢记积分 ∫e^(4θ)dθ 时把 1/4 提出来化成 3/2。",
+              "把 e^(4θ) 求导时的“乘 4”与积分时的“除以 4”弄混了！若算成 6e^(4θ)，带回原方程 4×6 = 24 ≠ 6。",
+              "常数 4 在 ∫P(θ)dθ 中积分出 4θ 而非 ln(θ⁴)，积分因子必须是指数 e^(∫4 dθ) = e^(4θ)。"
+            ],
+            "prerequisite": "分别对 (3/2)e^(4θ) 与 6e^(4θ) 关于 θ 求导，核对哪个导数等于 6e^(4θ)。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-6-2",
+          "goal": "第二步：回乘 e^(−4θ) 并核对常数稳态解 ρ ≡ 3/2 已包在 C = 0 中",
+          "plain": "积分完 ρe^(4θ) = (3/2)e^(4θ) + C 后两边同乘 e^(−4θ)：第一项的指数完美相消只剩稳态常数 3/2，而原本孤独的常数 C 顺理成章长出尾巴变成 Ce^(−4θ)！这样写的好处一眼可见——令 C = 0 自动落到平衡常数解 ρ ≡ 3/2，完全免除了单独列常解的麻烦！",
+          "formula": "\\begin{gathered}\\rho=\\frac{3}{2}+Ce^{-4\\theta}\\\\[4pt]\\theta\\in\\mathbb{R},\\;C\\in\\mathbb{R}\\\\[4pt](C=0\\iff\\rho\\equiv\\tfrac{3}{2})\\end{gathered}",
+          "detail": "当 θ → +∞ 时，只要任意常数 C 有限，指数衰减项 Ce^(−4θ) → 0，所有曲线全域光滑且全部渐近趋向稳定平衡值 3/2。",
+          "check": {
+            "prompt": "写出 dρ/dθ + 4ρ = 6 在实数轴上的完整通解并说明稳态解 ρ ≡ 3/2，最准确的结论是？",
+            "choices": [
+              "通解为 ρ = (3/2)e^(4θ) + C，且常数解 ρ ≡ 3/2 不包含在其中",
+              "通解为 ρ = 3/2 + Ce^(−4θ)（θ ∈ ℝ），稳态常解 ρ ≡ 3/2 恰好由 C = 0 给出",
+              "通解为 ρ = 3/2 + C，因积分前后指数因子应完全抵消"
+            ],
+            "correct": 1,
+            "feedback": [
+              "指数乘反了！乘以 μ⁻¹ = e^(−4θ) 才能消去左边的 e^(4θ)，使稳态变成常数 3/2 而非爆破指数。",
+              "找对了！指数消去精准，且明确看到平衡常数解自动落进 C = 0。",
+              "常数 C 本来在右端没有带 e^(4θ)，除以 e^(4θ) 后必然变成 Ce^(−4θ)；否则 ρ 取任意常数都会使 4ρ ≠ 6！"
+            ],
+            "prerequisite": "分别将 ρ = 3/2 + Ce^(−4θ) 与 ρ = 3/2 + C 代回 dρ/dθ + 4ρ。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-6-3",
+          "goal": "第三步：改换系数为 dρ/dθ + 3ρ = 12，结合初值 ρ(0) = 10 迁移求 ρ((ln 2)/3)",
+          "plain": "自己演练一题带初值的小变体：dρ/dθ + 3ρ = 12，ρ(0) = 10。算准稳态特解 12/3 = 4 并配上 Ce^(−3θ)，代入 θ = 0 算出初始偏移量 C，再取 θ = (ln 2)/3——指数里的 −3 把分母 3 一刀切掉变成 e^(−ln 2) = 1/2，秒出整洁结果！",
+          "formula": "\\begin{gathered}\\mu(\\theta)=e^{3\\theta}\\\\[4pt]\\implies\\rho=4+Ce^{-3\\theta}\\\\[4pt]\\rho(0)=10\\implies 4+C=10\\\\[4pt]e^{-3\\cdot\\frac{\\ln 2}{3}}=e^{-\\ln 2}=\\frac{1}{2}\\end{gathered}",
+          "detail": "因常系数线性方程在整个 ℝ 上光滑，对任意实数 θ 值皆由唯一初值精确决定。",
+          "transfer": {
+            "prompt": "迁移练习：求解极坐标变量常系数线性初值问题（在 ℝ 上全域有效），并计算 ρ((ln 2)/3)：",
+            "promptFormula": "\\begin{gathered}\\frac{d\\rho}{d\\theta}+3\\rho=12\\\\[4pt]\\rho(0)=10\\\\[4pt]\\rho\\!\\left(\\frac{\\ln 2}{3}\\right)=?\\end{gathered}",
+            "answer": 7,
+            "signFeedback": "算出来的大小没错，但符号弄反了！解由稳态正值 4 加上初始正向偏离构成，对所有实数 θ 指数项皆为正，两者相加绝不可能变成负数。",
+            "remediation": "把 θ 看作自变量并取积分因子 e^(3θ)，对 (ρe^(3θ))' = 12e^(3θ) 积分时记得用 12 除以 3 得通解 ρ = 4 + Ce^(−3θ)；先代入 θ = 0（e⁰ = 1）解出积分常数，再代入 θ = (ln 2)/3 并利用 e^(−ln 2) = 1/2 化简计算即可。",
+            "solution": "\\begin{gathered}(\\rho e^{3\\theta})'=12e^{3\\theta}\\\\[4pt]\\implies\\rho=4+Ce^{-3\\theta}\\\\[4pt]\\rho(0)=10\\implies C=6\\\\[4pt]\\rho\\!\\left(\\frac{\\ln 2}{3}\\right)=4+6\\cdot\\frac{1}{2}=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-7",
@@ -12781,7 +13154,101 @@
       "解得通解 y = 3 + Ce^(-2x²)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-substitution",
+      "integral-exp",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "求高斯型积分因子 μ(x) = e^(∫4x dx) = e^(2x²)，在 ℝ 上处处恒正",
+        "text": "方程 dy/dx + 4xy = 12x 里的 P(x) = 4x 积分得 ∫4x dx = 2x²，所以积分因子是一个非常经典的高斯上升指数 μ(x) = e^(2x²)！注意 4x 的原函数是 2x² 别漏掉除 2，而且 μ(x) ≥ 1 在 ℝ 上处处为正无奇点。",
+        "formula": "\\begin{gathered}P(x)=4x\\\\[4pt]\\int 4x\\,dx=2x^2\\\\[4pt]\\mu(x)=e^{2x^2}>0\\end{gathered}"
+      },
+      {
+        "change": "借凑微分 d(2x²) = 4x dx 秒算 ∫12x e^(2x²)dx = 3e^(2x²) + C（系数是 3 非 6！）",
+        "text": "乘上 e^(2x²) 得 (ye^(2x²))' = 12x e^(2x²)，千万不要试图做根本积不出来的分部积分！注意指数 2x² 求导正好出来 4x，所以把 12x 拆成 3·(4x) 就成了 3 e^(2x²) d(2x²)，积分常数前的系数是 12/4 = 3，极易被误算成 6 或 12！",
+        "formula": "\\begin{gathered}(ye^{2x^2})'=12xe^{2x^2}\\\\[4pt]=3e^{2x^2}\\,(2x^2)'\\\\[4pt]\\implies ye^{2x^2}=3e^{2x^2}+C\\end{gathered}"
+      },
+      {
+        "change": "同乘 e^(−2x²) 得全域通解 y = 3 + Ce^(−2x²)（含稳态平衡解 y ≡ 3 于 C = 0）",
+        "text": "最后同乘 e^(−2x²) 消去特解后面的指数、给常数 C 配上迅速衰减的高斯尾巴，写成 y = 3 + Ce^(−2x²)（x ∈ ℝ）。同样明显看到平衡常数解 y ≡ 3 自动收进 C = 0，无需另行分离变量，且任意实初值皆在 ℝ 上唯一存在。",
+        "formula": "\\begin{gathered}y=3+Ce^{-2x^2}\\\\[4pt](x\\in\\mathbb{R},\\;C=0\\text{ 得 }y\\equiv 3)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含高斯型积分因子 e^(2x²) 的方程 dy/dx + 4xy = 12x 中，紧盯指数内层导数 (2x²)' = 4x 运用第一类换元凑微分秒算 ∫12x e^(2x²)dx = 3e^(2x²) + C（严防系数误算为 6），写出全域光滑通解 y = 3 + Ce^(−2x²)。",
+      "prerequisites": [
+        "幂函数积分算出 ∫4x dx = 2x² 并得到高斯积分因子 μ(x) = e^(2x²)",
+        "逆用链式求导识别 12x e^(2x²) = 3[e^(2x²)]' 的换元积分结构"
+      ],
+      "strategy": "linear-gaussian-integrating-factor-u-sub-jc935-7-4-1-7",
+      "solution": "\\begin{gathered}\\mu(x)=e^{\\int 4x\\,dx}=e^{2x^2}\\\\[4pt](ye^{2x^2})'=12xe^{2x^2}\\\\[4pt]ye^{2x^2}=3e^{2x^2}+C\\\\[4pt]y=3+Ce^{-2x^2}\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "方程 dy/dx + 4xy = 12x 为整条实轴 ℝ 上光滑的一阶线性方程。计算积分因子得 μ(x) = e^(∫4x dx) = e^(2x²) > 0。两边同乘 e^(2x²) 化为 (ye^(2x²))' = 12x e^(2x²)。观察指数 2x² 的导数恰好为 4x，利用凑微分 12x dx = 3 d(2x²) 立即积分得 ye^(2x²) = ∫3 e^(2x²) d(2x²) = 3e^(2x²) + C（常数倍率为 12/4 = 3）。两边同乘 e^(−2x²) 得到在 ℝ 上全域光滑的通解 y = 3 + Ce^(−2x²)（其中稳态常数解 y ≡ 3 已由 C = 0 涵盖，且无任何断点和丢失解）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-7-1",
+          "goal": "第一步：算对高斯指数 2x²，再用 d(2x²) = 4x dx 准确配出系数 3",
+          "plain": "高斯指数 e^(2x²) 单拎出来本身没有初等原函数，但这里外头正好乖乖站着一个 x，明摆着在召唤第一类换元法！因为 (2x²)' = 4x，原右端 12x 恰好是 4x 的 3 倍（注意不是除以 2x² 的系数 2，而是除以导数系数 4！），所以 ∫12x e^(2x²)dx 一眼化为 3e^(2x²) + C！",
+          "formula": "\\begin{gathered}\\int 4x\\,dx=2x^2\\\\[4pt]12x\\,dx=3\\,d(2x^2)\\\\[4pt]\\int 12xe^{2x^2}\\,dx=3e^{2x^2}+C\\end{gathered}",
+          "detail": "求导口算验算：(3e^(2x²))' = 3·e^(2x²)·4x = 12xe^(2x²)，系数与原方程右端丝毫不差。",
+          "check": {
+            "prompt": "计算 dy/dx + 4xy = 12x 的积分因子及右端积分 ∫12x e^(2x²)dx，完全正确的是？",
+            "choices": [
+              "取 μ(x) = e^(4x²)，凑微分 d(4x²) = 8x dx 得 (3/2)e^(4x²) + C",
+              "取 μ(x) = e^(2x²)，由 d(2x²) = 4x dx 得 6e^(2x²) + C（因 12/2 = 6）",
+              "取 μ(x) = e^(2x²)，由 12x dx = 3 d(2x²) 积得 3e^(2x²) + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "算 ∫4x dx 时忘了幂函数积分公式要除以 2！4x 的原函数是 2x² 而不是 4x²。",
+              "把 12 误除以 2x² 的系数 2 了！求导 (2x²)' = 4x，所以换元凑微分 d(2x²) = 4x dx，应当除以 4 得到 3！",
+              "对！积分因子幂次 2x² 与凑微分系数 12/4 = 3 步步精准。"
+            ],
+            "prerequisite": "计算 (2x²)' 并验证 [k e^(2x²)]' = 12x e^(2x²) 中常数 k 的取值。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-7-2",
+          "goal": "第二步：回乘 e^(−2x²) 写出全域通解 y = 3 + Ce^(−2x²)",
+          "plain": "得到 ye^(2x²) = 3e^(2x²) + C 后乘回 e^(−2x²)，立刻得出超级干净的表达式 y = 3 + Ce^(−2x²)。看，y ≡ 3 原本可以直接从方程 y' + 4x(y − 3) = 0 看作平衡线，现在正好乖乖落在 C = 0 上；其他带非零 C 的曲线都在实轴全域光滑延展并在无穷远处迅速贴回 y = 3。",
+          "formula": "\\begin{gathered}y=3+Ce^{-2x^2}\\\\[4pt]x\\in\\mathbb{R},\\;C\\in\\mathbb{R}\\\\[4pt](C=0\\implies y\\equiv 3)\\end{gathered}",
+          "detail": "因 e^(2x²) ≥ 1 永远严格大于零，回除过程中无任何零点限制，故所有初值点 (x₀, y₀) ∈ ℝ² 都有唯一全域光滑解。",
+          "check": {
+            "prompt": "写出 dy/dx + 4xy = 12x 的完整通解并核对奇点与常解情况，正确的是？",
+            "choices": [
+              "y = 3 + Ce^(−2x²)，在整个实数轴 ℝ 上处处光滑成立，常解 y ≡ 3 即对应 C = 0",
+              "y = 3e^(−2x²) + C，在 ℝ 上成立且 y ≡ 3 被排除",
+              "由于分母含有 x 的指数函数，通解必须剔除点 x = 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！指数消去与常数乘法双双准确，且清晰掌握 ℝ 上无奇点的全域性质。",
+              "把 e^(−2x²) 乘错位置了：应当消掉 3e^(2x²) 上的指数使 3 变成稳态常数，同时给 C 乘上 e^(−2x²)。",
+              "e^(2x²) 在 x = 0 处的值是 e⁰ = 1 ≠ 0，根本没有除法零点或奇异间断。"
+            ],
+            "prerequisite": "令 x = 0 代入 e^(2x²) 取值检验分母是否有零点。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-7-3",
+          "goal": "第三步：把系数微调为 y' + 6xy = 18x 并定初值 y(0) = 11，迁移求 y(√ln 2)",
+          "plain": "换组系数独自算透：dy/dx + 6xy = 18x，初值 y(0) = 11。积分出 ∫6x dx = 3x²（注意 6/2 = 3！），然后用 18x dx = 3 d(3x²) 算出通解居然仍是 y = 3 + Ce^(−3x²)！代入 x = 0 定出 C 后再代入目标无理点 x = √(ln 2)，平方直接揭掉根号留下 e^(−3 ln 2) = 1/8！",
+          "formula": "\\begin{gathered}\\mu(x)=e^{3x^2}\\\\[4pt]18x\\,dx=3\\,d(3x^2)\\\\[4pt]y=3+Ce^{-3x^2}\\\\[4pt]e^{-3\\ln 2}=\\frac{1}{8}\\end{gathered}",
+          "detail": "因整个实轴 ℝ 上光滑，对 x = √(ln 2) 无需担心任何域限制，平方化简即得精确有理数。",
+          "transfer": {
+            "prompt": "迁移练习：求解下列高斯型积分因子初值问题（在 ℝ 上全域有效），并计算 y(√(ln 2))：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+6xy=18x\\\\[4pt]y(0)=11\\\\[4pt]y\\!\\left(\\sqrt{\\ln 2}\\right)=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "大小对上了，但符号判反了！稳态项 3 > 0 加上由 y(0) = 11 定出的正向常数乘以恒正的高斯因子 e^(−3x²) > 0，函数值在实轴上恒大于 3 绝不为负。",
+            "remediation": "先算 ∫6x dx = 3x² 求得正积分因子 μ(x) = e^(3x²)，用 18x dx = 3 d(3x²) 对 (ye^(3x²))' 积分并乘回 e^(−3x²) 得通解 y = 3 + Ce^(−3x²)；先用 x = 0（e⁰ = 1）解出积分常数，再将 x² = ln 2 代入计算 e^(−3 ln 2) = 1/8 即可。",
+            "solution": "\\begin{gathered}(ye^{3x^2})'=18xe^{3x^2}\\\\[4pt]=3(e^{3x^2})'\\\\[4pt]y=3+Ce^{-3x^2}\\\\[4pt]y(0)=11\\implies C=8\\\\[4pt]y(\\sqrt{\\ln 2})=3+8\\cdot 2^{-3}=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-8",
@@ -12807,7 +13274,101 @@
       "解得通解 x = (2/3)ln²y + C/ln y（或 3x ln y = 2 ln³y + C₁）。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-log-derivative",
+      "integral-substitution",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 x 及 dx 仅一次出现，反视 x 为 y 的函数化成 dx/dy + x/(y ln y) = (2 ln y)/y",
+        "text": "硬解 y(x) 只见 ln y、y 和 dy 搅成一团根本非线！快转念查一次数：变量 x 和它的微分 dx 全场居然都只是一次方！立刻把 dy 除过来把视角翻转成关于 x(y) 的一阶线性方程，在 y > 0 且 y ≠ 1 的两段上迎刃而解！",
+        "formula": "\\begin{gathered}\\frac{dx}{dy}+\\frac{1}{y\\ln y}x=\\frac{2\\ln y}{y}\\\\[4pt]y\\in(0,1)\\text{ 或 }(1,+\\infty)\\end{gathered}"
+      },
+      {
+        "change": "由 ∫dy/(y ln y) = ln|ln y| 在各区间取 μ(y) = ln y，凑微分 d(ln y) 积分",
+        "text": "算 x 前系数积分：借 dy/y = d(ln y) 立马看出 ∫[1/(y ln y)]dy = ln|ln y|；由于 y ≠ 1 把区间分成了 (0, 1) 与 (1, +∞) 两段，每段内 ln y 都不变号，去掉绝对值取 μ(y) = ln y 完全等价。一乘上去右端 (2 ln²y)/y 恰好积出 (2/3)ln³y + C！",
+        "formula": "\\begin{gathered}\\mu(y)=\\ln y\\\\[4pt](x\\ln y)'=\\frac{2\\ln^2y}{y}\\\\[4pt]\\implies x\\ln y=\\frac{2}{3}\\ln^3y+C\\end{gathered}"
+      },
+      {
+        "change": "在 (0, 1) 与 (1, +∞) 得 x = (2/3)ln²y + C/ln y；区分 y ≡ 1 常解与 C = 0 光滑过界支",
+        "text": "在 y > 0, y ≠ 1 两段上同除 ln y 得 x(y) = (2/3)ln²y + C/ln y（各自常数 C 独立）。题设外补充注意：水平线 y ≡ 1 满足原微分形式；当 y → 1 时，凡是 C ≠ 0 的分支都会受 C/ln y 影响发散爆破，唯有 C = 0 的一条 x = (2/3)ln²y 能在 (0, 1) 处光滑连接！",
+        "formula": "\\begin{gathered}x=\\frac{2}{3}\\ln^2y+\\frac{C}{\\ln y}\\\\[4pt](0<y<1\\text{ 或 }y>1)\\\\[4pt]y\\equiv 1\\text{ 为原式水平常解}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在微分形式 y ln y dx + (x − 2 ln²y)dy = 0 中运用“变量反客为主”思想，将其看作关于 x(y) 的一阶线性方程并在分段区间 (0, 1) 与 (1, +∞) 内求得积分因子 μ(y) = ln y 及通解 x = (2/3)ln²y + C/ln y，掌握 ln y = 0 处的爆破与 C = 0 光滑延拓差异。",
+      "prerequisites": [
+        "识别 dx 与 x 均为一次时将自变量改为 y（求 dx/dy）从而化为标准一阶线性方程",
+        "用凑微分 dy/y = d(ln y) 同时计算积分因子 ∫dy/(y ln y) 与右端 ∫(ln²y/y)dy"
+      ],
+      "strategy": "linear-swap-variables-x-of-y-log-jc935-7-4-1-8",
+      "solution": "\\begin{gathered}\\frac{dx}{dy}+\\frac{1}{y\\ln y}x=\\frac{2\\ln y}{y}\\\\[4pt]\\mu(y)=e^{\\ln|\\ln y|}\\sim\\ln y\\\\[4pt](x\\ln y)'=\\frac{2\\ln^2y}{y}\\\\[4pt]x\\ln y=\\frac{2}{3}\\ln^3y+C\\\\[4pt]x=\\frac{2}{3}\\ln^2y+\\frac{C}{\\ln y}\\end{gathered}",
+      "solutionExplanation": "当视 y 为 x 的函数时方程非线性，而变量 x 与 dx 均只一次出现，故在题目限定域 y > 0 且 y ≠ 1（自然分为两个互不连通区间 (0, 1) 与 (1, +∞)）内两边除以 y ln y dy，化为关于 x(y) 的标准一阶线性方程 dx/dy + [1/(y ln y)]x = (2 ln y)/y。用凑微分 d(ln y) = dy/y 得 ∫dy/(y ln y) = ln|ln y|；因为在单个区间 (0, 1) 或 (1, +∞) 上 ln y 保号，取积分因子 μ(y) = ln y 等价且无损一般性。方程化为 (x ln y)' = (2 ln²y)/y = (2/3)(ln³y)'，积分得 x ln y = (2/3)ln³y + C，从而在上述两个区间内各得独立常数的通解 x(y) = (2/3)ln²y + C/ln y。附加边界分析：在原微分形式 y ln y dx + (x − 2 ln²y)dy = 0 中，y ≡ 1（dy = 0 且 ln 1 = 0）是独立水平常解；在家族曲线里，只要 C ≠ 0 则当 y → 1 时 C/ln y 趋于无穷无法跨过 y = 1，唯有 C = 0 支 x = (2/3)ln²y 光滑穿过点 (0, 1) 并在 y = 1 处呈现竖直 y(x) 切线（dx/dy = 0）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-8-1",
+          "goal": "第一步：识别 x 与 dx 为一次而切换视角为 x(y)，精准求出积分因子 ln y",
+          "plain": "做微分方程遇到死胡同时，养成一句救命口诀：“对 y 不线性？马上查 x 是不是只有一次！”看这题里的 (x − 2 ln²y)dy 与 y ln y dx，无论 ln y 长得多怪，x 本身干净得只有 1 次！二话不说倒过来把 y 当自变量除以 y ln y，一阶线性架构当场现形，且 ∫dy/(y ln y) 正好是 ln|ln y|，积分因子干脆就是 ln y！",
+          "formula": "\\begin{gathered}\\frac{dx}{dy}+\\frac{1}{y\\ln y}x=\\frac{2\\ln y}{y}\\\\[4pt]\\int\\frac{dy}{y\\ln y}=\\ln|\\ln y|\\\\[4pt]\\implies\\mu(y)=\\ln y\\;(y\\ne 1)\\end{gathered}",
+          "detail": "原式写为标准形式须除以 y ln y，故仅在 y > 0 且 y ≠ 1（即区间 (0, 1) 与 (1, +∞)）上成立；每个单独区间上 ln y 恒负或恒正，直接去掉绝对值取 ln y 做积分因子无任何丢失。",
+          "check": {
+            "prompt": "把 y ln y dx + (x − 2 ln²y)dy = 0（y > 0, y ≠ 1）改写为一阶线性方程并求积分因子，正确的是？",
+            "choices": [
+              "视为关于 y(x) 的一阶线性方程，直接乘上积分因子 μ(x) = e^(x)",
+              "视为关于 x(y) 的方程 dx/dy + [1/(y ln y)]x = (2 ln y)/y，在 (0, 1) 与 (1, +∞) 上各取积分因子 μ(y) = ln y",
+              "视为关于 x(y) 的方程后，∫dy/(y ln y) = (ln y)²/2，故积分因子应为 e^((ln²y)/2)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "因为方程里出现 y ln y 与 ln²y，对 y 完全非线性，只能反客为主换作 x(y)！",
+              "找对了！识别 x(y) 线性结构并用 ∫[1/(y ln y)]dy = ln|ln y| 干净写出单区间积分因子 ln y。",
+              "把 1/(y ln y) 误当成 (ln y)/y 了！ln y 在分母上正好是“分母导数比” (ln y)'/ln y，积分直接出对数嵌套 ln|ln y|。"
+            ],
+            "prerequisite": "确认 dx/dy 方程中 x 的最高次数，并对 ln|ln y| 关于 y 求导验证。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-8-2",
+          "goal": "第二步：用 dy/y = d(ln y) 积分出 x = (2/3)ln²y + C/ln y 并认清 y = 1 边界行为",
+          "plain": "两边同乘 ln y 化出 (x ln y)' = (2 ln²y)/y 时，再来一次同一套凑微分 dy/y = d(ln y)：u = ln y 于是 ∫2u² du = (2/3)u³ + C！除以 ln y 得到通解 x = (2/3)ln²y + C/ln y（只在 (0, 1) 和 (1, +∞) 两段内各自独立取常数 C）。至于 y = 1 界线上：凡 C ≠ 0 的分支全飞去无穷，独留 C = 0 的支能穿过点 (0, 1)！",
+          "formula": "\\begin{gathered}\\int\\frac{2\\ln^2y}{y}\\,dy=\\frac{2}{3}\\ln^3y+C\\\\[4pt]\\implies x=\\frac{2}{3}\\ln^2y+\\frac{C}{\\ln y}\\\\[4pt](0<y<1\\text{ 或 }y>1)\\end{gathered}",
+          "detail": "原微分形式在 y ≡ 1 时有 ln 1 = 0 且 dy = 0 恒成立，是位于所限定域 y ≠ 1 之外的额外水平常解；在通解族中，只有积分常数 C = 0 的分支 x(y) = (2/3)ln²y 可作为 x(y) 光滑跨过 y = 1（在 (0, 1) 处 dx/dy = 0，并非有限斜率的 y(x) 图像），而凡 C ≠ 0 的分支在 y → 1 时皆爆破发散。",
+          "check": {
+            "prompt": "积分 (x ln y)' = (2 ln²y)/y 并讨论解族 x = (2/3)ln²y + C/ln y 在 y > 0 上的定义与奇点行为，完全正确的是？",
+            "choices": [
+              "积分右端未配凑 dy/y，应得 x ln y = (2/3)y ln²y + C，且全体曲线都在 y = 1 处连续",
+              "因任意常数 C 不依赖 y，通解为 x = (2/3)ln²y + C 在全实轴处处连续",
+              "每个区间 (0, 1) 与 (1, +∞) 内各自允许独立常数 C；当 C ≠ 0 时分支在 y → 1 爆破，而 C = 0 可在 (0, 1) 处光滑衔接"
+            ],
+            "correct": 2,
+            "feedback": [
+              "右端含 1/y 正是 d(ln y) 的导数因子，积分时会“吸收”进去而不是多留一个 y；且 C/ln y 当 C ≠ 0、y → 1 时必趋无穷大。",
+              "常数 C 在 x ln y = (2/3)ln³y + C 等号右侧并未带 ln y，两边除以 ln y 后必然出现分母项 C/ln y！",
+              "找对了！既严密分开 (0, 1) 与 (1, +∞) 独立常数，又清晰指出非零 C 在 ln y = 0 处的爆破与 C = 0 光滑穿透行为。"
+            ],
+            "prerequisite": "分别检验 C = 0 与 C ≠ 0 在 y → 1 时的 x 极限，并代入原微分形式检查 y ≡ 1。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-8-3",
+          "goal": "第三步：微调系数并取右区间 y > 1 上初值 x(e) = 5，迁移求算 x(e²)",
+          "plain": "换成系数 3 在右区间 (1, +∞) 自己走全套：y ln y dx + (x − 3 ln²y)dy = 0（y > 1），初值 x(e) = 5。把 dx/dy 写成标准线性，乘上正积分因子 ln y 后右端刚好变成 (3 ln²y)/y = (ln³y)'——连分数 2/3 都化简成了干净的 1！用 ln e = 1 定出 C 再代进 ln(e²) = 2 轻松出整答案！",
+          "formula": "\\begin{gathered}\\frac{dx}{dy}+\\frac{1}{y\\ln y}x=\\frac{3\\ln y}{y}\\\\[4pt](x\\ln y)'=\\frac{3\\ln^2y}{y}\\\\[4pt]\\implies x=\\ln^2y+\\frac{C}{\\ln y}\\\\[4pt]x(e)=5\\implies 1+C=5\\end{gathered}",
+          "detail": "因限定于单侧开区间 y > 1（此处 ln y 恒正无零点），初始点 x(e) = 5 唯一确定的光滑分支覆盖整个 (1, +∞)，包含 y = e²。",
+          "transfer": {
+            "prompt": "迁移练习：视 x 为 y 的函数在区间 y > 1 上求解下列初值问题，并计算 x(e²)：",
+            "promptFormula": "\\begin{gathered}y\\ln y\\,dx\\\\[4pt]+(x-3\\ln^2y)\\,dy=0\\\\[4pt]y>1,\\;x(e)=5\\\\[4pt]x(e^2)=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "数值大小对了，但符号反了！在区间 y > 1 上自然对数 ln y 恒严格大于零，初值 x(e) = 5 也定出了正号常数，故正平方项 ln²y 与正分式之和在 e² 处必定严格为正。",
+            "remediation": "视 x 为自变量 y 的函数化成标准一阶线性方程 dx/dy + x/(y ln y) = (3 ln y)/y，在 y > 1 上乘积分因子 ln y 得 (x ln y)' = (3 ln²y)/y；借助 d(ln y) = dy/y 积出 x = ln²y + C/ln y（别漏给 C 除 ln y！），先代入 y = e（ln e = 1）解出积分常数，再令 y = e²（ln(e²) = 2）求解即可。",
+            "solution": "\\begin{gathered}(x\\ln y)'=\\frac{3\\ln^2y}{y}\\\\[4pt]\\implies x\\ln y=\\ln^3y+C\\\\[4pt]x(e)=5\\implies C=4\\\\[4pt]x(e^2)=2^2+\\frac{4}{2}=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-9",
@@ -12833,7 +13394,101 @@
       "两边乘以 x + 3 得通解 y = (x + 3)⁴ + C(x + 3)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-log-derivative",
+      "integral-power",
+      "quotient"
+    ],
+    "guidedHints": [
+      {
+        "change": "在 x ≠ −3 两段上化标准形 y' − y/(x + 3) = 3(x + 3)³，保住负号求出 μ = 1/(x + 3)",
+        "text": "在 x < −3 或 x > −3 的各自区间上同除 x + 3（同时把 y 移到左边！），得到 y' − y/(x + 3) = 3(x + 3)³；P(x) = −1/(x + 3) 自带减号，故积分得 −ln|x + 3|、积分因子在单侧区间可取 μ(x) = 1/(x + 3)——负号漏掉就全翻成 (x + 3) 了！",
+        "formula": "\\begin{gathered}y'-\\frac{y}{x+3}=3(x+3)^3\\\\[4pt]\\int\\frac{-dx}{x+3}=-\\ln|x+3|\\\\[4pt]\\mu(x)=\\frac{1}{x+3}\\;(x\\ne -3)\\end{gathered}"
+      },
+      {
+        "change": "同乘 1/(x + 3) 按商求导收拢为 [y/(x + 3)]' = 3(x + 3)²，降次后轻松积分",
+        "text": "乘上 1/(x + 3) 左端直接对照商求导变成 [y/(x + 3)]' = [y'(x + 3) − y]/(x + 3)²，右端幂次降到漂亮的 3(x + 3)² = [(x + 3)³]'！一积分就得 y/(x + 3) = (x + 3)³ + C。",
+        "formula": "\\begin{gathered}\\left(\\frac{y}{x+3}\\right)'=3(x+3)^2\\\\[4pt]\\implies\\frac{y}{x+3}=(x+3)^3+C\\end{gathered}"
+      },
+      {
+        "change": "写全 y = (x + 3)⁴ + C(x + 3)；辨明 (−3, 0) 处整式方程失去唯一性与双侧延拓",
+        "text": "两边同乘 x + 3 得 y = (x + 3)⁴ + C(x + 3)（在 (−∞, −3) 与 (−3, +∞) 上各允许独立常数 C）。若考察未除前整式方程 (x + 3)y' = y + 3(x + 3)⁴：所有解都经过 (−3, 0)（唯一性在此失效、而 (−3, y₀ ≠ 0) 无经典解），且跨 x = −3 需两侧取同一常数 C 才 C¹ 光滑！",
+        "formula": "\\begin{gathered}y=(x+3)^4+C(x+3)\\\\[4pt](x<-3\\text{ 或 }x>-3)\\\\[4pt]y(-3)=0,\\;y'(-3)=C\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在分式降幂线性方程 (x + 3)dy/dx = y + 3(x + 3)⁴（x ≠ −3）中严谨处理移项负号得积分因子 μ = 1/(x + 3)（严防错为 x + 3）并化右端为 3(x + 3)²，写出各自独立的分段通解 y = (x + 3)⁴ + C(x + 3)，并认清 (−3, 0) 处整式方程的多解性与 C¹ 粘合条件。",
+      "prerequisites": [
+        "先将方程标准化为 y' + P(x)y = Q(x) 并识别移项产生的负号 P(x) = −1/(x + 3)",
+        "在 x = −3 两侧去奇点开区间上应用商法则 [y/(x + 3)]' 与幂积分"
+      ],
+      "strategy": "linear-shift-power-cancellation-singularity-jc935-7-4-1-9",
+      "solution": "\\begin{gathered}y'-\\frac{y}{x+3}=3(x+3)^3\\\\[4pt]\\mu(x)=e^{-\\ln|x+3|}\\sim\\frac{1}{x+3}\\\\[4pt]\\left(\\frac{y}{x+3}\\right)'=3(x+3)^2\\\\[4pt]\\frac{y}{x+3}=(x+3)^3+C\\\\[4pt]y=(x+3)^4+C(x+3)\\end{gathered}",
+      "solutionExplanation": "在题目规定的 x ≠ −3（分为互不相连的开区间 (−∞, −3) 与 (−3, +∞)）上，移项并同除以 x + 3 写成标准一阶线性形式 y' − [1/(x + 3)]y = 3(x + 3)³（千万保持 y 项的负号）。求得积分因子 e^(−∫dx/(x + 3)) = 1/|x + 3|，在单一开区间内去掉绝对值取 μ(x) = 1/(x + 3) 等价。乘以 1/(x + 3) 利用商求导合并左端得 [y/(x + 3)]' = 3(x + 3)²，在各自区间上积分得 y/(x + 3) = (x + 3)³ + C，再同乘 x + 3（同时乘以 C！）即得 (−∞, −3) 与 (−3, +∞) 各自独立的通解 y = (x + 3)⁴ + C(x + 3)。附加退化点剖析：若保留未除前的整式形式 (x + 3)y' = y + 3(x + 3)⁴，则 x = −3 时要求 y(−3) = 0（过 (−3, y₀ ≠ 0) 无经典解），而通解族 y = (x + 3)⁴ + C(x + 3) 对一切实数 C 都在 ℝ 上光滑经过 (−3, 0) 且 y'(−3) = C（初值 (−3, 0) 无唯一性，跨 x = −3 若分段拼接须保证左右 C 相等方能构成 C¹ 光滑解）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-9-1",
+          "goal": "第一步：在 x ≠ −3 正确移项化标准形，留住 −1/(x + 3) 负号算出 μ = 1/(x + 3)",
+          "plain": "题目故意把 y 放在等号右边 (x + 3)y' = y + 3(x + 3)⁴！要是你一挪到左边忘记改负号，算出 P(x) = +1/(x + 3) 得积分因子 μ = x + 3，那右端就爆成 3(x + 3)⁵ 完全跑偏！牢记挪项必变号：y' − y/(x + 3) = 3(x + 3)³，负指数把 x + 3 放进分母，正好和商求导天生一对！",
+          "formula": "\\begin{gathered}y'-\\frac{1}{x+3}y=3(x+3)^3\\\\[4pt]\\mu(x)=\\frac{1}{x+3}\\\\[4pt]\\left(\\frac{y}{x+3}\\right)'=3(x+3)^2\\end{gathered}",
+          "detail": "因 x + 3 在 (−∞, −3) 上恒为负、在 (−3, +∞) 上恒为正，在单个开区间内 1/|x + 3| 与 1/(x + 3) 仅相差一个恒定符号（±1），同乘两边并不改变方程，故可直接以 μ(x) = 1/(x + 3) 化简。",
+          "check": {
+            "prompt": "把 (x + 3)dy/dx = y + 3(x + 3)⁴（x ≠ −3）化为标准一阶线性方程并求积分因子，正确的是？",
+            "choices": [
+              "标准形为 y' − y/(x + 3) = 3(x + 3)³；在每个不跨 −3 的区间取 μ(x) = 1/(x + 3)，化为 [y/(x + 3)]' = 3(x + 3)²",
+              "标准形为 y' + y/(x + 3) = 3(x + 3)³；取 μ(x) = x + 3，化为 [(x + 3)y]' = 3(x + 3)⁵",
+              "先积分右端 3(x + 3)⁴ 得 (3/5)(x + 3)⁵，再直接除以 (x + 3) − 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！挪项变号一丝不苟，一乘 1/(x + 3) 让左端变成商导数、右端降为简单的平方多项式。",
+              "把等号右边的 y 移到左边时漏掉了负号！若把 (x + 3)y 求导展开是 (x + 3)y' + y，与原方程的 (x + 3)y' − y 符号相反。",
+              "方程左端含 y、右端还靠 y 耦合，不能像纯定积分那样直接对 x 逐项硬积，必须先同化为标准线性再乘积分因子。"
+            ],
+            "prerequisite": "将原方程 y 移到左侧后再对 y/(x + 3) 用商求导法则展开验证。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-9-2",
+          "goal": "第二步：积出通解 y = (x + 3)⁴ + C(x + 3)，辨明各段独立常数与 (−3, 0) 多解点",
+          "plain": "右端 3(x + 3)² 积分起来不要太爽，正是 (x + 3)³ + C！接着两边同乘 x + 3 写通解：务必把常数 C 也乘上 (x + 3)，得出 y = (x + 3)⁴ + C(x + 3)。看清奇点规则：在限定域 x ≠ −3 的左 (−∞, −3) 和右 (−3, +∞) 两段内，常数 C 各自独立；而若问原整式方程过点 (−3, 0)，每个 C 都能光滑通过，初值唯一性恰好在此失效！",
+          "formula": "\\begin{gathered}y=(x+3)^4+C(x+3)\\\\[4pt](x<-3\\text{ 或 }x>-3)\\\\[4pt]x=-3:\\;y=0,\\;y'=C\\end{gathered}",
+          "detail": "原整式方程 (x + 3)y' = y + 3(x + 3)⁴ 在 (−3, y₀)（y₀ ≠ 0）处算出 0 = y₀ 矛盾而无经典可导解；在 (−3, 0) 则允许任意斜率 C。",
+          "check": {
+            "prompt": "积分写出 (x + 3)dy/dx = y + 3(x + 3)⁴ 的通解及其在 x = −3 附近的结构特征，完全正确的是？",
+            "choices": [
+              "在 x ≠ −3 两段上解均只唯一对应 C = 0 这条四次曲线，其他 C 在 x = −3 爆破",
+              "y = (x + 3)⁴ + C，且常数项不乘以 (x + 3)",
+              "x ≠ −3 时在 (−∞, −3) 与 (−3, +∞) 各得 y = (x + 3)⁴ + C(x + 3)（C 独立）；整式方程允许一切 C 穿过 (−3, 0)，C¹ 拼接跨过 −3 须左右 C 相等"
+            ],
+            "correct": 2,
+            "feedback": [
+              "(x + 3) 在分子而非分母，所以无论 C 取何实数都不会爆破！反倒是整式方程让所有 C 全挤过奇点 (−3, 0)，从而失去唯一性。",
+              "因为原本是 y/(x + 3) = (x + 3)³ + C，乘回 (x + 3) 时等式右端整体每一项都要乘以 (x + 3)！",
+              "找对了！既严谨分清题目限定域 x ≠ −3 的双段独立通解，又讲透了退化奇点 (−3, 0) 的多解与 C¹ 光滑延拓律。"
+            ],
+            "prerequisite": "分别把 x = −3 代入 y = (x + 3)⁴ + C(x + 3) 与原整式 (x + 3)y' = y + 3(x + 3)⁴ 检算。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-9-3",
+          "goal": "第三步：微调平移点为 x − 2 与五次幂，代入 x > 2 上初值 y(3) = 3 迁移算 y(4)",
+          "plain": "换一个平移中心到 x = 2 的同型练习：(x − 2)y' = y + 4(x − 2)⁵（限定在右区间 x > 2），给定初值 y(3) = 3。记得移项变号求得积分因子 1/(x − 2)，把右端化成 4(x − 2)⁴ 后再合出 [y/(x − 2)]' = 4(x − 2)³，积分正是整系数 (x − 2)⁴ + C！回乘 (x − 2) 并用 y(3) = 3 定出 C 后再算 y(4)！",
+          "formula": "\\begin{gathered}y'-\\frac{y}{x-2}=4(x-2)^4\\\\[4pt]\\left(\\frac{y}{x-2}\\right)'=4(x-2)^3\\\\[4pt]\\implies y=(x-2)^5+C(x-2)\\\\[4pt]y(3)=3\\implies 1+C=3\\end{gathered}",
+          "detail": "因 x₀ = 3 与目标点 x = 4 皆位于右开区间 (2, +∞) 内（x − 2 > 0 无奇点），唯一决定的光滑支在整个 (2, +∞) 上定义良好。",
+          "transfer": {
+            "prompt": "迁移练习：在区间 x > 2 上求解下列平移型一阶线性初值问题，并计算 y(4)：",
+            "promptFormula": "\\begin{gathered}(x-2)\\frac{dy}{dx}=y+4(x-2)^5\\\\[4pt]x>2,\\;y(3)=3\\\\[4pt]y(4)=?\\end{gathered}",
+            "answer": 36,
+            "signFeedback": "大小对了，但符号反了！由初值 y(3) = 3 定出的常数因子为正且在 x > 2 上底数 x − 2 > 0，两个正项相加在 x = 4 处必为严格正数。",
+            "remediation": "在 x > 2 上将 y 移至左侧并同除以 x − 2，得标准形 y' − y/(x − 2) = 4(x − 2)⁴；乘积分因子 1/(x − 2) 将方程合为 [y/(x − 2)]' = 4(x − 2)³，积分并同乘 x − 2 写出含 + C(x − 2) 的通解，先代入 x = 3 定出积分常数再代入 x = 4 求值即可。",
+            "solution": "\\begin{gathered}\\left(\\frac{y}{x-2}\\right)'=4(x-2)^3\\\\[4pt]\\implies\\frac{y}{x-2}=(x-2)^4+C\\\\[4pt]y=(x-2)^5+C(x-2)\\\\[4pt]y(3)=3\\implies C=2\\\\[4pt]y(4)=2^5+2\\cdot 2=36\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-10",
@@ -12859,7 +13514,101 @@
       "解得通解 x = y³ + Cy⁴。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-reciprocal",
+      "integral-power",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "由 y ≠ 0 排除 y' = 0，反写为关于 x(y) 的一阶线性方程 dx/dy − (4/y)x = −y²",
+        "text": "方程 (y³ − 4x)y' + y = 0 对 y 看去吓人（含 y³ 还乘着 y'），但把 x 与 dx 看成主角才发现 x 只是一次！在题目规定的 y ≠ 0 上原方程绝不允许 dy/dx = 0（否则 y = 0 矛盾），于是可以放心把 dy/dx 翻倒写为 dx/dy − (4/y)x = −y²！",
+        "formula": "\\begin{gathered}(y^3-4x)\\frac{dy}{dx}=-y\\\\[4pt]\\implies\\frac{dx}{dy}-\\frac{4}{y}x=-y^2\\\\[4pt](y<0\\text{ 或 }y>0)\\end{gathered}"
+      },
+      {
+        "change": "求得积分因子 μ(y) = y^(−4)，留意 ∫(−y^(−2))dy = +y^(−1) + C 的负负得正",
+        "text": "取 P(y) = −4/y，积分出 −4 ln|y| 即得正值积分因子 μ(y) = |y|^(−4) = y^(−4) > 0（偶次幂连负区间符号都统一了！）。方程化为 (xy^(−4))' = −y²·y^(−4) = −y^(−2)，对 y^(−2) 积分出现 −y^(−1)，和前面负号对冲变正得 xy^(−4) = +y^(−1) + C！",
+        "formula": "\\begin{gathered}\\mu(y)=e^{-4\\ln|y|}=y^{-4}\\\\[4pt](xy^{-4})'=-y^{-2}\\\\[4pt]\\implies xy^{-4}=y^{-1}+C\\end{gathered}"
+      },
+      {
+        "change": "在 y < 0 与 y > 0 得 x = y³ + Cy⁴；认清题外常解 y ≡ 0 与原点竖直切线",
+        "text": "两边同乘 y⁴ 得在 (−∞, 0) 与 (0, +∞) 两段各自独立的通解 x = y³ + Cy⁴（C 独立，千万别丢前面 y³ 的正号！）。至于原方程 y ≠ 0 以外：常数曲线 y ≡ 0 本身是原式的水平直解（不能写作 x(y)）；而每条 x = y³ + Cy⁴ 虽以 y 为参变量光滑过原点 (0, 0)，其 y(x) 切线在 (0, 0)（及 C ≠ 0 时的 y = −3/(4C)）处皆呈竖直。",
+        "formula": "\\begin{gathered}x=y^3+Cy^4\\\\[4pt](y<0\\text{ 或 }y>0)\\\\[4pt]y\\equiv 0\\text{ 为原式水平常解}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含 y³ 与 dy/dx 乘积的方程 (y³ − 4x)dy/dx + y = 0（y ≠ 0）中合理反转主元为 x(y) 化为一阶线性方程，严防 ∫(−y^(−2))dy 算丢双负得正号写出分段通解 x = y³ + Cy⁴，并完整掌握被 x(y) 视角遮蔽的水平常解 y ≡ 0 与竖直切线点特征。",
+      "prerequisites": [
+        "在 y ≠ 0 且 y' ≠ 0 的保证下利用 dy/dx = 1/(dx/dy) 转为 dx/dy 的标准一阶线性方程",
+        "准确计算 ∫(−y^(−2))dy = +y^(−1) + C（负指数幂积分规则）并分析 x = y³ + Cy⁴ 极值点"
+      ],
+      "strategy": "linear-reciprocal-dx-dy-power-mu-jc935-7-4-1-10",
+      "solution": "\\begin{gathered}\\frac{dx}{dy}-\\frac{4}{y}x=-y^2\\;(y\\ne 0)\\\\[4pt]\\mu(y)=e^{-\\int\\frac{4}{y}\\,dy}=y^{-4}\\\\[4pt](xy^{-4})'=-y^{-2}\\\\[4pt]xy^{-4}=y^{-1}+C\\\\[4pt]x=y^3+Cy^4\\;(y\\ne 0)\\end{gathered}",
+      "solutionExplanation": "在题目限定域 y ≠ 0（划分为两个互不相通的单侧开区间 (−∞, 0) 与 (0, +∞)）上，原方程 (y³ − 4x)y' + y = 0 严格排除 dy/dx = 0，因此可等价转化为以 y 为自变量、x 为函数的一阶线性方程 dx/dy − (4/y)x = −y²。积分因子为 μ(y) = e^(−∫(4/y)dy) = e^(−4ln|y|) = y^(−4) > 0（四次幂对正负 y 皆为正）。两边同乘 y^(−4) 化为 (xy^(−4))' = −y^(−2)；由幂积分法则 ∫(−y^(−2))dy = −(y^(−1)/(−1)) + C = +y^(−1) + C（注意负负得正），得 xy^(−4) = y^(−1) + C，即在 (−∞, 0) 与 (0, +∞) 上各自具有独立常数 C 的通解 x = y³ + Cy⁴。附加几何说明：原方程在 y ≠ 0 之外还包含水平直解 y ≡ 0（无法以单值 x(y) 表示）；而显式关系 x = y³ + Cy⁴ 对 y 光滑过原点 (0, 0)，其 dx/dy = y²(3 + 4Cy) 在 (0, 0) 以及（C ≠ 0 时的）y = −3/(4C) 处归零，对应曲线 y(x) 出现竖直切线。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-10-1",
+          "goal": "第一步：由 y ≠ 0 合理反转为 dx/dy 线性方程，算对积分因子 y^(−4)",
+          "plain": "刚做完对数题反主元这回怎么又是这一招？盯准特征：方程里 y 三次方和 dy/dx 纠缠不清，但 x 从头到尾孤零零只出现一次 −4x！在 y ≠ 0 上方程不可能出现 y' = 0（否则只剩 y = 0），放心翻转写为 dx/dy − (4/y)x = −y²！记得给 −4/y 保全负号，算出 μ(y) = e^(−4ln|y|) = y^(−4)！",
+          "formula": "\\begin{gathered}\\frac{dx}{dy}-\\frac{4}{y}x=-y^2\\\\[4pt]\\int\\!\\left(-\\frac{4}{y}\\right)dy=-4\\ln|y|\\\\[4pt]\\mu(y)=y^{-4}>0\\;(y\\ne 0)\\end{gathered}",
+          "detail": "若按 y(x) 写成 y' = −y/(y³ − 4x)，曲线在满足 y³ = 4x 且 y ≠ 0 的点处会出现竖直切线而使 y(x) 不可导；反转为 x(y) 后不仅化为标准一阶线性方程，而且这些 y³ = 4x（y ≠ 0）的点恰好作为满足 dx/dy = 0 的光滑点完整包含在 x(y) 图像之中。",
+          "check": {
+            "prompt": "把 (y³ − 4x)dy/dx + y = 0（y ≠ 0）转化为关于 x(y) 的一阶线性方程并求积分因子，正确的是？",
+            "choices": [
+              "转写为 dx/dy + (4/y)x = y²，求得积分因子 μ(y) = y⁴",
+              "在 y ≠ 0 上 y' 恒非零，可化为 dx/dy − (4/y)x = −y²，求得积分因子 μ(y) = y^(−4)",
+              "由于未说明 y > 0，积分因子只能记为 |y|⁴ 而不能化简为幂函数 y^(−4)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在把 −4x 与 +y 整理同乘 (dx/dy)/y 时符号颠倒了：原式 y³ − 4x + y(dx/dy) = 0 移项应为 y(dx/dy) − 4x = −y³，除以 y 得 −(4/y)x = −y²！",
+              "找对了！既合理借 y ≠ 0 说明了反转可逆，又守住 −4/y 的减号算出正值幂因子 y^(−4)。",
+              "绝对值的偶次幂 |y|^(−4) 本就恒等于 y^(−4) > 0（同时注意前面 −4/y 带负号，是 −4 次幂而不是 +4 次幂！）。"
+            ],
+            "prerequisite": "把原方程乘以 dx/dy 并除以 y（注意整理移项每一项的符号）。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-10-2",
+          "goal": "第二步：严守 ∫(−y^(−2))dy = +y^(−1) 负负得正，分清分段常数与常解 y ≡ 0",
+          "plain": "乘上 y^(−4) 化为 (xy^(−4))' = −y^(−2)，全题最高频错误紧接着就来埋伏了：按幂积分 ∫y^(−2)dy = y^(−1)/(−1) = −y^(−1)，再搭上原本外面的负号 −(−y^(−1)) 正好负负得正变成 +y^(−1) + C！一乘 y⁴ 就是 x = y³ + Cy⁴（分别在 y < 0 与 y > 0 成立）；题外还另有常解 y ≡ 0，以及 x(y) 在 (0, 0) 处的竖直 y(x) 切线哦！",
+          "formula": "\\begin{gathered}(xy^{-4})'=-y^{-2}\\\\[4pt]\\implies xy^{-4}=y^{-1}+C\\\\[4pt]x=y^3+Cy^4\\;(y<0\\text{ 或 }y>0)\\end{gathered}",
+          "detail": "用乘积求导验证 x = y³ + Cy⁴ 代回 (y³ − 4x) + y(dx/dy)：得 (y³ − 4y³ − 4Cy⁴) + y(3y² + 4Cy³) = 0，负号正得正，一丝不苟。",
+          "check": {
+            "prompt": "积分 (xy^(−4))' = −y^(−2) 写出原方程（y ≠ 0）的完整通解与奇异几何特征，完全正确的是？",
+            "choices": [
+              "在 y < 0 与 y > 0 两段各自得 x = y³ + Cy⁴（常数独立）；y ≡ 0 为原式水平常解，(0, 0)（及 C ≠ 0 时 y = −3/(4C)）为 y(x) 竖直切线",
+              "积分得 xy^(−4) = −y^(−1) + C，即 x = −y³ + Cy⁴",
+              "因 dx/dy − (4/y)x = −y² 在 y = 0 处不定义，故曲线 x = y³ + Cy⁴ 绝对无法通过点 (0, 0)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！负负得正、分域独立常数、题外水平常解 y ≡ 0 及竖直切线位置全部洞察！",
+              "掉进了负指数积分坑：∫y^(−2)dy 本身就自带负号（−y^(−1)），原式右端又有负号，负负抵消必须是 +y³ 而非 −y³！",
+              "原方程在 y = 0 处只是不允许写 dx/dy 分母项；而作为 y 的多项式曲线 x = y³ + Cy⁴ 本身在 y = 0（x = 0）处光滑经过且表现为 y(x) 的竖直切线。"
+            ],
+            "prerequisite": "分别计算 d(y^(−1))/dy 和 d(−y^(−1))/dy，并检查 dx/dy = 3y² + 4Cy³ 的零点。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-10-3",
+          "goal": "第三步：把幂次降低一阶为 (y² − 3x)y' + y = 0（y > 0），加初值 x(1) = 3 迁移求 x(2)",
+          "plain": "自己演练一次降一阶的姊妹题：(y² − 3x)dy/dx + y = 0（在 y > 0 单支上），给定初值 x(1) = 3。改写为 dx/dy − (3/y)x = −y，乘正积分因子 μ(y) = y^(−3) 得 (xy^(−3))' = −y^(−2)——又遇到同一组老熟人！牢记负负得正积出 +y⁻¹ + C，定出 C 再代入 y = 2 轻松收割！",
+          "formula": "\\begin{gathered}\\frac{dx}{dy}-\\frac{3}{y}x=-y\\\\[4pt]\\mu(y)=y^{-3}\\;(y>0)\\\\[4pt](xy^{-3})'=-y^{-2}\\\\[4pt]\\implies x=y^2+Cy^3\\end{gathered}",
+          "detail": "因限定于单侧区间 y > 0，正初始点 x(1) = 3 唯一锁定光滑函数 x(y) 并覆盖整个 (0, +∞)（包含目标值 y = 2）。",
+          "transfer": {
+            "prompt": "迁移练习：视 x 为 y 的函数在区间 y > 0 上求解下列初值问题，并计算 x(2)：",
+            "promptFormula": "\\begin{gathered}(y^2-3x)\\frac{dy}{dx}+y=0\\\\[4pt]y>0,\\;x(1)=3\\\\[4pt]x(2)=?\\end{gathered}",
+            "answer": 20,
+            "signFeedback": "大小对上了，但符号算反了！在区间 y > 0 上由初值 x(1) = 3 解出的常数 C 为正数，两项 y² 与 Cy³ 在 y = 2 处全为严格正值，相加必大于零。",
+            "remediation": "在 y > 0 上改写为 dx/dy − (3/y)x = −y，求积分因子 y^(−3) 乘到两边得 (xy^(−3))' = −y^(−2)；注意负指数幂积分 −∫y^(−2)dy = +y^(−1) + C 的负负得正号，乘 y³ 得 x = y² + Cy³，先代入 y = 1 解出积分常数再令 y = 2 求值即可。",
+            "solution": "\\begin{gathered}(xy^{-3})'=-y^{-2}\\\\[4pt]\\implies xy^{-3}=y^{-1}+C\\\\[4pt]x=y^2+Cy^3\\\\[4pt]x(1)=3\\implies C=2\\\\[4pt]x(2)=2^2+2\\cdot 2^3=20\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-1",
@@ -12885,7 +13634,101 @@
       "由 y(0) = 1 得 C = 1，故特解为 y = 2 sin x + cos x。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-tan",
+      "integral-sec-squared",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 tan x, sec x 在 ±π/2 + kπ 间断，以初值 x₀ = 0 锁定区间 (−π/2, π/2) 与 μ = sec x",
+        "text": "由 tan x 与 sec x 分母带 cos x，原方程在所有 x = π/2 + kπ 处失去定义！因初值给出于 x₀ = 0，原初值问题的最大存在开区间只能是 (−π/2, π/2)（此处 cos x > 0）。再算 ∫tan x dx = −ln|cos x|（记住负号！），故积分因子 μ(x) = e^(−ln cos x) = 1/cos x = sec x > 0！",
+        "formula": "\\begin{gathered}x\\in\\!\\left(-\\frac{\\pi}{2},\\,\\frac{\\pi}{2}\\right)\\\\[4pt]\\cos x>0\\\\[4pt]\\int\\tan x\\,dx=-\\ln|\\cos x|\\\\[4pt]\\implies\\mu(x)=\\sec x>0\\end{gathered}"
+      },
+      {
+        "change": "乘 sec x 化出 (y sec x)' = 2 sec²x，借 (tan x)' = sec²x 积分回乘 cos x",
+        "text": "乘上 sec x 后方程秒变为 (y sec x)' = 2 sec x·sec x = 2 sec²x——多么配齐的导数，∫2 sec²x dx = 2 tan x + C！积分后两边同乘 cos x（相当于除以 sec x），记得 tan x·cos x = sin x，更重要的是常数 C 也必须乘上 cos x！",
+        "formula": "\\begin{gathered}(y\\sec x)'=2\\sec^2x\\\\[4pt]\\implies y\\sec x=2\\tan x+C\\\\[4pt]y=2\\sin x+C\\cos x\\end{gathered}"
+      },
+      {
+        "change": "代入 y(0) = 1 定出 C = 1，得 (−π/2, π/2) 内特解 y = 2 sin x + cos x",
+        "text": "把初始条件 x = 0, y = 1 代进通解：1 = 2 sin 0 + C cos 0 = C，立刻算出 C = 1，即得原初值问题在最大存在区间 (−π/2, π/2) 上的特解 y = 2 sin x + cos x。（补充视角：2 sin x + cos x 虽恰可作为去分母方程 y' cos x + y sin x = 2 的全域解延拓到 ℝ，但原含 tan x, sec x 方程在 ±π/2 本身无定义。）",
+        "formula": "\\begin{gathered}y(0)=1\\implies C=1\\\\[4pt]y=2\\sin x+\\cos x\\\\[4pt]\\text{最大存在域}:\\\\[4pt]\\left(-\\frac{\\pi}{2},\\,\\frac{\\pi}{2}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在正切余割初值问题 dy/dx + y tan x = 2 sec x, y(0) = 1 中牢记 ∫tan x dx = −ln|cos x| 求出正确积分因子 sec x（严防误算为 cos x），以初值 x₀ = 0 严谨界定 (−π/2, π/2) 最大存在区间并代入算出特解 y = 2 sin x + cos x。",
+      "prerequisites": [
+        "区分 ∫tan x dx = −ln|cos x| + C（得 μ = sec x）与 ∫sec²x dx = tan x + C",
+        "依据 tan x, sec x 的极点 x = π/2 + kπ 确定初值点 x₀ = 0 所属最大开区间 (−π/2, π/2)"
+      ],
+      "strategy": "linear-tan-sec-ivp-domain-jc935-7-4-2-1",
+      "solution": "\\begin{gathered}x\\in\\!\\left(-\\frac{\\pi}{2},\\,\\frac{\\pi}{2}\\right)\\\\[4pt]\\mu(x)=e^{\\int\\tan x\\,dx}=\\sec x\\\\[4pt](y\\sec x)'=2\\sec^2x\\\\[4pt]y\\sec x=2\\tan x+C\\\\[4pt]y=2\\sin x+C\\cos x\\\\[4pt]y=2\\sin x+\\cos x\\end{gathered}",
+      "solutionExplanation": "方程中的系数 tan x 与 sec x 在 cos x = 0（即 x = π/2 + kπ, k ∈ ℤ）处皆无定义，因此由初值 x₀ = 0 决定的原方程经典最大存在区间为开区间 (−π/2, π/2)（其中 cos x > 0）。计算积分因子得 μ(x) = e^(∫tan x dx) = e^(−ln cos x) = sec x > 0（注意 ∫tan x dx 含负号）。两边同乘 sec x 得 (y sec x)' = 2 sec²x，利用基本积分 ∫sec²x dx = tan x + C 得 y sec x = 2 tan x + C；两边同乘 cos x 得 (−π/2, π/2) 上的通解 y = 2 sin x + C cos x。代入初始条件 y(0) = 1 得 2(0) + C(1) = 1 即 C = 1，故最大存在区间 (−π/2, π/2) 上的唯一特解为 y = 2 sin x + cos x（若改写为去分母形式 y' cos x + y sin x = 2，该三角函数表达可光滑延拓至整条实轴 ℝ，但原方程本身在 ±π/2 仍无定义）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-1-1",
+          "goal": "第一步：牢记 ∫tan x dx = −ln|cos x| 求出积分因子 sec x，并由 x₀ = 0 定出 (−π/2, π/2)",
+          "plain": "多少人算 ∫tan x dx 直接顺嘴写成 +ln|cos x|！小心！(cos x)' = −sin x 自带负号，所以 tan x = sin x / cos x = −(cos x)'/cos x，积分必定带负号得 −ln|cos x|！倒一下积分因子立刻变成 sec x = 1/cos x（在含 x₀ = 0 的 (−π/2, π/2) 内 cos x > 0 无需加绝对值）！一乘上去右端秒变 2 sec²x！",
+          "formula": "\\begin{gathered}\\int\\tan x\\,dx=-\\ln|\\cos x|\\\\[4pt]\\mu(x)=\\frac{1}{\\cos x}=\\sec x\\\\[4pt](y\\sec x)'=2\\sec^2x\\end{gathered}",
+          "detail": "快速验证：若错拿 cos x 当积分因子，展开 (y cos x)' = y' cos x − y sin x = cos x(y' − y tan x)，直接比原方程 +y tan x 反了号！",
+          "check": {
+            "prompt": "求解 dy/dx + y tan x = 2 sec x（y(0) = 1）时，关于最大存在区间与积分因子的判断完全正确的是？",
+            "choices": [
+              "因为 ∫tan x dx = ln|cos x|，积分因子为 μ(x) = cos x，使右端化为常数 2",
+              "因为 tan x 与 sec x 在整个实轴连续，故最大存在区间应取全实轴 ℝ",
+              "tan x, sec x 在 x = π/2 + kπ 间断，故 x₀ = 0 对应最大区间 (−π/2, π/2)；又 ∫tan x dx = −ln cos x，得 μ(x) = sec x 与 (y sec x)' = 2 sec²x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "漏看了 (cos x)' = −sin x 的负号！若把积分因子取作 cos x，乘到 y' + y tan x 上展开是 y' cos x + y sin x 根本无法写成 (y cos x)'（后者减号！）。",
+              "tan x 与 sec x 在 cos x = 0 即 ±π/2 处竖直渐近线发散，在原方程中直接失去定义！不能跨过间断点强称为原方程存在域。",
+              "找对了！既抓住 ∫tan x dx 负号得出正确的 sec x 积分因子，又严谨以 ±π/2 边界框定了初值最大开区间 (−π/2, π/2)。"
+            ],
+            "prerequisite": "分别对 y sec x 与 y cos x 求导，观察哪一个展开为乘积因子的 +y tan x 项。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-1-2",
+          "goal": "第二步：积得 y = 2 sin x + C cos x 并定 C = 1，辨明原方程与去分母延拓边界",
+          "plain": "有了 (y sec x)' = 2 sec²x，右边一积正好是 2 tan x + C！回乘 cos x 时 tan x·cos x = sin x、C 乖乖长出 cos x 尾巴，得到 y = 2 sin x + C cos x。再把 x = 0, y = 1 代进去（cos 0 = 1！）立马定出 C = 1！注意虽然 2 sin x + cos x 自己画出来能通到 ±π/2 之外，但原方程自带极点，严格最大存在域仍是 (−π/2, π/2)！",
+          "formula": "\\begin{gathered}y\\sec x=2\\tan x+C\\\\[4pt]\\implies y=2\\sin x+C\\cos x\\\\[4pt]y(0)=1\\implies C=1\\\\[4pt]y=2\\sin x+\\cos x\\end{gathered}",
+          "detail": "原初值问题在 (−π/2, π/2) 唯一确定特解 2 sin x + cos x；只有把原方程改写为去分母形式 y' cos x + y sin x = 2 后，这条正余弦函数才可作为全实轴 ℝ 的光滑解。",
+          "check": {
+            "prompt": "积分并代入初始条件 y(0) = 1 后，得到的特解及最大存在区间判断完全正确的是？",
+            "choices": [
+              "积分得 y sec x = 2 tan x + C 后乘 cos x 时写成 y = 2 sin x + C，并代入 y(0) = 1 得 y = 2 sin x + 1",
+              "由 y(0) = 1 得 C = 1，故原方程最大存在区间 (−π/2, π/2) 上特解为 y = 2 sin x + cos x",
+              "因为特解不含 tan x、sec x，故原含 tan x, sec x 方程在 x = π/2 处照样满足定义且导数平衡"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把 C 漏乘 cos x 了！任意常数 C 原本位于 y sec x = 2 tan x + C 的等号右侧，乘 cos x 时必然变为 + C cos x。",
+              "对！准确记住常数 C 必须同乘 cos x 求出 C = 1，且清醒区分原方程极限域与特解显式延拓。",
+              "在 x = π/2 处 tan x 和 sec x 的分母 cos(π/2) = 0，原微分方程在该点右左系数同时爆破至无穷，不能视为原形式直接在该点定义。"
+            ],
+            "prerequisite": "分别把 y = 2 sin x + 1 与 y = 2 sin x + cos x 代入左端 y' + y tan x 检查是否等于 2 sec x。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-1-3",
+          "goal": "第三步：改右端为 5 sec x 与初值 y(0) = 4，在 (−π/2, π/2) 内迁移算 √2·y(π/4)",
+          "plain": "同款流程加码练手：dy/dx + y tan x = 5 sec x（区间 (−π/2, π/2)），初始点 y(0) = 4。乘上积分因子 μ = sec x，直接积成 y sec x = 5 tan x + C 进而写成 y = 5 sin x + C cos x；代入 x = 0 锁定 C 后，把 x = π/4（注意 sin 与 cos 同为 1/√2！）代入再乘上 √2，根号瞬间抵消出整洁整数！",
+          "formula": "\\begin{gathered}(y\\sec x)'=5\\sec^2x\\\\[4pt]\\implies y=5\\sin x+C\\cos x\\\\[4pt]y(0)=4\\implies C=4\\\\[4pt]\\sin\\frac{\\pi}{4}=\\cos\\frac{\\pi}{4}=\\frac{1}{\\sqrt{2}}\\end{gathered}",
+          "detail": "x₀ = 0 与 x = π/4 皆严格在 (−π/2, π/2) 内部，余弦严格为正无极点，可用正余弦线性组合直接求值。",
+          "transfer": {
+            "prompt": "迁移练习：在最大存在区间 (−π/2, π/2) 上求解下列初值问题，并计算 √2 · y(π/4)：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+y\\tan x=5\\sec x\\\\[4pt]x\\in\\!\\left(-\\frac{\\pi}{2},\\,\\frac{\\pi}{2}\\right)\\\\[4pt]y(0)=4\\\\[4pt]\\sqrt{2}\\,y\\!\\left(\\frac{\\pi}{4}\\right)=?\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "大小对上了，但符号反了！在区间 [0, π/4] 上正弦与余弦都严格非负且初始值为正，右端 5 sec x > 0，故解在 π/4 处严格为正。",
+            "remediation": "在 (−π/2, π/2) 上求积分因子 μ = sec x 并化为 (y sec x)' = 5 sec²x，积分后同乘 cos x 得 y = 5 sin x + C cos x（务必给 C 乘 cos x！）；先用 x = 0（sin 0 = 0, cos 0 = 1）定出积分常数，再代入 sin(π/4) = cos(π/4) = 1/√2 并乘 √2 约去根号即可。",
+            "solution": "\\begin{gathered}(y\\sec x)'=5\\sec^2x\\\\[4pt]\\implies y=5\\sin x+C\\cos x\\\\[4pt]y(0)=4\\implies C=4\\\\[4pt]\\sqrt{2}\\,y\\!\\left(\\frac{\\pi}{4}\\right)=5+4=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-2",
@@ -12911,7 +13754,101 @@
       "代入 y(π/2) = 2 得 π = 1 + C，故 C = π − 1，特解为 y = (sin x + π − 1)/x。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "product",
+      "integral-cos",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "由奇点 x = 0 与初值 x₀ = π/2 > 0 锁定最大存在域 (0, +∞) 及积分因子 x",
+        "text": "方程 dy/dx + y/x = (cos x)/x 在 x = 0 处出现除零奇点！既然初值在 x₀ = π/2 > 0，我们把整个研究锁死在单侧区间 (0, +∞) 上，算出积分因子 μ(x) = e^(∫(1/x)dx) = x > 0——直接乘个 x 回去居然左端凑出 (xy)'、右端分母也正好消掉了！",
+        "formula": "\\begin{gathered}x\\in(0,+\\infty)\\\\[4pt]\\mu(x)=e^{\\int\\frac{dx}{x}}=x>0\\\\[4pt](xy)'=\\cos x\\end{gathered}"
+      },
+      {
+        "change": "积分 xy = sin x + C；代入 y(π/2) = 2 时务必把 y 乘以 x = π/2 定出 C = π − 1",
+        "text": "积分得 xy = sin x + C 简直轻松，但八成同学会栽在下一行算 C：代入 x = π/2, y = 2 时左边可不是孤单的 y，而是 x·y = (π/2)·2 = π！右边是 sin(π/2) + C = 1 + C，所以 C 等于 π − 1（绝对不是 2 − 1 = 1）！",
+        "formula": "\\begin{gathered}xy=\\sin x+C\\\\[4pt]x=\\frac{\\pi}{2},\\;y=2:\\\\\\\\[4pt]\\frac{\\pi}{2}\\cdot 2=\\sin\\frac{\\pi}{2}+C\\\\[4pt]\\implies C=\\pi-1\\end{gathered}"
+      },
+      {
+        "change": "得 (0, +∞) 特解 y = (sin x + π − 1)/x，且 C ≠ 0 导致 x → 0⁺ 发散无法跨零",
+        "text": "两边同除以 x 得到最大存在区间 (0, +∞) 上的特解 y(x) = (sin x + π − 1)/x。因为常数 C = π − 1 ≠ 0，当 x → 0⁺ 时分子趋于 π − 1 > 0、分母趋于 0⁺，函数直接奔向 +∞ 彻底堵死延拓去 x ≤ 0 的路径！（唯有极特殊取 C = 0 的 (sin x)/x 才在 0 处可去连续。）",
+        "formula": "\\begin{gathered}y=\\frac{\\sin x+\\pi-1}{x}\\\\[4pt](x\\in(0,+\\infty))\\\\[4pt]\\lim_{x\\to 0^+}y(x)=+\\infty\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含 1/x 系数的初值问题 dy/dx + y/x = (cos x)/x, y(π/2) = 2 中利用积分因子 μ(x) = x（乘积全导数 (xy)' = cos x）在 x₀ = π/2 所属最大存在区间 (0, +∞) 内求通解，严格避开代初值时漏乘 x（把 C 错算成 1）的致命失误，得出特解 (sin x + π − 1)/x 并看清 x → 0⁺ 奇性。",
+      "prerequisites": [
+        "通过乘法整理 (xy)' = xy' + y 求解含 y/x 的一阶线性方程并定出 (0, +∞) 最大域",
+        "准确代入乘积型关系 xy = sin x + C 求初值常数并判断 x → 0⁺ 发散行为"
+      ],
+      "strategy": "linear-one-over-x-xy-product-ivp-jc935-7-4-2-2",
+      "solution": "\\begin{gathered}x\\in(0,+\\infty)\\\\[4pt](xy)'=\\cos x\\\\[4pt]xy=\\sin x+C\\\\[4pt]\\frac{\\pi}{2}\\cdot 2=1+C\\\\[4pt]\\implies C=\\pi-1\\\\[4pt]y=\\frac{\\sin x+\\pi-1}{x}\\end{gathered}",
+      "solutionExplanation": "由于方程系数 1/x 与 (cos x)/x 在 x = 0 处存在奇点，由初始位置 x₀ = π/2 > 0 决定的最大存在开区间为 (0, +∞)。在该区间上乘以正积分因子 μ(x) = e^(∫dx/x) = x（等价于直接将原式乘以 x 并按乘积法则整理），方程化为 (xy)' = cos x。两边积分得 xy = sin x + C，即通解 y = (sin x + C)/x。代入初值条件 x = π/2, y = 2 时务必同时计算左边乘积 xy = (π/2)·2 = π，从而 π = sin(π/2) + C = 1 + C 得 C = π − 1。因此最大存在区间 (0, +∞) 上的特解为 y(x) = (sin x + π − 1)/x；又因 C = π − 1 > 0 非零，当 x → 0⁺ 时 y(x) → +∞，绝对不能连续跨越 x = 0 延拓（只有极其特殊的 C = 0 分支 (sin x)/x 在原点可去）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-2-1",
+          "goal": "第一步：锁定 x₀ > 0 确定区间 (0, +∞) 与积分因子 x，化简 (xy)' = cos x 并定准 C",
+          "plain": "先看奇点 x = 0：初值定在 π/2 > 0，解绝不能跨去负轴，作用域铁板钉钉就是 (0, +∞)！左边 y' + y/x 同乘 x 就立刻还原为最眼熟的乘积导数 (xy)' = cos x，积出 xy = sin x + C 后千万盯住左手边的 x——代入 (π/2, 2) 时左边是 (π/2)×2 = π，别把 2 孤零零当成 xy 去算 C = 2 − 1！",
+          "formula": "\\begin{gathered}x>0,\\;(xy)'=\\cos x\\\\[4pt]\\implies xy=\\sin x+C\\\\[4pt]x=\\frac{\\pi}{2},y=2:\\;\\pi=1+C\\\\[4pt]\\implies C=\\pi-1\\end{gathered}",
+          "detail": "如果写成 y = (sin x)/x + C 而不是 (sin x + C)/x，再把 x = π/2 代入同样只会在最后少除一个 x 而把 C 误算成 2 − 2/π。",
+          "check": {
+            "prompt": "用积分因子法求解 dy/dx + y/x = (cos x)/x（y(π/2) = 2），以下代数整理与常数求解完全正确的是？",
+            "choices": [
+              "两边乘 x 得 (xy)' = cos x，积分得 xy = sin x + C；代入 (π/2, 2) 算得 π = 1 + C 即 C = π − 1",
+              "积分得 y = (sin x)/x + C，代入 y(π/2) = 2 算得 C = 2 − 2/π",
+              "积分得 xy = sin x + C 后误直接将 y = 2 代成 2 = 1 + C，算得 C = 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！既看出 x 是积分因子并顺手化出 (xy)' = cos x，又牢记代入初值时给 y = 2 乘上横坐标 π/2！",
+              "常数 C 在 xy = sin x + C 里跟 sin x 一同待在 xy 里面，除以 x 时 C 也必须一起变成 C/x 而不是孤立的 + C！",
+              "经典粗心坑！等式左边是乘积 xy 而非单独的 y，代入 x = π/2, y = 2 必须乘出 (π/2)·2 = π！"
+            ],
+            "prerequisite": "验证函数 y₁ = 1/x 是否满足齐次方程 y' + y/x = 0 并带入 (π/2, 2) 核对 xy。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-2-2",
+          "goal": "第二步：写出 (0, +∞) 特解 (sin x + π − 1)/x 并判断 x → 0⁺ 发散不可跨界",
+          "plain": "算出 C = π − 1 除回去，特解就是 y = (sin x + π − 1)/x。回过头再审一遍奇点 x = 0 到底能不能跨越过去？一看分子在 x → 0⁺ 时趋于 π − 1 ≈ 2.14 > 0，而分母 x 拼命趋于 0⁺，结果整个函数直冲 +∞ 而去，完全连不到 x ≤ 0 那一边！最大存在域稳稳就是 (0, +∞)！",
+          "formula": "\\begin{gathered}y=\\frac{\\sin x+\\pi-1}{x}\\\\[4pt]\\text{最大存在域 }(0,+\\infty)\\\\[4pt]\\lim_{x\\to 0^+}y(x)=+\\infty\\end{gathered}",
+          "detail": "只有当初始条件特意恰好取为 y(π/2) = 2/π 使得常数 C = 0 时，特解才退化为 (sin x)/x 并在原点存在可去间断（但即便如此，原方程本身在 x = 0 依然无定义）。",
+          "check": {
+            "prompt": "对于上述初值特解 y = (sin x + π − 1)/x，关于其最大存在区间与 x = 0 行为的判断完全正确的是？",
+            "choices": [
+              "因为 y(x) 在 x = π/2 处取有限值 2，只要加上正号就能在 (−∞, +∞) 全域光滑连续",
+              "因为当 x → 0⁺ 时 sin x + π − 1 → π − 1 ≈ 2.14 > 0 且分母趋零，由重要极限知 y(x) 趋向正无穷大",
+              "最大存在区间为 (0, +∞)；因 C = π − 1 ≠ 0 导致 x → 0⁺ 时 y(x) → +∞，无法延拓跨越 x = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x = 0 是原方程分母零点，且当前非零常数 C = π − 1 让函数在 0⁺ 处无限爆破，根本无法连续穿过原点。",
+              "前半句发现趋向正无穷大无误，但这句只是半截描述——重要极限只管 (sin x)/x → 1，真正把它推到 +∞ 的正是常数项 (π − 1)/x → +∞（而且它明确说明区间不能超越 x = 0）。",
+              "对！既定出最大开区间 (0, +∞)，又抓准非零常数项 (π − 1)/x 在 0⁺ 的爆破本质。"
+            ],
+            "prerequisite": "分别求 x → 0⁺ 时 (sin x)/x 与 (π − 1)/x 两部分之和的极限。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-2-3",
+          "goal": "第三步：右端换作 π sin(πx)/x 并取初值 y(2) = 4，在 x > 0 上迁移求 y(1)",
+          "plain": "换成干净无理数全部抵消的迁移练习：dy/dx + y/x = π sin(πx)/x（在最大存在区间 x > 0 上），初值 y(2) = 4。照旧乘 x 写出 (xy)' = π sin(πx)，积出 xy = −cos(πx) + C（千万稳住 ∫sin 变 −cos 的负号！）。代入 x = 2, y = 4 记住算左边乘积 2×4 = 8，算对 C 后回求 x = 1 的值！",
+          "formula": "\\begin{gathered}x>0:\\;(xy)'=\\pi\\sin(\\pi x)\\\\[4pt]\\implies xy=-\\cos(\\pi x)+C\\\\[4pt]x=2,y=4:\\;8=-1+C\\\\[4pt]\\implies y=\\frac{9-\\cos(\\pi x)}{x}\\end{gathered}",
+          "detail": "因初始点 x₀ = 2 与目标点 x = 1 同处于最大存在域 (0, +∞) 内（此处 1/x 光滑），由唯一性即可直接反算 y(1)。",
+          "transfer": {
+            "prompt": "迁移练习：在最大存在区间 x > 0 上求解下列初值问题，并计算 y(1)：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+\\frac{y}{x}=\\frac{\\pi\\sin(\\pi x)}{x}\\\\[4pt]x>0,\\;y(2)=4\\\\[4pt]y(1)=?\\end{gathered}",
+            "answer": 10,
+            "signFeedback": "大小对了，但符号反了！分子由初始值定出的正数常数减去余弦项 cos(πx)（范围恒在 [−1, 1] 内），因此分子对所有 x > 0 严格为正，除以正数 x = 1 必为正。",
+            "remediation": "在 x > 0 上两边乘以积分因子 x 把左端合成乘积导数 (xy)' = π sin(πx)；积分时注意 ∫π sin(πx)dx = −cos(πx) + C 的负号，随后代入 x = 2, y = 4（务必先乘 xy 且 cos 2π = 1！）解出积分常数，最后令 x = 1（cos π = −1）求比值即可。",
+            "solution": "\\begin{gathered}(xy)'=\\pi\\sin(\\pi x)\\\\[4pt]xy=C-\\cos(\\pi x)\\\\[4pt]x=2,y=4\\implies 8=C-1\\\\[4pt]\\implies C=9\\\\[4pt]y(1)=\\frac{9-\\cos\\pi}{1}=10\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-3",
@@ -12937,7 +13874,101 @@
       "代入 y(π/2) = 2 得 2 = −3 + C，即 C = 5，特解为 y = (5 − 3e^(cos x))/sin x。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-cot",
+      "integral-substitution",
+      "integral-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "由 cot x 在 kπ 间断且 x₀ = π/2 锁定最大区间 (0, π)，算出积分因子 μ = sin x",
+        "text": "方程里的 cot x 在一切整数倍 π（x = kπ）处都有竖直极点！因为初始点恰好在 π/2，所以最大存在开区间稳稳限定为 (0, π)（在里面 sin x 严格大于零！）。计算 ∫cot x dx = ln|sin x|，去掉绝对值就得干净的正积分因子 μ(x) = sin x > 0！",
+        "formula": "\\begin{gathered}x\\in(0,\\pi),\\;\\sin x>0\\\\[4pt]\\int\\cot x\\,dx=\\ln|\\sin x|\\\\[4pt]\\implies\\mu(x)=\\sin x>0\\end{gathered}"
+      },
+      {
+        "change": "用 d(cos x) = −sin x dx 算准 (y sin x)' = 3e^(cos x)sin x 的负号积分",
+        "text": "乘上 sin x 化出 (y sin x)' = 3e^(cos x)sin x 后，最大陷阱全在最后这步凑微分上：(cos x)' = −sin x，所以 sin x dx = −d(cos x)（务必添负号！）。于是积分得 y sin x = −3e^(cos x) + C，丢掉这个减号后面 C 的值就差天隔地！",
+        "formula": "\\begin{gathered}(y\\sin x)'=3e^{\\cos x}\\sin x\\\\[4pt]\\sin x\\,dx=-d(\\cos x)\\\\[4pt]\\implies y\\sin x=-3e^{\\cos x}+C\\end{gathered}"
+      },
+      {
+        "change": "代入 y(π/2) = 2 定 C = 5，得 (0, π) 特解 y = (5 − 3e^(cos x))/sin x",
+        "text": "代入 x = π/2, y = 2：记住此时 sin(π/2) = 1、而 cos(π/2) = 0 让 e⁰ = 1，直接算得 2 = −3 + C ⇒ C = 5！所以 (0, π) 上的唯一光滑特解为 y = (5 − 3e^(cos x))/sin x。检查端点去向：因 5 − 3e < 0 而 5 − 3e⁻¹ > 0，故 x → 0⁺ 时趋 −∞、x → π⁻ 时趋 +∞！",
+        "formula": "\\begin{gathered}y\\!\\left(\\frac{\\pi}{2}\\right)=2:\\;2=-3+C\\\\[4pt]\\implies y=\\frac{5-3e^{\\cos x}}{\\sin x}\\\\[4pt](x\\in(0,\\pi))\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在余切复合指数初值问题 dy/dx + y cot x = 3e^(cos x), y(π/2) = 2 中准确锁定区间 (0, π) 与正积分因子 μ(x) = sin x，借 sin x dx = −d(cos x) 严防积分漏负号得出 y sin x = −3e^(cos x) + C，并由 cos(π/2) = 0 算出特解 (5 − 3e^(cos x))/sin x 及两端爆破行为。",
+      "prerequisites": [
+        "区分 ∫cot x dx = ln|sin x| + C（得 μ = sin x）并用 sin x > 0 锁定区间 (0, π)",
+        "逆用链式法则计算换元积分 ∫e^(cos x) sin x dx = −e^(cos x) + C（严格保留负号）"
+      ],
+      "strategy": "linear-cot-exp-cos-ivp-domain-jc935-7-4-2-3",
+      "solution": "\\begin{gathered}x\\in(0,\\pi)\\;(\\sin x>0)\\\\[4pt]\\mu(x)=e^{\\int\\cot x\\,dx}=\\sin x\\\\[4pt](y\\sin x)'=3e^{\\cos x}\\sin x\\\\[4pt]y\\sin x=-3e^{\\cos x}+C\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=2\\implies C=5\\\\[4pt]y=\\frac{5-3e^{\\cos x}}{\\sin x}\\end{gathered}",
+      "solutionExplanation": "由于 cot x = cos x / sin x 在 x = kπ（k ∈ ℤ）处无定义，初值点 x₀ = π/2 决定的原方程最大存在开区间为 (0, π)（此处 sin x > 0）。计算积分因子得 μ(x) = e^(∫cot x dx) = e^(ln sin x) = sin x > 0。两边同乘 sin x 并合并为乘积导数 (y sin x)' = 3e^(cos x) sin x。右端利用第一类换元 d(cos x) = −sin x dx（注意负号！）积分得 y sin x = −3e^(cos x) + C。代入初始条件 x = π/2, y = 2，此时 sin(π/2) = 1 且 cos(π/2) = 0（e⁰ = 1），故 2·1 = −3·1 + C 即 C = 5，最终得出最大存在区间 (0, π) 上的特解 y = (5 − 3e^(cos x))/sin x。进一步检查两端点：因为 5 − 3e < 0 而 5 − 3e⁻¹ > 0，随着 x → 0⁺ 时 y → −∞、而 x → π⁻ 时 y → +∞，两侧皆无法延拓越过边界。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-3-1",
+          "goal": "第一步：识别极点 x = kπ 锁定区间 (0, π) 与正积分因子 sin x（不混入负号）",
+          "plain": "跟前一道 tan x 一对照就能看穿套路：cot x 的极点是 x = kπ（sin x = 0 的位置），所以包含初始点 π/2 的最大区间是 (0, π)！另外记死一条对比表：∫tan x dx 带负号得 −ln|cos x|，但 ∫cot x dx = ∫(cos x / sin x)dx = ∫(sin x)'/sin x dx 绝对是正号 +ln|sin x|！所以积分因子 μ(x) = sin x，乘上去既凑出 (y sin x)' 又正好陪出凑微分要用的 sin x！",
+          "formula": "\\begin{gathered}x\\in(0,\\pi)\\\\[4pt]\\int\\cot x\\,dx=\\ln|\\sin x|\\\\[4pt]\\implies\\mu(x)=\\sin x\\end{gathered}",
+          "detail": "如果误取了 μ = csc x = 1/sin x，则求导展开出 −y cot x 而非原方程的 +y cot x。",
+          "check": {
+            "prompt": "求 dy/dx + y cot x = 3e^(cos x)（y(π/2) = 2）的最大存在区间与积分因子，完全正确的是？",
+            "choices": [
+              "最大存在区间为 (0, π)（避开 cot x 极点 kπ），由 ∫cot x dx = −ln|sin x| 得积分因子 μ(x) = csc x",
+              "最大存在区间为 (0, π)（含初值 π/2 且 sin x > 0），由 ∫cot x dx = ln sin x 得积分因子 μ(x) = sin x",
+              "因为 cot x 在 ±π/2 为零点，最大存在区间仅为 (π/4, 3π/4)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "记反了积分符号！cot x = (sin x)'/sin x 分子是正导数，∫cot x dx = +ln|sin x|（只有 tan x 才带负号），所以 μ(x) = sin x 而不是 1/sin x。",
+              "找对了！既严谨以 cot x 极点确定了最大开区间 (0, π)，又把正号对数转化成干净的积分因子 μ(x) = sin x。",
+              "cot(±π/2) = 0 属于方程系数正常的零点（此时化为 y' = 3），只有让分母 sin x = 0 的点 x = 0 和 π 才是真正的奇点截断位置！"
+            ],
+            "prerequisite": "直接对 sin x 与 csc x 分别与 y 相乘求导，对比哪个与 y' + y cot x 同号。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-3-2",
+          "goal": "第二步：用 sin x dx = −d(cos x) 保全负号积出 −3e^(cos x) + C，算对 C = 5",
+          "plain": "乘上 sin x 化为 (y sin x)' = 3e^(cos x) sin x 后只差最后一记细节：积分 3e^(cos x) sin x dx 时，cos x 求导带负号 (cos x)' = −sin x，所以原函数必带负号变成 −3e^(cos x) + C（漏掉这枚减号把 C 算成 −1 就直接挂彩）！代 x = π/2 时牢记 e^(cos π/2) = e⁰ = 1，移项轻松算出 C = 5！",
+          "formula": "\\begin{gathered}(y\\sin x)'=3e^{\\cos x}\\sin x\\\\[4pt]y\\sin x=-3e^{\\cos x}+C\\\\[4pt]x=\\frac{\\pi}{2},\\,y=2:\\;2=-3+C\\\\[4pt]y=\\frac{5-3e^{\\cos x}}{\\sin x}\\end{gathered}",
+          "detail": "检查两端发散性：当 x → 0⁺ 时分子趋于 5 − 3e < 0 故 y → −∞；当 x → π⁻ 时分子趋于 5 − 3/e > 0 故 y → +∞。",
+          "check": {
+            "prompt": "对 (y sin x)' = 3e^(cos x) sin x 积分并代入初值 y(π/2) = 2，得到的特解表达式与凑微分结果完全正确的是？",
+            "choices": [
+              "由 ∫3e^(cos x) sin x dx = 3e^(cos x) + C，代入 y(π/2) = 2 得 C = −1，特解为 (3e^(cos x) − 1)/sin x",
+              "积分忘留常数 C 直接写作 −3e^(cos x)/sin x",
+              "由 sin x dx = −d(cos x) 积得 y sin x = −3e^(cos x) + C，代入 (π/2, 2) 得 2 = −3 + C 即 y = (5 − 3e^(cos x))/sin x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "在积分 ∫3e^(cos x) sin x dx 时漏掉了凑微分 d(cos x) = −sin x dx 的负号！求导 (3e^(cos x))' = −3e^(cos x) sin x 与右端正负相反。",
+              "不定积分必须加上任意常数 C 再代初值定值（否则直接算在 x = π/2 给出 y(π/2) = −3 ≠ 2）。",
+              "对！死守 d(cos x) 负号并按 cos(π/2) = 0 正确定出 C = 5。"
+            ],
+            "prerequisite": "对 −3e^(cos x) 与 +3e^(cos x) 分别关于 x 求导，核对符号。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-3-3",
+          "goal": "第三步：微调右端为 5e^(cos x) 且 y(π/2) = 7，在 (0, π) 上迁移确定唯一常系数 A",
+          "plain": "换成系数 5 自己演练收尾：dy/dx + y cot x = 5e^(cos x)（x ∈ (0, π)），初值 y(π/2) = 7。先照旧借正积分因子 μ = sin x 凑全导数 (y sin x)' = 5e^(cos x) sin x，千万记住 d(cos x) = −sin x dx 的减号算出 y sin x = −5e^(cos x) + A！用 y(π/2) = 7 把移项常数 A 一次敲定！",
+          "formula": "\\begin{gathered}(y\\sin x)'=5e^{\\cos x}\\sin x\\\\[4pt]y\\sin x=A-5e^{\\cos x}\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=7:\\;7=A-5\\\\[4pt]y=\\frac{A+Be^{\\cos x}}{\\sin x}\\end{gathered}",
+          "detail": "因 1 与 e^(cos x) 在 (0, π) 上线性无关，只要同时满足方程且令 y(π/2) = 7 的表示 (A + B e^(cos x))/sin x，实系数对 (A, B) 在整个 (0, π) 上唯一确定（与仅在单一初始点凑值不同）。",
+          "transfer": {
+            "prompt": "迁移练习：在 (0, π) 上求解下列初值问题；其唯一特解可按实常数 A, B ∈ ℝ 唯一表为 y(x) = (A + B e^(cos x))/sin x，求常数 A：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+y\\cot x=5e^{\\cos x}\\\\[4pt]x\\in(0,\\pi),\\;y\\!\\left(\\frac{\\pi}{2}\\right)=7\\\\[4pt]y=\\frac{A+Be^{\\cos x}}{\\sin x}\\\\[4pt](A,B\\in\\mathbb{R}),\\;A=?\\end{gathered}",
+            "answer": 12,
+            "signFeedback": "大小算对了，但符号判反了！由 ∫5e^(cos x) sin x dx 积出带负号的指数项，把 x = π/2, y = 7 代入并移项至左端等于两个正数相加，因此常数 A 必为严格正数。",
+            "remediation": "在区间 (0, π) 上乘积分因子 sin x 得 (y sin x)' = 5e^(cos x) sin x，借助 sin x dx = −d(cos x) 务必添负号积出 y sin x = −5e^(cos x) + C（只有此形式的线性组合才能在 (0, π) 处处满足原方程！）；最后代入 sin(π/2) = 1、cos(π/2) = 0 解出积分常数即可。",
+            "solution": "\\begin{gathered}(y\\sin x)'=5e^{\\cos x}\\sin x\\\\[4pt]y\\sin x=-5e^{\\cos x}+C\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=7\\implies C=12\\\\[4pt]y=\\frac{12-5e^{\\cos x}}{\\sin x}\\\\[4pt]\\implies A=12\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-4",
@@ -12963,7 +13994,100 @@
       "由 y(0) = 3 得 C = −2，故特解为 y = 5 − 2e^(-2x)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-exp",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "求得常系数方程积分因子 μ(x) = e^(2x)，写全稳态 + 齐次通解 y = 5 + Ce^(−2x)",
+        "text": "方程 dy/dx + 2y = 10 在全实轴 ℝ 上光滑，积分因子是标准指数 μ(x) = e^(2x) > 0。乘上去化为 (ye^(2x))' = 10e^(2x)，积分除以指数系数 2 得 ye^(2x) = 5e^(2x) + C，同乘 e^(−2x) 整理成物理意义超直观的 y = 5 + Ce^(−2x)（稳态值 5 加上衰减偏离）。",
+        "formula": "\\begin{gathered}\\mu(x)=e^{2x}>0\\\\[4pt](ye^{2x})'=10e^{2x}\\\\[4pt]\\implies y=5+Ce^{-2x}\\end{gathered}"
+      },
+      {
+        "change": "代入 y(0) = 3 时牢记 e⁰ = 1（并非 0！），精确定出 C = −2",
+        "text": "算出来通解 y = 5 + Ce^(−2x) 千万别在临门一脚滑倒：把 x = 0, y = 3 代进去时，e⁰ 等于 1（绝对不是 0！），于是方程是 5 + C·1 = 3，移项立刻得到 C = 3 − 5 = −2！正负号必须细心拿准。",
+        "formula": "\\begin{gathered}y(0)=3,\\;e^0=1\\\\[4pt]\\implies 5+C\\cdot 1=3\\\\[4pt]\\implies C=-2\\end{gathered}"
+      },
+      {
+        "change": "写出 ℝ 上特解 y = 5 − 2e^(−2x)，观察从 3 单调攀升趋向平衡值 5",
+        "text": "回代 C = −2 就得到整个实轴 ℝ 上的唯一光滑特解 y(x) = 5 − 2e^(−2x)。从几何图像上看，它就像一只从初始高度 y(0) = 3 出发的温度计曲线，随着 x → +∞ 稳稳地沿着指数单调升近稳态渐近线 y = 5（但在 x < 0 处当 e^(−2x) 超过 5/2 时会转正变负）。",
+        "formula": "\\begin{gathered}y=5-2e^{-2x}\\\\[4pt](x\\in\\mathbb{R},\\;\\lim_{x\\to+\\infty}y=5)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在常系数线性初值问题 dy/dx + 2y = 10, y(0) = 3 中准确求出稳态平衡值 5 与指数因子 μ = e^(2x)，牢记初值代入时 e⁰ = 1 算出 C = −2（严防算反或错当 0），得到 ℝ 上全域光滑的指数逼近特解 y = 5 − 2e^(−2x)。",
+      "prerequisites": [
+        "一阶常系数线性方程 y' + ay = b 通过积分因子或“稳态特解 b/a + Ce^(−ax)”求解",
+        "熟练把握初值点 x = 0 处 e⁰ = 1 的非零代入定常数"
+      ],
+      "strategy": "linear-constant-steady-state-ivp-jc935-7-4-2-4",
+      "solution": "\\begin{gathered}\\mu(x)=e^{2x}\\\\[4pt](ye^{2x})'=10e^{2x}\\\\[4pt]y=5+Ce^{-2x}\\\\[4pt]y(0)=3\\implies 5+C=3\\\\[4pt]\\implies y=5-2e^{-2x}\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "方程 dy/dx + 2y = 10 为全实轴 ℝ 上常系数一阶线性方程。取积分因子 μ(x) = e^(2x) > 0 乘到两端，化为 (ye^(2x))' = 10e^(2x)。对 x 积分得 ye^(2x) = 5e^(2x) + C（注意 ∫10e^(2x)dx = (10/2)e^(2x) + C），同乘 e^(−2x) 得全域通解 y = 5 + Ce^(−2x)（亦可一眼读出稳态值 10/2 = 5 与齐次通解 Ce^(−2x)）。代入初值条件 x = 0, y = 3，因 e⁰ = 1（切勿误作 0），得 5 + C = 3 即 C = −2，从而 ℝ 上的唯一特解为 y = 5 − 2e^(−2x)（随 x 从 0 增至 +∞ 时从 3 单调上升趋近平衡态 5）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-4-1",
+          "goal": "第一步：由积分因子 e^(2x) 算得通解 y = 5 + Ce^(−2x) 并验证稳态解 5",
+          "plain": "常系数方程 dy/dx + 2y = 10 做熟了几乎能口算，但仍要用积分因子法走稳每一步：乘 e^(2x) 后 (ye^(2x))' = 10e^(2x)，积分一定要除以 2 得出 5e^(2x) + C，再把常数 C 配上 e^(−2x) 变成 y = 5 + Ce^(−2x)——正好吻合“平衡稳态值 5 加上衰减齐次项 Ce^(−2x)”！",
+          "formula": "\\begin{gathered}(ye^{2x})'=10e^{2x}\\\\[4pt]ye^{2x}=5e^{2x}+C\\\\[4pt]\\implies y=5+Ce^{-2x}\\end{gathered}",
+          "detail": "当 x ∈ ℝ 时常解 y ≡ 5 本身也恰好落在 C = 0，全域系数连续无任何奇点或间断。",
+          "check": {
+            "prompt": "用积分因子法求 dy/dx + 2y = 10 的通解，每一步系数与指数全部正确的是？",
+            "choices": [
+              "积分因子 μ = e^(2x)，积分得 ye^(2x) = 5e^(2x) + C，故通解为 y = 5 + Ce^(−2x)",
+              "积分右端未除以 2 直接得 ye^(2x) = 10e^(2x) + C，故通解为 y = 10 + Ce^(−2x)",
+              "先写齐次解 Ce^(−2x) 后漏乘常数变化，误以为通解为 y = 5 + Ce^(2x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！除以 2 得到稳态 5 且回乘 e^(−2x) 正确配出了衰减指数项。",
+              "把 10e^(2x) 积分时忘了提出指数系数倒数 1/2！令 C = 0 代入 y = 10 会算出 2×10 = 20 ≠ 10。",
+              "除以正指数因子 e^(2x) 相当于乘上负指数 e^(−2x)——把指数符号写反就变成随 x 增长发散而不是回落至稳态 5。"
+            ],
+            "prerequisite": "令 C = 0 与 C = 1 分别检验 5 + Ce^(−2x) 是否满足 y' + 2y = 10。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-4-2",
+          "goal": "第二步：代入 x = 0, y = 3 借 e⁰ = 1 算准 C = −2（莫误将 e⁰ 当成 0 或看反减法）",
+          "plain": "最容易马失前蹄的反而是看起来像送分的一步：把 x = 0, y = 3 代进 y = 5 + Ce^(−2x)！多少人脑子一空把 e⁰ 当成了 0 直接得出 5 = 3 当场卡壳？记住一切非零数的零次幂 e⁰ = 1，所以方程是 5 + C = 3 ⇒ C = −2，得到全域特解 y = 5 − 2e^(−2x)！",
+          "formula": "\\begin{gathered}y(0)=5+Ce^0=3\\\\[4pt]\\because e^0=1,\\;\\therefore 5+C=3\\\\[4pt]\\implies C=-2\\\\[4pt]y=5-2e^{-2x}\\;(x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "回代校验两项：y(0) = 5 − 2(1) = 3，且 y'(x) + 2y(x) = 4e^(−2x) + 10 − 4e^(−2x) = 10 恒等成立。",
+          "check": {
+            "prompt": "把初始条件 y(0) = 3 代入通解 y = 5 + Ce^(−2x) 并检算特解在 ℝ 上的形态，正确的是？",
+            "choices": [
+              "因为 x = 0 时 e^(−2x) = 0，故初值与稳态 5 不相容、方程无解",
+              "由 e⁰ = 1 得 5 + C = 3 即 C = −2，特解为 y = 5 − 2e^(−2x)（x ∈ ℝ，自 x = 0 起单调升向 5）",
+              "解得 C = 3，因此特解为 y = 5 + 3e^(−2x)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把 e⁰ = 1 错记成了 e⁰ = 0（是不是和 ln 1 = 0 搞混啦？），指数在零点取值是 1 而绝非零！",
+              "找对了！既防住了 e⁰ 误记，又看清了负系数 −2 让曲线从 3 下方逐步逼近 5。",
+              "把通解中的稳态常数 5 丢掉了！应当解 5 + C = 3 而不是 C = 3。"
+            ],
+            "prerequisite": "计算 e⁰ 与 5 − 2e⁰ 的数值并求导验证 y = 5 − 2e^(−2x)。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-4-3",
+          "goal": "第三步：改换负稳态与负初值 y' + 4y = −24, y(0) = −2，迁移求 y((ln 2)/2)",
+          "plain": "换成全在负半平面演化的兄弟题试试眼光：dy/dx + 4y = −24，初始点 y(0) = −2。算出稳态值 −24/4 = −6 再加上 Ce^(−4x)，代入 x = 0（e⁰ = 1！）解得 −6 + C = −2（注意这里 C 是正的，曲线从 −2 往下滑落逼近更低的 −6！）。最后代入 (ln 2)/2，指数里的 −4 正好化成 −2 ln 2，把 e^(−4x) 变成清爽的 1/4！",
+          "formula": "\\begin{gathered}(ye^{4x})'=-24e^{4x}\\\\[4pt]\\implies y=-6+Ce^{-4x}\\\\[4pt]y(0)=-2\\implies-6+C=-2\\\\[4pt]e^{-4\\cdot\\frac{\\ln 2}{2}}=e^{-2\\ln 2}=\\frac{1}{4}\\end{gathered}",
+          "detail": "因初始点 y(0) = −2 与目标值在 x ≥ 0 上单调趋向稳态 −6，解在整个实轴上对所有 x ≥ 0 严守在区间 [−6, −2] 内部严格为负。",
+          "transfer": {
+            "prompt": "迁移练习：求解下列常系数一阶线性初值问题（在 ℝ 上全域有效），并计算 y((ln 2)/2)：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+4y=-24\\\\[4pt]y(0)=-2\\\\[4pt]y\\!\\left(\\frac{\\ln 2}{2}\\right)=?\\end{gathered}",
+            "answer": -5,
+            "signFeedback": "数值大小对了，但符号弄反了！方程稳态平衡值为负六而初始值为负二，当 x ≥ 0 时解由负二单调向下跌落逼近负六，全程严格位于负半平面（别忘保留最终计算前的负号！）。",
+            "remediation": "乘积分因子 e^(4x) 对 (ye^(4x))' = −24e^(4x) 积分得通解 y = −6 + Ce^(−4x)（除以 4 留负号）；用 e⁰ = 1 代入 y(0) = −2 解出偏离常数 C，再代入 x = (ln 2)/2 利用 e^(−2 ln 2) = 1/4 计算总和即可。",
+            "solution": "\\begin{gathered}(ye^{4x})'=-24e^{4x}\\\\[4pt]\\implies y=-6+Ce^{-4x}\\\\[4pt]y(0)=-2\\implies C=4\\\\[4pt]y\\!\\left(\\frac{\\ln 2}{2}\\right)=-6+4\\cdot\\frac{1}{4}=-5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-5",
