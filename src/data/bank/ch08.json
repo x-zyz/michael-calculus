@@ -15546,7 +15546,101 @@
       "解得通解 1/y = −2 + Ce^(-x²)（另有平凡解 y ≡ 0）。"
     ],
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "bernoulli-substitution",
+      "integrating-factor",
+      "integral-substitution",
+      "integral-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "除以 y² 并作线性化代换",
+        "text": "若 y ≡ 0，直接代入原方程成立；在 y ≠ 0 的区间上两边同除以 y²，并取伯努利代换 z = y⁻¹。",
+        "formula": "\\begin{gathered}z=y^{-1},\\;z'=-y^{-2}y'\\\\z'+2xz=-4x\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子化为全导数",
+        "text": "对线性方程 z' + 2xz = -4x 取积分因子 μ(x) = exp(∫2x dx) = e^{x²}，右端恰好凑成 d(e^{x²})。",
+        "formula": "\\begin{gathered}\\mu(x)=e^{\\int 2x\\,dx}=e^{x^{2}}\\\\(ze^{x^{2}})'=-4xe^{x^{2}}\\end{gathered}"
+      },
+      {
+        "change": "积分回代并标注区间边界",
+        "text": "两边积分得 ze^{x²} = -2e^{x²} + C，回代 z = 1/y；注意分母 -2 + Ce^{-x²} 不能为零。",
+        "formula": "\\begin{gathered}ze^{x^{2}}=-2e^{x^{2}}+C\\\\\\frac{1}{y}=-2+Ce^{-x^{2}}\\\\y\\not\\equiv 0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 n = 2 的伯努利方程通过 z = y⁻¹ 线性化，并用指数凑微分求通解及补充平凡解。",
+      "prerequisites": [
+        "伯努利方程变量代换 z = y^{1-n}",
+        "一阶线性微分方程的积分因子法与指数凑微分"
+      ],
+      "strategy": "先检验 y ≡ 0 是否为解；再在 y ≠ 0 处除以 y²，令 z = y⁻¹ 得 z' + 2xz = -4x，乘 e^{x²} 凑出 -2 d(e^{x²}) 积分即可。",
+      "solution": "\\begin{gathered}y\\equiv 0\\text{ 为平凡解}\\\\\\frac{1}{y}=-2+Ce^{-x^{2}}\\\\(Ce^{-x^{2}}\\ne 2)\\end{gathered}",
+      "solutionExplanation": "先单独验证 y ≡ 0 满足原方程（除 y² 时会漏掉）。当 y ≠ 0 时令 z = y⁻¹，由 -z' - 2xz = 4x 得 z' + 2xz = -4x；积分因子 e^{x²} 使左端化为 (ze^{x²})'，右端恰为 (-2e^{x²})'，故 z = -2 + Ce^{-x²}。其中 C = 0 对应另一全局常解 y ≡ -1/2；当 C > 2 时，分母在 x = ±√(ln(C/2)) 处为零，解只在使 Ce^{-x²} ≠ 2 的极大连通区间上光滑存在。",
+      "steps": [
+        {
+          "id": "jc935-7-4-8-2-1",
+          "goal": "作代换 z = y⁻¹ 化为线性方程",
+          "formula": "\\begin{gathered}y^{-2}y'-2xy^{-1}=4x\\\\z=y^{-1}\\implies z'+2xz=-4x\\end{gathered}",
+          "plain": "在 y ≠ 0 处除以 y²，并把 y⁻¹' 写成 -z'。",
+          "detail": "原方程是 n = 2 的伯努利方程。先检验 y ≡ 0 确为平凡解；在 y ≠ 0 上除以 y² 得 y⁻²y' - 2xy⁻¹ = 4x。令 z = y⁻¹，由 z' = -y⁻²y' 代入得 -z' - 2xz = 4x，整理即 z' + 2xz = -4x。",
+          "check": {
+            "prompt": "对 dy/dx - 2xy = 4xy² 除以 y² 后作代换 z = y⁻¹，化简后的线性方程应为？",
+            "choices": [
+              "z = y⁻¹，化为 z' + 2xz = -4x",
+              "z = y⁻¹，化为 z' - 2xz = 4x",
+              "z = y⁻²，化为 z' + 4xz = -8x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！因 z' = -y⁻²y'，用 -z' 替换 y⁻²y' 后两边同乘 -1，三项符号同步翻转。",
+              "把 y⁻²y' 直接写成 z' 而丢了链式法则里的负号，导致线性项和右端符号都未翻转。",
+              "伯努利代换的幂次应为 1 - n；这里 n = 2，应取 z = y⁻¹ 而非 y⁻²。"
+            ],
+            "prerequisite": "幂函数求导与伯努利线性化代换"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-2-2",
+          "goal": "乘积分因子 e^{x²} 直接凑微分积分",
+          "formula": "\\begin{gathered}\\mu(x)=e^{\\int 2x\\,dx}=e^{x^{2}}\\\\(ze^{x^{2}})'=-4xe^{x^{2}}\\\\=(-2e^{x^{2}})'\\end{gathered}",
+          "plain": "利用 (e^{x²})' = 2xe^{x²} 把右端直接凑成全导数。",
+          "detail": "线性方程 P(x) = 2x 的积分因子为 μ(x) = e^{x²}。两边同乘 e^{x²}，左端合为 (ze^{x²})'，右端 -4xe^{x²}dx = -2 d(e^{x²})，不必分部积分即可直接求出原函数。",
+          "check": {
+            "prompt": "方程 z' + 2xz = -4x 应选哪一个积分因子并化出怎样的全导数式？",
+            "choices": [
+              "μ(x) = e^{2x}，左端化为 (ze^{2x})'",
+              "μ(x) = e^{-x²}，左端化为 (ze^{-x²})'",
+              "μ(x) = e^{x²}，左端化为 (ze^{x²})'"
+            ],
+            "correct": 2,
+            "feedback": [
+              "误把 P(x) = 2x 当成常数 2 来求原函数；∫2x dx = x²，不是 2x。",
+              "积分因子指数符号写反，∫(+2x)dx 应得到 +x² 而非 -x²。",
+              "对！μ(x) = exp(∫2x dx) = e^{x²}，并且右端 -4x e^{x²} 刚好等于 (-2e^{x²})'。"
+            ],
+            "prerequisite": "一阶线性方程积分因子公式"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-2-3",
+          "goal": "回代求通解并区分零点与平坦解",
+          "formula": "\\begin{gathered}ze^{x^{2}}=-2e^{x^{2}}+C\\\\y=\\frac{1}{-2+Ce^{-x^{2}}}\\\\y\\not\\equiv 0\\end{gathered}",
+          "plain": "解出 z = -2 + Ce^{-x²} 再取倒数得到 y。",
+          "detail": "两边同除正因子 e^{x²} 得 1/y = -2 + Ce^{-x²}。注意当 C = 0 时它是平衡常解 y ≡ -1/2；当 C = 2 时分母在 x = 0 处为零，当 C > 2 时分母在两个不同零点 x = ±√(ln(C/2)) 处为零，故通解仅在各避开零点的连通区间上成立；此外还应保留平凡解 y ≡ 0。",
+          "transfer": {
+            "prompt": "已知伯努利方程 dy/dx - 2xy = -4xy² 满足初值 y(0) = 1，求极限 lim_{x→+∞} y(x) 的值。",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}-2xy=-4xy^{2}\\\\y(0)=1\\\\\\lim_{x\\to+\\infty}y(x)=?\\end{gathered}",
+            "answer": 0.5,
+            "signFeedback": "先核对 z = y⁻¹ 变号后右端应为 +4x，且积分因子为 e^{x²}；若算出的极限趋于 0 或中途发散，多半是线性项或指数符号写反。",
+            "remediation": "请先由 z' + 2xz = 4x 算出特解 z(x) 并代入 z(0) = 1/y(0) 定出常数 C，确认全实轴上 z(x) 严格为正后再取 y(x) = 1/z(x) 在 x → +∞ 下的极限。",
+            "solution": "\\begin{gathered}z=y^{-1}\\implies z'+2xz=4x\\\\(ze^{x^{2}})'=4xe^{x^{2}}\\\\ze^{x^{2}}=2e^{x^{2}}+C\\\\z(0)=1\\implies C=-1\\\\y(x)=\\frac{1}{2-e^{-x^{2}}}\\;(x\\in\\mathbb{R})\\\\\\lim_{x\\to+\\infty}y(x)=\\frac{1}{2}=0.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-8-3",
@@ -15572,7 +15666,101 @@
       "整理并回代 z = y^(-2) 得通解 y^(-2) = Ce^x − 3x − 2。"
     ],
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "bernoulli-substitution",
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 n = 3 并用 z = y⁻² 降阶",
+        "text": "单独保留平凡解 y ≡ 0；在 y ≠ 0 上除以 y³ 并令 z = y⁻²，利用 z' = -2y⁻³y' 消去分数系数 1/2。",
+        "formula": "\\begin{gathered}z=y^{-2},\\;z'=-2y^{-3}y'\\\\z'-z=3x-1\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子并分部积分",
+        "text": "线性方程 P(x) = -1 的积分因子为 e^{-x}，右端 (3x - 1)e^{-x} 只需一次分部积分。",
+        "formula": "\\begin{gathered}(ze^{-x})'=(3x-1)e^{-x}\\\\ze^{-x}=(-3x-2)e^{-x}+C\\end{gathered}"
+      },
+      {
+        "change": "整理通解与定义域要求",
+        "text": "两边同乘 e^x 回代 z = y⁻² 得隐式通解；实函数分支要求 Ce^x - 3x - 2 > 0。",
+        "formula": "\\begin{gathered}y^{-2}=Ce^{x}-3x-2\\\\(y\\not\\equiv 0,\\;Ce^{x}-3x-2>0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 n = 3 的伯努利方程线性化配系技巧，以及线性特解中的一次分部积分计算。",
+      "prerequisites": [
+        "伯努利代换 z = y^{-2} 与导数公式 z' = -2y^{-3}y'",
+        "多项式乘指数函数的分部积分"
+      ],
+      "strategy": "先检验并保留 y ≡ 0；在 y ≠ 0 上除以 y³ 并乘以 -2 使 z' = -2y⁻³y' 系数化 1，得 z' - z = 3x - 1，乘 e^{-x} 分部积分即可。",
+      "solution": "\\begin{gathered}y^{-2}=Ce^{x}-3x-2\\\\y\\not\\equiv 0;\\;y\\equiv 0\\text{ 亦为特解}\\end{gathered}",
+      "solutionExplanation": "y ≡ 0 直接满足原方程。当 y ≠ 0 时令 z = y⁻²，由 y⁻³y' + (1/2)y⁻² = (1/2)(1 - 3x) 两边乘 -2 得 z' - z = 3x - 1。乘积分因子 e^{-x} 后分部积分 ∫(3x - 1)e^{-x}dx = -(3x - 1)e^{-x} + ∫3e^{-x}dx = -(3x + 2)e^{-x} + C，乘 e^x 得 y⁻² = Ce^x - 3x - 2。注意实解仅存在并分为正负两支 y = ±(Ce^x - 3x - 2)^{-1/2} 于满足 Ce^x - 3x - 2 > 0 的连通区间上。",
+      "steps": [
+        {
+          "id": "jc935-7-4-8-3-1",
+          "goal": "作代换 z = y⁻² 并消去 1/2 系数",
+          "formula": "\\begin{gathered}y^{-3}y'+\\frac{1}{2}y^{-2}\\\\=\\frac{1}{2}(1-3x)\\\\z=y^{-2}\\implies z'-z=3x-1\\end{gathered}",
+          "plain": "两边除以 y³ 再同乘 -2，直接得到 z' - z = 3x - 1。",
+          "detail": "原方程属 n = 3 的伯努利方程，先记下平凡解 y ≡ 0。在 y ≠ 0 处两边除以 y³ 并令 z = y⁻²，因 z' = -2y⁻³y'，方程即 -z'/2 + z/2 = (1 - 3x)/2，乘 -2 即变为标准线性方程 z' - z = 3x - 1。",
+          "check": {
+            "prompt": "在 y ≠ 0 上令 z = y⁻² 后，方程 dy/dx + (1/2)y = (1/2)(1 - 3x)y³ 化为哪个线性方程？",
+            "choices": [
+              "z' - 2z = 3x - 1",
+              "z' - z = 3x - 1",
+              "z' + z = 1 - 3x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只对 y⁻³y' 乘了 -2 来凑 z'，却忘了原方程中本就有因子 1/2，两者相乘只得 -1。",
+              "对！因为 z' = -2y⁻³y'，将 y⁻³y' = -z'/2 代入后两边同乘 -2，所有 1/2 刚好抵消并整体变号。",
+              "替换时漏了 z' = -2y⁻³y' 的负号，所以一次项和右端都没有变号。"
+            ],
+            "prerequisite": "复合函数求导与等式同乘整理"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-3-2",
+          "goal": "用积分因子 e^{-x} 与分部积分求解",
+          "formula": "\\begin{gathered}(ze^{-x})'=(3x-1)e^{-x}\\\\\\int(3x-1)e^{-x}\\,dx\\\\=(-3x-2)e^{-x}+C\\end{gathered}",
+          "plain": "把 -(3x - 1)e^{-x} 加上 3∫e^{-x}dx 合成 (-3x - 2)e^{-x}。",
+          "detail": "z' - z = 3x - 1 的积分因子是 e^{-x}。对右端作分部积分：取 u = 3x - 1, dv = e^{-x}dx，得 -(3x - 1)e^{-x} + 3∫e^{-x}dx = -(3x - 1)e^{-x} - 3e^{-x} + C = (-3x - 2)e^{-x} + C。",
+          "check": {
+            "prompt": "用分部积分计算 ∫(3x - 1)e^{-x} dx，正确的结果是？",
+            "choices": [
+              "(-3x - 2)e^{-x} + C",
+              "(-3x + 4)e^{-x} + C",
+              "(3x + 2)e^{-x} + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！-(3x - 1)e^{-x} 再加上 +3∫e^{-x}dx = -3e^{-x}，常数项正好是 +1 - 3 = -2。",
+              "把第二次积分 +3∫e^{-x}dx 错算成 +3e^{-x}，导致 +1 + 3 变成了 +4。",
+              "积分 ∫e^{-x}dx = -e^{-x} 时漏了负号，导致整式符号全都相反。"
+            ],
+            "prerequisite": "一次多项式乘指数函数的分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-3-3",
+          "goal": "还原 y⁻² 表达式与实分支边界",
+          "formula": "\\begin{gathered}y^{-2}=Ce^{x}-3x-2\\\\y=\\pm(Ce^{x}-3x-2)^{-1/2}\\end{gathered}",
+          "plain": "乘以 e^x 回代 z = y⁻²，实数解需保证右端为正。",
+          "detail": "两边同乘 e^x 并回代 z = y⁻²，得到 y⁻² = Ce^x - 3x - 2。由于 y⁻² > 0，实值非平凡解只存在于 Ce^x - 3x - 2 > 0 的区间内，且保持与初值相同的正号或负号分支，不跨越 y = 0。",
+          "transfer": {
+            "prompt": "若伯努利方程 dy/dx + (1/2)y = (1/2)(1 - 2x)y³ 满足 y(0) = 1/√2 的特解在 0 附近写作 y⁻² = Ce^x + ax + b，求常数 C。",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+\\frac{1}{2}y\\\\=\\frac{1}{2}(1-2x)y^{3}\\\\y(0)=\\frac{1}{\\sqrt{2}}\\\\y^{-2}=Ce^{x}+ax+b\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "检查 z = y⁻² 乘 -2 后线性方程是否为 z' - z = 2x - 1，再核对积分 ∫(2x - 1)e^{-x}dx 的正负号是否合并正确。",
+            "remediation": "请先求出 z = Ce^x + ax + b 的特解部分再代入 z(0) = [y(0)]⁻² 定出积分常数，不要忘了常数项 b 对确定常数 C 的贡献。",
+            "solution": "\\begin{gathered}z=y^{-2}\\implies z'-z=2x-1\\\\(ze^{-x})'=(2x-1)e^{-x}\\\\ze^{-x}=(-2x-1)e^{-x}+C\\\\y^{-2}=Ce^{x}-2x-1\\\\y(0)^{-2}=2=C-1\\implies C=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-8-4",
@@ -15598,7 +15786,101 @@
       "解得通解 y^(-3) = −2x + 2/3 + Ce^(-3x)。"
     ],
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "bernoulli-substitution",
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "取 n = 4 的线性化代换 z = y⁻³",
+        "text": "先保留全局平凡解 y ≡ 0；在 y ≠ 0 处除以 y⁴ 并令 z = y⁻³，利用 z' = -3y⁻⁴y' 消去非线性项。",
+        "formula": "\\begin{gathered}z=y^{-3},\\;z'=-3y^{-4}y'\\\\z'+3z=-6x\\end{gathered}"
+      },
+      {
+        "change": "乘 e^{3x} 并完成分部积分",
+        "text": "对 z' + 3z = -6x 取积分因子 e^{3x}，再用分部积分求 ∫(-6x)e^{3x} dx。",
+        "formula": "\\begin{gathered}(ze^{3x})'=-6xe^{3x}\\\\ze^{3x}=(-2x+\\frac{2}{3})e^{3x}+C\\end{gathered}"
+      },
+      {
+        "change": "还原 y⁻³ 并检查非零区间",
+        "text": "两边同除 e^{3x} 回代 z = y⁻³；非零实分支只在 -2x + 2/3 + Ce^{-3x} ≠ 0 的区间上连续存在。",
+        "formula": "\\begin{gathered}y^{-3}=-2x+\\frac{2}{3}+Ce^{-3x}\\\\(y\\not\\equiv 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 n = 4 的伯努利方程线性化及系数 -3 对全方程各项的作用。",
+      "prerequisites": [
+        "伯努利代换 z = y^{-3} 的导数换算",
+        "∫x e^{ax} dx 的分部积分"
+      ],
+      "strategy": "先检查 y ≡ 0；再除以 y⁴ 并乘 -3 化为 z' + 3z = -6x，乘积分因子 e^{3x} 后一次分部积分即可求通解。",
+      "solution": "\\begin{gathered}y^{-3}=-2x+\\frac{2}{3}+Ce^{-3x}\\\\y\\not\\equiv 0;\\;y\\equiv 0\\text{ 亦为特解}\\end{gathered}",
+      "solutionExplanation": "y ≡ 0 显式满足原方程。在 y ≠ 0 时，除以 y⁴ 得 y⁻⁴y' - y⁻³ = 2x。令 z = y⁻³ 得 (-1/3)z' - z = 2x，即 z' + 3z = -6x。乘积分因子 e^{3x} 后积分：∫(-6x)e^{3x}dx = -2x e^{3x} + ∫2e^{3x}dx = (-2x + 2/3)e^{3x} + C。故 y⁻³ = -2x + 2/3 + Ce^{-3x}，在其右端不为零的区间内开立方即可得到光滑实分支。",
+      "steps": [
+        {
+          "id": "jc935-7-4-8-4-1",
+          "goal": "作代换 z = y⁻³ 并配平全部系数",
+          "formula": "\\begin{gathered}y^{-4}y'-y^{-3}=2x\\\\z=y^{-3}\\implies z'+3z=-6x\\end{gathered}",
+          "plain": "用 -z'/3 替换 y⁻⁴y' 后整式同乘 -3。",
+          "detail": "对 n = 4 的伯努利方程先验证平凡解 y ≡ 0。当 y ≠ 0 时，方程化为 -(1/3)z' - z = 2x，两边必须每一项都乘以 -3，得到 z' + 3z = -6x。",
+          "check": {
+            "prompt": "令 z = y⁻³ 后，伯努利方程 y' - y = 2xy⁴ 化为的线性方程是？",
+            "choices": [
+              "z' + 3z = 2x",
+              "z' - 3z = -6x",
+              "z' + 3z = -6x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "左端乘了 -3 却漏掉右端的 2x，导致右端系数少乘了 -3。",
+              "把 -(1/3)z' - z = 2x 乘 -3 时，中间项 -z 乘 -3 应得 +3z 而非 -3z。",
+              "对！(-1/3)z' - z = 2x 三项同时乘 -3，得 z' + 3z = -6x。"
+            ],
+            "prerequisite": "伯努利代换系数换算"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-4-2",
+          "goal": "乘 e^{3x} 并计算分部积分",
+          "formula": "\\begin{gathered}(ze^{3x})'=-6xe^{3x}\\\\\\int -6xe^{3x}\\,dx\\\\=(-2x+\\frac{2}{3})e^{3x}+C\\end{gathered}",
+          "plain": "对 x e^{3x} 分部积分时记得把 1/3 因子连贯带出。",
+          "detail": "z' + 3z = -6x 的积分因子为 e^{3x}。由分部积分 ∫(-6x)e^{3x}dx = (-2x)e^{3x} + 2∫e^{3x}dx = (-2x + 2/3)e^{3x} + C。",
+          "check": {
+            "prompt": "积分 ∫(-6x)e^{3x} dx 的准确结果是？",
+            "choices": [
+              "(-2x - 2/3)e^{3x} + C",
+              "(-2x + 2/3)e^{3x} + C",
+              "(-6x + 2)e^{3x} + C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在第二次积分中漏掉了公式 ∫u dv = uv - ∫v du 的负号，把 +2∫e^{3x}dx 错成负号。",
+              "对！-2x e^{3x} + (2/3)e^{3x} + C，求导检验 (-2 + (-6x + 2))e^{3x} 恰为 -6x e^{3x}。",
+              "积分 e^{3x} 时漏除以系数 3。"
+            ],
+            "prerequisite": "指数与多项式乘积的分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-4-3",
+          "goal": "回代求通解并明确零点奇异性",
+          "formula": "\\begin{gathered}z=y^{-3}\\\\z=-2x+\\frac{2}{3}+Ce^{-3x}\\\\y=z^{-1/3}\\;(z\\ne 0)\\end{gathered}",
+          "plain": "除掉 e^{3x} 得 y⁻³；若分母有零点则在该点发散。",
+          "detail": "同除 e^{3x} 得 y⁻³ = -2x + 2/3 + Ce^{-3x}。因为三次幂是一对一映射，只要右端函数在所考虑区间上保持非零，开立方即得连续可微的特解；右端零点处 |y| → +∞，不能穿过该点延拓。",
+          "transfer": {
+            "prompt": "若伯努利方程 dy/dx - y = 3xy⁴ 满足 y(0) = 1/2 的特解在 0 附近写作 y⁻³ = ax + b + Ce^{-3x}，求常数 C。",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}-y=3xy^{4}\\\\y(0)=\\frac{1}{2}\\\\y^{-3}=ax+b+Ce^{-3x}\\end{gathered}",
+            "answer": 7,
+            "signFeedback": "请检查 z = y⁻³ 乘以 -3 后右端是否为 -9x，并确认 ∫(-9x)e^{3x}dx 分部积分所得常数项符号是否为正。",
+            "remediation": "请先求齐次加特解得出常数项 b，再把 z(0) = [y(0)]⁻³ 代入关系式减去常数项，注意分母中初值需要立方取倒数。",
+            "solution": "\\begin{gathered}z=y^{-3}\\implies z'+3z=-9x\\\\(ze^{3x})'=-9xe^{3x}\\\\ze^{3x}=(-3x+1)e^{3x}+C\\\\y^{-3}=-3x+1+Ce^{-3x}\\\\y(0)^{-3}=8=1+C\\implies C=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-8-5",
@@ -15624,7 +15906,101 @@
       "两边除以 x² 并回代 z = y^(-2)，得 1/y² = −(4/3)x ln x + (4/9)x + C/x²。"
     ],
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "bernoulli-substitution",
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "化标准型并令 z = y⁻²",
+        "text": "由 ln x 知默认 x > 0。单独保留 y ≡ 0；在 y ≠ 0 处化为 y' - y/x = 2(ln x)y³，再令 z = y⁻²。",
+        "formula": "\\begin{gathered}y'-\\frac{1}{x}y=2(\\ln x)y^{3}\\\\z=y^{-2}\\\\z'+\\frac{2}{x}z=-4\\ln x\\end{gathered}"
+      },
+      {
+        "change": "以 μ(x) = x² 消分母并分部积分",
+        "text": "线性方程 P(x) = 2/x 在 x > 0 上取积分因子 μ(x) = x²，随后对 x² ln x 作分部积分。",
+        "formula": "\\begin{gathered}(x^{2}z)'=-4x^{2}\\ln x\\\\\\int x^{2}\\ln x\\,dx\\\\=\\frac{x^{3}}{3}\\ln x-\\frac{x^{3}}{9}+C_{0}\\end{gathered}"
+      },
+      {
+        "change": "回代并注明 x > 0 与分母正性",
+        "text": "两边同除 x² 得 1/y² 的显式关系，实分支要求右端表达式大于零。",
+        "formula": "\\begin{gathered}\\frac{1}{y^{2}}=-\\frac{4}{3}x\\ln x\\\\+\\frac{4}{9}x+\\frac{C}{x^{2}}\\\\(x>0,\\;y\\not\\equiv 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "能将微分形式含 ln x 的伯努利方程化为标准线性型，并用幂函数积分因子与分部积分求通解。",
+      "prerequisites": [
+        "伯努利方程的标准型整理与 z = y^{-2} 代换",
+        "x^k ln x 的分部积分法"
+      ],
+      "strategy": "在 x > 0 上先化出 y' - y/x = 2(ln x)y³；保留 y ≡ 0 后用 z = y⁻² 得 z' + (2/x)z = -4 ln x，乘积分因子 x² 后对 -4x² ln x 分部积分。",
+      "solution": "\\begin{gathered}\\frac{1}{y^{2}}=-\\frac{4}{3}x\\ln x\\\\+\\frac{4}{9}x+\\frac{C}{x^{2}}\\\\(x>0,\\;y\\not\\equiv 0);\\;y\\equiv 0\\end{gathered}",
+      "solutionExplanation": "由 ln x 知定义域在 x > 0，且 y ≡ 0 显然是 (0, +∞) 上的解。当 y ≠ 0 时方程两边除 x y³ 并令 z = y⁻² 得 z' + (2/x)z = -4 ln x。在 x > 0 上积分因子 μ(x) = x²，从而 (x²z)' = -4x² ln x。分部积分得 x²z = -(4/3)x³ ln x + ∫(4/3)x² dx = -(4/3)x³ ln x + (4/9)x³ + C。除 x² 即可得通解，实数分支需在使右端严格为正的子区间上取正或负平方根。",
+      "steps": [
+        {
+          "id": "jc935-7-4-8-5-1",
+          "goal": "在 x > 0 上化标准型并令 z = y⁻²",
+          "formula": "\\begin{gathered}y'-\\frac{1}{x}y=2(\\ln x)y^{3}\\\\z=y^{-2}\\\\z'+\\frac{2}{x}z=-4\\ln x\\end{gathered}",
+          "plain": "把 x dy 项化为 y' 后除以 y³，再用 -z'/2 替换 y⁻³y'。",
+          "detail": "因为题含 ln x，整个讨论限定在 x > 0。先保留 y ≡ 0。对于 y ≠ 0，同除 x dx 和 y³ 得 y⁻³y' - (1/x)y⁻² = 2 ln x，代入 z = y⁻² 后同乘 -2 得 z' + (2/x)z = -4 ln x。",
+          "check": {
+            "prompt": "对 x dy - (y + 2xy³ ln x)dx = 0 (x > 0) 在 y ≠ 0 上作 z = y⁻²，所得线性方程是？",
+            "choices": [
+              "z' + (2/x)z = -4 ln x",
+              "z' - (2/x)z = 4 ln x",
+              "z' + (1/x)z = -2 ln x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！原方程先化为 y' - y/x = 2(ln x)y³，代入 -z'/2 = y⁻³y' 后同乘 -2 即得此式。",
+              "忘记原式移项后的正负号变化，或者没有用 z' = -2y⁻³y' 变号。",
+              "漏掉了 z' = -2y⁻³y' 中的因子 2，少对右端及 1/x 项乘以 2。"
+            ],
+            "prerequisite": "伯努利方程的标准型转换"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-5-2",
+          "goal": "乘积分因子 x² 并积出 x² ln x",
+          "formula": "\\begin{gathered}\\mu(x)=e^{\\int \\frac{2}{x}\\,dx}=x^{2}\\\\(x^{2}z)'=-4x^{2}\\ln x\\end{gathered}",
+          "plain": "x > 0 时积分因子就是 x²，对 -4x² ln x 选 u = ln x 分部积分。",
+          "detail": "P(x) = 2/x，积分 ∫(2/x)dx = 2 ln x = ln(x²)，所以积分因子 μ(x) = x²。分部积分时把 ln x 求导降成 1/x：∫x² ln x dx = (x³/3)ln x - ∫(x³/3)(1/x)dx = (x³/3)ln x - x³/9 + C₀。",
+          "check": {
+            "prompt": "对 (x²z)' = -4x² ln x 两边积分（x > 0），右端结果是？",
+            "choices": [
+              "-(4/3)x³ ln x - (4/9)x³ + C",
+              "-4x ln x + 4x + C",
+              "-(4/3)x³ ln x + (4/9)x³ + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "分部积分第二项应为 -∫v du，连同前置负号 -4 应变成 +4/9 而不是 -4/9。",
+              "没有对 x² ln x 使用分部积分，误按 ln x 求导处理。",
+              "对！-4[(x³/3)ln x - x³/9] + C = -(4/3)x³ ln x + (4/9)x³ + C。"
+            ],
+            "prerequisite": "幂函数乘对数函数的分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-5-3",
+          "goal": "回代求通解并确保右端为正",
+          "formula": "\\begin{gathered}y^{-2}=-\\frac{4}{3}x\\ln x\\\\+\\frac{4}{9}x+\\frac{C}{x^{2}}\\\\(x>0,\\;y^{-2}>0)\\end{gathered}",
+          "plain": "注意分母 x² 仍保留在积分常数项 C/x² 上。",
+          "detail": "同除 x² 并回代 z = y⁻² 后，特别注意常数 C 也要除以 x²，变成 +C/x²。实数非平凡解只在右端大于零的子区间内按正或负支分别存在。",
+          "transfer": {
+            "prompt": "方程 x dy - (y + 9xy³ ln x)dx = 0 (x > 0) 满足 y(1) = 1/4 的特解在 1 附近写作 y⁻² = ax ln x + bx + Cx⁻²，求常数 C。",
+            "promptFormula": "\\begin{gathered}x\\,dy\\\\-(y+9xy^{3}\\ln x)\\,dx=0\\\\x>0,\\;y(1)=\\frac{1}{4}\\end{gathered}",
+            "answer": 14,
+            "signFeedback": "检查 z = y⁻² 乘入 -2 后右端是否翻为 -18 ln x，再核对 ∫x² ln x dx 第二项是 -x³/9 还是误写成正号。",
+            "remediation": "请先通过 x²z 积分得到形如 a x³ ln x + b x³ + C 再除以 x²，代入 ln 1 = 0 与 z(1) = [y(1)]⁻² 时注意一次项 bx 在 x = 1 处并不为零。",
+            "solution": "\\begin{gathered}z=y^{-2}\\\\z'+\\frac{2}{x}z=-18\\ln x\\\\(x^{2}z)'=-18x^{2}\\ln x\\\\x^{2}z=-6x^{3}\\ln x+2x^{3}+C\\\\y^{-2}=-6x\\ln x+2x+\\frac{C}{x^{2}}\\\\y(1)^{-2}=16=2+C\\\\\\implies C=14\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-1",
@@ -15650,7 +16026,101 @@
       "确认通解含两个独立任意常数 C₁, C₂。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-power",
+      "integral-cos",
+      "integral-sin",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 y'' = f(x) 型并第一次积分",
+        "text": "方程右端只含 x，不含 y 和 y'，在 (-∞, +∞) 上直接积分一次并加上第一个任意常数 C₁。",
+        "formula": "\\begin{gathered}y''=2x+\\cos x\\\\y'=x^{2}+\\sin x+C_{1}\\end{gathered}"
+      },
+      {
+        "change": "再积分一次并加入第二个常数",
+        "text": "对 y' 再积分一次：∫sin x dx = -cos x，同时 ∫C₁ dx = C₁x，加上第二个独立常数 C₂。",
+        "formula": "\\begin{gathered}y=\\int(x^{2}+\\sin x+C_{1})\\,dx\\\\=\\frac{x^{3}}{3}-\\cos x+C_{1}x+C_{2}\\end{gathered}"
+      },
+      {
+        "change": "检验全局可微性",
+        "text": "2x + cos x 在全实轴连续，故该两参数通解在 (-∞, +∞) 上处处成立。",
+        "formula": "y=\\frac{x^{3}}{3}-\\cos x+C_{1}x+C_{2}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握直接积分型高阶方程 y^{(n)} = f(x) 逐次积分与多项式任意常数结构。",
+      "prerequisites": [
+        "幂函数与三角函数的基本积分表",
+        "二阶微分方程通解含有两个独立任意常数"
+      ],
+      "strategy": "因右端仅依赖自变量 x，连续两次不定积分即可，每积一次引入一个任意常数，第一次积分的 C₁ 在第二次积分时变成线性项 C₁x。",
+      "solution": "y=\\frac{x^{3}}{3}-\\cos x+C_{1}x+C_{2}",
+      "solutionExplanation": "因为 2x + cos x 在 (-∞, +∞) 上连续且方程不显含 y 与 y'，无需降阶代换（更不要套用缺 x 的 p dp/dy 公式），只需直接积分两次：先得 y' = x² + sin x + C₁，再积分得 y = x³/3 - cos x + C₁x + C₂。每积一次必须独立保留任意常数，最终生成全局光滑解。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-1-1",
+          "goal": "对 x 积分一次求出一阶导数",
+          "formula": "\\begin{gathered}y'=\\int(2x+\\cos x)\\,dx\\\\y'=x^{2}+\\sin x+C_{1}\\end{gathered}",
+          "plain": "∫cos x dx = sin x，记住立即加上常数 C₁。",
+          "detail": "将二阶导数 y'' 看作 (y')'，直接对 x 积分得 y' = x² + sin x + C₁。若此刻漏写 C₁，后面通解就会少掉一条任意斜率项 C₁x。",
+          "check": {
+            "prompt": "对 y'' = 2x + cos x 积分一次，下列哪项是正确的 y' 表达式？",
+            "choices": [
+              "y' = x² - sin x + C₁",
+              "y' = x² + sin x + C₁",
+              "y' = 2x² + sin x + C₁"
+            ],
+            "correct": 1,
+            "feedback": [
+              "混淆了 (cos x)' = -sin x 与 ∫cos x dx = +sin x 的正负号。",
+              "对！∫2x dx = x²，∫cos x dx = sin x，同时引入第一个独立任意常数 C₁。",
+              "把 ∫2x dx 错积成了 2x²，漏除以 2。"
+            ],
+            "prerequisite": "基本积分公式"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-1-2",
+          "goal": "第二次积分并保留线性任意项",
+          "formula": "\\begin{gathered}y=\\int(x^{2}+\\sin x+C_{1})\\,dx\\\\=\\frac{x^{3}}{3}-\\cos x+C_{1}x+C_{2}\\end{gathered}",
+          "plain": "注意 ∫sin x dx = -cos x，而常数 C₁ 积分后变成 C₁x。",
+          "detail": "再次积分得到 ∫x² dx = x³/3，∫sin x dx = -cos x，并且不要把第一次积分引入的 C₁ 吞进常数 C₂ 中：∫C₁ dx = C₁x，这正是二阶方程通解的线性项。",
+          "check": {
+            "prompt": "对 y' = x² + sin x + C₁ 再次积分得到通解 y，应为？",
+            "choices": [
+              "y = x³/3 + cos x + C₁x + C₂",
+              "y = x³/3 - cos x + C₂",
+              "y = x³/3 - cos x + C₁x + C₂"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 ∫sin x dx 的符号算反了，(-cos x)' 才等于 +sin x。",
+              "漏掉了对任意常数 C₁ 的积分项 C₁x，这样通解就只剩下一个常数。",
+              "对！逐项积分后保留两个独立常数，构成含 C₁x + C₂ 的全局通解。"
+            ],
+            "prerequisite": "幂函数、正弦积分与高阶任意常数项"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-1-3",
+          "goal": "通过边界条件确定斜率常数",
+          "formula": "\\begin{gathered}y=\\frac{x^{3}}{3}-\\cos x+C_{1}x+C_{2}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+          "plain": "两参数 C₁, C₂ 可由两点函数值或初值唯一确定。",
+          "detail": "由于通解在 (-∞, +∞) 上处处二次可微，给定两个独立条件（例如 y(0) 与 y(π)）即可联立解出 C₂ 与 C₁，从而还原任意点处的一阶导数值。",
+          "transfer": {
+            "prompt": "已知 y'' = 6x + cos x 满足边值条件 y(0) = -1 与 y(π) = π³ + 6π + 1，求 y'(0) 的值。",
+            "promptFormula": "\\begin{gathered}y''=6x+\\cos x\\\\y(0)=-1\\\\y(\\pi)=\\pi^{3}+6\\pi+1\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "请检查 ∫cos x dx 与再积分 ∫sin x dx 的正负号（应为 -cos x），以及 cos 0 = 1、cos π = -1 时是否变号准确。",
+            "remediation": "请先积分两次写出通解中的一次项系数 C₁，先用 y(0) 定出常数项，再用 y(π) 解出 C₁ 后代回 y'(0) = sin 0 + C₁。",
+            "solution": "\\begin{gathered}y'=3x^{2}+\\sin x+C_{1}\\\\y=x^{3}-\\cos x+C_{1}x+C_{2}\\\\y(0)=-1+C_{2}=-1\\\\\\implies C_{2}=0\\\\y(\\pi)=\\pi^{3}+1+C_{1}\\pi\\\\=\\pi^{3}+6\\pi+1\\\\\\implies C_{1}=6,\\;y'(0)=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-2",
@@ -15676,7 +16146,101 @@
       "第三次积分得 y = −(x + 3)e^(-x) + C₁x² + C₂x + C₃（其中 C₁ = A₁/2）。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-by-parts",
+      "integral-exp",
+      "integral-power",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "三次积分型识别与第一次分部积分",
+        "text": "方程右端只含 x，对 y''' = xe^{-x} 连续直接积分三次即可；第一次先求 y''。",
+        "formula": "\\begin{gathered}y''=\\int xe^{-x}\\,dx\\\\=-(x+1)e^{-x}+A_{1}\\end{gathered}"
+      },
+      {
+        "change": "连续再积分两次并收集多项式常数",
+        "text": "依次积分出 y' 与 y；每次对 (x + k)e^{-x} 积分时符号交替出现，常数 A₁ 经两次积分变为 (A₁/2)x²。",
+        "formula": "\\begin{gathered}y'=(x+2)e^{-x}+A_{1}x+A_{2}\\\\y=-(x+3)e^{-x}\\\\+\\frac{A_{1}}{2}x^{2}+A_{2}x+A_{3}\\end{gathered}"
+      },
+      {
+        "change": "重命名二次多项式系数得标准通解",
+        "text": "令 C₁ = A₁/2, C₂ = A₂, C₃ = A₃，通解在全实轴 (-∞, +∞) 成立。",
+        "formula": "\\begin{gathered}y=-(x+3)e^{-x}\\\\+C_{1}x^{2}+C_{2}x+C_{3}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握三阶直接积分型方程 y''' = f(x) 的三次分部积分符号规律及任意二次多项式通解项。",
+      "prerequisites": [
+        "分部积分公式 ∫x e^{ax} dx",
+        "三阶微分方程通解含有三个独立常数，在连续积分中生成二次多项式 C₁x² + C₂x + C₃"
+      ],
+      "strategy": "不显含 y, y', y''，直接积分三次。重点是把握 ∫e^{-x} dx = -e^{-x} 引起的符号规律以及 ∫(x + k)e^{-x} dx 的递推结构。",
+      "solution": "\\begin{gathered}y=-(x+3)e^{-x}\\\\+C_{1}x^{2}+C_{2}x+C_{3}\\end{gathered}",
+      "solutionExplanation": "因为 y''' = xe^{-x} 只含自变量 x（与缺 x 的 p dp/dy 无关），在 (-∞, +∞) 上连续积分三次：第一次得 y'' = -(x+1)e^{-x} + A₁；第二次得 y' = (x+2)e^{-x} + A₁x + A₂；第三次得 y = -(x+3)e^{-x} + (A₁/2)x² + A₂x + A₃。把 A₁/2, A₂, A₃ 分别改写为独立任意常数 C₁, C₂, C₃ 即成全实轴上的三参数通解。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-2-1",
+          "goal": "对 xe^{-x} 作第一次分部积分求 y''",
+          "formula": "\\begin{gathered}y''=\\int xe^{-x}\\,dx\\\\=-xe^{-x}+\\int e^{-x}\\,dx\\\\=-(x+1)e^{-x}+A_{1}\\end{gathered}",
+          "plain": "第一次分部积分后得到 -(x + 1)e^{-x} + A₁。",
+          "detail": "令 u = x, dv = e^{-x}dx = d(-e^{-x})，分部积分得 -xe^{-x} - e^{-x} + A₁ = -(x + 1)e^{-x} + A₁，注意其中包含第一个任意常数 A₁。",
+          "check": {
+            "prompt": "计算 y'' = ∫xe^{-x} dx，正确的结果是？",
+            "choices": [
+              "-(x + 1)e^{-x} + A₁",
+              "-(x - 1)e^{-x} + A₁",
+              "(x + 1)e^{-x} + A₁"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！-xe^{-x} + ∫e^{-x}dx = -xe^{-x} - e^{-x} + A₁ = -(x + 1)e^{-x} + A₁。",
+              "把 +∫e^{-x}dx 错积成 +e^{-x}，导致常数项变成了 (x - 1) 而非 (x + 1)。",
+              "漏掉了 ∫e^{-x}dx 中的负号，使整体符号全都反向。"
+            ],
+            "prerequisite": "xe^{-x} 的分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-2-2",
+          "goal": "再两次积分并与多项式项合并",
+          "formula": "\\begin{gathered}y'=(x+2)e^{-x}+A_{1}x+A_{2}\\\\y=-(x+3)e^{-x}\\\\+\\frac{A_{1}}{2}x^{2}+A_{2}x+A_{3}\\end{gathered}",
+          "plain": "每积一次常数加 1、前号取反，同时 A₁ 逐次变为 A₁x 与 A₁x²/2。",
+          "detail": "第二次积分时 ∫-(x+1)e^{-x}dx = (x+1)e^{-x} - ∫e^{-x}dx = (x+2)e^{-x}；第三次同理 ∫(x+2)e^{-x}dx = -(x+3)e^{-x}。把三次积出的常数合并整理为二次任意多项式 C₁x² + C₂x + C₃（C₁ = A₁/2）。",
+          "check": {
+            "prompt": "连续积分两次后，对 -(x + 1)e^{-x} + A₁ 的两次积分结果应包含哪一项？",
+            "choices": [
+              "-(x - 3)e^{-x} + C₁x² + C₂x + C₃",
+              "-(x + 3)e^{-x} + C₁x² + C₂x + C₃",
+              "+(x + 3)e^{-x} + C₁x² + C₂x + C₃"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把每次积分常数递加 1 误算成减 1；请对 -(x - 3)e^{-x} 求二次导验证系数。",
+              "对！-(x+1)e^{-x} 积一次变 +(x+2)e^{-x}，再积一次变 -(x+3)e^{-x}，三阶自由度表现为二次多项式。",
+              "最后一次积分时把 -(x+2)e^{-x} 前面的负号丢失了。"
+            ],
+            "prerequisite": "高阶方程通解的连续分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-2-3",
+          "goal": "重记常数并处理三阶初值条件",
+          "formula": "\\begin{gathered}y=-(x+3)e^{-x}\\\\+C_{1}x^{2}+C_{2}x+C_{3}\\end{gathered}",
+          "plain": "三阶初值需在 y'', y', y 三个层级依次代入确定常数。",
+          "detail": "由于每一次积分都会多出一个待定常数，求具体特解时可以每积出 y'', y' 就先代入对应阶数的初值（或最后联立求出 C₁, C₂, C₃），这样能立刻避免把非零的导数项误设为零。",
+          "transfer": {
+            "prompt": "已知 y''' = xe^x 满足初值条件 y(0) = 5, y'(0) = 1, y''(0) = 15，求 y(1) + 2e 的值。",
+            "promptFormula": "\\begin{gathered}y'''=xe^{x}\\\\y(0)=5,\\;y'(0)=1\\\\y''(0)=15\\\\y(1)+2e=?\\end{gathered}",
+            "answer": 19,
+            "signFeedback": "请逐次对 ∫(x - k)e^x dx 核对正负号：∫xe^x dx = (x - 1)e^x，再积一次是 (x - 2)e^x，第三次是 (x - 3)e^x；若符号反了，x = 1 处的指数项不会消去。",
+            "remediation": "请分别在 y''(0), y'(0), y(0) 处代入 x = 0 的值解出三个积分常数，特别注意常数项 ∫e^x dx 的系数递减规律与 A₁x²/2 的因子 1/2。",
+            "solution": "\\begin{gathered}y''=(x-1)e^{x}+A_{1}\\\\y''(0)=-1+A_{1}=15\\\\\\implies A_{1}=16\\\\y'=(x-2)e^{x}+16x+A_{2}\\\\y'(0)=-2+A_{2}=1\\\\\\implies A_{2}=3\\\\y=(x-3)e^{x}+8x^{2}\\\\+3x+A_{3}\\\\y(0)=-3+A_{3}=5\\\\\\implies A_{3}=8\\\\y(1)+2e=8+3+8=19\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-3",
@@ -15702,7 +16266,101 @@
       "算得通解 y = (x/2) arctan(x/2) − (1/2) ln(4 + x²) + C₁x + C₂。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-arctan",
+      "integral-by-parts",
+      "integral-log-derivative",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "第一次直接积分得 arctan 型导数",
+        "text": "右端仅含 x 且在 (-∞, +∞) 连续，套用 ∫dx/(a² + x²) = (1/a)arctan(x/a) + C₁ 求 y'。",
+        "formula": "\\begin{gathered}y''=\\frac{1}{4+x^{2}}\\\\y'=\\frac{1}{2}\\arctan\\frac{x}{2}+C_{1}\\end{gathered}"
+      },
+      {
+        "change": "对 arctan(x/2) 作分部积分",
+        "text": "令 u = arctan(x/2), dv = dx 对 y' 再积分，剩余有理积分用 d(4 + x²) = 2x dx 化为对数。",
+        "formula": "\\begin{gathered}\\int\\frac{1}{2}\\arctan\\frac{x}{2}\\,dx\\\\=\\frac{x}{2}\\arctan\\frac{x}{2}-\\int\\frac{x}{4+x^{2}}\\,dx\\end{gathered}"
+      },
+      {
+        "change": "写全两个线性自由常数",
+        "text": "补上 -1/2 ln(4 + x²) 及由 C₁ 积分得到的 C₁x + C₂，即得全实轴上的二阶通解。",
+        "formula": "\\begin{gathered}y=\\frac{x}{2}\\arctan\\frac{x}{2}\\\\-\\frac{1}{2}\\ln(4+x^{2})+C_{1}x+C_{2}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握反正切原函数再积分的分部积分法与对数凑微分系数配平。",
+      "prerequisites": [
+        "∫dx/(a² + x²) = (1/a)arctan(x/a) + C",
+        "反三角函数 ∫arctan(x/a) dx 的分部积分与对数导数积分"
+      ],
+      "strategy": "不显含 y 与 y'，连续积分两次。第一次得到 (1/2)arctan(x/2) + C₁；第二次用分部积分把 arctan(x/2) 导成 2/(4 + x²)，再用 d(4 + x²) 积出 -(1/2)ln(4 + x²)。",
+      "solution": "\\begin{gathered}y=\\frac{x}{2}\\arctan\\frac{x}{2}\\\\-\\frac{1}{2}\\ln(4+x^{2})+C_{1}x+C_{2}\\end{gathered}",
+      "solutionExplanation": "因为 1/(4 + x²) 在 (-∞, +∞) 上连续，方程不需要降阶代换（也不适用缺 x 的 p dp/dy 公式），只需直接积分两次。第一次得 y' = (1/2)arctan(x/2) + C₁；第二次对 arctan(x/2) 令 u = arctan(x/2), dv = dx 分部积分，由 d(arctan(x/2)) = 2/(4 + x²) dx 将余项化为 ∫x/(4 + x²) dx = (1/2)ln(4 + x²)，连同线性项 C₁x + C₂ 组成全实轴上的光滑通解。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-3-1",
+          "goal": "求一阶导数（带 1/a 因子的 arctan）",
+          "formula": "\\begin{gathered}y'=\\int\\frac{dx}{2^{2}+x^{2}}\\\\y'=\\frac{1}{2}\\arctan\\frac{x}{2}+C_{1}\\end{gathered}",
+          "plain": "a = 2 时 arctan(x/2) 前面必须带系数 1/2。",
+          "detail": "利用基本公式 ∫dx/(a² + x²) = (1/a)arctan(x/a) + C，这里 a = 2，所以 y' = (1/2)arctan(x/2) + C₁；若直接写成 arctan(x/2) 就会漏掉外因子 1/2。",
+          "check": {
+            "prompt": "对 y'' = 1/(4 + x²) 积分一次，正确的 y' 是？",
+            "choices": [
+              "y' = arctan(x/2) + C₁",
+              "y' = (1/4)arctan(x/2) + C₁",
+              "y' = (1/2)arctan(x/2) + C₁"
+            ],
+            "correct": 2,
+            "feedback": [
+              "求导 arctan(x/2) 时会产生链式因子 1/2，与原函数配平后前面必须保留系数 1/2，不能直接写 arctan(x/2)。",
+              "把公式中的 1/a（此处 a = 2）误写成了 1/a² = 1/4。",
+              "对！4 = 2²，所以 ∫dx/(4 + x²) = (1/2)arctan(x/2) + C₁。"
+            ],
+            "prerequisite": "含参数 a 的反正切积分公式"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-3-2",
+          "goal": "用分部积分与对数凑微分求 y",
+          "formula": "\\begin{gathered}\\int\\frac{1}{2}\\arctan\\frac{x}{2}\\,dx\\\\=\\frac{x}{2}\\arctan\\frac{x}{2}-\\int\\frac{x\\,dx}{4+x^{2}}\\\\=\\frac{x}{2}\\arctan\\frac{x}{2}-\\frac{1}{2}\\ln(4+x^{2})\\end{gathered}",
+          "plain": "分部积分后凑出 d(4 + x²) = 2x dx，得到 -(1/2)ln(4 + x²)。",
+          "detail": "计算 (1/2)∫arctan(x/2) dx：取 u = arctan(x/2), dv = dx，则 du = [2/(4 + x²)] dx，相乘消去 1/2 后余项恰为 -∫x/(4 + x²) dx = -(1/2)ln(4 + x²)。再加上 ∫C₁ dx = C₁x + C₂ 即得通解。",
+          "check": {
+            "prompt": "对 y' = (1/2)arctan(x/2) + C₁ 再次积分，对数项前的系数应为？",
+            "choices": [
+              "-1/2",
+              "-1",
+              "+1/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！外系数 1/2 与导数因子 2/(4+x²) 中的 2 恰好抵消，余项 -∫x/(4+x²)dx = -(1/2)ln(4+x²)，因此系数应为 -1/2。",
+              "漏掉了 d(4 + x²) = 2x dx 中的因子 1/2。",
+              "忘记分部积分公式 uv - ∫v du 中的负号。"
+            ],
+            "prerequisite": "分部积分与 ln(a² + x²) 凑微分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-3-3",
+          "goal": "全实轴通解与初值化简验证",
+          "formula": "\\begin{gathered}y=\\frac{x}{2}\\arctan\\frac{x}{2}\\\\-\\frac{1}{2}\\ln(4+x^{2})+C_{1}x+C_{2}\\end{gathered}",
+          "plain": "因 4 + x² > 0 处处成立，通解在全实轴 (-∞, +∞) 光滑。",
+          "detail": "对数真数 4 + x² ≥ 4 > 0 恒正，所以不需要加绝对值，通解在 (-∞, +∞) 处处二次可微。求初值问题时，先用 y'(0) 确定 C₁，再用 y(0) 确定 C₂，代入 x = 1 即可化简出对数项。",
+          "transfer": {
+            "prompt": "已知二阶方程 y'' = 6/(1 + x²) 满足 y(0) = 1 与 y'(0) = π/2，求 e^{2π + 1 - y(1)} 的值。",
+            "promptFormula": "\\begin{gathered}y''=\\frac{6}{1+x^{2}}\\\\y(0)=1,\\;y'(0)=\\frac{\\pi}{2}\\\\e^{2\\pi+1-y(1)}=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "请检查分部积分得到 -(a/2)ln(1 + x²) 时的负号及系数 1/2；若幂指数中的 ln 2 系数或符号弄反，就不会得到整数结果。",
+            "remediation": "请先积分一次代入 y'(0) 确定线性项斜率 C₁，再分部积分求 y 并用 y(0) 定常数 C₂，最后利用 arctan 1 = π/4 算出 y(1) 并带入指数式。",
+            "solution": "\\begin{gathered}y'=6\\arctan x+C_{1}\\\\y'(0)=C_{1}=\\frac{\\pi}{2}\\\\y=6x\\arctan x\\\\-3\\ln(1+x^{2})\\\\+\\frac{\\pi}{2}x+C_{2}\\\\y(0)=1\\implies C_{2}=1\\\\y(1)=2\\pi+1-3\\ln 2\\\\e^{2\\pi+1-y(1)}=e^{3\\ln 2}=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-4",
@@ -15728,7 +16386,101 @@
       "再积分得通解 y = −ln|cos(2x + C₁)| + C₂。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-arctan",
+      "integral-tan",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "缺 y 降阶为 p' = 4 + p²",
+        "text": "方程不显含 y，令 p = y' 则 y'' = dp/dx；注意到 4 + p² ≥ 4 > 0 恒正，分离变量不丢失任何解。",
+        "formula": "\\begin{gathered}p=y',\\;\\frac{dp}{dx}=4+p^{2}\\\\\\frac{dp}{4+p^{2}}=dx\\end{gathered}"
+      },
+      {
+        "change": "积分求出一阶导数 p(x)",
+        "text": "积分得 (1/2)arctan(p/2) = x + c₁，记 C₁ = 2c₁ 后解出 p = 2 tan(2x + C₁)。",
+        "formula": "\\begin{gathered}\\frac{1}{2}\\arctan\\frac{p}{2}=x+c_{1}\\\\p=2\\tan(2x+C_{1})\\end{gathered}"
+      },
+      {
+        "change": "凑微分积分并限制连通分支",
+        "text": "对 2 tan(2x + C₁) 凑微分 d(2x + C₁) 得 -ln|cos(2x + C₁)| + C₂；光滑解仅存在于 cos(2x + C₁) ≠ 0 的区间上。",
+        "formula": "\\begin{gathered}y=-\\ln|\\cos(2x+C_{1})|\\\\+C_{2}\\\\(2x+C_{1}\\ne k\\pi+\\frac{\\pi}{2})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含 y 的可降阶方程 p' = a² + p² 的分离变量降阶、角变量区间限制与正切对数积分。",
+      "prerequisites": [
+        "缺 y 型二阶方程令 p = y', y'' = dp/dx",
+        "反正切积分与正切函数的不定积分 ∫tan u du = -ln|cos u| + C"
+      ],
+      "strategy": "令 p = y' 将二阶方程化为一阶可分离变量方程 dp/(4 + p²) = dx；因 4 + p² > 0 无零根，直接积分反解出 p = 2 tan(2x + C₁)，再积分即得通解。",
+      "solution": "\\begin{gathered}y=-\\ln|\\cos(2x+C_{1})|\\\\+C_{2}\\\\(\\cos(2x+C_{1})\\ne 0)\\end{gathered}",
+      "solutionExplanation": "方程不显含 y（而非缺 x），令 p = y' 得 dp/dx = 4 + p²。因右端恒大于 0，除以 4 + p² 不会丢掉常函数解。积分得 (1/2)arctan(p/2) = x + c₁，令 C₁ = 2c₁ 即 p = 2 tan(2x + C₁)。再积分时利用 d(2x + C₁) = 2 dx 把外系数 2 吸收掉，得 y = -ln|cos(2x + C₁)| + C₂。每个经典光滑解仅定义于使 cos(2x + C₁) ≠ 0 的单一开区间（宽度 π/2）上，不能跨渐近线延拓。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-4-1",
+          "goal": "令 p = y' 分离变量求出斜率",
+          "formula": "\\begin{gathered}\\frac{dp}{4+p^{2}}=dx\\\\\\frac{1}{2}\\arctan\\frac{p}{2}=x+c_{1}\\\\p=2\\tan(2x+C_{1})\\end{gathered}",
+          "plain": "4 + p² > 0 无奇点，先解出 arctan(p/2) = 2x + C₁ 再取正切。",
+          "detail": "不显含 y 时必须令 p = y', y'' = dp/dx。由于 4 + p² ≥ 4 > 0，除过去不会失去任何解。积分后 (1/2)arctan(p/2) = x + c₁，两边同乘 2（设 C₁ = 2c₁）即得 p = 2 tan(2x + C₁)。",
+          "check": {
+            "prompt": "对 y'' = 4 + (y')² 令 p = y' 并积分一次后，正确的 p(x) 表达式（设 C₁ = 2c₁）是？",
+            "choices": [
+              "p = tan(2x + C₁)",
+              "p = 2 tan(2x + C₁)",
+              "p = 2 tan(4x + C₁)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "反解 p/2 = tan(2x + C₁) 后漏把分母 2 乘到右边。",
+              "对！由 (1/2)arctan(p/2) = x + c₁ 得 p/2 = tan(2x + C₁)，所以 p = 2 tan(2x + C₁)。",
+              "误用 4 作为 a 而非 √4 = 2。"
+            ],
+            "prerequisite": "缺 y 二阶方程降阶与反解三角函数"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-4-2",
+          "goal": "用凑微分 ∫tan u du 积分并限定区间",
+          "formula": "\\begin{gathered}u=2x+C_{1}\\\\y=\\int\\tan u\\,du\\\\=-\\ln|\\cos(2x+C_{1})|+C_{2}\\\\|2x+C_{1}-k\\pi|<\\frac{\\pi}{2}\\end{gathered}",
+          "plain": "系数 2 恰好被凑成 d(2x + C₁)，且解不能跨过 cos = 0 的零点。",
+          "detail": "计算 ∫2 tan(2x + C₁) dx 时，因为 d(2x + C₁) = 2 dx，前面无需再额外乘 1/2 或 2。在每个使 cos(2x + C₁) ≠ 0 的宽度为 π/2 的极大开区间上，y(x) 二次连续可微；靠近端点时 |y'| → +∞。",
+          "check": {
+            "prompt": "对 y' = 2 tan(2x + C₁) 积分得到通解 y，应为？",
+            "choices": [
+              "-2 ln|cos(2x + C₁)| + C₂",
+              "-(1/2) ln|cos(2x + C₁)| + C₂",
+              "-ln|cos(2x + C₁)| + C₂"
+            ],
+            "correct": 2,
+            "feedback": [
+              "重复乘了外系数 2，没有注意到 2 dx 已经被凑成 d(2x + C₁)。",
+              "再多除了一个 2，没有和前面的 2 抵消。",
+              "对！∫2 tan(2x + C₁) dx = ∫tan u du = -ln|cos u| + C₂，u = 2x + C₁。"
+            ],
+            "prerequisite": "凑微分与正切函数的积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-4-3",
+          "goal": "在极大连通区间内代入初值求解",
+          "formula": "\\begin{gathered}y=-\\ln|\\cos(2x+C_{1})|\\\\+C_{2}\\\\(\\cos(2x+C_{1})\\ne 0)\\end{gathered}",
+          "plain": "求具体函数值时须确认目标点仍在初值所在连通分支内。",
+          "detail": "满足初值条件的解只生活在包含初始点的那个使余弦非零的开区间内。计算函数值前务必核对自变量没有跨过最近的渐近线。",
+          "transfer": {
+            "prompt": "已知 y'' = 9 + (y')² 满足初值 y(0) = 0, y'(0) = 0，求 e^{y(π/9)} 的值。",
+            "promptFormula": "\\begin{gathered}y''=9+(y')^{2}\\\\y(0)=0,\\;y'(0)=0\\\\e^{y(\\pi/9)}=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "请检查 ∫tan u du = -ln|cos u| 的负号，以及反解 p = 3 tan(3x) 时外因子 3 与 d(3x) 是否正确抵消。",
+            "remediation": "请先令 p = y' 求出 p(x) 并确认 π/9 落在包含 0 的最大连续区间 (-π/6, π/6) 内，再计算 cos(π/3) 并取负对数的指数。",
+            "solution": "\\begin{gathered}\\frac{dp}{9+p^{2}}=dx\\\\\\frac{1}{3}\\arctan\\frac{p}{3}=x\\\\p(0)=0\\implies p=3\\tan(3x)\\\\y=-\\ln|\\cos(3x)|+C_{2}\\\\y(0)=0\\implies C_{2}=0\\\\y=-\\ln(\\cos 3x)\\\\(|x|<\\frac{\\pi}{6})\\\\y(\\frac{\\pi}{9})=-\\ln\\frac{1}{2}=\\ln 2\\\\e^{y(\\pi/9)}=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-5",
@@ -15754,7 +16506,101 @@
       "对 x 再积分得通解 y = C₁e^(2x) − x² − x + C₂（C₁ = A₁/2）。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "缺 y 降阶为一阶线性方程",
+        "text": "方程不显含 y，令 p = y' 把二阶方程化为一阶线性非齐次方程 p' - 2p = 4x。",
+        "formula": "\\begin{gathered}p=y',\\;p'-2p=4x\\\\\\mu(x)=e^{-2x}\\end{gathered}"
+      },
+      {
+        "change": "用积分因子与分部积分求 p",
+        "text": "两边同乘 e^{-2x} 后对 ∫4x e^{-2x} dx 分部积分，算出 p(x) 再令 C₁ = A₁/2。",
+        "formula": "\\begin{gathered}(pe^{-2x})'=4xe^{-2x}\\\\p=A_{1}e^{2x}-2x-1\\end{gathered}"
+      },
+      {
+        "change": "再积分一次得两参数通解",
+        "text": "在全实轴 (-∞, +∞) 上对 p 再积分一次并补充第二个任意常数 C₂。",
+        "formula": "\\begin{gathered}y=\\int(A_{1}e^{2x}-2x-1)\\,dx\\\\=C_{1}e^{2x}-x^{2}-x+C_{2}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含 y 的二阶线性方程降为一阶线性方程 p' + P(x)p = Q(x) 的两步解法。",
+      "prerequisites": [
+        "缺 y 型二阶方程降阶代换 p = y'",
+        "一阶线性微分方程积分因子法与分部积分"
+      ],
+      "strategy": "不显含 y，令 p = y' 后正是关于 p 的一阶线性方程 p' - 2p = 4x。先用积分因子 e^{-2x} 解出 p，再直接对 p 积分一次得到 y。",
+      "solution": "y=C_{1}e^{2x}-x^{2}-x+C_{2}",
+      "solutionExplanation": "由于方程含自变量 x 且不显含 y，作代换 p = y', y'' = p' 得一阶线性方程 p' - 2p = 4x。乘积分因子 e^{-2x} 并分部积分：pe^{-2x} = ∫4x e^{-2x} dx = -(2x + 1)e^{-2x} + A₁，于是 p = A₁e^{2x} - 2x - 1。最后对 x 再积分一次并记 C₁ = A₁/2，得全实轴 (-∞, +∞) 上光滑的两参数通解 y = C₁e^{2x} - x² - x + C₂。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-5-1",
+          "goal": "降阶为一阶线性方程并求 p",
+          "formula": "\\begin{gathered}p'-2p=4x\\\\pe^{-2x}=-(2x+1)e^{-2x}\\\\+A_{1}\\\\p=A_{1}e^{2x}-2x-1\\end{gathered}",
+          "plain": "乘 e^{-2x} 分部积分得到 p = A₁e^{2x} - 2x - 1。",
+          "detail": "令 p = y' 得 p' - 2p = 4x，取积分因子 μ(x) = e^{-2x}。对右端作分部积分：∫4x e^{-2x} dx = -2x e^{-2x} + ∫2 e^{-2x} dx = -(2x + 1)e^{-2x} + A₁，乘 e^{2x} 即得 p(x)。",
+          "check": {
+            "prompt": "解一阶线性方程 p' - 2p = 4x 得到的正确通解 p(x) 是？",
+            "choices": [
+              "p = A₁e^{2x} - 2x - 1",
+              "p = A₁e^{2x} - 2x + 1",
+              "p = A₁e^{-2x} - 2x - 1"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！代入 p' - 2p 验证：(-2 + 4x + 2) = 4x，符号与常数完全吻合。",
+              "把 +∫2 e^{-2x} dx 误写成 +e^{-2x}（少除了 -2 的负号），常数项符号算反。",
+              "把积分因子与最后乘回来的因子弄混，齐次解应为 A₁e^{2x} 而非 A₁e^{-2x}。"
+            ],
+            "prerequisite": "一阶线性方程求解与分部积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-5-2",
+          "goal": "对 p 再积分一次得到 y 的通解",
+          "formula": "\\begin{gathered}y=\\int(A_{1}e^{2x}-2x-1)\\,dx\\\\y=C_{1}e^{2x}-x^{2}-x+C_{2}\\end{gathered}",
+          "plain": "令 C₁ = A₁/2，再引入第二个任意常数 C₂。",
+          "detail": "对 A₁e^{2x} - 2x - 1 逐项积分得 (A₁/2)e^{2x} - x² - x + C₂。因为 A₁ 任意，所以 C₁ = A₁/2 也是独立任意常数，最终通解 y = C₁e^{2x} - x² - x + C₂ 在全实轴连续可微。",
+          "check": {
+            "prompt": "若 y' = A₁e^{2x} - 2x - 1，积分后令 C₁ = A₁/2，所得 y(x) 中特解多项式部分是？",
+            "choices": [
+              "-x² + x",
+              "-x² - x",
+              "-2x² - x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏看了常数项 -1 前面的负号。",
+              "对！∫(-2x - 1)dx = -x² - x + C₂。",
+              "没有把 ∫(-2x)dx 除以 2。"
+            ],
+            "prerequisite": "指数与多项式的逐项积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-5-3",
+          "goal": "用两阶初值定位常数并验算",
+          "formula": "\\begin{gathered}y=C_{1}e^{2x}-x^{2}-x+C_{2}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+          "plain": "先由 y'(0) 确定指数系数，再由 y(0) 确定常数 C₂。",
+          "detail": "处理初值问题时，注意全解斜率 y'(0) 等于指数项贡献 A₁ 与多项式特解在 0 处的斜率（即其一次项系数）之和，并非只等于多项式一次项系数；先由 y'(0) = p(0) 解出 A₁（从而 C₁ = A₁/2），再把 x = 0 代入 y(x) 确定 C₂。",
+          "transfer": {
+            "prompt": "已知 y'' = 2y' - 8x 满足 y(0) = 8, y'(0) = 8，求 y(1) - 3e² 的值。",
+            "promptFormula": "\\begin{gathered}y''=2y'-8x\\\\y(0)=8,\\;y'(0)=8\\\\y(1)-3e^{2}=?\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "请检查 p' - 2p = -8x 的线性特解中常数项与一次项符号（代入检验应使 -2p 的线性与常数项恰抵消 -8x 和 p'）。",
+            "remediation": "请先由 p'(0) 或直接代入 y'(0) 定出 A₁，再积分令 C₁ = A₁/2 并用 y(0) 算出常数项，最后代 x = 1 计算多项式与常数部分之和。",
+            "solution": "\\begin{gathered}p'-2p=-8x\\\\p=A_{1}e^{2x}+4x+2\\\\p(0)=A_{1}+2=8\\\\\\implies A_{1}=6\\\\y=3e^{2x}+2x^{2}+2x+C_{2}\\\\y(0)=3+C_{2}=8\\\\\\implies C_{2}=5\\\\y(1)-3e^{2}=2+2+5=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-6",
@@ -15780,7 +16626,101 @@
       "再积分得通解 y = C₁/x + C₂（C₁ = −A）。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-reciprocal",
+      "integral-power",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "令 p = y' 并分离变量",
+        "text": "方程不显含 y 且已知 x ≠ 0；令 p = y' 得 xp' + 2p = 0。单独检验 p ≡ 0 对应常函数解 y ≡ C₂。",
+        "formula": "\\begin{gathered}p=y',\\;x\\frac{dp}{dx}+2p=0\\\\\\frac{dp}{p}=-\\frac{2}{x}\\,dx\\;(p\\ne 0)\\end{gathered}"
+      },
+      {
+        "change": "分半轴解出 p = A/x²",
+        "text": "在 (-∞, 0) 或 (0, +∞) 上各自积分得 p = A/x²；常数解 p ≡ 0 对应 A = 0，并是唯一可光滑跨过 x = 0 的情形。",
+        "formula": "\\begin{gathered}\\ln|p|=-2\\ln|x|+\\ln|A|\\\\p=\\frac{A}{x^{2}}\\;\\text{或}\\;p\\equiv 0\\end{gathered}"
+      },
+      {
+        "change": "再积分得 y = C₁/x + C₂",
+        "text": "在每个半轴区间 (-∞, 0)、(0, +∞) 上积分 p = A/x²，令 C₁ = -A，可各自取独立的常数 (C₁, C₂)。",
+        "formula": "\\begin{gathered}y=\\frac{C_{1}}{x}+C_{2}\\;(C_{1}=-A)\\\\x\\in(-\\infty,0)\\text{ 或 }(0,+\\infty)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握变系数缺 y 方程的分步降阶、半轴区间拆解与常数解合并。",
+      "prerequisites": [
+        "缺 y 型方程令 p = y' 化为一阶可分离变量方程",
+        "∫(1/x²) dx = -1/x + C 与 x ≠ 0 时的半轴定义域划分"
+      ],
+      "strategy": "设 p = y' 后先在 p ≠ 0 时分离变量求出 p = A/x²，再补充 p ≡ 0（归入 A = 0）。接着在 (-∞, 0) 与 (0, +∞) 各自积分一次即得 y = C₁/x + C₂。",
+      "solution": "\\begin{gathered}y=\\frac{C_{1}}{x}+C_{2}\\\\(x\\in(-\\infty,0)\\text{ 或 }(0,+\\infty))\\end{gathered}",
+      "solutionExplanation": "题干明确 x ≠ 0，故定义域分为 (-∞, 0) 与 (0, +∞) 两个互不相连的区间（若不限制则仅 C₁ = 0 的常函数解 y ≡ C₂ 可光滑穿过 x = 0）。令 p = y'，原方程化为 xp' + 2p = 0。当 p ≡ 0 时得常解 y ≡ C₂；当 p ≠ 0 时分离变量 dp/p = -2 dx/x 得 p = A/x²（从而 A = 0 统合进了常数解）。再积分得 y = -A/x + C₂，记 C₁ = -A 即 y = C₁/x + C₂；注意两个半轴上允许各自独立取值。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-6-1",
+          "goal": "令 p = y' 分离变量求一阶导数",
+          "formula": "\\begin{gathered}\\frac{dp}{p}=-\\frac{2}{x}\\,dx\\\\\\ln|p|=-2\\ln|x|+c\\\\\\implies p=\\frac{A}{x^{2}}\\end{gathered}",
+          "plain": "注意先记下平凡分支 p ≡ 0，再用 -2 ln|x| 写出 p = A/x²。",
+          "detail": "由 xp' + 2p = 0，除 p 前先记住常函数解 p ≡ 0（对应 C₁ = 0）。当 p ≠ 0 时积分得 ln|p| = ln(x⁻²) + c，从而在同一半轴区间内 p = A/x²；A = 0 刚好把 p ≡ 0 并入统一形式。",
+          "check": {
+            "prompt": "方程 xy'' + 2y' = 0（x ≠ 0）令 p = y' 分离变量后，所得通解 p(x) 为？",
+            "choices": [
+              "p = A/x",
+              "p = Ax²",
+              "p = A/x²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "丢掉了分离变量式中的系数 2。",
+              "把 -2 ln|x| 的负号丢掉了，导致 x⁻² 误写成 x²。",
+              "对！dp/p = -2 dx/x 积分给出 p = A x⁻² = A/x²（含 A = 0 即 p ≡ 0）。"
+            ],
+            "prerequisite": "可分离变量方程与对数幂律合并"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-6-2",
+          "goal": "对 A/x² 再积分并注明半轴范围",
+          "formula": "\\begin{gathered}y=\\int\\frac{A}{x^{2}}\\,dx=-\\frac{A}{x}+C_{2}\\\\y=\\frac{C_{1}}{x}+C_{2}\\;(x\\ne 0)\\end{gathered}",
+          "plain": "∫x⁻² dx = -x⁻¹，两个不连通区间上可独立选取 (C₁, C₂)。",
+          "detail": "因为 ∫x⁻² dx = -1/x + C₂，令 C₁ = -A 得 y = C₁/x + C₂。切勿把 ∫(1/x²)dx 误算为 ln|x|，也不要漏掉常数 C₂；当 C₁ ≠ 0 时 x = 0 处发散，解只在 (-∞, 0) 或 (0, +∞) 分别有效。",
+          "check": {
+            "prompt": "由 y' = A/x² 积分求 y(x)（令 C₁ = -A）时，下列哪一项正确？",
+            "choices": [
+              "y = C₁/x + C₂",
+              "y = C₁ ln|x| + C₂",
+              "y = C₁/x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！∫A x⁻² dx = -A/x + C₂ = C₁/x + C₂，保留两个独立常数。",
+              "混淆了 ∫(1/x)dx = ln|x| 与 ∫x⁻² dx = -1/x。",
+              "漏掉了第二次积分生成的任意常数 C₂，失去常函数解分支。"
+            ],
+            "prerequisite": "负幂函数积分与二阶方程自由度"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-6-3",
+          "goal": "同构变系数方程的初值求解",
+          "formula": "\\begin{gathered}y=\\frac{C_{1}}{x}+C_{2}\\\\(x>0\\text{ 与 }x<0\\text{ 分别独立})\\end{gathered}",
+          "plain": "当给出 x > 0 上的初值时，只需在正半轴上依次定出 A 与 C₂。",
+          "detail": "对于通型 x y'' + k y' = 0（k ≠ 1），在正半轴 x > 0 上都可化为 p = A x^{-k}，再由幂函数公式积分一次。在初值点处直接先用 y'(x₀) 定 A，再用 y(x₀) 定 C₂ 最不易算错。",
+          "transfer": {
+            "prompt": "已知方程 xy'' + 3y' = 0（x > 0）满足初值 y(1) = 7, y'(1) = -8，求 y(2) 的值。",
+            "promptFormula": "\\begin{gathered}xy''+3y'=0\\;(x>0)\\\\y(1)=7,\\;y'(1)=-8\\\\y(2)=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "请检查 ∫x⁻³ dx = -(1/2)x⁻² 前面的负号与系数 1/2；若正负号出错，单调性和函数增减方向就会完全相反。",
+            "remediation": "先用 y'(1) 定出 p(x) = A/x³ 的系数，再注意积分 ∫x⁻³ dx 时幂次升为 -2 并除以 -2，最后代入 y(1) 求齐次常数后计算 y(2)。",
+            "solution": "\\begin{gathered}p=y',\\;\\frac{dp}{p}=-\\frac{3}{x}\\,dx\\\\\\implies p=\\frac{A}{x^{3}}\\\\p(1)=A=-8\\\\\\implies y'=-\\frac{8}{x^{3}}\\\\y=\\frac{4}{x^{2}}+C_{2}\\\\y(1)=4+C_{2}=7\\\\\\implies C_{2}=3\\\\y(2)=\\frac{4}{4}+3=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-7",
@@ -15806,7 +16746,101 @@
       "再分离变量 y³ dy = C₀ dx 积分，得通解 y⁴ = C₁x + C₂（C₁ = 0 时包含常数解）。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-reciprocal",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别缺 x 并作 y'' = p dp/dy 降阶",
+        "text": "方程不显含自变量 x，令 p = y' 并用链式法则把 y'' 写成 p dp/dy；单独保留常数支 p ≡ 0。",
+        "formula": "\\begin{gathered}p=y',\\;y''=p\\frac{dp}{dy}\\\\p\\left(y\\frac{dp}{dy}+3p\\right)=0\\end{gathered}"
+      },
+      {
+        "change": "在 p ≠ 0 时分离变量求出 p(y)",
+        "text": "对 p ≠ 0, y ≠ 0 分离变量 dp/p = -3 dy/y 得 p = C₀/y³；而 p ≡ 0 对应常解 y ≡ C（含 y ≡ 0）。",
+        "formula": "\\begin{gathered}\\frac{dp}{p}=-\\frac{3\\,dy}{y}\\\\(p\\ne 0,\\;y\\ne 0)\\\\p=\\frac{C_{0}}{y^{3}}\\;\\text{或}\\;p\\equiv 0\\end{gathered}"
+      },
+      {
+        "change": "再积分得 y⁴ = C₁x + C₂ 并检查边界",
+        "text": "积分 y³ dy = C₀ dx 得 y⁴ = C₁x + C₂；当 C₁ ≠ 0 时光滑解 y(x) 仅存在于 C₁x + C₂ > 0 的开半轴上。",
+        "formula": "\\begin{gathered}y^{4}=C_{1}x+C_{2}\\;(C_{1}=4C_{0})\\\\C_{1}x+C_{2}>0\\;(C_{1}\\ne 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含 x 自治二阶方程 y'' = p dp/dy 降阶、常数解并入与端点奇异性辨析。",
+      "prerequisites": [
+        "缺 x 型二阶方程降阶公式 y'' = p dp/dy（p = y'）",
+        "连续两次可分离变量求解与四次方根域限制"
+      ],
+      "strategy": "不显含 x 时，令 p = y', y'' = p dp/dy 把 y 变为中间自变量。先分出 p ≡ 0（全部常函数解 y ≡ C，包含 y ≡ 0），再解出 p = C₀/y³ 并分离 dy/dx 积分即得 y⁴ = C₁x + C₂。",
+      "solution": "\\begin{gathered}y^{4}=C_{1}x+C_{2}\\\\(C_{1}=0\\text{ 含常数解 }y\\equiv C)\\end{gathered}",
+      "solutionExplanation": "方程不显含 x，令 p = y' 后有 y'' = p dp/dy，代入得 p(y dp/dy + 3p) = 0。首先 p ≡ 0 给出所有全局常函数解 y ≡ C（包括平坦零解 y ≡ 0），它们对应通解公式中的 C₁ = 0, C₂ = C⁴ ≥ 0。当 p ≠ 0 且 y ≠ 0 时，分离变量 dp/p = -3 dy/y 得 p = C₀/y³，再解 y³ dy = C₀ dx 得 y⁴ = C₁x + C₂（C₁ = 4C₀ ≠ 0）。注意对 C₁ ≠ 0，光滑实解 y = ±(C₁x + C₂)^{1/4} 仅存在于严格开半轴 C₁x + C₂ > 0 上；在端点 C₁x + C₂ = 0 处 y = 0 且切线铅直（|y'| → ∞），不存在经典可微函数延拓。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-7-1",
+          "goal": "用 y'' = p dp/dy 对缺 x 方程降阶",
+          "formula": "\\begin{gathered}p=y',\\;y''=p\\frac{dp}{dy}\\\\yp\\frac{dp}{dy}+3p^{2}=0\\end{gathered}",
+          "plain": "把对 x 的二阶导转换为对 y 的一阶方程，同时不能漏掉 p ≡ 0。",
+          "detail": "原方程不显含自变量 x（与前几题缺 y 不同），因此必须令 p = y' 并用链式法则 y'' = dp/dx = (dp/dy)(dy/dx) = p dp/dy。提取公因式 p 后立即可见 p ≡ 0（所有常函数 y ≡ C，包含 y ≡ 0）满足原方程。",
+          "check": {
+            "prompt": "方程 yy'' + 3(y')² = 0 不显含 x，令 p = y' 后应将 y'' 改写为哪项并得到何式？",
+            "choices": [
+              "y'' = dp/dx，化为 y dp/dx + 3p² = 0",
+              "y'' = p dp/dy，化为 y p dp/dy + 3p² = 0",
+              "y'' = y dp/dy，化为 y² dp/dy + 3p² = 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "写成 dp/dx 不能分离变量中的 x 与 y，只有转成对 y 的导数才能消去自变量依赖。",
+              "对！由链式法则 y'' = p dp/dy，代入后含 p ≡ 0 及 y dp/dy + 3p = 0 两支。",
+              "误将 y' 记作 y，正确的链式因数是 y' = p 而非 y。"
+            ],
+            "prerequisite": "缺 x 二阶微分方程的链式降阶"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-7-2",
+          "goal": "两次分离变量得 y⁴ = C₁x + C₂",
+          "formula": "\\begin{gathered}p=\\frac{C_{0}}{y^{3}}\\\\y^{3}\\,dy=C_{0}\\,dx\\\\\\frac{y^{4}}{4}=C_{0}x+\\tilde{C}\\\\y^{4}=C_{1}x+C_{2}\\end{gathered}",
+          "plain": "先积分求出 y' = C₀/y³，再积分出 y⁴ = C₁x + C₂。",
+          "detail": "当 p ≠ 0, y ≠ 0 时有 dp/p = -3 dy/y，得 p = C₀/y³；继而把 dy/dx = C₀/y³ 再次分离并积分，记 C₁ = 4C₀, C₂ = 4C̃，即得 y⁴ = C₁x + C₂。若 C₁ ≠ 0，则实解只在开半轴 C₁x + C₂ > 0 内按正、负分支存在；端点 y = 0 处导数发散。",
+          "check": {
+            "prompt": "从 yp dp/dy + 3p² = 0（p ≠ 0, y ≠ 0）经两次分离变量求得的隐式通解是？",
+            "choices": [
+              "y⁴ = C₁x + C₂",
+              "y³ = C₁x + C₂",
+              "y² = C₁x + C₂"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！第一次积出 p = C₀/y³，第二次对 y³ dy = C₀ dx 积分得到 y⁴ = C₁x + C₂。",
+              "把 ∫y³ dy 误降了一次幂；注意 p = C₀/y³ 与 dx 相乘分离变量后左侧正是 y³ dy。",
+              "遗漏了第一次分离时负号指数与二次积分次数的累加。"
+            ],
+            "prerequisite": "幂函数分离变量积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-7-3",
+          "goal": "锁定正负符号分支求解初值问题",
+          "formula": "\\begin{gathered}y^{4}=C_{1}x+C_{2}\\\\C_{1}=0\\text{ 给常解 }y\\equiv C\\end{gathered}",
+          "plain": "有初值 y(x₀) < 0 或 > 0 时，需保持与初值同号的开根分支且不触及 y = 0。",
+          "detail": "对同族方程 yy'' + k(y')² = 0（如 k = 2 或 3），由初值 y(x₀), y'(x₀) 先代入 p = C₀/y^k 定出 C₀，再积分并依据 y(x₀) 的符号取对应分支，且检验目标区间内不会经过令分母发散的零点 y = 0。",
+          "transfer": {
+            "prompt": "已知方程 yy'' + 2(y')² = 0 满足初值 y(0) = -1, y'(0) = -3，求在包含 0 的光滑分支上 y(7) 的值。",
+            "promptFormula": "\\begin{gathered}yy''+2(y')^{2}=0\\\\y(0)=-1,\\;y'(0)=-3\\\\y(7)=?\\end{gathered}",
+            "answer": -4,
+            "signFeedback": "请仔细核对初值 y(0) < 0 时各处正负号：先检查 C₀ = y(0)²y'(0) 是否为负，再检查 y(7) 应位于与初值相同的负分支。",
+            "remediation": "请先令 p = y', y'' = p dp/dy 求出 p = C₀/y² 并由初值定出 C₀，再积分 y² dy = C₀ dx 定出常数，最后在保持 y < 0 的开区间 (-1/9, +∞) 内计算 y(7)。",
+            "solution": "\\begin{gathered}yp\\frac{dp}{dy}+2p^{2}=0\\\\\\implies p=\\frac{C_{0}}{y^{2}}\\\\p(-1)=-3\\implies C_{0}=-3\\\\y^{2}\\,dy=-3\\,dx\\\\\\implies y^{3}=-9x+C_{2}\\\\y(0)=-1\\implies C_{2}=-1\\\\y=-(9x+1)^{1/3}\\\\(x>-\\frac{1}{9})\\\\y(7)=-64^{1/3}=-4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-8",
@@ -15832,7 +16866,101 @@
       "两边平方得通解 C₁y² − 4 = (C₁x + C₂)²。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-power",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "排零点与缺 x 降阶得能量积分式",
+        "text": "由 y³ y'' = 4 知 y 不能取 0 且无常函数解。令 p = y', y'' = p dp/dy 分离变量积分 p dp = 4y⁻³ dy。",
+        "formula": "\\begin{gathered}p\\frac{dp}{dy}=\\frac{4}{y^{3}}\\\\\\frac{p^{2}}{2}=-\\frac{2}{y^{2}}+\\frac{C_{1}}{2}\\end{gathered}"
+      },
+      {
+        "change": "化简 p² 并开方分离变量",
+        "text": "两倍整理得 p² = C₁ - 4/y²（p² ≥ 0 强制 C₁ > 0 且 |y| ≥ 2/√C₁），据此分离 x 与 y。",
+        "formula": "\\begin{gathered}p=\\pm\\frac{\\sqrt{C_{1}y^{2}-4}}{|y|}\\\\\\frac{|y|\\,dy}{\\sqrt{C_{1}y^{2}-4}}=\\pm\\,dx\\end{gathered}"
+      },
+      {
+        "change": "凑微分积分并平方消去符号分支",
+        "text": "对 y dy / √(C₁y² - 4) 凑 d(C₁y² - 4) 得 sgn(y)√(C₁y² - 4) = ±(C₁x + C₂)，平方即得隐式通解。",
+        "formula": "\\begin{gathered}C_{1}y^{2}-4=(C_{1}x+C_{2})^{2}\\\\(C_{1}>0,\\;y\\ne 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握非线性自治方程 y³y'' - 4 = 0 的能量积分法、平方化简与转向点光滑穿越分析。",
+      "prerequisites": [
+        "缺 x 型方程降阶公式 y'' = p dp/dy 与幂函数分离变量积分",
+        "凑微分 ∫du/√u = 2√u 与绝对值开方符号讨论"
+      ],
+      "strategy": "先注意到 y = 0 不在方程定义内且 y'' = 4/y³ ≠ 0 无常解。用 p dp/dy = 4/y³ 积出一次积分 p² = C₁ - 4/y²（必有 C₁ > 0），再凑微分积分并平方即可消去 ± 与 sgn(y)。",
+      "solution": "\\begin{gathered}C_{1}y^{2}-4=(C_{1}x+C_{2})^{2}\\\\(C_{1}>0)\\end{gathered}",
+      "solutionExplanation": "由 y³ y'' = 4 知实解处处 y ≠ 0，也不存在常数解。令 p = y' 得 p dp = 4y⁻³ dy，积分得 p²/2 = -2/y² + c，故 p² = C₁ - 4/y²。因为 y⁻² > 0 且 p² ≥ 0，常数必须满足 C₁ > 0 且 |y| ≥ 2/√C₁。在 p ≠ 0 处分离变量并凑 d(C₁y² - 4) = 2C₁y dy 积分，得 sgn(y)√(C₁y² - 4) = ±(C₁x + C₂)；两边平方即得统一隐式方程 C₁y² - 4 = (C₁x + C₂)²。解出两支 y = ±√[((C₁x + C₂)² + 4)/C₁]，它们各自在全实轴上无穷次可微，并在转向点 x = -C₂/C₁（此时 p = 0, |y| = 2/√C₁）处光滑越过。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-8-1",
+          "goal": "降阶并积出一次关系 p² = C₁ - 4/y²",
+          "formula": "\\begin{gathered}\\int p\\,dp=\\int 4y^{-3}\\,dy\\\\\\frac{1}{2}p^{2}=-2y^{-2}+\\frac{C_{1}}{2}\\\\p^{2}=C_{1}-\\frac{4}{y^{2}}\\;\\;(C_{1}>0)\\end{gathered}",
+          "plain": "注意 ∫p dp = p²/2 的因子 1/2，整理后要求 C₁ > 0。",
+          "detail": "因为 y³ y'' = 4，先排除了 y ≡ 0 与一切常数解。令 y'' = p dp/dy 得 p dp = 4 y⁻³ dy；左侧积分得 p²/2，右侧得 -2y⁻² + c。同乘 2（设 C₁ = 2c）即 p² = C₁ - 4/y²，由 p² ≥ 0 强制 C₁ > 0。",
+          "check": {
+            "prompt": "对 p dp/dy = 4/y³ 积分一次并用常数 C₁ 表示 p²，正确的关系式是？",
+            "choices": [
+              "p² = C₁ - 2/y²",
+              "p² = C₁ + 4/y²",
+              "p² = C₁ - 4/y²"
+            ],
+            "correct": 2,
+            "feedback": [
+              "积分 ∫4y⁻³ dy = -2y⁻² 后，忘了把左侧 p²/2 的分母 2 乘到右边去。",
+              "把 ∫y⁻³ dy = -y⁻²/2 的负号写成了正号。",
+              "对！p²/2 = -2/y² + C₁/2 两边同乘 2 即得 p² = C₁ - 4/y²。"
+            ],
+            "prerequisite": "幂函数反导数与一次积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-8-2",
+          "goal": "开方分离变量并平方化为多项式关系",
+          "formula": "\\begin{gathered}\\frac{|y|\\,dy}{\\sqrt{C_{1}y^{2}-4}}=\\pm\\,dx\\\\\\operatorname{sgn}(y)\\sqrt{C_{1}y^{2}-4}\\\\=\\pm(C_{1}x+C_{2})\\\\C_{1}y^{2}-4=(C_{1}x+C_{2})^{2}\\end{gathered}",
+          "plain": "凑微分 d(C₁y² - 4) = 2C₁y dy 积分出 √(C₁y² - 4)/C₁，平方消去符号。",
+          "detail": "从 dy/dx = ±√(C₁y² - 4)/|y| 分离变量后，利用 |y| = sgn(y)·y，积分给出 sgn(y)√(C₁y² - 4) = ±(C₁x + C₂)。平方后无论是哪一分支都化为同一二次曲线族 C₁y² - 4 = (C₁x + C₂)²，并涵盖 p = 0 转向点。",
+          "check": {
+            "prompt": "对 y dy / √(C₁y² - 4) = ±dx 两边积分并平方化简，正确的通解形式是？",
+            "choices": [
+              "C₁y² - 4 = (x + C₂)²",
+              "C₁y² - 4 = (C₁x + C₂)²",
+              "C₁y² + 4 = (C₁x + C₂)²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "凑微分 d(C₁y² - 4) = 2C₁y dy 后遗漏了除下来的因子 C₁，乘回右侧时 x 前面应该有系数 C₁。",
+              "对！积分得到 √(C₁y² - 4) = ±(C₁x + C₂)，平方后恰好消去根号与正负号。",
+              "根号下本来是 -4，平方后常数项 -4 不会变成 +4。"
+            ],
+            "prerequisite": "根式换元积分与显隐式平方整理"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-8-3",
+          "goal": "利用初值斜率符号选定唯一支",
+          "formula": "\\begin{gathered}y=\\pm\\sqrt{\\frac{(C_{1}x+C_{2})^{2}+4}{C_{1}}}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+          "plain": "代入 (x₀, y₀) 算出 C₁ 和 ±C₂ 后，还必须核对 y'(x₀) 的符号。",
+          "detail": "在定解问题中，先把 (y₀, y'₀) 代入 p² = C₁ - 4/y² 直接算出 C₁ > 0；随后对 C₁y² - 4 = (C₁x + C₂)² 两边求导并同除 2C₁（C₁ > 0）得不带 ± 号的恒等式 yy' = C₁x + C₂，直接由 C₂ = y₀y'₀ - C₁x₀ 即可从初值符号唯一确定 C₂（自动满足 C₁y₀² - 4 = (C₁x₀ + C₂)²）。",
+          "transfer": {
+            "prompt": "已知方程 y³y'' - 4 = 0 满足初值 y(0) = 1, y'(0) = 1，求 y(2) 的值。",
+            "promptFormula": "\\begin{gathered}y^{3}y''-4=0\\\\y(0)=1,\\;y'(0)=1\\\\y(2)=?\\end{gathered}",
+            "answer": 5,
+            "signFeedback": "注意满足 (C₂)² = 1 时会出现正负两个根，请用初值斜率 y'(0) > 0 筛选正确的常数符号，不要随意取相反数。",
+            "remediation": "请先由 p² = C₁ - 4/y² 代入初值定出 C₁，再由 C₁y² - 4 = (C₁x + C₂)² 对 x 求导核对 y'(0) 确定 C₂，最后取与 y(0) > 0 一致的正分支计算 y(2)。",
+            "solution": "\\begin{gathered}p^{2}=C_{1}-\\frac{4}{y^{2}}\\\\1=C_{1}-4\\implies C_{1}=5\\\\5y^{2}-4=(5x+C_{2})^{2}\\\\x=0,y=1\\implies C_{2}=\\pm 1\\\\5yy'=5(5x+C_{2})\\\\y'(0)=1\\implies C_{2}=1\\\\y=\\sqrt{5x^{2}+2x+1}\\\\y(2)=\\sqrt{25}=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-9",
