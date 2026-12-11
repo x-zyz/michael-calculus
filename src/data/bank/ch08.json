@@ -14113,7 +14113,101 @@
       "由 y(1) = 0 得 C = −1/(3e)，故特解为 y = (x⁴/3)(1 − e^(1/x³ − 1))。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-power",
+      "integral-reciprocal",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "在 x > 0 上拆分 3/x⁴ − 4/x，求出积分因子 μ(x) = x^(−4) e^(−1/x³)",
+        "text": "由题目限定 x > 0 且初值给定于 x₀ = 1 > 0，最大存在开区间为 (0, +∞)（此处 ln|x| = ln x）。先把分式拆项为 P(x) = 3x^(−4) − 4/x，积分出 −1/x³ − 4 ln x，立即算得积分因子 μ(x) = x^(−4) e^(−1/x³) > 0。",
+        "formula": "\\begin{gathered}P(x)=3x^{-4}-\\frac{4}{x}\\\\[4pt]\\int P(x)\\,dx=-\\frac{1}{x^3}-4\\ln x\\\\[4pt]\\mu(x)=x^{-4}e^{-1/x^3}\\end{gathered}"
+      },
+      {
+        "change": "用 3x^(−4)dx = d(−1/x³) 凑微分，务必乘上因子 1/3 防丢系数",
+        "text": "乘上积分因子后右端看似吓人：∫x^(−4)e^(−1/x³)dx！但只要对指数 −1/x³ 求个导，立刻看到 (−1/x³)' = 3x^(−4)，所以 x^(−4)dx 恰好等于 (1/3)d(−1/x³)！积分出 yμ(x) = (1/3)e^(−1/x³) + C（漏掉 1/3 或反符号就全算崩了！）。",
+        "formula": "\\begin{gathered}(y\\mu)'=x^{-4}e^{-1/x^3}\\\\[4pt]\\left(-\\frac{1}{x^3}\\right)'=3x^{-4}\\\\[4pt]\\implies y\\mu=\\frac{1}{3}e^{-1/x^3}+C\\end{gathered}"
+      },
+      {
+        "change": "代入 y(1) = 0 定 C = −1/(3e)，得 (0, +∞) 特解且在 x → 0⁺ 发散",
+        "text": "乘回 μ⁻¹ = x⁴e^(1/x³) 得 y = (x⁴/3) + Cx⁴e^(1/x³)，代入 x = 1, y = 0 解得 C = −1/(3e)，合并指数写为 y = (x⁴/3)(1 − e^(1/x³ − 1))。由于 C ≠ 0 使指数 e^(1/x³ − 1) 当 x → 0⁺ 时远远压过多项式 x⁴ 冲向 +∞，故 y(x) → −∞，解绝不能跨过奇点 x = 0！",
+        "formula": "\\begin{gathered}y=\\frac{x^4}{3}+Cx^4e^{1/x^3}\\\\[4pt]y(1)=0\\implies C=-\\frac{1}{3e}\\\\[4pt]y=\\frac{x^4}{3}\\left(1-e^{1/x^3-1}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含奇异系数 (3 − 4x³)/x⁴ 的初值问题 dy/dx + [(3 − 4x³)/x⁴]y = 1, y(1) = 0（x > 0）中拆分 3x^(−4) − 4/x 求出复合积分因子 μ(x) = x^(−4)e^(−1/x³)，紧抓 (−1/x³)' = 3x^(−4) 借 1/3 因子凑微分积分，定出 (0, +∞) 最大域特解并判明 x → 0⁺ 发散不可延拓。",
+      "prerequisites": [
+        "将分式拆为幂与倒数项求指数与对数混合积分因子 μ = x^(−4)e^(−1/x³)",
+        "第一类换元识别 x^(−4)e^(−1/x³)dx = (1/3)e^(−1/x³)d(−1/x³) 及 x = 0 奇性判别"
+      ],
+      "strategy": "linear-power-exp-reciprocal-substitution-jc935-7-4-2-5",
+      "solution": "\\begin{gathered}P(x)=3x^{-4}-\\frac{4}{x}\\;(x>0)\\\\[4pt]\\mu(x)=x^{-4}e^{-1/x^3}\\\\[4pt](y\\mu)'=\\frac{1}{3}\\!\\left(e^{-1/x^3}\\right)'\\\\[4pt]y=\\frac{x^4}{3}+Cx^4e^{1/x^3}\\\\[4pt]y=\\frac{x^4}{3}\\left(1-e^{1/x^3-1}\\right)\\end{gathered}",
+      "solutionExplanation": "因方程系数在 x = 0 处奇异且限定 x > 0（初始点 x₀ = 1 > 0），最大存在开区间为 (0, +∞)。拆分 P(x) = 3x^(−4) − 4/x 得 ∫P(x)dx = −x^(−3) − 4 ln x，于是正积分因子为 μ(x) = e^(−1/x³)·e^(−4 ln x) = x^(−4)e^(−1/x³) > 0。两边同乘 μ(x) 得 (yμ)' = x^(−4)e^(−1/x³)。利用 (−1/x³)' = 3x^(−4) 凑微分，右端恰好等于 (1/3)[e^(−1/x³)]'，积分得 yμ = (1/3)e^(−1/x³) + C；同乘 x⁴e^(1/x³) 得 (0, +∞) 上通解 y = x⁴/3 + Cx⁴e^(1/x³)。代入初值 y(1) = 0 得 1/3 + Ce = 0 即 C = −1/(3e)，合并指数写为 y = (x⁴/3)(1 − e^(1/x³ − 1))。注意因 C ≠ 0，当 x → 0⁺ 时指数 e^(1/x³) 阶次碾压 x⁴ 导致 y(x) → −∞ 无法越过 x = 0（唯有特殊解 C = 0 即 x⁴/3 在 0⁺ 趋零）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-5-1",
+          "goal": "第一步：分拆 3x^(−4) − 4/x 算出复合积分因子 x^(−4)e^(−1/x³)",
+          "plain": "看到分子分母混在一起的 (3 − 4x³)/x⁴ 别发慌，按加减拆成两项 3/x⁴ − 4/x 立刻清清爽爽！左边 ∫3x^(−4)dx = 3·x^(−3)/(−3) = −1/x³，右边 ∫(−4/x)dx = −4 ln x（因为题设 x > 0 所以不用绝对值）。把 e^(−4 ln x) 化简成 x^(−4)，整道题最漂亮的组合 μ(x) = x^(−4)e^(−1/x³) 闪亮登场！",
+          "formula": "\\begin{gathered}\\frac{3-4x^3}{x^4}=3x^{-4}-\\frac{4}{x}\\\\[4pt]\\int P(x)\\,dx=-\\frac{1}{x^3}-4\\ln x\\\\[4pt]\\mu(x)=x^{-4}e^{-1/x^3}\\end{gathered}",
+          "detail": "检查导数确保无误：μ'(x) = (−4x^(−5) + 3x^(−8))e^(−1/x³) = x^(−4)e^(−1/x³)(3x^(−4) − 4x⁻¹) = P(x)μ(x)，完全对齐。",
+          "check": {
+            "prompt": "化简 P(x) = (3 − 4x³)/x⁴（x > 0）并求其正积分因子 μ(x)，下列完全正确的是？",
+            "choices": [
+              "拆分后得 ∫P(x)dx = 1/x³ − 4 ln x，故 μ(x) = x⁴e^(1/x³)",
+              "因 e^(−4 ln x) = −4/x，故积分因子应写成 (−4/x)e^(−1/x³)",
+              "拆分 P(x) = 3x^(−4) − 4/x 得 ∫P(x)dx = −1/x³ − 4 ln x，故 μ(x) = x^(−4)e^(−1/x³)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "求 x^(−4) 积分时把负号和倒数幂搞反了：(−1/x³)' = +3x^(−4)，而且 e^(−4 ln x) = x^(−4) 而不是 x⁴！",
+              "把对数放到指数上要用幂规则 a ln x = ln(xᵃ)，所以 e^(−4 ln x) = e^(ln(x^(−4))) = x^(−4) 而不是把指数直接乘到外面！",
+              "找对了！拆项积分符号精准，而且顺手用 e^(−4 ln x) = x^(−4) 把指数对数合并成了幂因子。"
+            ],
+            "prerequisite": "分别对 x^(−3) 和 x^(−4) 求导验证幂次和符号，并化简 e^(−4 ln x)。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-5-2",
+          "goal": "第二步：用 (−1/x³)' = 3x^(−4) 配出因子 1/3，代入 y(1) = 0 合并得特解",
+          "plain": "乘上积分因子得到 (yμ)' = x^(−4)e^(−1/x³)，看清指数里的 −1/x³：它求一次导正好出现 3x^(−4)，多了一个 3 倍！因此必须外提 1/3，得 yμ = (1/3)e^(−1/x³) + C！再把 μ⁻¹ = x⁴e^(1/x³) 乘回右端、代入 y(1) = 0 算出 C = −1/(3e)，连 C 带的 x⁴ 别漏！注意 C ≠ 0 时 x → 0⁺ 会负向发散哦！",
+          "formula": "\\begin{gathered}y\\mu=\\frac{1}{3}e^{-1/x^3}+C\\\\[4pt]y=\\frac{x^4}{3}+Cx^4e^{1/x^3}\\\\[4pt]y(1)=0\\implies C=-\\frac{1}{3e}\\\\[4pt]y=\\frac{x^4}{3}\\left(1-e^{1/x^3-1}\\right)\\end{gathered}",
+          "detail": "当 x → 0⁺ 时指数 1/x³ − 1 → +∞ 使 e^(1/x³ − 1) 增长压倒 x⁴ → 0，从而 y(x) → −∞ 无法越过 x = 0 奇点；仅在 (0, +∞) 内光滑。",
+          "check": {
+            "prompt": "积分 (yμ)' = x^(−4)e^(−1/x³) 并代入初值 y(1) = 0（x > 0），所得特解及边界行为完全正确的是？",
+            "choices": [
+              "积分得 (1/3)e^(−1/x³) + C，代入 y(1) = 0 得 y = (x⁴/3)(1 − e^(1/x³ − 1))，在 (0, +∞) 光滑且 x → 0⁺ 时趋 −∞",
+              "积分时忘提 1/3 因子，直接算得 y = x⁴(1 − e^(1/x³ − 1))",
+              "因特解最前方带系数 x⁴，故 x → 0⁺ 时特解一定趋于 0 并可光滑跨过原点"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！配出了精确的 1/3 凑微分系数，且看清本质零点附近指数爆破碾压幂函数的发散趋势。",
+              "漏掉了 (−1/x³)' = 3x^(−4) 带来的倒数系数 1/3！将 x⁴(1 − e^(1/x³ − 1)) 代回原方程左端会算出 3 而非 1。",
+              "这是经典的无穷大型未定式陷阱 0·(−∞)！当 x → 0⁺ 时 e^(1/x³) 按本质奇点指数爆破，远远快过多项式 x⁴ 趋零的速率！"
+            ],
+            "prerequisite": "求导检验 [(1/3)e^(−1/x³)]' 与用洛必达法则考察 x⁴e^(1/x³) 在 x → 0⁺ 的极限。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-5-3",
+          "goal": "第三步：降一次幂改为 (2 − 3x²)/x³ 并加 y(1) = 7，在 x > 0 迁移确定唯一参数 B",
+          "plain": "自己独立跑一遍降一幂的同类题：y' + [(2 − 3x²)/x³]y = 6（x > 0），初值 y(1) = 7。拆分得 ∫(2x^(−3) − 3/x)dx = −1/x² − 3 ln x，算出正积分因子 μ(x) = x^(−3)e^(−1/x²)！这回 (−1/x²)' = 2x^(−3)，用 6 = 3·2 凑微分立刻把右端积出 3e^(−1/x²) + C，再由 y(1) = 7 定出指数项前唯一系数 B！",
+          "formula": "\\begin{gathered}P(x)=2x^{-3}-\\frac{3}{x}\\\\[4pt]\\mu(x)=x^{-3}e^{-1/x^2}\\\\[4pt](y\\mu)'=3\\!\\left(e^{-1/x^2}\\right)'\\\\[4pt]y=x^3(A+Be^{1/x^2-1})\\end{gathered}",
+          "detail": "因常数函数 1 与 e^(1/x² − 1) 在 (0, +∞) 上线性无关，既满足原方程又满足 y(1) = 7 的解在此表达式下系数对 (A, B) 唯一确定。",
+          "transfer": {
+            "prompt": "迁移练习：在 (0, +∞) 上求解下列初值问题；其唯一特解表为 y = x³(A + B e^(1/x² − 1))（A, B ∈ ℝ），求常数 B：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+\\frac{2-3x^2}{x^3}y=6\\\\[4pt]x>0,\\;y(1)=7\\\\[4pt]y=x^3(A+Be^{1/x^2-1})\\\\[4pt](A,B\\in\\mathbb{R}),\\;B=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "算出来的大小对了，但符号反了！注意到特解括号内的稳态系数加上初值给定值 7 之后，用初值减去正数 A 的差值大于零，故系数 B 必定为正数。",
+            "remediation": "在 x > 0 上拆分 P(x) = 2x^(−3) − 3/x 算出积分因子 μ(x) = x^(−3)e^(−1/x²)，乘到方程两边后利用 (−1/x²)' = 2x^(−3) 将 6x^(−3)e^(−1/x²) 积为 3e^(−1/x²) + C（注意把 6 除以导数系数 2 得 3！），回乘 x³e^(1/x²) 并代入 y(1) = 7 反解指数项前的唯一系数即可。",
+            "solution": "\\begin{gathered}(y\\mu)'=6x^{-3}e^{-1/x^2}\\\\[4pt]=3(e^{-1/x^2})'\\\\[4pt]y\\mu=3e^{-1/x^2}+C\\\\[4pt]y=3x^3+Cx^3e^{1/x^2}\\\\[4pt]y(1)=7\\implies C=4e^{-1}\\\\[4pt]y=x^3(3+4e^{1/x^2-1})\\\\[4pt]\\implies B=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-2-6",
@@ -14139,7 +14233,101 @@
       "由 y(2) = 0 得 C = −ln(2 + 2√2)，合并得 y = [√(4 + x²)/x] ln[(x + √(4 + x²))/(2 + 2√2)]。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-reciprocal",
+      "integral-log-derivative",
+      "integral-sqrt-sum-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "在 x > 0 化标准形后部分分式拆 4/[x(4 + x²)] = 1/x − x/(4 + x²)，保住 1/2 算对根号",
+        "text": "题目限定 x > 0（初始点 x₀ = 2 > 0），先除以 x(4 + x²) 化标准形得 y' + [4/(x(4 + x²))]y = 1/x。用 4/[x(4 + x²)] = 1/x − x/(4 + x²) 拆成两项后积分：后一项按 d(4 + x²) = 2x dx 必带因子 1/2 得 −(1/2)ln(4 + x²) = −ln√(4 + x²)，因此积分因子正是 μ(x) = x/√(4 + x²)！",
+        "formula": "\\begin{gathered}\\frac{4}{x(4+x^2)}\\\\[4pt]=\\frac{1}{x}-\\frac{x}{4+x^2}\\\\[4pt]\\int P\\,dx=\\ln\\frac{x}{\\sqrt{4+x^2}}\\\\[4pt]\\mu(x)=\\frac{x}{\\sqrt{4+x^2}}\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子约去 1/x，套平方和根式倒数积分公式算出 ln(x + √(4 + x²))",
+        "text": "把 μ(x) = x/√(4 + x²) 乘进标准方程，右端分母的 x 跟 μ 分子的 x 一碰当场约光！只剩极其工整的 1/√(4 + x²)（公式卡里的平方和根式倒数积分直接上阵，a = 2），立刻积出 xy/√(4 + x²) = ln(x + √(4 + x²)) + C！",
+        "formula": "\\begin{gathered}\\left(\\frac{xy}{\\sqrt{4+x^2}}\\right)'=\\frac{1}{\\sqrt{4+x^2}}\\\\[4pt]\\implies\\frac{xy}{\\sqrt{4+x^2}}\\\\[4pt]=\\ln\\!\\left(x+\\sqrt{4+x^2}\\right)+C\\end{gathered}"
+      },
+      {
+        "change": "代入 y(2) = 0 并用对数相减合成分式，认清 x → 0⁺ 发散边界",
+        "text": "把 x = 2, y = 0 代进去得 C = −ln(2 + √8) = −ln[2(1 + √2)]，用 ln A − ln B = ln(A/B) 合成分式即得 (0, +∞) 特解 y = [√(4 + x²)/x] ln[(x + √(4 + x²))/(2(1 + √2))]。注意 x → 0⁺ 时对数真数趋于 2/[2(1 + √2)] = √2 − 1 < 1 故 ln 为严格负值，除以 x 导致 y(x) → −∞ 无法跨越 x = 0！",
+        "formula": "\\begin{gathered}C=-\\ln(2+2\\sqrt{2})\\\\[4pt]y=\\frac{\\sqrt{4+x^2}}{x}\\cdot\\\\[4pt]\\ln\\frac{x+\\sqrt{4+x^2}}{2(1+\\sqrt{2})}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在部分分式系数方程 x(4 + x²)y' + 4y = 4 + x², y(2) = 0（x > 0）中熟练裂项 4/[x(4 + x²)] = 1/x − x/(4 + x²) 求得含根号积分因子 x/√(4 + x²)（严防忘带 1/2 系数漏掉根号），并利用平方和根式倒数积分求得 (0, +∞) 最大域特解与 x → 0⁺ 奇性。",
+      "prerequisites": [
+        "部分分式拆分 4/[x(4 + x²)] = 1/x − x/(4 + x²) 及 −(1/2)ln(4 + x²) = ln(4 + x²)^(−1/2)",
+        "平方和根式倒数积分公式 ∫dx/√(x² + a²) = ln(x + √(x² + a²)) + C 的直接应用"
+      ],
+      "strategy": "linear-partial-fraction-sqrt-integrating-factor-jc935-7-4-2-6",
+      "solution": "\\begin{gathered}y'+\\frac{4}{x(4+x^2)}y=\\frac{1}{x}\\\\[4pt]\\mu(x)=\\frac{x}{\\sqrt{4+x^2}}\\;(x>0)\\\\[4pt]\\left(\\frac{xy}{\\sqrt{4+x^2}}\\right)'=\\frac{1}{\\sqrt{4+x^2}}\\\\[4pt]\\frac{xy}{\\sqrt{4+x^2}}\\\\[4pt]=\\ln\\frac{x+\\sqrt{4+x^2}}{2(1+\\sqrt{2})}\\end{gathered}",
+      "solutionExplanation": "因方程首项系数 x(4 + x²) 在 x = 0 处归零且题目限定 x > 0（初始点 x₀ = 2 > 0），最大存在开区间为 (0, +∞)。先化为标准形 y' + [4/(x(4 + x²))]y = 1/x，作部分分式拆分 4/[x(4 + x²)] = 1/x − x/(4 + x²)。对其积分时后一项借 d(4 + x²) = 2x dx 务必保留 1/2 倍，得 ∫P(x)dx = ln x − (1/2)ln(4 + x²) = ln[x/√(4 + x²)]，即正积分因子 μ(x) = x/√(4 + x²)。两边同乘 μ(x) 后右端 x 消去，方程化为 [xy/√(4 + x²)]' = 1/√(4 + x²)。应用标准积分公式 ∫dx/√(x² + 4) = ln(x + √(x² + 4)) + C（a = 2），再代入 y(2) = 0 得 C = −ln(2 + 2√2)，最终合为 (0, +∞) 上的特解 y = [√(4 + x²)/x] ln[(x + √(4 + x²))/(2(1 + √2))]。检验奇点：x → 0⁺ 时分子对数趋于 ln(√2 − 1) < 0 非零，故 y(x) → −∞ 不能跨过 x = 0（唯有 C = −ln 2 的特解才能令真数在 0 处取 1 保持有限）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-2-6-1",
+          "goal": "第一步：裂项 4/[x(4 + x²)] 并守住 1/2 因子得出含根号积分因子 x/√(4 + x²)",
+          "plain": "化标准形遇到分母 x(4 + x²) 时一眼识别可裂项：把 4 写成 (4 + x²) − x² 一除，立现 1/x − x/(4 + x²)！下面踩坑高发区来了：对 x/(4 + x²) 积分，因为分母导数是 2x 而不是 x，必须除以 2 得 (1/2)ln(4 + x²)，放进指数就开出根号 √(4 + x²)——多少人忘掉这 1/2 直接写成了 x/(4 + x²) 导致后面约不光！",
+          "formula": "\\begin{gathered}\\frac{4}{x(4+x^2)}\\\\[4pt]=\\frac{1}{x}-\\frac{x}{4+x^2}\\\\[4pt]\\int P\\,dx=\\ln x\\\\[4pt]-\\frac{1}{2}\\ln(4+x^2)\\\\[4pt]\\implies\\mu(x)=\\frac{x}{\\sqrt{4+x^2}}\\end{gathered}",
+          "detail": "检查右边合并效果：μ(x)·(1/x) = [x/√(4 + x²)]·(1/x) = 1/√(4 + x²)，恰恰变成干净的二次根式倒数标准积分表！",
+          "check": {
+            "prompt": "将 x(4 + x²)y' + 4y = 4 + x²（x > 0）化为标准形并计算积分因子 μ(x)，完全正确的是？",
+            "choices": [
+              "部分分式 4/[x(4 + x²)] = 1/x − x/(4 + x²) 积分得 ln x − ln(4 + x²)，故 μ(x) = x/(4 + x²)",
+              "部分分式 4/[x(4 + x²)] = 1/x − x/(4 + x²) 积分得 ln x − (1/2)ln(4 + x²)，故 μ(x) = x/√(4 + x²)",
+              "部分分式拆为 4/x − x/(4 + x²)，积分得积分因子 μ(x) = x⁴/√(4 + x²)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "求 x/(4 + x²) 积分时漏掉了分母导数 2x 所需的系数 1/2！缺少这 1/2 倍就会漏掉二次根号。",
+              "找对了！既裂项正确，又把 (1/2)ln(4 + x²) 精确转成了分母根号 √(4 + x²)。",
+              "通分 4/x − x/(4 + x²) 会算出 (16 + 3x²)/[x(4 + x²)]，跟原来的 4/[x(4 + x²)] 差之千里！"
+            ],
+            "prerequisite": "通分核对 [(4 + x²) − x²]/[x(4 + x²)] 并求 [(1/2)ln(4 + x²)]'。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-6-2",
+          "goal": "第二步：套平方和根式积分求得对数差特解，并确认 x → 0⁺ 发散不越界",
+          "plain": "积分因子 x/√(4 + x²) 乘上去瞬间大显神威：右端的 1/x 跟 x 消掉只剩 1/√(4 + x²)，直接请出万能公式 ln(x + √(4 + x²)) + C！代入 x = 2, y = 0 算出 C = −ln(2 + 2√2) 并合并到一个 ln 里。别忘了盯紧 x = 0：当 x → 0⁺ 时对数取负常数 ln(√2 − 1) ≠ 0，整个函数冲向 −∞，区间严守 (0, +∞)！",
+          "formula": "\\begin{gathered}\\frac{xy}{\\sqrt{4+x^2}}\\\\[4pt]=\\ln(x+\\sqrt{4+x^2})+C\\\\[4pt]C=-\\ln(2+2\\sqrt{2})\\\\[4pt]y=\\frac{\\sqrt{4+x^2}}{x}\\cdot\\\\[4pt]\\ln\\frac{x+\\sqrt{4+x^2}}{2(1+\\sqrt{2})}\\end{gathered}",
+          "detail": "原式左端乘上 √(4 + x²)/x 时必须连同常数 C 一起乘在括号外（C 本身已在对数里面合并进分母 2(1 + √2)）。",
+          "check": {
+            "prompt": "积分 [xy/√(4 + x²)]' = 1/√(4 + x²) 并代入初值 y(2) = 0，以下结果与最大区间判别完全正确的是？",
+            "choices": [
+              "右端积出 arcsin(x/2) + C，特解为 [√(4 + x²)/x] arcsin(x/2)",
+              "因 √(4 + x²) 在 x = 0 处有定义，且分子 ln 恒连续，故特解在整条实轴 ℝ 上光滑成立",
+              "特解为 [√(4 + x²)/x] ln[(x + √(4 + x²))/(2(1 + √2))]；最大区间为 (0, +∞)，当 x → 0⁺ 时趋 −∞"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 √(4 + x²)（加号！）跟 √(4 − x²)（减号！）的积分搞混了！前者是双曲对数型 ln(x + √(x² + 4))，后者才是反正弦 arcsin(x/2)。",
+              "只看了分子在 x = 0 连续却没算它的极值（x → 0⁺ 时 ln[(2)/(2+2√2)] = ln(√2 − 1) < 0 非零！）再除以趋零的分母 x，直接发散去 −∞！",
+              "对！区分好了加号根式对数积分与减号反正弦积分，又算准了 0⁺ 处分子非零负值引发的发散截断。"
+            ],
+            "prerequisite": "分别检验 √(x² + a²) 与 √(a² − x²) 倒数的原函数公式，并估算 x = 0⁺ 时真数是否等于 1。"
+          }
+        },
+        {
+          "id": "jc935-7-4-2-6-3",
+          "goal": "第三步：把常数 4 换为 12² = 144 并取勾股初值 y(5) = 0，迁移算 e^((4/5)y(16))",
+          "plain": "换成两组超工整勾股数 (5, 12, 13) 与 (12, 16, 20) 来演练：x(144 + x²)y' + 144y = 3(144 + x²)（x > 0），初值 y(5) = 0。照旧把 144/[x(144 + x²)] 拆成 1/x − x/(144 + x²) 得到积分因子 x/√(144 + x²)，右端积成 3 ln(x + √(144 + x²)) + C。先用 x = 5 算出 √(144 + 25) = 13 定出真数分母 18，再代入 x = 16 配合 √(144 + 256) = 20 秒消对数！",
+          "formula": "\\begin{gathered}\\mu(x)=\\frac{x}{\\sqrt{144+x^2}}\\\\[4pt]\\left(\\frac{xy}{\\sqrt{144+x^2}}\\right)'\\\\[4pt]=\\frac{3}{\\sqrt{144+x^2}}\\\\[4pt]5+\\sqrt{169}=18\\\\[4pt]16+\\sqrt{400}=36\\end{gathered}",
+          "detail": "因 x₀ = 5 与目标点 x = 16 皆落在唯一最大开区间 (0, +∞) 内，乘上 4/5 恰使 (4/5)·(20/16) = 1 约去分式系数，而因子 3 仍保留在 ln 2 之前构成 3 ln 2。",
+          "transfer": {
+            "prompt": "迁移练习：在最大存在区间 x > 0 上求解下列初值问题，并计算 exp((4/5)y(16))：",
+            "promptFormula": "\\begin{gathered}x(144+x^2)y'+144y\\\\[4pt]=3(144+x^2)\\\\[4pt]x>0,\\;y(5)=0\\\\[4pt]e^{\\frac{4}{5}y(16)}=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "绝不可能为负！任意实数指数函数 e^u 在实轴上始终严格大于零，绝不会给出负数结果。",
+            "remediation": "在 x > 0 上除以 x(144 + x²) 化标准形并拆出 1/x − x/(144 + x²) 求含根号积分因子 μ(x) = x/√(144 + x²)；乘入后借平方和根式积分得 xy/√(144 + x²) = 3 ln(x + √(144 + x²)) + C，先用 x = 5（5 + 13 = 18）与 y = 0 合并为单一对数式，再代入 x = 16（16 + 20 = 36）算出 y(16) 后求指数即可。",
+            "solution": "\\begin{gathered}\\frac{xy}{\\sqrt{144+x^2}}\\\\[4pt]=3\\ln\\frac{x+\\sqrt{144+x^2}}{18}\\\\[4pt]y(16)=\\frac{15}{4}\\ln 2\\\\[4pt]e^{\\frac{4}{5}y(16)}=e^{3\\ln 2}=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-3",
@@ -14165,7 +14353,101 @@
       "代入 y(0) = 1 得 C = 4，所求曲线方程为 y = 4e^x − 3x − 3。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "将“任意点切线斜率为 3x + y 且过 (0, 1)”翻译为初值问题 y' − y = 3x, y(0) = 1",
+        "text": "记住解析几何核心翻译：“平面曲线在 (x, y) 处的切线斜率”就是导数 dy/dx！于是一切条件直接翻成初值问题 y' = 3x + y，即标准一阶线性方程 y' − y = 3x，再配上过点条件 y(0) = 1，全程无需任何附加限制在 ℝ 上成立。",
+        "formula": "\\begin{gathered}y'=3x+y\\\\[4pt]\\implies y'-y=3x\\\\[4pt]y(0)=1\\;(x\\in\\mathbb{R})\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子 e^(−x) 后用分部积分，盯死两重负号得出 −3(x + 1)e^(−x) + C",
+        "text": "一次项系数 P(x) = −1 给出积分因子 μ(x) = e^(−x) > 0。乘上去变成 (ye^(−x))' = 3xe^(−x)。对右端用分部积分：u = 3x, dv = e^(−x)dx ⇒ v = −e^(−x)，套公式 uv − ∫v du 出现 −3xe^(−x) + ∫3e^(−x)dx = −3xe^(−x) − 3e^(−x) + C，两枚负号千万盯牢！",
+        "formula": "\\begin{gathered}(ye^{-x})'=3xe^{-x}\\\\[4pt]\\int 3xe^{-x}\\,dx\\\\[4pt]=-3xe^{-x}-3e^{-x}+C\\end{gathered}"
+      },
+      {
+        "change": "回乘 eˣ 并用 y(0) = 1 定出 C = 4，得全域唯一光滑曲线 y = 4eˣ − 3x − 3",
+        "text": "两边同乘 eˣ 得通解 y = Ceˣ − 3x − 3，代入初值 x = 0, y = 1 得 1 = C(1) − 0 − 3 ⇒ C = 4！于是所求曲线在整条实轴 ℝ 上全域光滑表达为 y = 4eˣ − 3x − 3（随手求导 y' = 4eˣ − 3 = 3x + (4eˣ − 3x − 3) 瞬间验算圆满）。",
+        "formula": "\\begin{gathered}y=Ce^x-3x-3\\\\[4pt]y(0)=1\\implies C=4\\\\[4pt]y=4e^x-3x-3\\;(x\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将几何条件“过 (0, 1) 且切线斜率等于 3x + y”正确建模为一阶线性初值问题 y' − y = 3x, y(0) = 1，利用积分因子 e^(−x) 与分部积分严防双负号误差得出 −3xe^(−x) − 3e^(−x) + C，求出全域光滑曲线 y = 4eˣ − 3x − 3。",
+      "prerequisites": [
+        "切线斜率几何条件向微分方程 dy/dx = 3x + y 与初始条件 y(0) = 1 的建模转换",
+        "熟练应用分部积分计算 ∫xe^(−x)dx = −(x + 1)e^(−x) + C（严防两次负号相混）"
+      ],
+      "strategy": "linear-tangent-slope-modeling-by-parts-jc935-7-4-3",
+      "solution": "\\begin{gathered}y'-y=3x,\\quad y(0)=1\\\\[4pt]\\mu(x)=e^{-x}\\\\[4pt](ye^{-x})'=3xe^{-x}\\\\[4pt]ye^{-x}=-3(x+1)e^{-x}+C\\\\[4pt]y=Ce^x-3x-3\\\\[4pt]y=4e^x-3x-3\\end{gathered}",
+      "solutionExplanation": "由导数的几何意义，曲线在任意点 (x, y) 处的切线斜率即 y'(x)，结合过点 (0, 1) 建立全域 ℝ 上的初值问题 y' − y = 3x, y(0) = 1。因为系数 P(x) = −1 恒为常，取正积分因子 μ(x) = e^(−x) 乘到两边得 (ye^(−x))' = 3xe^(−x)。对右端作分部积分（取 u = 3x, dv = e^(−x)dx ⇒ v = −e^(−x)）：∫3xe^(−x)dx = −3xe^(−x) − ∫(−3e^(−x))dx = −3xe^(−x) − 3e^(−x) + C（务必稳住第二次积分仍为减号）。两边乘以 eˣ 得全域通解 y = Ceˣ − 3x − 3。代入初值 y(0) = 1（e⁰ = 1）解得 C − 3 = 1 即 C = 4，故所求唯一光滑曲线为 y = 4eˣ − 3x − 3（x ∈ ℝ）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-3-1",
+          "goal": "第一步：由切线斜率建模成 y' − y = 3x，用积分因子 e^(−x) 与分部积分算出负号结构",
+          "plain": "题目不直接甩方程，反而给你一句文字条件“切线斜率等于 3x + y”——把它直接写成 y' = 3x + y，再把 y 移回左边变成 y' − y = 3x！乘上积分因子 e^(−x) 后最容易出错的就是算 ∫3xe^(−x)dx：因为 v = −e^(−x) 自带一个负号，第一次出 −3xe^(−x)，第二次积分 −∫(−3e^(−x))dx = +3∫e^(−x)dx 又积出一个负号，合起来两项全带减号：−3xe^(−x) − 3e^(−x) + C！",
+          "formula": "\\begin{gathered}y'-y=3x\\\\[4pt](ye^{-x})'=3xe^{-x}\\\\[4pt]ye^{-x}=-3(x+1)e^{-x}+C\\end{gathered}",
+          "detail": "最稳当的考场防错验算：直接对 −3(x + 1)e^(−x) 求一次导数得 −3e^(−x) + 3(x + 1)e^(−x) = 3xe^(−x)，正负号一目了然。",
+          "check": {
+            "prompt": "建立该几何曲线的微分方程并使用积分因子法分部积分，下列结果完全正确的是？",
+            "choices": [
+              "方程为 y' − y = 3x，乘积分因子 e^(−x) 并分部积分得 ye^(−x) = −3(x + 1)e^(−x) + C",
+              "方程为 y' − y = 3x，分部积分算得 ye^(−x) = −3(x − 1)e^(−x) + C",
+              "方程为 y' + y = 3x，取积分因子 eˣ 积分得 yeˣ = 3(x − 1)eˣ + C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！建模准确且守住了分部积分里连续两步的符号，写出 −3(x + 1)e^(−x) + C。",
+              "把第二次对 e^(−x) 积分出来的负号漏了：−3xe^(−x) + 3∫e^(−x)dx = −3xe^(−x) − 3e^(−x) 而不是 +3e^(−x)！",
+              "把“斜率 y' 等于 3x + y”里的 y 移到等号左边时漏掉了负号！应为 y' − y = 3x 而不是 +y。"
+            ],
+            "prerequisite": "分别对 −3(x + 1)e^(−x) 与 −3(x − 1)e^(−x) 求导，检查哪一项等于 3xe^(−x)。"
+          }
+        },
+        {
+          "id": "jc935-7-4-3-2",
+          "goal": "第二步：回乘 eˣ 并代入 y(0) = 1 算清常数项移项，求出全域曲线 y = 4eˣ − 3x − 3",
+          "plain": "得到 ye^(−x) = −3x e^(−x) − 3e^(−x) + C 后两边同乘 eˣ：前两项的 e^(−x) 全消光变成多项式 −3x − 3，而常数 C 长出 eˣ 写为 y = Ceˣ − 3x − 3！最后代过点 (0, 1) 时别算成 C = 1 − 3，而是 1 = C − 0 − 3 ⇒ 移项相加得 C = 4！",
+          "formula": "\\begin{gathered}y=Ce^x-3x-3\\\\[4pt]y(0)=1:\\;C-3=1\\\\[4pt]\\implies y=4e^x-3x-3\\;(x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "因线性方程系数 P(x) = −1 与 Q(x) = 3x 在全实轴 ℝ 上光滑无奇点，该唯一曲线全域存在且光滑。",
+          "check": {
+            "prompt": "由通解 y = Ceˣ − 3x − 3 代入曲线过点 (0, 1) 求得特解及存在域，完全正确的是？",
+            "choices": [
+              "代入 x = 0, y = 1 得 C = 1，故曲线为 y = eˣ − 3x − 3",
+              "代入 x = 0, y = 1 得 C − 3 = 1 即 C = 4，全域唯一光滑曲线为 y = 4eˣ − 3x − 3",
+              "曲线仅在使 4eˣ − 3x − 3 > 0 成立的正半轴区间上满足斜率条件"
+            ],
+            "correct": 1,
+            "feedback": [
+              "代入 x = 0 时常数项 −3 仍然存在，不能只按 Ce⁰ = 1 就忽略了等式里的 −3！",
+              "对！认真算清 C − 3 = 1 并识别全实轴 ℝ 上的全域光滑性。",
+              "切线斜率 y' = 3x + y 对 y 的正负没有任何限制，所求曲线在正负全部实轴上处处满足 y' = 3x + y！"
+            ],
+            "prerequisite": "代入 x = 0 到 y = 4eˣ − 3x − 3 验算纵坐标，再求导验算 y' − y。"
+          }
+        },
+        {
+          "id": "jc935-7-4-3-3",
+          "goal": "第三步：把过点改为 (0, 3) 且斜率改为 4x + y，在 ℝ 上迁移定出指数项唯一系数 C",
+          "plain": "自己从建模起步完整写一题：平面曲线过点 (0, 3)，且任意点 (x, y) 处的切线斜率等于 4x + y。先列出 y' − y = 4x, y(0) = 3，照旧乘 e^(−x) 后用分部积分（小心两重负号得出 −4(x + 1)e^(−x) + C），回乘 eˣ 得到通解 y = Ceˣ − 4x − 4，代入 (0, 3) 精准定出指数项前唯一系数 C！",
+          "formula": "\\begin{gathered}y'-y=4x,\\;y(0)=3\\\\[4pt]ye^{-x}=-4(x+1)e^{-x}+C\\\\[4pt]\\implies y=Ce^x+Ax+B\\\\[4pt](A,B,C\\in\\mathbb{R})\\end{gathered}",
+          "detail": "因 eˣ, x, 1 在整条实轴 ℝ 上线性无关，任何在 ℝ 上满足同一方程与初值并写成 Ceˣ + Ax + B 形式的解析式，其系数对 (A, B, C) 必定唯一。",
+          "transfer": {
+            "prompt": "迁移练习：平面曲线过点 (0, 3) 且任意点 (x, y) 处切线斜率等于 4x + y；其全域曲线在 ℝ 上唯一表为 y = Ceˣ + Ax + B（A, B, C ∈ ℝ），求系数 C：",
+            "promptFormula": "\\begin{gathered}y'=4x+y,\\;y(0)=3\\\\[4pt]y=Ce^x+Ax+B\\\\[4pt](A,B,C\\in\\mathbb{R}),\\;C=?\\end{gathered}",
+            "answer": 7,
+            "signFeedback": "大小对了，但符号判反了！过点纵坐标为正三，加上特解在零点处负常数项移项相加之后，指数项前面的唯一系数 C 必定严格为正数。",
+            "remediation": "先把斜率条件列成标准一阶线性方程 y' − y = 4x，乘以积分因子 e^(−x) 并用分部积分积出 ye^(−x) = −4(x + 1)e^(−x) + C（注意两次负号保留减号，乘 eˣ 后得 Ceˣ + Ax + B 唯一形式）；最后代入 x = 0, y = 3（别漏掉 e⁰ = 1 和线性项里的常数 B！）移项定出指数系数 C 即可。",
+            "solution": "\\begin{gathered}(ye^{-x})'=4xe^{-x}\\\\[4pt]ye^{-x}=-4(x+1)e^{-x}+C\\\\[4pt]y=Ce^x-4x-4\\\\[4pt]y(0)=3\\implies C-4=3\\\\[4pt]\\implies C=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-4",
@@ -14191,7 +14473,101 @@
       "由 v(0) = 0 得 C = am/b²，故 v(t) = (a/b)t − (am/b²)(1 − e^(-(b/m)t))。"
     ],
     "errorLabel": "无风险利率与污染累积模型",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "由牛顿第二定律 m dv/dt = F₁ − F₂ 列方程并检查各物理量量纲（t ≥ 0）",
+        "text": "滑动质量为 m，向前受推力 F₁ = at（a > 0，单位 N/s）、向后受阻尼 F₂ = bv（b > 0，单位 N·s/m），由牛顿第二定律直接列出 m dv/dt + bv = at，初速静止即 v(0) = 0（物理实际演化域 t ≥ 0）。顺手一查量纲：时间常数 τ = m/b 单位恰是秒，而 a/b 单位是 m/s²！",
+        "formula": "\\begin{gathered}m\\frac{dv}{dt}+bv=at\\\\[4pt]\\frac{dv}{dt}+\\frac{b}{m}v=\\frac{a}{m}t\\\\[4pt]v(0)=0\\;(t\\ge 0)\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子 e^((b/m)t) 分部积分，紧盯 m/b 与 (m/b)² 的幂次区别",
+        "text": "标准化后取正积分因子 μ(t) = e^((b/m)t)，化为 [v e^((b/m)t)]' = (a/m)t e^((b/m)t)。做分部积分最容易丢因子：第一次积 e^((b/m)t) 倒出一次 (m/b)，与前面的 a/m 约成 (a/b)t e^((b/m)t)；第二次还要再倒出一次 (m/b) 才得出常数项 am/b²（b 的平方千万别落！）！",
+        "formula": "\\begin{gathered}\\mu(t)=e^{\\frac{b}{m}t}\\\\[4pt]\\int\\frac{a}{m}te^{\\frac{b}{m}t}\\,dt\\\\[4pt]=\\left(\\frac{a}{b}t-\\frac{am}{b^2}\\right)e^{\\frac{b}{m}t}+C\\end{gathered}"
+      },
+      {
+        "change": "代入 v(0) = 0 定出 C = am/b²，合为物理意义清晰的渐近线性增长解",
+        "text": "回乘 e^(−(b/m)t) 得通解 v = (a/b)t − am/b² + Ce^(−(b/m)t)，代入初值 v(0) = 0 立即定出 C = am/b²，写作 v(t) = (a/b)t − (am/b²)(1 − e^(−(b/m)t))（量纲两项全为 m/s！）。因 v'(t) = (a/b)(1 − e^(−(b/m)t)) > 0 对 t > 0 恒正，速度持续增加并逐步贴近匀加速直线 (a/b)t − am/b²。",
+        "formula": "\\begin{gathered}v(0)=0\\implies C=\\frac{am}{b^2}\\\\[4pt]v=\\frac{a}{b}t\\\\[4pt]-\\frac{am}{b^2}\\left(1-e^{-\\frac{b}{m}t}\\right)\\\\[4pt](t\\ge 0,\\;v'(t)>0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将线性增力与粘滞阻力下的直线运动建模为物理初值问题 m dv/dt + bv = at, v(0) = 0（t ≥ 0），通过标准积分因子 e^((b/m)t) 与分部积分严防 m/b 与 (m/b)² 指数系数错乱，并运用量纲检验与导数单调性 v'(t) > 0 透彻理解滞后量 am/b²。",
+      "prerequisites": [
+        "根据牛顿第二定律合力 m dv/dt = F₁ − F₂ 建立物理一阶线性微分方程与量纲核查",
+        "用分部积分求参数指数 ∫t e^(kt)dt = (t/k − 1/k²)e^(kt) + C（k = b/m > 0）"
+      ],
+      "strategy": "linear-newton-viscous-drag-ramp-force-jc935-7-4-4",
+      "solution": "\\begin{gathered}\\frac{dv}{dt}+\\frac{b}{m}v=\\frac{a}{m}t\\\\[4pt]\\mu(t)=e^{\\frac{b}{m}t}\\\\[4pt]v=\\frac{a}{b}t-\\frac{am}{b^2}+Ce^{-\\frac{b}{m}t}\\\\[4pt]v(0)=0\\implies C=\\frac{am}{b^2}\\\\[4pt]v=\\frac{a}{b}t\\\\[4pt]-\\frac{am}{b^2}\\left(1-e^{-\\frac{b}{m}t}\\right)\\end{gathered}",
+      "solutionExplanation": "在物理时间域 t ≥ 0 上，推力 F₁ = at（正向）与粘滞阻尼 F₂ = bv（反向，m, a, b > 0）使牛顿第二定律写为 m dv/dt = at − bv，即标准一阶线性方程 dv/dt + (b/m)v = (a/m)t，初值 v(0) = 0。其中 [a] = N/s、[b] = N·s/m，故时间常数 m/b 量纲为 s、[a/b] = m/s²、[am/b²] = m/s。取正积分因子 μ(t) = e^((b/m)t) 乘到两边得 [v e^((b/m)t)]' = (a/m)t e^((b/m)t)。对右端分部积分（k = b/m）：∫(a/m)t e^(kt)dt = (a/m)[(t/k) − 1/k²]e^(kt) + C = [(a/b)t − am/b²]e^((b/m)t) + C，特别注意常数项分母由两轮积分出 b² 且带 m。乘回 e^(−(b/m)t) 并由 v(0) = 0 定出 C = am/b²，最终得 v(t) = (a/b)t − (am/b²)(1 − e^(−(b/m)t))（t ≥ 0；v'(t) = (a/b)(1 − e^(−(b/m)t)) > 0 严格递增）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-4-1",
+          "goal": "第一步：由牛顿第二定律建模成标准形，在参数分部积分中守住分母 b² 与质量 m",
+          "plain": "别被一大堆参数字母 m, a, b 吓退——其实套路跟前一道纯数字版如出一辙！先别忘了除以质量 m 化为标准形 dv/dt + (b/m)v = (a/m)t（千万拿这系数 (b/m) 来做积分因子 e^((b/m)t)）。分部积分两次倒出 b/m 使得前面 (a/m) 第一次消成 (a/b)t、第二次再乘上 m/b 化出带负号的 −am/b²！算完一查量纲：b 是速度倒数乘力、t 是秒，(a/b)t 与 am/b² 两项必须同是米每秒！",
+          "formula": "\\begin{gathered}\\frac{dv}{dt}+\\frac{b}{m}v=\\frac{a}{m}t\\\\[4pt]\\mu(t)=e^{\\frac{b}{m}t}\\\\[4pt]v=\\frac{a}{b}t-\\frac{am}{b^2}+Ce^{-\\frac{b}{m}t}\\end{gathered}",
+          "detail": "速查检验：把特解 vₚ(t) = (a/b)t − am/b² 代入 m vₚ' + b vₚ = m(a/b) + b((a/b)t − am/b²) = am/b + at − am/b = at，两常数恰完全抵消！",
+          "check": {
+            "prompt": "建立直线运动速度方程并求通解 v(t)（t ≥ 0），下列标准形、通解与量纲全部正确的是？",
+            "choices": [
+              "标准形 dv/dt + bv = at，直接取 μ(t) = e^(bt) 积得 v = (a/b)t − a/b² + Ce^(−bt)",
+              "标准形 dv/dt + (b/m)v = (a/m)t，取 μ(t) = e^((b/m)t) 后第一项一次分部积分得 v = (a/b)t − am/b + Ce^(−(b/m)t)",
+              "标准形 dv/dt + (b/m)v = (a/m)t，积分得 v = (a/b)t − am/b² + Ce^(−(b/m)t)（各项单位皆为速度）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "化标准形式时忘记全方程除以质量 m 了！漏掉质量 m 会导致 e^(bt) 指数里面量纲直接报错（非无量纲）。",
+              "第二次积分又需要再倒出一次 m/b，所以常数项分母必须是 b² 而不是 b（只有 b 的一次方量纲也对不上速度）！",
+              "找对了！标准形式划分 m 严谨无误，两次分部积分系数 b² 与物理量纲丝丝入扣。"
+            ],
+            "prerequisite": "先除以 m 标准化，再把 vₚ = At + B 待定系数代入 m v' + bv = at 验算 A, B。"
+          }
+        },
+        {
+          "id": "jc935-7-4-4-2",
+          "goal": "第二步：定常数得 v(t) = (a/b)t − (am/b²)(1 − e^(−(b/m)t))，理解单调性与滞后量",
+          "plain": "代入静止启动条件 v(0) = 0（此时 e⁰ = 1），立刻算出 C = +am/b² 并提取公因子写为 v(t) = (a/b)t − (am/b²)(1 − e^(−(b/m)t))。看它的物理图像多有意思：没有质量惯性的纯阻尼准稳态速度是直线 (a/b)t，但因为质量 m 有惯性总慢一拍，所以随着 t → +∞ 真实速度永远略落后这条直线、两者差值正稳稳收敛到滞后量 am/b²！",
+          "formula": "\\begin{gathered}v(0)=0\\implies C=\\frac{am}{b^2}\\\\[4pt]v'(t)=\\frac{a}{b}\\cdot\\\\[4pt]\\left(1-e^{-\\frac{b}{m}t}\\right)>0\\\\[4pt](t>0,\\;\\text{稳态滞后 }\\frac{am}{b^2})\\end{gathered}",
+          "detail": "当 t → 0⁺ 时按泰勒展开 1 − e^(−(b/m)t) = (b/m)t − (1/2)(b/m)²t² + ···，恰好消掉线性项 (a/b)t 露出物理初加速度段 v(t) ≈ [a/(2m)]t²（符合 F₁/m = (a/m)t 积分！）。",
+          "check": {
+            "prompt": "由 v(0) = 0 求得滑块速度 v(t)（t ≥ 0）后，关于其动态性质的判断完全正确的是？",
+            "choices": [
+              "C = am/b²，得 v = (a/b)t − (am/b²)(1 − e^(−(b/m)t))；对所有 t > 0 有 v'(t) > 0 严格递增且较准稳态 (a/b)t 滞后",
+              "由 v(0) = 0 解得 C = −am/b²，滑块刚启动一段时间内将先向反方向倒退",
+              "因为 (a/b)t − am/b² 是线性函数，所以当时间充分大时速度与 (a/b)t 的差值趋向于零"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！C 符号准确、正导数确认单调向前加速，并看透质量惯性造成的常数滞后 am/b²。",
+              "把 v(0) = −am/b² + C = 0 移项算反了符号！应该是 C = +am/b²，这样才能保住 t > 0 时滑块顺着推力方向持续正加速。",
+              "由于推力本身还在随时间 t 线性不断变大，惯性滞后不会消失：v(t) 渐近线是平移直线 (a/b)t − am/b²，和 (a/b)t 之间始终稳稳保持常数差 am/b²！"
+            ],
+            "prerequisite": "计算 v'(t) 与 [(a/b)t − v(t)] 在 t → +∞ 的极限值。"
+          }
+        },
+        {
+          "id": "jc935-7-4-4-3",
+          "goal": "第三步：赋实数值 m = 2 kg, F₁ = 24t N, F₂ = 4v N，迁移求特定时刻的滞后速度差",
+          "plain": "带一组国际单位制数值感受真实量级：m = 2 kg 滑块静止启动，推进力 F₁ = 24t N、粘滞阻尼 F₂ = 4v N，问到时刻 t = (ln 3)/2 s 时，滑块瞬时速度比准稳态值 6t m/s 落后了多少（计算 6t − v(t)）？解出 2v' + 4v = 24t 算准常数滞后 am/b² 与指数衰变因子 e^(−2t) 即可秒答！",
+          "formula": "\\begin{gathered}2\\frac{dv}{dt}+4v=24t\\\\[4pt]\\implies v'+2v=12t\\\\[4pt]v=6t-3(1-e^{-2t})\\\\[4pt]e^{-2\\cdot\\frac{\\ln 3}{2}}=e^{-\\ln 3}=\\frac{1}{3}\\end{gathered}",
+          "detail": "注意到 6t − v(t) = 3(1 − e^(−2t)) 单位仍为 m/s，在 t = (ln 3)/2 s ∈ (0, +∞) 处处于 0 到 3 m/s 之间的正滞后状态。",
+          "transfer": {
+            "prompt": "迁移练习：质量 m = 2 kg 的滑块从静止开始受 F₁ = 24t N 与 F₂ = 4v N 作用，在 t = (ln 3)/2 s 处计算速度滞后量 6t − v(t)（单位：m/s）：",
+            "promptFormula": "\\begin{gathered}2\\frac{dv}{dt}+4v=24t\\;(t\\ge 0)\\\\[4pt]v(0)=0,\\quad t=\\frac{\\ln 3}{2}\\text{ 时}\\\\[4pt]6t-v(t)=?\\;(\\text{m/s})\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小算对了，但符号反了！质量惯性始终使实际速度低于无惯性准稳态值 6t，因此对所有 t > 0 差值 6t − v(t) 恒为严格正数。",
+            "remediation": "先将物理方程 2 dv/dt + 4v = 24t 除以质量 2 化为标准形 dv/dt + 2v = 12t，乘以积分因子 e^(2t) 并分部积分求出通解 v(t) = 6t − 3 + Ce^(−2t)（注意二次积分要连除两次 2！）；由 v(0) = 0 定出积分常数并化出滞后差 6t − v(t) 的指数表达式，最后代入 t = (ln 3)/2 计算即可。",
+            "solution": "\\begin{gathered}v'+2v=12t,\\;v(0)=0\\\\[4pt]\\implies v=6t-3(1-e^{-2t})\\\\[4pt]6t-v(t)=3(1-e^{-2t})\\\\[4pt]t=\\frac{\\ln 3}{2}:\\;3\\!\\left(1-\\frac{1}{3}\\right)=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-5",
@@ -14217,7 +14593,101 @@
       "代入 i(0) = 0 得 C = 1，故 i(t) = e^(-4t) + sin 4t − cos 4t = e^(-4t) + √2 sin(4t − π/4)。"
     ],
     "errorLabel": "无风险利率与污染累积模型",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "integral-by-parts",
+      "integral-exp",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "按基尔霍夫电压定律列出 3 di/dt + 12i = 24 sin 4t，化为标准形并查单位",
+        "text": "电感自感电压 L di/dt 加上电阻压降 Ri 等于电源电动势 E(t)：代入 L = 3 H、R = 12 Ω、E = 24 sin 4t V 与开关初值 i(0) = 0（t ≥ 0），除以 L 得标准一阶方程 di/dt + 4i = 8 sin 4t。核对时间常数衰减率 R/L = 12/3 = 4 s⁻¹（恰与 ωt 无量纲角速度兼容），乘积分因子 μ(t) = e^(4t)！",
+        "formula": "\\begin{gathered}3\\frac{di}{dt}+12i=24\\sin 4t\\\\[4pt]\\implies\\frac{di}{dt}+4i=8\\sin 4t\\\\[4pt]i(0)=0,\\;\\mu(t)=e^{4t}\\end{gathered}"
+      },
+      {
+        "change": "利用系数相同角频率 4，两次分部积分移项合并系数 1 + 1 = 2",
+        "text": "用两次分部积分求 I = ∫e^(4t) sin 4t dt 切记防错：移项合并出 (1 + 1)I = (1/4)e^(4t)(sin 4t − cos 4t)，外面的系数 8 除以 4 再除以移项系数 2 恰恰化为整洁的 1——绝对不能忘除以 2 错算成 2 倍！直接对 e^(4t)(sin 4t − cos 4t) 求导验算一步到位。",
+        "formula": "\\begin{gathered}(ie^{4t})'=8e^{4t}\\sin 4t\\\\[4pt]\\int 8e^{4t}\\sin 4t\\,dt\\\\[4pt]=e^{4t}(\\sin 4t-\\cos 4t)+C\\end{gathered}"
+      },
+      {
+        "change": "由 i(0) = 0 定 C = 1，并借辅助角公式看清 45° 相位滞后稳态响应",
+        "text": "乘回 e^(−4t) 得通解 i = sin 4t − cos 4t + Ce^(−4t)，代入 i(0) = 0 − 1 + C = 0 定出 C = 1。提取稳态正弦部分 sin 4t − cos 4t = √2 sin(4t − π/4)，物理规律一目了然：电感电流由快速消失的暂态响应 e^(−4t)（A）和滞后电压 45°（π/4）的稳态交流组成！",
+        "formula": "\\begin{gathered}i=\\sin 4t-\\cos 4t+Ce^{-4t}\\\\[4pt]i(0)=0\\implies C=1\\\\[4pt]i=e^{-4t}\\\\[4pt]+\\sqrt{2}\\sin\\!\\left(4t-\\frac{\\pi}{4}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在正弦激励 RL 串联电路问题 3 di/dt + 12i = 24 sin 4t, i(0) = 0（t ≥ 0）中完成从电路定律、标准率 R/L = 4 s⁻¹、到两次分部积分移项合并（严防漏除系数 2）的求解全流程，算出电流暂态项 e^(−4t) 与滞后 π/4 的稳态交流响应（单位 A）。",
+      "prerequisites": [
+        "基尔霍夫定律 L di/dt + Ri = E(t) 化标准形及电学量纲（Ω, H, V, A）一致性检验",
+        "两次分部积分求解 ∫e^(at) sin(bt)dt 的移项合并系数与辅助角合成 √2 sin(4t − π/4)"
+      ],
+      "strategy": "linear-rl-circuit-ac-transient-steady-jc935-7-4-5",
+      "solution": "\\begin{gathered}\\frac{di}{dt}+4i=8\\sin 4t\\\\[4pt](ie^{4t})'=8e^{4t}\\sin 4t\\\\[4pt]ie^{4t}=\\\\[4pt]e^{4t}(\\sin 4t-\\cos 4t)+C\\\\[4pt]i(0)=0\\implies C=1\\\\[4pt]i=e^{-4t}\\\\[4pt]+\\sqrt{2}\\sin\\!\\left(4t-\\frac{\\pi}{4}\\right)\\end{gathered}",
+      "solutionExplanation": "由基尔霍夫电压定律，RL 串联电路满足 3(di/dt) + 12i = 24 sin 4t（单位平衡：L = 3 H, R = 12 Ω, E = 24 sin 4t V, i 单位为 A），开关 t = 0 闭合时初值 i(0) = 0（物理演化域 t ≥ 0）。除以 L = 3 化为标准形 di/dt + 4i = 8 sin 4t，取积分因子 μ(t) = e^(4t) 得 (i e^(4t))' = 8e^(4t) sin 4t。设 I = ∫e^(4t) sin 4t dt，两次分部积分得 4I = e^(4t) sin 4t − ∫e^(4t) cos 4t·4 dt = e^(4t)(sin 4t − cos 4t) − 4I，务必将右端 −4I 移至左端合得 8I = e^(4t)(sin 4t − cos 4t) + C₁，故 ∫8e^(4t) sin 4t dt = e^(4t)(sin 4t − cos 4t) + C。乘回 e^(−4t) 得通解 i = sin 4t − cos 4t + Ce^(−4t)，代入 i(0) = 0 得 −1 + C = 0 即 C = 1，利用辅助角公式改写为 i(t) = e^(−4t) + √2 sin(4t − π/4)（A，暂态衰减加 45° 滞后稳态）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-5-1",
+          "goal": "第一步：化标准电路方程 di/dt + 4i = 8 sin 4t，算对两次分部积分移项除以 2",
+          "plain": "先把 3 di/dt + 12i = 24 sin 4t 全除 L = 3 化干净成 i' + 4i = 8 sin 4t（这时衰减率 4 s⁻¹ 刚巧等于电源角频率 4 rad/s，省了好大一圈计算）。取积分因子 e^(4t) 算 ∫8e^(4t) sin 4t dt：用两次分部积分把右端再蹦出来的同名积分移回左边，变成两个相同积分相加！忘除这个 2 倍就会直接把稳态振幅放大一倍——记住一求导 [e^(4t)(sin 4t − cos 4t)]' 就能 3 秒验穿正负与倍率！",
+          "formula": "\\begin{gathered}i'+4i=8\\sin 4t\\\\[4pt]4I=\\\\[4pt]e^{4t}(\\sin 4t-\\cos 4t)-4I\\\\[4pt]8I=e^{4t}(\\sin 4t-\\cos 4t)\\\\[4pt]+C\\\\[4pt]i=\\sin 4t-\\cos 4t+Ce^{-4t}\\end{gathered}",
+          "detail": "直接求导验算最稳妥：[e^(4t)(sin 4t − cos 4t)]' = e^(4t)[4 sin 4t − 4 cos 4t + 4 cos 4t + 4 sin 4t] = 8e^(4t) sin 4t，余弦项完美相消、正弦项系数恰为 8！",
+          "check": {
+            "prompt": "用积分因子法化简并积分求解 3 di/dt + 12i = 24 sin 4t，完全正确的是？",
+            "choices": [
+              "标准形 di/dt + 4i = 8 sin 4t，移项合并积分常数后求得通解 i = 2(sin 4t − cos 4t) + Ce^(−4t)",
+              "标准形 di/dt + 4i = 8 sin 4t，经 e^(4t) 两次分部积分并除以移项系数 2 得通解 i = sin 4t − cos 4t + Ce^(−4t)",
+              "标准形 di/dt + 12i = 24 sin 4t，故通解里衰减指数必为 e^(−12t)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在把两次分部积分出现的 −∫8e^(4t) sin 4t dt 移回左边合并时忘了除以系数 2（1 + 1 = 2），导致稳态正弦振幅凭空翻倍！",
+              "找对了！除以电感 L 化标准形精准，且牢记两次分部积分移项合并系数后正确写出 sin 4t − cos 4t + Ce^(−4t)。",
+              "忘了方程两边除以电感系数 L = 3！在写积分因子 e^(∫(R/L)dt) 时指数系数必须是 R/L = 4 而非 R = 12。"
+            ],
+            "prerequisite": "分别对 sin 4t − cos 4t 和 2(sin 4t − cos 4t) 计算 i' + 4i 核对系数。"
+          }
+        },
+        {
+          "id": "jc935-7-4-5-2",
+          "goal": "第二步：代入 i(0) = 0 定出暂态幅值 C = 1，识别滞后 π/4 的稳态正弦物理意义",
+          "plain": "代入初值 i(0) = 0 千万稳住：cos 0 = 1 且前面带着减号，所以 0 = 0 − 1 + C ⇒ C = +1！得 i(t) = e^(−4t) + sin 4t − cos 4t（单位 A）。再用高中辅助角一合成：sin 4t − cos 4t = √2 sin(4t − π/4)，立马看清：电路启动一刹那靠正向暂态 e^(−4t) 从 0 平滑起跳，几毫秒后 e^(−4t) 衰减殆尽，只剩相位严格滞后电源 45° 的 √2 A 峰值交流！",
+          "formula": "\\begin{gathered}i(0)=0-1+C=0\\\\[4pt]\\implies C=1\\\\[4pt]i(t)=e^{-4t}\\\\[4pt]+\\sqrt{2}\\sin\\!\\left(4t-\\frac{\\pi}{4}\\right)\\end{gathered}",
+          "detail": "在无电压冲激的理想合闸瞬间，有界电感电压使 L(di/dt) 有限，故电流 i(t)（定电感 L 下等价于磁链 Li）保持连续；结合题给初值 i(0) = 0，正暂态项 +e^(−4t) 恰在 t = 0 处抵消稳态项的 −1 A，而仅靠能量连续并不能排除电流反向跃变。",
+          "check": {
+            "prompt": "代入初始条件 i(0) = 0 求得电流函数 i(t)（t ≥ 0）后，关于其数值与相位结构完全正确的是？",
+            "choices": [
+              "C = 1，得 i(t) = e^(−4t) + √2 sin(4t − π/4)（A），含衰减暂态项与滞后 45° 稳态交流项",
+              "由 sin 0 = 0 直接得 C = 0，故电路一闭合瞬间即直接进入纯稳态 sin 4t − cos 4t",
+              "合成辅助角应写成 √2 sin(4t + π/4)，表明电感使电流相位超前电源 45°"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！牢记 cos 0 = 1 定出 C = 1，并用正确减角 −π/4 准确揭示电感电流滞后电压的物理规律。",
+              "代入 t = 0 时漏掉了 −cos 0 = −1！纯稳态 sin 4t − cos 4t 在 t = 0 处取值为 −1 A ≠ 0，违反电感电流不能突变的规律。",
+              "展开 √2 sin(4t + π/4) = sin 4t + cos 4t 与本题里的 −cos 4t 符号相反；电感感抗阻止电流变化总是引起相位滞后（−π/4）而非超前。"
+            ],
+            "prerequisite": "计算 i(0) 在 C = 1 与 C = 0 时的数值，并展开 √2 sin(4t − π/4)。"
+          }
+        },
+        {
+          "id": "jc935-7-4-5-3",
+          "goal": "第三步：微调参数为 L = 2 H, R = 6 Ω, E = 60 sin 3t V，迁移定出暂态唯一幅值 C",
+          "plain": "自己演练一组新电路参数（t ≥ 0）：电感 L = 2 H、电阻 R = 6 Ω、交流电动势 E = 60 sin(3t) V、初始电流 i(0) = 0。先除以 L = 2 得 i' + 3i = 30 sin 3t（衰减率与角频率恰好同为 3！），照旧两次分部积分算出稳态正余弦与暂态 Ce^(−3t)，代入 i(0) = 0 把暂态项前唯一的常数幅值 C 算准！",
+          "formula": "\\begin{gathered}2\\frac{di}{dt}+6i=60\\sin 3t\\\\[4pt]\\implies i'+3i=30\\sin 3t\\\\[4pt]i=Ce^{-3t}\\\\[4pt]+A\\sin 3t+B\\cos 3t\\\\[4pt](A,B,C\\in\\mathbb{R},\\;i(0)=0)\\end{gathered}",
+          "detail": "因指数函数 e^(−3t) 与 sin 3t、cos 3t 在 t ≥ 0 上线性无关，任何在 [0, +∞) 上满足该方程与 i(0) = 0 并写为 Ce^(−3t) + A sin 3t + B cos 3t 的解，其常数组 (A, B, C) 唯一确定。",
+          "transfer": {
+            "prompt": "迁移练习：由 L = 2 H、R = 6 Ω 与 E = 60 sin(3t) V 串联且 i(0) = 0，电流（单位 A）在 t ≥ 0 上唯一表为 i(t) = Ce^(−3t) + A sin 3t + B cos 3t（A, B, C ∈ ℝ），求暂态初始系数 C：",
+            "promptFormula": "\\begin{gathered}2\\frac{di}{dt}+6i=60\\sin 3t\\\\[4pt]t\\ge 0,\\;i(0)=0\\\\[4pt]i=Ce^{-3t}\\\\[4pt]+A\\sin 3t+B\\cos 3t\\\\[4pt](A,B,C\\in\\mathbb{R}),\\;C=?\\end{gathered}",
+            "answer": 5,
+            "signFeedback": "大小对了，但符号反了！由于余弦稳态项在 t = 0 处带有负号且初始电流必须归零，暂态衰减系数必须取相反的正号才能在合闸瞬间抵消稳态跃变。",
+            "remediation": "先将 2 di/dt + 6i = 60 sin 3t 除以 L = 2 化标准形 di/dt + 3i = 30 sin 3t，乘以积分因子 e^(3t) 并做两次分部积分（别忘把右端同型积分移到左边并除以系数 2，得出 A sin 3t + B cos 3t + Ce^(−3t) 唯一解结构！）；最后由 i(0) = 0（cos 0 = 1, e⁰ = 1）反解暂态系数 C 即可。",
+            "solution": "\\begin{gathered}(ie^{3t})'=30e^{3t}\\sin 3t\\\\[4pt]i=Ce^{-3t}\\\\[4pt]+5\\sin 3t-5\\cos 3t\\\\[4pt]i(0)=0\\implies-5+C=0\\\\[4pt]\\implies C=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-6",
@@ -14243,7 +14713,100 @@
       "当 P(u) ≠ Q(u) 时分离变量并积分，得 ∫[Q(u)/(u(P(u) − Q(u)))] du + ln|x| = C（其中 u = xy）。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "quotient",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "在 x ≠ 0 上设 u = xy 得 y = u/x 与 dy = (x du − u dx)/x²（警惕商的微分漏项）",
+        "text": "想把 y P(xy)dx + x Q(xy)dy = 0 化开，先看清 x ≠ 0 才能做除式 y = u/x！求 y 的微分必须用商的微分法则：dy = d(u/x) = (x du − u dx)/x²，最经典失误就是少写了 −(u/x²)dx 这一项导致 dx 系数根本配不对！",
+        "formula": "\\begin{gathered}u=xy,\\;y=\\frac{u}{x}\\;(x\\ne 0)\\\\[4pt]dy=\\frac{x\\,du-u\\,dx}{x^2}\\\\[4pt](x\\text{ 勿取 }0)\\end{gathered}"
+      },
+      {
+        "change": "两端同乘 x 合并整理为 u[P(u) − Q(u)]dx + x Q(u)du = 0，在三非零条件下分离",
+        "text": "先给原式两端同乘 x（此时 x ≠ 0）让外面的 y dx 凑成 xy dx = u dx、x dy 变成 x² dy = x du − u dx，一眼合并出 u[P(u) − Q(u)]dx + x Q(u)du = 0！接着在同时满足 x ≠ 0、u ≠ 0 与 P(u) ≠ Q(u) 的正则域内，变量 x 与 u 瞬间各归各边彻底拆开！",
+        "formula": "\\begin{gathered}uP(u)\\,dx\\\\[4pt]+Q(u)(x\\,du-u\\,dx)=0\\\\[4pt]u[P(u)-Q(u)]\\,dx\\\\[4pt]+xQ(u)\\,du=0\\\\[4pt]\\frac{Q(u)}{u[P(u)-Q(u)]}\\,du\\\\[4pt]+\\frac{dx}{x}=0\\end{gathered}"
+      },
+      {
+        "change": "按半平面 (x > 0 或 x < 0) 积分写出通解，补充丢失坐标轴 x ≡ 0 与 y ≡ 0",
+        "text": "分别在右半平面 x > 0 与左半平面 x < 0（以及使 u[P(u) − Q(u)] 不变号的连通区段）内积分得 ∫[Q(u)/(u(P(u) − Q(u)))]du + ln|x| = C（其中 u = xy）。务必补齐除零步骤隐去的解：在原微分形式下，坐标轴 x ≡ 0（dx = 0）和 y ≡ 0（dy = 0）直接使两项归零成解；若有 u₀ 令 P(u₀) = Q(u₀) 且 u₀ ≠ 0，则双曲线 xy = u₀ 也可能是另一条丢失解！",
+        "formula": "\\begin{gathered}\\int\\frac{Q(u)\\,du}{u[P(u)-Q(u)]}+\\ln|x|=C\\\\[4pt](u=xy,\\;x\\ne 0)\\\\[4pt](u\\ne 0,\\;P\\ne Q)\\\\[4pt]\\text{另含轴解 }x\\equiv 0,\\;y\\equiv 0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "严密证明并熟练运用乘积代换 u = xy（y = u/x, x ≠ 0）求解形如 y P(xy)dx + x Q(xy)dy = 0 的一般方程：掌握商微分 dy = (x du − u dx)/x²（防漏 −u dx），严格追踪 x ≠ 0、u ≠ 0、P(u) ≠ Q(u) 的分离条件并补齐丢失解坐标轴 x ≡ 0, y ≡ 0（与潜在奇异曲线 P(u₀) = Q(u₀)）。",
+      "prerequisites": [
+        "在 x ≠ 0 上运用商微分公式正确展开 d(u/x) = (x du − u dx)/x²",
+        "审查可分离变量除法所丢失的零边界（x ≡ 0、y ≡ 0 及方程 P(u) = Q(u) 根曲线）"
+      ],
+      "strategy": "separable-product-substitution-u-xy-proof-jc935-7-4-6",
+      "solution": "\\begin{gathered}u=xy,\\;y=\\frac{u}{x}\\;(x\\ne 0)\\\\[4pt]dy=\\frac{x\\,du-u\\,dx}{x^2}\\\\[4pt]u[P(u)-Q(u)]\\,dx\\\\[4pt]+xQ(u)\\,du=0\\\\[4pt]\\int\\frac{Q(u)\\,du}{u[P(u)-Q(u)]}+\\ln|x|=C\\\\[4pt](\\text{原式另含 }x\\equiv 0,\\;y\\equiv 0)\\end{gathered}",
+      "solutionExplanation": "首先在 x ≠ 0 的半平面上由变量代换 u = xy 解出 y = u/x，应用商的微分法则计算 dy = (x du − u dx)/x²。将原方程 y P(xy)dx + x Q(xy)dy = 0 两端同乘 x 得 xy P(xy)dx + x² Q(xy)dy = 0，再将 xy = u 与 x² dy = x du − u dx 代入并按 dx, du 同类项合并，化为 u[P(u) − Q(u)]dx + x Q(u)du = 0。当满足条件 x ≠ 0、u ≠ 0（即 y ≠ 0）且 P(u) ≠ Q(u) 时，两边同除以 x u[P(u) − Q(u)] 实现变量分离，在对应正则连通域（例如各象限或 P(u) ≠ Q(u) 区间）内积分得到通解表达式 ∫[Q(u)/(u(P(u) − Q(u)))]du + ln|x| = C（其中 u = xy）。最后补齐被除法排出的零解：回到原微分形式检查可知，x ≡ 0（x = 0 且 dx = 0）和 y ≡ 0（y = 0 且 dy = 0）恒使原微分形式归零（另外若未来存在使 P(u₀) = Q(u₀) 成立的常根 u₀，则双曲线 xy = u₀ 也满足原式）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-6-1",
+          "goal": "第一步：在 x ≠ 0 用商微分展开 dy = (x du − u dx)/x²，合出 dx 与 du 项",
+          "plain": "好多同学看 y = u/x 手一快就把 dy 写成 du/x——这是全题头号灾难！只要 u 和 x 都在变，y = u/x 就是个正儿八经的分式，必须拿商法则求微分：dy = (x du − u dx)/x²！代入同乘 x 后得到 u[P(u) − Q(u)]dx + x Q(u)du = 0，看到没？原本黏在一起的 xy 在两个系数里全分家了！",
+          "formula": "\\begin{gathered}y=\\frac{u}{x}\\;(x\\ne 0)\\\\[4pt]dy=\\frac{x\\,du-u\\,dx}{x^2}\\\\[4pt]u(P-Q)\\,dx+xQ\\,du=0\\end{gathered}",
+          "detail": "另一种更对称的检查方式是直接用乘积微分 du = x dy + y dx（从而 x dy = du − y dx），两边乘 x 再用 xy = u 也得 x² dy = x du − u dx。",
+          "check": {
+            "prompt": "用代换 u = xy 化简 y P(xy)dx + x Q(xy)dy = 0（x ≠ 0），下列微分转换与合并结果完全正确的是？",
+            "choices": [
+              "因 dy = du/x，代入整理得 u P(u)dx + x Q(u)du = 0",
+              "因 dy = (x du + u dx)/x²，整理得 u[P(u) + Q(u)]dx + x Q(u)du = 0",
+              "由 y = u/x 得 dy = (x du − u dx)/x²，乘 x 代入合并为 u[P(u) − Q(u)]dx + x Q(u)du = 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 x 当成了常数去求 y = u/x 的微分！其实 x 和 u 都在变化，必须展开商法则里的 −u dx/x² 一项。",
+              "把商的微分公式分子中间的减号写反成了加号：d(u/x) = (x du − u dx)/x²，正负号弄反让 P − Q 变成 P + Q。",
+              "找对了！商微分符号一丝不苟，一经整理便出现标志性的 u[P(u) − Q(u)]dx 项。"
+            ],
+            "prerequisite": "分别对 x·(u/x) 求全微分检验 du = y dx + x dy，或直接对 u/x 用商法则。"
+          }
+        },
+        {
+          "id": "jc935-7-4-6-2",
+          "goal": "第二步：明确分离前提 x ≠ 0, u ≠ 0, P(u) ≠ Q(u)，并补全原式丢失坐标轴解",
+          "plain": "得到 u[P(u) − Q(u)]dx + x Q(u)du = 0 后要把变量分离：两端除以 x u[P(u) − Q(u)] 时可得踩好三道警戒线——第一，x ≠ 0（区分左半平面 x < 0 和右半平面 x > 0）；第二，u ≠ 0（即 y ≠ 0）；第三，题目假定的 P(u) ≠ Q(u)！分离前的坐标轴 x ≡ 0 和 y ≡ 0 本来直接满足原方程两项皆零，写完积分表达式必须另列补全哦！",
+          "formula": "\\begin{gathered}\\int\\frac{Q(u)\\,du}{u[P(u)-Q(u)]}+\\ln|x|=C\\\\[4pt](x\\ne 0,\\;u\\ne 0)\\\\[4pt](P(u)\\ne Q(u))\\\\[4pt]\\text{丢失常解: }x\\equiv 0,\\;y\\equiv 0\\end{gathered}",
+          "detail": "当遇到具体函数 P(u), Q(u) 使得某些常数 u₀ 满足 P(u₀) = Q(u₀) 时，还需把双曲线解 xy = u₀ 单独代回原微分形式核验（它通常不被包含在积分家族中）。",
+          "check": {
+            "prompt": "分离变量写出积分通解表达式时，关于定义条件与丢失解的完整判断正确的是？",
+            "choices": [
+              "因题目要求 P(u) ≠ Q(u)，分离过程中并未丢失任何曲线，积分式在含 x = 0, y = 0 的全平面上通用",
+              "分离需 x ≠ 0, u ≠ 0 且 P(u) ≠ Q(u)（各连通域取独立 C）；原式还含不被积分涵盖的坐标轴解 x ≡ 0 与 y ≡ 0",
+              "积分出的对数项应为 ln|y| 而非 ln|x|，因为 y 在第一步已经被消去"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分离步骤不仅除了 P(u) − Q(u)，还除以了外因子 x 与 u！在原微分形式 y P(xy)dx + x Q(xy)dy = 0 中令 y ≡ 0 或 x ≡ 0 时各自本身即成零解！",
+              "对！严格守住三大非零前提分域积分，同时敏锐揪出除法中丢掉的两条坐标轴解 x ≡ 0 和 y ≡ 0。",
+              "被留下来作 dx/x 积分的自变量正好是 x，而不是已经被换元替代的 y，故积分对数项必为 ln|x|。"
+            ],
+            "prerequisite": "分别把 x ≡ 0（dx = 0）和 y ≡ 0（dy = 0）代回 y P(xy)dx + x Q(xy)dy = 0 检验。"
+          }
+        },
+        {
+          "id": "jc935-7-4-6-3",
+          "goal": "第三步：代入具体式 y(6 + xy)dx + 6x dy = 0 与初值 y(1) = 6，第一象限迁移算 e·y(e)",
+          "plain": "刚证完一般定理立刻拿来解具体大招题：y(6 + xy)dx + 6x dy = 0（第一象限 x > 0, y > 0），过点 y(1) = 6。认出这正是 P(u) = 6 + u、Q(u) = 6（u = xy）！直接套刚刚的通解公式，分母 P(u) − Q(u) 居然恰好消掉 6 只剩 u，使得 Q(u)/[u(P − Q)] = 6/u²！一积分出 −6/u + ln x = C，算出常数再求 e·y(e) 瞬间得整数！",
+          "formula": "\\begin{gathered}P(u)=6+u,\\;Q(u)=6\\\\[4pt]\\frac{6}{u^2}\\,du+\\frac{dx}{x}=0\\\\[4pt]\\implies-\\frac{6}{u}+\\ln x=C\\\\[4pt]x=1,\\;u=6\\implies C=-1\\end{gathered}",
+          "detail": "第一象限 u = xy > 0、P(u) − Q(u) = u > 0 严格非零；由 y(1) = 6 定的分支 xy = 6/(ln x + 1) 在最大正区间 (e⁻¹, +∞) 内处处光滑为正（含 x = e）。",
+          "transfer": {
+            "prompt": "迁移练习：运用乘积代换 u = xy 在第一象限内求解下列初值问题，并计算 e · y(e)：",
+            "promptFormula": "\\begin{gathered}y(6+xy)\\,dx+6x\\,dy=0\\\\[4pt]x>0,\\;y>0,\\;y(1)=6\\\\[4pt]e\\cdot y(e)=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "大小对了，但符号反了！题设严格位于第一象限 y > 0 内且 ln e + 1 > 0，乘上正数 e 后的目标值必定严格大于零。",
+            "remediation": "认出 P(u) = 6 + u 与 Q(u) = 6（u = xy），令 u = xy 并用 dy = (x du − u dx)/x²（或直接套已证公式）分离为 (6/u²)du + dx/x = 0；对 u⁻² 积分务必保留负号写为 −6/u + ln x = C，先代入 x = 1, u = 1×6 = 6 定出常数 C 后，再令 x = e（ln e = 1）反解 xy 并算出目标积即可。",
+            "solution": "\\begin{gathered}\\frac{6}{u^2}\\,du+\\frac{dx}{x}=0\\\\[4pt]\\implies-\\frac{6}{u}+\\ln x=C\\\\[4pt]y(1)=6\\implies-1+0=C\\\\[4pt]u=\\frac{6}{\\ln x+1}\\\\[4pt]e\\cdot y(e)=u(e)=\\frac{6}{2}=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-7-1",
@@ -14269,7 +14832,99 @@
       "回代 u = x + y 得通解 y = −x + 2 tan(2x + C)。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-arctan"
+    ],
+    "guidedHints": [
+      {
+        "change": "由整体组合 u = x + y 得 du/dx = 1 + y' = u² + 4，且无任何丢失常解",
+        "text": "右端括号外面恰好是 u = x + y！千万别拿 u' 直接替换 y' 漏掉 x 求导的 1：由 u = x + y 求导得 u' = 1 + y' = 1 + (u² + 3) = u² + 4！更省心的是分母 u² + 4 ≥ 4 在实轴上永不为零，分离变量不会丢失任何常解！",
+        "formula": "\\begin{gathered}u=x+y\\\\[4pt]\\frac{du}{dx}=1+\\frac{dy}{dx}=u^2+4\\\\[4pt]\\frac{du}{u^2+4}=dx\\\\[4pt](u^2+4\\ge 4>0)\\end{gathered}"
+      },
+      {
+        "change": "牢记 ∫du/(u² + 2²) = (1/2)arctan(u/2) 的外系数 1/2，切勿漏掉",
+        "text": "套用反正切型积分公式 ∫du/(u² + a²) = (1/a)arctan(u/a) + C₁（这里 a = 2！），得出 (1/2)arctan(u/2) = x + C₁，千万别漏掉前面的 1/2！乘过去变成 arctan(u/2) = 2x + C（记 C = 2C₁），立即解出 u = 2 tan(2x + C)。",
+        "formula": "\\begin{gathered}\\frac{1}{2}\\arctan\\frac{u}{2}=x+C_1\\\\[4pt]\\implies u=2\\tan(2x+C)\\end{gathered}"
+      },
+      {
+        "change": "回代 x 写出 y = −x + 2 tan(2x + C)，并辨明长度 π/2 的单支最大区间",
+        "text": "由 u = x + y 反解出 y = −x + 2 tan(2x + C)（别漏把 x 移到右端写成 −x！）。从图像与最大存在域看：正切函数在 2x + C = ±π/2 处竖直发散到 ±∞，因此每一条经典光滑特解只能存在于长度为 π/2 的开区间上（令 2x + C ∈ (−π/2, π/2) 等价段），无法跨越渐近线！",
+        "formula": "\\begin{gathered}y=-x+2\\tan(2x+C)\\\\[4pt]2x+C\\in\\!\\left(-\\frac{\\pi}{2},\\,\\frac{\\pi}{2}\\right)\\\\[4pt](\\text{单支区间宽 }\\tfrac{\\pi}{2})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在右端只依赖线性组合 x + y 的方程 dy/dx = (x + y)² + 3 中运用代换 u = x + y（牢记 u' = 1 + y'）化为 u' = u² + 4，套用 ∫du/(u² + 4) = (1/2)arctan(u/2) 写出显式通解 y = −x + 2 tan(2x + C)，并明晰正切极点限制的 π/2 宽存在开区间。",
+      "prerequisites": [
+        "对线性组合 u = x + y 正确求导得 du/dx = 1 + dy/dx",
+        "熟练套用反正切公式 ∫du/(u² + a²) = (1/a)arctan(u/a) + C 及正切函数周期域限制"
+      ],
+      "strategy": "separable-linear-combo-x-plus-y-arctan-jc935-7-4-7-1",
+      "solution": "\\begin{gathered}u=x+y\\implies u'=u^2+4\\\\[4pt]\\frac{du}{u^2+4}=dx\\\\[4pt]\\frac{1}{2}\\arctan\\frac{u}{2}=x+C_1\\\\[4pt]u=2\\tan(2x+C)\\\\[4pt]y=-x+2\\tan(2x+C)\\end{gathered}",
+      "solutionExplanation": "令整体变量 u = x + y，两边关于 x 求导得 du/dx = 1 + dy/dx = 1 + (u² + 3) = u² + 4。由于右端 u² + 4 ≥ 4 处处严格大于零，除以 u² + 4 分离变量不会丢失任何常解，得 du/(u² + 4) = dx。应用反正切积分公式 ∫du/(u² + a²) = (1/a)arctan(u/a) + C₁（此处 a = 2，注意保留前置系数 1/2）得 (1/2)arctan(u/2) = x + C₁，即 arctan(u/2) = 2x + C（C = 2C₁）。取正切解出 u = 2 tan(2x + C) 并回代 u = x + y 得显式通解 y = −x + 2 tan(2x + C)。需要特别注意定义区间：每条具体曲线仅能在使 −π/2 < 2x + C − kπ < π/2 的某个长度为 π/2 的开区间上作为光滑连续函数存在，在端点处均趋于 ±∞ 无法延拓。",
+      "steps": [
+        {
+          "id": "jc935-7-4-7-1-1",
+          "goal": "第一步：由 u = x + y 算对 u' = 1 + y' = u² + 4，套用带 1/2 系数的反正切积分",
+          "plain": "看到 (x + y)² + 3 设 u = x + y 后千万抓紧两个关键算符：第一，求导 u' = (x + y)' = 1 + y'，多出来这个 +1 恰好把 3 升成平方数 4 = 2²！第二，积 ∫du/(u² + 2²) 时一定带上外系数 1/a = 1/2，得到 (1/2)arctan(u/2) = x + C₁——丢了 1/2 后面 tan 里面的系数 2 就全丢了！",
+          "formula": "\\begin{gathered}u=x+y\\\\[4pt]u'=1+y'=u^2+4\\\\[4pt]\\frac{1}{2}\\arctan\\frac{u}{2}=x+C_1\\end{gathered}",
+          "detail": "因 u² + 4 ≥ 4 在实数上永远不等于零，分离过程完全等价、没有任何隐藏常解被漏掉。",
+          "check": {
+            "prompt": "对方程 dy/dx = (x + y)² + 3 令 u = x + y 分离变量并积分，下列完全正确的是？",
+            "choices": [
+              "求导得 u' = 1 + y' = u² + 4，积分得 (1/2)arctan(u/2) = x + C₁（无丢失常解）",
+              "求导直接得 u' = u² + 3，积分后出现无理根号 √3",
+              "求导得 u' = u² + 4 后积分直接写作 arctan(u/2) = x + C₁，漏掉 1/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！既补全了 x 求导多出的 1 把常数凑成 4，又牢记反正切公式外的系数 1/2。",
+              "把 u = x + y 求导时忘了对前面的 x 求导！因为 dx/dx = 1，所以 du/dx = 1 + dy/dx 才让 3 + 1 = 4 凑成完全平方数。",
+              "套用 ∫du/(u² + a²) = (1/a)arctan(u/a) + C₁ 时漏乘了外部系数 1/2！再乘 2 时就会少掉 tan(2x + C) 中的 2。"
+            ],
+            "prerequisite": "分别对 x + y 与 (1/2)arctan((x + y)/2) 关于 x 求导验证。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-1-2",
+          "goal": "第二步：回代写出 y = −x + 2 tan(2x + C) 并用正切极点定出单支宽 π/2 区间",
+          "plain": "把 (1/2)arctan(u/2) = x + C₁ 翻成 u = 2 tan(2x + C) 后，最后一步回代 u = x + y 时一定把 x 移到等号右边写为 y = −x + 2 tan(2x + C)（忘减 x 就错成算 u 而非算 y！）。另外看清正切函数不是全实轴连续的：只要 2x + C 碰到 ±π/2 + kπ 它就竖直发散到无穷，所以每条特解只能在宽为 π/2 的开区间上存在！",
+          "formula": "\\begin{gathered}u=2\\tan(2x+C)\\\\[4pt]\\implies y=-x+2\\tan(2x+C)\\\\[4pt]\\text{存在域宽 }\\frac{\\pi}{2}\\;\\text{各支独立}\\end{gathered}",
+          "detail": "当自变量 x 靠近某一正切极点两侧时，函数迅速发散到 ±∞ 而无法作为实函数跨过垂直渐近线延拓。",
+          "check": {
+            "prompt": "回代求出 dy/dx = (x + y)² + 3 的通解及其最大存在域特征，完全正确的是？",
+            "choices": [
+              "通解为 y = x + 2 tan(2x + C)，因包含无穷多个周期而在 ℝ 上处处连续",
+              "回代得 y = −x + 2 tan(x + C)，最大存在区间宽度为 π",
+              "通解为 y = −x + 2 tan(2x + C)；任意固定常数 C 对应的单条光滑分支最大存在开区间宽度为 π/2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两处硬伤：一是在 u = x + y 中反解 y 应得 u − x（即 −x 而非 +x！）；二是 tan 的竖直渐近线会截断曲线，任一特解只在不含渐近线的单一区间上连续。",
+              "把 1/2 乘过去解 tan 里自变量时漏给了 x 乘 2：2(x + C₁) = 2x + C，区间宽度也随之减半为 π/2。",
+              "找对了！既记准回代负号 −x 与 2 倍相角，又看透每支光滑函数限于 π/2 宽的极点间隔。"
+            ],
+            "prerequisite": "从 x + y = 2 tan(2x + C) 移项解 y，并解不等式 −π/2 < 2x + C < π/2 求区间宽度。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-1-3",
+          "goal": "第三步：把常数 3 换成 35（凑成 6²）并加 y(0) = 0，在 (−π/12, π/12) 内迁移算 y(π/24) + π/24",
+          "plain": "自己挑组凑成平方数 36 = 6² 的变体试一把：y' = (x + y)² + 35，初值 y(0) = 0。照旧令 u = x + y 推出 u' = 1 + y' = u² + 36！套 ∫du/(u² + 6²) = (1/6)arctan(u/6) + C₁ 解得 y = −x + 6 tan(6x + C)，代入 x = 0, y = 0 锁定 C = 0 及最大开区间 (−π/12, π/12)，最后在 π/24 处算出稳稳的整数！",
+          "formula": "\\begin{gathered}u=x+y,\\;u'=u^2+36\\\\[4pt]y=-x+6\\tan(6x+C)\\\\[4pt]y(0)=0\\implies C=0\\\\[4pt]x\\in\\!\\left(-\\frac{\\pi}{12},\\,\\frac{\\pi}{12}\\right)\\end{gathered}",
+          "detail": "因 x = π/24 处于 (−π/12, π/12) 内，6x = π/4 正好给出 tan(π/4) = 1 进而消去 6 前外的线性偏移。",
+          "transfer": {
+            "prompt": "迁移练习：利用整体代换求解下列初值问题（在其最大存在区间 (−π/12, π/12) 上），并计算 y(π/24) + π/24：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}=(x+y)^2+35\\\\[4pt]y(0)=0\\\\[4pt]x\\in\\!\\left(-\\frac{\\pi}{12},\\,\\frac{\\pi}{12}\\right)\\\\[4pt]y\\!\\left(\\frac{\\pi}{24}\\right)+\\frac{\\pi}{24}=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "大小对了，但符号反了！由初值 y(0) = 0 定出主支相位常数为零，当 x = π/24 > 0 时相角 6x = π/4 ∈ (0, π/2) 使正切严格为正，从而移项和必为正数。",
+            "remediation": "令 u = x + y 并注意 du/dx = 1 + dy/dx = u² + 36（别漏掉 +1！）；套用 ∫du/(u² + a²) = (1/a)arctan(u/a) + C₁ 保留外系数 1/a 反解含正切的通解表达式 y(x)，先由 y(0) = 0 定出主支常数再代入 x = π/24 计算即可。",
+            "solution": "\\begin{gathered}u'=u^2+36\\\\[4pt]\\implies u=6\\tan(6x+C)\\\\[4pt]y(0)=0\\implies C=0\\\\[4pt]y\\!\\left(\\frac{\\pi}{24}\\right)+\\frac{\\pi}{24}=6\\tan\\frac{\\pi}{4}=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-7-2",
@@ -14295,7 +14950,99 @@
       "整理并回代 u = 2x − y 得通解 (2x − y)² + 4x = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "在 2x − y ≠ 0 处令 u = 2x − y，注意 du/dx = 2 − y' = −2/u 的负号",
+        "text": "方程右端出现组合 2x − y 且整体外加 +2，明显在提醒设 u = 2x − y（先排开令分母归零的线 2x − y = 0！）。求导切记减号方向：du/dx = 2 − dy/dx = 2 − (2/u + 2) = −2/u，+2 完美消去只留一个干脆的负号！",
+        "formula": "\\begin{gathered}u=2x-y\\;(u\\ne 0)\\\\[4pt]\\frac{du}{dx}=2-\\frac{dy}{dx}=-\\frac{2}{u}\\\\[4pt]\\implies u\\,du=-2\\,dx\\end{gathered}"
+      },
+      {
+        "change": "分离积分得 (2x − y)² + 4x = C（牢记把 −2x 移向左端变成 +4x）",
+        "text": "分离变量得 u du = −2 dx，积分写出 u²/2 = −2x + C₁，两边乘以 2 并把右端 −4x 挪过等号左边变成加号：u² + 4x = C，即 (2x − y)² + 4x = C！正负号跟前一步 u' = 2 − y'（不是 y' − 2）死死绑定，一旦反号就会错成 −4x！",
+        "formula": "\\begin{gathered}\\frac{u^2}{2}=-2x+C_1\\\\[4pt]\\implies u^2+4x=C\\\\[4pt](2x-y)^2+4x=C\\end{gathered}"
+      },
+      {
+        "change": "认清 x < C/4 的开域双显式分支 y = 2x ± √(C − 4x) 及端点竖直切线",
+        "text": "从几何图像来看这条隐式通解才算学透：(2x − y)² = C − 4x（必须严格保证 C − 4x > 0，因为 2x − y = 0 时原方程无定义！），从而在 x < C/4 上恰好分解出上下两条互不交叠的光滑显式函数分支 y = 2x − √(C − 4x)（对应 u > 0）和 y = 2x + √(C − 4x)（对应 u < 0），两者向右抵达排除端点 x = C/4 时皆呈竖直切线！",
+        "formula": "\\begin{gathered}(2x-y)^2=C-4x>0\\\\[4pt]x\\in(-\\infty,\\,C/4)\\\\[4pt]y=2x\\mp\\sqrt{C-4x}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在含线性差值分式的方程 dy/dx = 2/(2x − y) + 2（2x − y ≠ 0）中正确求导 du/dx = 2 − dy/dx 得出负号 u du = −2 dx（严防错为 +2 dx），得到通解 (2x − y)² + 4x = C 并能按 u 的正负分解为 x < C/4 上的两条光滑分支与端点竖直切线行为。",
+      "prerequisites": [
+        "对线性组合 u = 2x − y 准确求导得 du/dx = 2 − dy/dx（注意 y' 的负号）",
+        "分离积分 u du = −2 dx 并将平方关系拆解为开域 (−∞, C/4) 上的双显式函数支"
+      ],
+      "strategy": "separable-linear-diff-2x-minus-y-sqrt-branches-jc935-7-4-7-2",
+      "solution": "\\begin{gathered}u=2x-y\\;(u\\ne 0)\\\\[4pt]u'=2-y'=-\\frac{2}{u}\\\\[4pt]u\\,du=-2\\,dx\\\\[4pt]\\frac{u^2}{2}=-2x+C_1\\\\[4pt](2x-y)^2+4x=C\\\\[4pt](x<C/4,\\;\\text{双分支})\n\\end{gathered}",
+      "solutionExplanation": "由原方程分母要求 2x − y ≠ 0。设整体代换 u = 2x − y，关于 x 求导务必保持 y 前负号得 du/dx = 2 − dy/dx = 2 − (2/u + 2) = −2/u。分离变量并积分得 u du = −2 dx ⇒ u²/2 = −2x + C₁，同乘 2 并移项整理成隐式通解 (2x − y)² + 4x = C（C = 2C₁ ∈ ℝ）。结合原方程 2x − y ≠ 0 的要求，(2x − y)² = C − 4x 仅能在严格小于端点 x = C/4 的开区间 (−∞, C/4) 上定义为经典光滑解：当 u = 2x − y > 0 时显式分支为 y = 2x − √(C − 4x)，当 u < 0 时为 y = 2x + √(C − 4x)；至排除端点 x = C/4 时两支会合且斜率趋于无穷（竖直切线）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-7-2-1",
+          "goal": "第一步：由 u = 2x − y 稳住求导符号 du/dx = 2 − y' = −2/u，积出 (2x − y)² + 4x = C",
+          "plain": "这类题一半错解都栽在求导的一刹那：看到 u = 2x − y 就习惯性写 u' = y' − 2，直接跟后面的 +2 撞不出相消还反了号！瞪大眼睛看紧：u 是 2x 减 y，所以 du/dx 等于 2 减 dy/dx！代进去 2 − (2/u + 2) = −2/u，一分离得出 u²/2 = −2x + C₁，挪成 (2x − y)² + 4x = C！",
+          "formula": "\\begin{gathered}u'=2-y'\\\\[4pt]=2-\\left(\\frac{2}{u}+2\\right)=-\\frac{2}{u}\\\\[4pt]\\implies u\\,du=-2\\,dx\\\\[4pt]\\implies (2x-y)^2+4x=C\\end{gathered}",
+          "detail": "对 (2x − y)² + 4x = C 两边隐函数求导瞬间复查：2(2x − y)(2 − y') + 4 = 0 ⇒ 2 − y' = −2/(2x − y) ⇒ y' = 2 + 2/(2x − y)，丝毫无误。",
+          "check": {
+            "prompt": "用变量代换 u = 2x − y 求解 dy/dx = 2/(2x − y) + 2，下列推导与积分通解完全正确的是？",
+            "choices": [
+              "求导得 u' = y' − 2 = 2/u，分离积分并整理得 (2x − y)² − 4x = C",
+              "求导得 u' = 2 − y' = −2/u，分离积分得 u²/2 = −2x + C₁，整理得 (2x − y)² + 4x = C",
+              "先直接分离得 (2x − y)dy = (2 + 4x − 2y)dx 并按线性积分"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把 u = 2x − y 对 x 求导时颠倒了正负号！因为 y 前是减号，所以 u' = 2 − y' 而非 y' − 2，造成 +4x 错变成了 −4x。",
+              "找对了！严格抓牢 u' = 2 − y' 的减号，进而稳稳得出正确的 +4x 抛物关系。",
+              "方程展开为非线性 xy 耦合结构，既非线性也未分离，必须依靠线性差值整体替换 u = 2x − y 才能分离变量。"
+            ],
+            "prerequisite": "分别对 (2x − y)² + 4x = C 和 (2x − y)² − 4x = C 求导反解 dy/dx 对比。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-2-2",
+          "goal": "第二步：从 (2x − y)² = C − 4x 识别 (−∞, C/4) 开域双分支与端点竖直切线",
+          "plain": "算完 (2x − y)² + 4x = C 别停笔——把 y 显式解出来看：2x − y = ±√(C − 4x) 决定了每个常数 C 都必须在 x < C/4 的左开区间上才能存在（绝对不能包含 x = C/4，因为在这一点 2x − y = 0 导致原方程分母爆炸且切线竖起！）。靠初值的 2x₀ − y₀ 符号正负就能精准拍板选中究竟取哪一条根号分支！",
+          "formula": "\\begin{gathered}2x-y=\\pm\\sqrt{C-4x}\\\\[4pt](x<C/4,\\;2x-y\\ne 0)\\\\[4pt]y=2x\\mp\\sqrt{C-4x}\\end{gathered}",
+          "detail": "注意因为 2x − y ≠ 0，直线 y = 2x 本身既非可导解也不是光滑分支的一员，只充当分界点 x = C/4 上的奇异竖直切点轨迹。",
+          "check": {
+            "prompt": "对于通解 (2x − y)² + 4x = C（其中 2x − y ≠ 0），关于显式分支与最大存在区间的分析正确的是？",
+            "choices": [
+              "任给实数 C，两个显式分支 y = 2x ± √(C − 4x) 皆在开区间 (−∞, C/4) 上分别光滑（端点 C/4 因 2x − y = 0 竖直切线除外）",
+              "任何曲线都定义在全实轴 (−∞, +∞) 上，当 4x > C 时直接取虚根对应复分支",
+              "y = 2x 是原方程一条特殊光滑的常数类直线解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！既定出受根号及分母约束的最大开区间 (−∞, C/4)，又分清对应 u > 0 与 u < 0 的两条独立光滑分支。",
+              "实值微分方程的解要求 C − 4x ≥ 0，更由于原方程分母 2x − y ≠ 0 连等号端点 x = C/4 都必须剔除，右方 x > C/4 处无实曲线存在。",
+              "若把 y = 2x 代进原方程右端，分母 2x − y 直接归零无意义，直线 y = 2x 上根本没有经典导数定义。"
+            ],
+            "prerequisite": "求解 C − 4x > 0 的 x 范围，并把 x = C/4 代入 y = 2x ± √(C − 4x) 检查斜率 y'。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-2-3",
+          "goal": "第三步：微调为 u = 6x − y 与初值 y(0) = −5，凭 u(0) > 0 选中唯一分支迁移求 y(2)",
+          "plain": "换成 6x − y 的迁移初值大题考验选支功夫：y' = 4/(6x − y) + 6，初值 y(0) = −5。令 u = 6x − y 算出 u' = 6 − y' = −4/u，积出 (6x − y)² + 8x = C；代入 x = 0, y = −5 定出 C = 25 且算得 u(0) = 0 − (−5) = +5 > 0——于是整条分支恒保 6x − y = +√(25 − 8x) > 0（选减根号支 y = 6x − √(25 − 8x)！）。在区间 (−∞, 25/8) 内取点 x = 2 轻松出正整数！",
+          "formula": "\\begin{gathered}u=6x-y,\\;u'=-\\frac{4}{u}\\\\[4pt]\\implies(6x-y)^2+8x=C\\\\[4pt]u(0)=5>0\\implies C=25\\\\[4pt]y=6x-\\sqrt{25-8x}\\\\[4pt](x<\\tfrac{25}{8})\\end{gathered}",
+          "detail": "在最大开区间 (−∞, 25/8) 内 u(x) = √(25 − 8x) 严格为正，目标点 x = 2 < 3.125 远离右端点奇异竖直切线。",
+          "transfer": {
+            "prompt": "迁移练习：利用线性差值代换求解下列初值问题（在含初值的唯一光滑分支上），并计算 y(2)：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}=\\frac{4}{6x-y}+6\\\\[4pt]y(0)=-5,\\quad y(2)=?\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "大小对上了，但符号反了！由 u(0) = 6(0) − (−5) > 0 锁定 6x − y 取算术正平方根分支，故 y(2) 等于正数 12 减去更小的正平方根，结果必定严格大于零。",
+            "remediation": "令 u = 6x − y 并记住 du/dx = 6 − dy/dx = −4/u（保持减号！）；分离 u du = −4 dx 积出 (6x − y)² + 8x = C 后，先由 u(0) = 0 − (−5) = +5 > 0 同时定出常数 C 与正分支符号 6x − y = +√(C − 8x)（防选错成加根号支！），最后代入 x = 2 求解即可。",
+            "solution": "\\begin{gathered}u=6x-y,\\;u\\,du=-4\\,dx\\\\[4pt]\\implies u^2=25-8x\\\\[4pt]u(0)=5>0\\\\[4pt]\\implies u=+\\sqrt{25-8x}\\\\[4pt]y=6x-\\sqrt{25-8x}\\\\[4pt]y(2)=12-\\sqrt{25-16}=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-7-3",
@@ -14321,7 +15068,101 @@
       "解出 u = e^(Cx²)，回代得通解 y = e^(Cx²)/x。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "product",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别左端 xy' + y = (xy)'，令 u = xy > 0 化为可分离方程 u' = (2u ln u)/x",
+        "text": "盯住等号左边 xy' + y——它正好就是乘积 (xy)' 的全导数！把整体 u = xy（题目限定 x > 0, y > 0，故 u > 0）代进左右两端，右边 2y ln(xy) 利用 y = u/x 恰好变成 (2u ln u)/x，瞬间露出可分离变量面孔 du/(u ln u) = (2/x)dx！",
+        "formula": "\\begin{gathered}u=xy>0\\;(x>0,y>0)\\\\[4pt]u'=xy'+y=2\\frac{u}{x}\\ln u\\\\[4pt]\\frac{du}{u\\ln u}=\\frac{2\\,dx}{x}\\;(u\\ne 1)\\end{gathered}"
+      },
+      {
+        "change": "由 ln|ln u| = 2 ln x + C₁ 务必把系数 2 放到 x 的幂上成 ln(x²)，防写成 C²x",
+        "text": "积左端借 d(ln u) = du/u 得 ln|ln u|，右端是 2 ln x + ln|C|（x > 0）。最常出现的代数学错误紧接着发生：2 ln x 等于 ln(x²) 而绝非跟常数合写成 ln(C²x)！两边去对数得 ln u = C x²（同时原本分离时被除掉的常解 u ≡ 1 即 y = 1/x 也顺手收回于 C = 0！）。",
+        "formula": "\\begin{gathered}\\ln|\\ln u|=2\\ln x+\\ln|C|\\\\[4pt]\\implies|\\ln u|=|C|x^2\\\\[4pt]\\ln u=Cx^2\\;(C\\in\\mathbb{R})\\end{gathered}"
+      },
+      {
+        "change": "写全通解 y = e^(Cx²)/x（x > 0, C ∈ ℝ），明确 C = 0 收编 y = 1/x 奇异线",
+        "text": "由 ln u = Cx² 取指数得 xy = e^(Cx²)，最终在 (0, +∞) 上写成 y = e^(Cx²)/x（C ∈ ℝ，处处正且全域光滑！）。注意检验过被分离除零排除掉的特殊点 ln u = 0（即 y = 1/x），它恰好就是让 C = 0 取出来的那条光滑曲线！",
+        "formula": "\\begin{gathered}xy=e^{Cx^2}\\\\[4pt]\\implies y=\\frac{e^{Cx^2}}{x}\\;(x>0)\\\\[4pt](C=0\\text{ 收含 }y=1/x)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在乘积对数方程 xy' + y = 2y ln(xy)（x > 0, y > 0）中识破 xy' + y = (xy)' 结构，以 u = xy 化为 du/(u ln u) = 2 dx / x 后精准完成嵌套对数换算 ln|ln u| = ln(|C|x²)（严防把 2 ln x 错合成 x），收回 C = 0 分支 y = 1/x 并得出 x > 0 上的正全域通解 e^(Cx²)/x。",
+      "prerequisites": [
+        "敏锐识别 xy' + y = (xy)' 乘积结构并用 u = xy 将方程降为可分离形式",
+        "熟练完成嵌套对数方程 ln|ln u| = 2 ln x + ln|C| 的幂次合并 ln(|C|x²) 与两次去对数"
+      ],
+      "strategy": "separable-product-uxy-nested-log-jc935-7-4-7-3",
+      "solution": "\\begin{gathered}u=xy>0\\;(x>0,y>0)\\\\[4pt]u'=\\frac{2u\\ln u}{x}\\\\[4pt]\\frac{du}{u\\ln u}=\\frac{2\\,dx}{x}\\\\[4pt]\\ln|\\ln u|=2\\ln x+C_1\\\\[4pt]\\ln u=Cx^2\\\\[4pt]y=\\frac{e^{Cx^2}}{x}\\;(C\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "在限定区域 x > 0, y > 0 上设 u = xy > 0，则左端 xy' + y 恰好为 u'，右端 2y ln(xy) = (2u ln u)/x，故方程变为 u' = (2u ln u)/x。分离前检查零点：u ≡ 1（即 ln u = 0, y = 1/x）直接满足方程两边均为 0。当 u ≠ 1 时分离变量得 du/(u ln u) = (2/x)dx，借 d(ln u) = du/u 积分得 ln|ln u| = 2 ln x + C₁ = ln(x²) + C₁（注意 2 必须升为 x 的指数，而非加在常数上）。去绝对值与外层对数整理为 ln u = C x²（同时令 C = 0 无缝包含 y = 1/x），再取一次指数得 xy = e^(Cx²)，即在第一象限（x > 0）全域光滑的正通解 y = e^(Cx²)/x（C ∈ ℝ，无丢失解）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-7-3-1",
+          "goal": "第一步：识别 (xy)' = xy' + y 并积分嵌套对数，严防 2 ln x 幂次挂错",
+          "plain": "右端明晃晃挂着 ln(xy)，左端恰如其分给出 xy' + y = (xy)'——二话不说设 u = xy！分离后得到最考对数基本功的一步：du/(u ln u) = 2 dx / x 积出 ln|ln u| = 2 ln x + C₁！千万稳住：2 ln x 翻成 ln(x²)，和 ln|C| 相加合并成 ln(|C|x²)，绝对不是把 2 放在 C 头上或者忘平方 x！",
+          "formula": "\\begin{gathered}u'=\\frac{2u\\ln u}{x}\\\\[4pt]\\ln|\\ln u|=2\\ln x+\\ln|C|\\\\[4pt]\\implies|\\ln u|=|C|x^2\\end{gathered}",
+          "detail": "因题目规定 x > 0, y > 0，故 u = xy > 0 且 x 不变号，取对数 ln u 始终实定义良好；另外 u ≡ 1（即 y = 1/x）作为分离除零解随后由 C = 0 收编。",
+          "check": {
+            "prompt": "对方程 xy' + y = 2y ln(xy)（x > 0, y > 0）设 u = xy 并积分化简，下列完全正确的是？",
+            "choices": [
+              "积出 ln|ln u| = 2 ln x + C₁ 后直接消对数误写成 u = C x²",
+              "右端合并时写成 ln(x + C²) 得通解 y = (e^(C²x))/x",
+              "化为 du/(u ln u) = (2/x)dx，积出 ln|ln u| = ln(x²) + ln|C|，故 ln u = Cx²（含 C = 0 对应 y = 1/x）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "左端是两层嵌套的“对数的对数” ln|ln u|！去掉外层那一个 ln 只会把内层 ln u 露出来，变成 ln u = Cx²，还必须再取一次指数 e^(·) 才能解出 u！",
+              "2 ln x = ln(x²)，在乘以绝对值常数 |C| 时 x 自己必须平方（Cx²），幂次 2 绝不会跑到 C 上或只剩一次方的 x。",
+              "找对了！嵌套积分精确无误，把系数 2 放进 x 的平方幂次，并严谨归并了 C = 0 常解分支 y = 1/x。"
+            ],
+            "prerequisite": "分两步逐层去掉 ln|ln u| = ln(|C|x²) 的外层对数与内层对数。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-3-2",
+          "goal": "第二步：两次取指数写全 y = e^(Cx²)/x，核对 x > 0 全域成立与 C = 0 退化曲线",
+          "plain": "得到 ln u = Cx² 再剥掉第二层对数得 u = e^(Cx²)，最终回代 u = xy 除以正数 x，写得干干净净：y = e^(Cx²)/x（x > 0, C ∈ ℝ）。令 C = 0 瞄一眼，分分钟跳出双曲线 y = 1/x——正好就是原本分离变量时除以 ln u 被踢出局的那条曲线！整条第一象限解族一张网全部兜齐！",
+          "formula": "\\begin{gathered}u=xy=e^{Cx^2}\\\\[4pt]\\implies y=\\frac{e^{Cx^2}}{x}\\;(x>0)\\\\[4pt](C\\in\\mathbb{R},\\;C=0\\text{ 得 }1/x)\\end{gathered}",
+          "detail": "直接求导验算：x(−e^(Cx²)/x² + 2C x e^(Cx²)/x) + e^(Cx²)/x = 2Cx e^(Cx²) = 2(e^(Cx²)/x)(Cx²) = 2y ln(xy)，完美相符。",
+          "check": {
+            "prompt": "关于通解 y = e^(Cx²)/x 在题目域 x > 0, y > 0 上的性质与解的完备性，判断正确的是？",
+            "choices": [
+              "因分离变量时曾除以 ln(xy)，直线（曲线）y = 1/x 被永久丢失，绝对不在通解之内",
+              "通解 y = e^(Cx²)/x 对任一实数 C 都在 (0, +∞) 上光滑且严格为正；其中 C = 0 恰好给出被除法排除过的 y = 1/x",
+              "因为包含指数 e^(Cx²)，当 C > 0 时存在实数 x 使 y ≤ 0 而越出第一象限"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在合并自由常数 |ln u| = |C|x² 并让任意常数 C 取遍全体实数 ℝ（包含 0！）之后，令 C = 0 立刻得出 ln u = 0 ⇒ y = 1/x，反而正好完美收编回通解家族！",
+              "对！确认全正全域性质，并清晰指出 C = 0 正好收回 y = 1/x。",
+              "不论 C 为正或负，实数指数函数 e^(Cx²) > 0 始终严格为正，除以正数 x > 0 后 y(x) 永远乖乖留在第一象限内。"
+            ],
+            "prerequisite": "检验 C = 0 时 y = e^(Cx²)/x 的取值，并代入 x y' + y = 2y ln(xy) 核对。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-3-3",
+          "goal": "第三步：系数 2 升为 3 且加初值 y(1) = e²，在第一象限迁移求 ln(2y(2))",
+          "plain": "换成系数 3 顺一遍完全相同的嵌套思路：xy' + y = 3y ln(xy)（x > 0, y > 0），初值 y(1) = e²。照旧设 u = xy 得 u' = (3u ln u)/x，积分 ln|ln u| = 3 ln x + ln|C| 把 3 变成 x 的立方推出 ln u = Cx³！代入 x = 1, y = e² 算出 u(1) = e² ⇒ ln u(1) = 2 定出 C，再令 x = 2 后取对数算出干净整值！",
+          "formula": "\\begin{gathered}u'=\\frac{3u\\ln u}{x}\\\\[4pt]\\implies\\ln|\\ln u|=\\ln(|C|x^3)\\\\[4pt]y=\\frac{e^{Cx^3}}{x}\\\\[4pt]y(1)=e^2\\implies C=2\\end{gathered}",
+          "detail": "因 x > 0 且 y > 0 上初值解 y(x) = e^(2x³)/x 光滑存在，乘以 x = 2 恰把分母 2 约掉直接露出指数幂值。",
+          "transfer": {
+            "prompt": "迁移练习：利用代换 u = xy 在第一象限内求解下列初值问题，并计算 ln(2y(2))：",
+            "promptFormula": "\\begin{gathered}xy'+y=3y\\ln(xy)\\\\[4pt]x>0,\\;y>0,\\;y(1)=e^2\\\\[4pt]\\ln(2y(2))=?\\end{gathered}",
+            "answer": 16,
+            "signFeedback": "大小算对了，但符号反了！由初值 y(1) = e² 算出的正指数系数使乘积 xy = e^(2x³) 在 x = 2 > 1 处严格大于 1，故其自然对数必定严格为正数。",
+            "remediation": "设 u = xy 后利用 xy' + y = u' 化为 du/(u ln u) = (3/x)dx；注意将右端积分 3 ln x 化为 ln(x³) 得嵌套关系 ln u = Cx³，回代 u = xy 后先代入 x = 1, u = e² 定出积分常数 C，再令 x = 2 乘 2 消分母后求对数即可。",
+            "solution": "\\begin{gathered}\\frac{du}{u\\ln u}=\\frac{3\\,dx}{x}\\\\[4pt]\\implies\\ln u=Cx^3\\\\[4pt]u(1)=e^2\\implies C=2\\\\[4pt]y(2)=\\frac{e^{16}}{2}\\\\[4pt]\\implies\\ln(2y(2))=16\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-7-4",
@@ -14347,7 +15188,100 @@
       "积分得 −1/u = x + C，回代得通解 y = −1 − cos x − 1/(x + C)。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power",
+      "diff-cos"
+    ],
+    "guidedHints": [
+      {
+        "change": "按 y 配成完全平方 (y + cos x + 1)²，惊奇发现余项正好只多 +sin x",
+        "text": "右端看起来像一串杂乱无章的三角多项式大杂烩，其实全是一张“伪装网”！盯着前三项 y² + 2(cos x + 1)y + (cos x + 1)² 一合并，cos²x + 2 cos x + 1 正好全收进了完全平方里，剩下孤零零的尾巴正是 +sin x！",
+        "formula": "\\begin{gathered}(\\cos x+1)^2\\\\[4pt]=\\cos^2x+2\\cos x+1\\\\[4pt]\\implies y'=\\\\[4pt](y+\\cos x+1)^2+\\sin x\\end{gathered}"
+      },
+      {
+        "change": "令 u = y + cos x + 1 求导得 u' = y' − sin x = u²（借 (cos x)' = −sin x 消去！）",
+        "text": "这 +sin x 绝非凑巧！令 u = y + cos x + 1 求一次导数（稳住 (cos x)' = −sin x 这个负号！）：du/dx = y' − sin x！把 y' = u² + sin x 代进去，一加一减把 +sin x 瞬间蒸发干干净净，竟然缩成极简方程 u' = u²！",
+        "formula": "\\begin{gathered}u=y+\\cos x+1\\\\[4pt]u'=y'-\\sin x=u^2\\end{gathered}"
+      },
+      {
+        "change": "分离 u' = u² 时务必保留被除丢的全域特解 u ≡ 0（即 y = −1 − cos x）",
+        "text": "除法警戒线！由 u' = u² 分离成 u⁻² du = dx 时直接除了 u²，务必立刻单独写下被排出的解：u ≡ 0 对应光滑函数 y = −1 − cos x（在全实轴 ℝ 上全域成立，绝对不能从有限常数 C 取到！）。其余 u ≠ 0 积分 −1/u = x + C，各在 (−∞, −C) 或 (−C, +∞) 得 y = −1 − cos x − 1/(x + C)。",
+        "formula": "\\begin{gathered}u\\equiv 0\\;(\\text{全局解}):\\\\[4pt]y=-1-\\cos x\\\\[4pt]u\\ne 0:\\;y=-1-\\cos x\\\\[4pt]-\\frac{1}{x+C}\\;(x\\ne -C)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在黎卡提特例 y' = y² + 2(cos x + 1)y + cos²x + 2 cos x + sin x + 1 中先对 y 配完全平方露出 (y + cos x + 1)² + sin x，再利用 (cos x)' = −sin x 借 u = y + cos x + 1 化为极简 u' = u²，同时严守除法禁区补齐全域丢失特解 y = −1 − cos x 与分段有极点通解。",
+      "prerequisites": [
+        "对二次三项式 y² + 2(cos x + 1)y + cos²x + 2 cos x + 1 完成关于 y 的配方法",
+        "利用 (cos x)' = −sin x 消项化为可分离方程 u' = u² 并检查丢失零解 u ≡ 0"
+      ],
+      "strategy": "separable-riccati-complete-square-trig-jc935-7-4-7-4",
+      "solution": "\\begin{gathered}y'=(y+\\cos x+1)^2+\\sin x\\\\[4pt]u=y+\\cos x+1\\\\[4pt]u'=y'-\\sin x=u^2\\\\[4pt]-\\frac{1}{u}=x+C\\;(u\\ne 0)\\\\[4pt]y=-1-\\cos x-\\frac{1}{x+C}\\\\[4pt]\\text{另含 }y=-1-\\cos x\\;(\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "首先按未知函数 y 把右端前几项配成完全平方：(cos x + 1)² = cos²x + 2 cos x + 1，于是方程改写为 dy/dx = (y + cos x + 1)² + sin x。令整体变量 u = y + cos x + 1，求导（牢记 (cos x)' = −sin x）得 du/dx = y' − sin x，代回即消去 sin x 简化为最简单的可分离变量方程 du/dx = u²。分离变量前检查零解：u ≡ 0（即 y = −1 − cos x，代回原式成立且在全实轴 ℝ 上全域光滑）是被除以 u² 排除的丢失解，且无法由有限常数 C 给出。当 u ≠ 0 时分离积分得 u⁻² du = dx ⇒ −1/u = x + C，回代得分段通解 y = −1 − cos x − 1/(x + C)（各于极点 x = −C 两侧开区间 (−∞, −C) 与 (−C, +∞) 内光滑）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-7-4-1",
+          "goal": "第一步：识别配方结构 (y + cos x + 1)² + sin x，借 (cos x)' = −sin x 化为 u' = u²",
+          "plain": "长相越骇人的综合题越有“纸老虎”暗道：把所有跟 y 有关的和纯 cos 常数项凑成完全平方 (y + cos x + 1)²，居然把原右端五项吞掉四个只剩孤独的 +sin x！紧接着一设 u = y + cos x + 1 求导（千万稳住 (cos x)' = −sin x 别写反成 +sin x！），直接把原方程的 +sin x 连根抵消，化出 u' = u²！",
+          "formula": "\\begin{gathered}y'=(y+\\cos x+1)^2+\\sin x\\\\[4pt]u=y+\\cos x+1\\\\[4pt]\\implies u'=y'-\\sin x=u^2\\end{gathered}",
+          "detail": "若是考场误把 (cos x)' 算成 +sin x，就会得到 u' = u² + 2 sin x 彻底无法继续分离，立刻反向提示符号算错了。",
+          "check": {
+            "prompt": "化简 y' = y² + 2(cos x + 1)y + cos²x + 2 cos x + sin x + 1 时，下列配方与换元完全正确的是？",
+            "choices": [
+              "右端配为 (y + cos x + 1)² + sin x；令 u = y + cos x + 1 并借 (cos x)' = −sin x 得 u' = u²",
+              "令 u = y + cos x + 1 后求导得 u' = y' + sin x = u² + 2 sin x",
+              "右端配为 (y + cos x)² + 2 cos x + sin x + 1，无法消去 y"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！一把吞掉四个项完成平方，再用正确的负号求导精准抵消 sin x。",
+              "把 (cos x)' 错当成 +sin x 了！余弦的导数自带负号 −sin x，所以 du/dx = y' − sin x 才会恰好跟 y' 中的 +sin x 抵消为 0。",
+              "把 2(cos x + 1)y 中的 +2y 丢在括号外面了！必须连同 1 一齐放进 (y + cos x + 1)² 里才能同时吸光 2y + 2 cos x + 1。"
+            ],
+            "prerequisite": "展开 (y + cos x + 1)² 与求 d(y + cos x + 1)/dx 核对每一项。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-4-2",
+          "goal": "第二步：解 u' = u² 并补齐丢失全域特解 y = −1 − cos x 与分段极点域",
+          "plain": "别因为 u' = u² 太眼熟就随手一划直接分掉 u²——请永远大喊一句“除以 u² 前先查 u ≡ 0”！果然抓到宝：u ≡ 0 就是全局都在实轴 ℝ 上乖乖成立的特殊正余弦解 y = −1 − cos x，而从积分式 −1/u = x + C 写出来的 y = −1 − cos x − 1/(x + C)（只在 x ≠ −C 两段各有成立）无论取任何有限常数 C 都变不出它来！",
+          "formula": "\\begin{gathered}y=-1-\\cos x\\\\[4pt]-\\frac{1}{x+C}\\;(x\\ne -C)\\\\[4pt]\\text{丢失全局解:}\\\\[4pt]y=-1-\\cos x\\;(x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "当 C → ±∞ 时分式 −1/(x + C) → 0 渐近靠近这条遗失特解；而任意有限常数 C 在 x = −C 处总有单极点竖直渐近线，将曲线切为左右互不相通两半。",
+          "check": {
+            "prompt": "积分 u' = u² 并回代得到原黎卡提方程的完整解结构与存在域特征，完全正确的是？",
+            "choices": [
+              "积分得 y = −1 − cos x + 1/(x + C)，在含 x = −C 处连续可导",
+              "因 u² = 0 只对应孤立点，原方程没有其他不被通解分式包含的特解",
+              "分段通解为 y = −1 − cos x − 1/(x + C)（在 (−∞, −C) 与 (−C, +∞) 独立）；另含不被有限 C 涵盖的全局解 y = −1 − cos x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "第一，∫u⁻² du = −1/u（负号丢了！）；第二，分母 x + C 在 x = −C 处归零发散至无穷大，不可能连续！",
+              "u ≡ 0 是整个区间（乃至全实轴 ℝ）上的完整常函数解，把它代入原方程右端只剩 sin x 恰好匹配 (−1 − cos x)' = +sin x，绝不可丢！",
+              "找对了！负号积分精准、极点区间严明，且牢牢补回除以 u² 时丢失的全域光滑解 y = −1 − cos x。"
+            ],
+            "prerequisite": "将 y = −1 − cos x 直接代入原方程左右两端验算是否恒等。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-4-3",
+          "goal": "第三步：改作频角 πx 并配初值 y(0) = −2，在 (−1, +∞) 上迁移算 y(1)",
+          "plain": "自己独自化简并解一题带初值的小变体：y' = y² + 2y cos(πx) + cos²(πx) + π sin(πx)，初值 y(0) = −2。照例把前三项合并成完全平方 (y + cos(πx))²，设 u = y + cos(πx) 一求导（(cos πx)' = −π sin(πx)！）瞬间又化成 u' = u²！检查初值 u(0) = −2 + 1 = −1 ≠ 0（不在丢失分支上），定出 (−1, +∞) 特解后算出 y(1)！",
+          "formula": "\\begin{gathered}u=y+\\cos(\\pi x)\\\\[4pt]u'=y'-\\pi\\sin(\\pi x)=u^2\\\\[4pt]u(0)=-1\\implies-\\frac{1}{u}=x+1\\\\[4pt]y=-\\cos(\\pi x)-\\frac{1}{x+1}\\end{gathered}",
+          "detail": "因 x₀ = 0 对应的极点在 x = −1，故初值分支最大存在开区间为 (−1, +∞)，包含目标点 x = 1。",
+          "transfer": {
+            "prompt": "迁移练习：先配方化简再在含初值的最大存在区间上求解下列黎卡提初值问题，并计算 y(1)：",
+            "promptFormula": "\\begin{gathered}y'=y^2+2y\\cos(\\pi x)\\\\[4pt]+\\cos^2(\\pi x)+\\pi\\sin(\\pi x)\\\\[4pt]y(0)=-2,\\quad y(1)=?\\end{gathered}",
+            "answer": 0.5,
+            "signFeedback": "大小对了，但符号反了！当 x = 1 时 −cos π 取值为 +1，而极点右侧修正项 −1/(x + 1) 的绝对值严格小于 1，两者相加必为严格正数。",
+            "remediation": "先把右端前几项配成完全平方 (y + cos(πx))² + π sin(πx)，随后令 u = y + cos(πx) 并利用链式求导 (cos(πx))' = −π sin(πx) 化为可分离方程 u' = u²；积出 −1/u = x + C 后务必先用 x = 0, y = −2 算出 u(0) = −1 进而定出常数 C，最后代入 x = 1（记住还有外部的 −cos(πx)！）计算即可。",
+            "solution": "\\begin{gathered}u=y+\\cos(\\pi x),\\;u'=u^2\\\\[4pt]u(0)=-2+1=-1\\implies C=1\\\\[4pt]u=-\\frac{1}{x+1}\\\\[4pt]y(1)=-\\cos\\pi-\\frac{1}{2}=0.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-7-5",
@@ -14373,7 +15307,101 @@
       "回代 u = xy 并化简得通解 2x²y² ln|y| − 4xy − 1 = Cx²y²。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "quotient",
+      "integral-power",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "由 u = xy 展开并合并 dx 系数：u(2u + 1) − u(1 + 2u + u²) 恰好消成 −u³",
+        "text": "这正好是前文第 6 题代换定理的实战！记 u = xy（x ≠ 0），y = u/x 得 dy = (x du − u dx)/x²。先乘 x 后把所有 xy 换作 u：dx 系数里 2u² + u 减去 u + 2u² + u³ 消得一干二净只剩 −u³！立刻分离成 [(1 + 2u + u²)/u³]du = dx/x（x ≠ 0, u ≠ 0）！",
+        "formula": "\\begin{gathered}u=xy,\\;dy=\\frac{x\\,du-u\\,dx}{x^2}\\\\[4pt]-u^3\\,dx+x(1+u)^2du=0\\\\[4pt]\\frac{(1+u)^2}{u^3}\\,du=\\frac{dx}{x}\\end{gathered}"
+      },
+      {
+        "change": "展开 (1 + u)² 逐项积得 −1/(2u²) − 2/u + ln|u|，再合 ln|u| − ln|x| = ln|y|",
+        "text": "用完全平方展开 (1 + u)² = 1 + 2u + u²，拆开除以 u³ 变成三项最友好的幂次 u⁻³ + 2u⁻² + u⁻¹！积分得 −1/(2u²) − 2/u + ln|u| = ln|x| + C₁。把右端 ln|x| 搬过来利用 ln|u| − ln|x| = ln|xy/x| = ln|y| 一合并，整个表达式立刻化简清爽！",
+        "formula": "\\begin{gathered}(u^{-3}+2u^{-2}+u^{-1})\\,du\\\\[4pt]=\\frac{dx}{x}\\\\[4pt]-\\frac{1}{2u^2}-\\frac{2}{u}+\\ln|u|\\\\[4pt]=\\ln|x|+C_1\\\\[4pt]\\ln|y|-\\frac{2}{xy}\\\\[4pt]-\\frac{1}{2x^2y^2}=C_1\\end{gathered}"
+      },
+      {
+        "change": "通乘 2x²y² 写为 2x²y² ln|y| − 4xy − 1 = Cx²y²，补齐丢失坐标轴 x ≡ 0 与 y ≡ 0",
+        "text": "乘上 2x²y² 并令 C = 2C₁ 得在各象限（x ≠ 0, y ≠ 0）成立的隐式通解 2x²y² ln|y| − 4xy − 1 = Cx²y²。别忘除掉变量过程失去的坐标轴解：回到原式检查，坐标轴 x ≡ 0（dx = 0）和 y ≡ 0（dy = 0）均直接使原微分形式归零且不在有限 C 家族中；另外若沿 1 + 2xy + x²y² = 0（即 xy = −1）与轴外，则呈现竖直 y(x) 切线（dx/dy = 0）。",
+        "formula": "\\begin{gathered}2x^2y^2\\ln|y|-4xy-1\\\\[4pt]=Cx^2y^2\\\\[4pt](x\\ne 0,\\;y\\ne 0)\\\\[4pt]\\text{丢失轴解: }x\\equiv 0,\\;y\\equiv 0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将乘积型一般代换 u = xy 运用于复杂方程 y(2xy + 1)dx + x(1 + 2xy + x²y²)dy = 0，准确计算商微分抵消得 (1 + u)²du/u³ = dx/x、正确展开 (1 + u)² 并合并对数 ln|u| − ln|x| = ln|y|，且不遗漏原式丢掉的坐标轴解 x ≡ 0 与 y ≡ 0。",
+      "prerequisites": [
+        "运用 u = xy 及 dy = (x du − u dx)/x² 化简抵消 dx 系数",
+        "多项式逐项幂积分与对数性质 ln|xy| − ln|x| = ln|y|（各象限 x ≠ 0, y ≠ 0）"
+      ],
+      "strategy": "separable-uxy-polynomial-over-u3-log-y-jc935-7-4-7-5",
+      "solution": "\\begin{gathered}u=xy\\implies\\frac{(1+u)^2}{u^3}\\,du=\\frac{dx}{x}\\\\[4pt](u^{-3}+2u^{-2}+u^{-1})\\,du\\\\[4pt]=\\frac{dx}{x}\\\\[4pt]-\\frac{1}{2u^2}-\\frac{2}{u}+\\ln|u|\\\\[4pt]=\\ln|x|+C_1\\\\[4pt]2x^2y^2\\ln|y|-4xy-1\\\\[4pt]=Cx^2y^2\\\\[4pt](\\text{原式另含 }x\\equiv 0,\\;y\\equiv 0)\\end{gathered}",
+      "solutionExplanation": "在各不含坐标轴的象限（x ≠ 0, y ≠ 0）中，令 u = xy 并用 y = u/x, dy = (x du − u dx)/x²。将原方程乘以 x 代入得 u(2u + 1)dx + (1 + 2u + u²)(x du − u dx) = 0；展开 dx 项见 2u² + u − u − 2u² − u³ 恰好抵消至仅剩 −u³ dx，于是分离变量为 [(1 + u)²/u³]du = dx/x。将分子展开成 (1 + 2u + u²)/u³ = u⁻³ + 2u⁻² + u⁻¹ 逐项积分得 −1/(2u²) − 2/u + ln|u| = ln|x| + C₁。利用 ln|u| − ln|x| = ln|xy/x| = ln|y|，两边乘以 2x²y² 并令 C = 2C₁ 得隐式通解 2x²y² ln|y| − 4xy − 1 = Cx²y²（各象限独立取 C）。最后补齐分离过程除零丢掉的曲线：回到原微分形式检查可知，坐标轴 x ≡ 0 和 y ≡ 0 均为不被有限常数 C 涵盖的真解（沿双曲线 xy = −1 上 dx/dy = 0 则呈 y(x) 竖直切线）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-7-5-1",
+          "goal": "第一步：由 u = xy 展开抵消至 −u³ dx + x(1 + u)² du = 0，拆幂逐项积分",
+          "plain": "乘积代换威力有多强，算到 dx 系数那步你就服了：把 u(2u + 1) − u(1 + 2u + u²) 一减，一次项 u 和二次项 2u² 同时对消只留单孤孤一个 −u³！随即把完全平方 (1 + u)² = 1 + 2u + u²（中间那个 2u 千万别漏！）除以 u³ 拆成 u⁻³ + 2u⁻² + u⁻¹，整道硬题一下子化成了三项纯幂函数积分！",
+          "formula": "\\begin{gathered}u(2u+1)\\\\[4pt]-u(1+2u+u^2)=-u^3\\\\[4pt]\\frac{1+2u+u^2}{u^3}\\,du=\\frac{dx}{x}\\\\[4pt]-\\frac{1}{2u^2}-\\frac{2}{u}+\\ln|u|\\\\[4pt]=\\ln|x|+C_1\\end{gathered}",
+          "detail": "对 −1/(2u²) − 2/u + ln|u| 求导验证：(u⁻³ + 2u⁻² + u⁻¹) = (1 + u)²/u³，指数与负号系数全部准确。",
+          "check": {
+            "prompt": "对方程 y(2xy + 1)dx + x(1 + 2xy + x²y²)dy = 0 作代换 u = xy 化简并分离积分，下列完全正确的是？",
+            "choices": [
+              "错把 (1 + u)² 拆成 u⁻³ + u⁻¹，漏掉中间项 2/u",
+              "dx 项消成 −u³ dx，分离为 (u⁻³ + 2u⁻² + u⁻¹)du = dx/x 并积得 −1/(2u²) − 2/u + ln|u| = ln|x| + C₁",
+              "dx 项合并出 +u³ dx，积分左端所有负号全变为正号"
+            ],
+            "correct": 1,
+            "feedback": [
+              "完全平方展开公式 (1 + u)² = 1 + 2u + u² 漏掉了中间项 2u！少掉它就直接丢失最终结果里的 −4xy 项。",
+              "找对了！中间抵消准确无误，且展开并按幂积分规则保留了准确的系数与负号。",
+              "在 dy = (x du − u dx)/x² 中 u dx 前带着负号，因此 2u² + u 减去 u + 2u² + u³ 得到的是负号 −u³ dx 而非 +u³ dx！"
+            ],
+            "prerequisite": "分步验算 [u(2u + 1) − u(1 + 2u + u²)] 与 (1 + u)² 展开。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-5-2",
+          "goal": "第二步：合并 ln|u| − ln|x| = ln|y| 化简整式，并补回丢失的坐标轴解 x ≡ 0, y ≡ 0",
+          "plain": "好多同学积完 −1/(2u²) − 2/u + ln|u| = ln|x| + C₁ 直接丢在那不管了，其实差半步就能瘦身成绝美形式：把 ln|x| 挪过左边跟 ln|u| 一减，|xy/x| 直接约掉 x 变成极其清爽的 ln|y|！乘上 2x²y² 后写作 2x²y² ln|y| − 4xy − 1 = Cx²y²。别忘提醒自己：刚才分离时除过 xy，原方程下 x ≡ 0 和 y ≡ 0 两条坐标轴本身也是货真价实的丢失解！",
+          "formula": "\\begin{gathered}\\ln|u|-\\ln|x|=\\ln|y|\\\\[4pt]2x^2y^2\\ln|y|-4xy-1\\\\[4pt]=Cx^2y^2\\\\[4pt](\\text{原式另含 }x\\equiv 0,\\;y\\equiv 0)\\end{gathered}",
+          "detail": "另外注意到当 1 + 2xy + x²y² = (1 + xy)² = 0（即双曲线 xy = −1 上）时原式仅剩 y(−1)dx = 0，对应曲线在交点处 y(x) 呈竖直切线；且四象限中常数 C 各自独立。",
+          "check": {
+            "prompt": "化简对数并给出完整通解与丢失解判断时，下列完全正确的是？",
+            "choices": [
+              "令 ln|u| + ln|x| = ln|x²y|，最终写成 2x²y² ln|x²y| − 4xy − 1 = Cx²y²",
+              "因为通解中已经出现 C x²y²，坐标轴 y ≡ 0 代入即可由式子看出是特殊情况 −1 = 0 成立",
+              "由 ln|u| − ln|x| = ln|y| 化简得各象限通解 2x²y² ln|y| − 4xy − 1 = Cx²y²；原方程还包含不被该式给出的坐标轴解 x ≡ 0 与 y ≡ 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把在等号右边的 +ln|x| 移去左边时忘记变负号了！应该是 ln|u| − ln|x| = ln|y| 而非相加！",
+              "把 x = 0 或 y = 0 代进 2x²y² ln|y| − 4xy − 1 = Cx²y² 会直接算出荒谬的 −1 = 0！正因为如此才必须明确把坐标轴 x ≡ 0 与 y ≡ 0 作为被除法丢掉的独立常解单列补充。",
+              "对！对数消元精准化出 ln|y|，且敏锐看穿 −1 = 0 矛盾证实了坐标轴作为丢失解的必要性。"
+            ],
+            "prerequisite": "分别代入 y = 0（dy = 0）进原方程和 2x²y² ln|y| − 4xy − 1 = Cx²y² 对比。"
+          }
+        },
+        {
+          "id": "jc935-7-4-7-5-3",
+          "goal": "第三步：微调多项式因子并用第一象限初值 y(1) = 1，迁移求算 xy = 1/2 处的 ln y",
+          "plain": "换成系数全是 1 的干净变体检验火候：y(xy + 1)dx + x(1 + xy + x²y²)dy = 0（x > 0, y > 0），过点 (1, 1)。一样令 u = xy，这回 dx 前系数 [u(u + 1) − u(1 + u + u²)] 正巧仍是 −u³！于是分离化为 (u⁻³ + u⁻² + u⁻¹)du = dx/x（中项系数降为 1！），积分合出 −1/(2u²) − 1/u + ln y = C₁。先代入 (1, 1)（此时 u = 1, ln 1 = 0）定出 C₁，再求曲线到达 xy = 1/2 时的 ln y！",
+          "formula": "\\begin{gathered}u=xy>0\\;(x>0,y>0)\\\\[4pt](u^{-3}+u^{-2}+u^{-1})\\,du\\\\[4pt]=\\frac{dx}{x}\\\\[4pt]-\\frac{1}{2u^2}-\\frac{1}{u}+\\ln y\\\\[4pt]=C_1\\\\[4pt](1,1)\\implies C_1=-\\frac{3}{2}\\end{gathered}",
+          "detail": "因第一象限 x > 0, y > 0 上 1 + u + u² > 0 严格非零，沿唯一曲线在 u = 1/2 处有显式正值 y（由 ln y 唯一确定 y > 1）。",
+          "transfer": {
+            "prompt": "迁移练习：运用乘积代换 u = xy 在第一象限内求解下列初值问题；当点沿着该特解曲线行至满足 xy = 1/2 时，计算 ln y：",
+            "promptFormula": "\\begin{gathered}y(xy+1)\\,dx\\\\[4pt]+x(1+xy+x^2y^2)\\,dy=0\\\\[4pt]x>0,\\;y>0,\\;y(1)=1\\\\[4pt]\\text{当 }xy=\\frac{1}{2}\\text{ 时,}\\;\\ln y=?\\end{gathered}",
+            "answer": 2.5,
+            "signFeedback": "大小算对了，但符号反了！随着乘积 xy 从初值 1 减小到 1/2，两项负幂的减小值必须由 ln y 增大到严格大于零（即 y > 1）来补偿守恒常数。",
+            "remediation": "在 x > 0, y > 0 上设 u = xy 并利用 y = u/x, dy = (x du − u dx)/x² 将 dx 系数抵消成 −u³ dx，从而分离出 (u⁻³ + u⁻² + u⁻¹)du = dx/x；逐项积分并使用 ln u − ln x = ln y 得 −1/(2u²) − 1/u + ln y = C₁，先代入 x = 1, y = 1（即 u = 1, ln 1 = 0）算出常数值，再代入 u = xy = 1/2 反解 ln y 即可。",
+            "solution": "\\begin{gathered}-\\frac{1}{2u^2}-\\frac{1}{u}+\\ln y=C_1\\\\[4pt]y(1)=1\\implies C_1=-\\frac{3}{2}\\\\[4pt]u=\\frac{1}{2}:\\;-4+\\ln y\\\\[4pt]=-\\frac{3}{2}\\\\[4pt]\\implies\\ln y=2.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-8-1",
@@ -14399,7 +15427,100 @@
       "整理并回代 z = 1/y 得通解 1/y = Ce^(-x) − sin x。"
     ],
     "errorLabel": "伯努利方程的线性化",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "bernoulli-substitution",
+      "integrating-factor",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别 y ≡ 0 全局平凡解后，除以 y² 设 z = y⁻¹ 化成线性方程 z' + z = −(cos x + sin x)",
+        "text": "方程右端带有 y² 且左边仅有 y' 与 y，正是 m = 2 的伯努利方程！在动手除以 y² 前请牢记：平凡函数 y ≡ 0 本身是整条实轴 ℝ 上完整解（除以 y² 会丢失，而且有限常数 C 给不出！）。在 y ≠ 0 上设 z = y⁻¹ 得 z' = −y⁻² y'（千万带紧负号！），方程瞬间变线性：z' + z = −(cos x + sin x)！",
+        "formula": "\\begin{gathered}y\\equiv 0\\text{ 为全局常解}\\\\[4pt]z=y^{-1},\\;z'=-y^{-2}y'\\\\[4pt]z'+z=-(\\cos x+\\sin x)\\end{gathered}"
+      },
+      {
+        "change": "乘积分因子 eˣ 识破巧结构 eˣ(cos x + sin x) = (eˣ sin x)'，免去繁琐分部积分",
+        "text": "取标准积分因子 μ(x) = eˣ，方程化为 (zeˣ)' = −eˣ(cos x + sin x)。千万先停手别急着死磕两次分部积分！动笔算一下 (eˣ sin x)' 的乘积导数：它恰好就等于 eˣ sin x + eˣ cos x！所以右端直接就是 −(eˣ sin x)'，一眼瞬间秒出积分 zeˣ = −eˣ sin x + C！",
+        "formula": "\\begin{gathered}(ze^x)'\\\\[4pt]=-e^x(\\cos x+\\sin x)\\\\[4pt]=-(e^x\\sin x)'\\\\[4pt]\\implies ze^x=-e^x\\sin x+C\\end{gathered}"
+      },
+      {
+        "change": "回代 z = 1/y 得 1/y = Ce^(−x) − sin x，明确零分母奇异点间断与独立分段域",
+        "text": "乘回 e^(−x) 并把 z 换回 1/y 得通解 1/y = Ce^(−x) − sin x（或显式 y = 1/(Ce^(−x) − sin x)）。除了牢记单独补齐 y ≡ 0 之外，还须认清每个显式特解只存在于使分母 Ce^(−x) − sin x 不归零的开区间内（一旦分母碰零则函数发生竖直渐近线爆炸间断）。",
+        "formula": "\\begin{gathered}\\frac{1}{y}=Ce^{-x}-\\sin x\\\\[4pt](Ce^{-x}\\ne\\sin x)\\\\[4pt]\\text{另含丢失常解 }y\\equiv 0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 m = 2 的伯努利方程 dy/dx − y = y²(cos x + sin x) 的线性化标准流程：先查明并保留丢失解 y ≡ 0，随后设 z = y⁻¹ 牢记 z' = −y⁻² y' 化为 z' + z = −(cos x + sin x)，敏锐利用乘积法则反向巧合 (eˣ sin x)' = eˣ(sin x + cos x) 一招秒杀积分并写全 1/y = Ce^(−x) − sin x。",
+      "prerequisites": [
+        "伯努利代换 v = y^(1−m)（m = 2 即 z = y⁻¹）对一阶导数 z' = −y⁻² y' 的链式符号变换",
+        "逆用乘积求导公式识别 eˣ(sin x + cos x) = (eˣ sin x)' 与伯努利 y ≡ 0 平凡解检出"
+      ],
+      "strategy": "bernoulli-m2-trig-product-rule-shortcut-jc935-7-4-8-1",
+      "solution": "\\begin{gathered}z=y^{-1}\\;(y\\ne 0)\\\\[4pt]z'+z=-(\\cos x+\\sin x)\\\\[4pt](ze^x)'=-(e^x\\sin x)'\\\\[4pt]ze^x=-e^x\\sin x+C\\\\[4pt]\\frac{1}{y}=Ce^{-x}-\\sin x\\\\[4pt](\\text{另含全局常解 }y\\equiv 0)\\end{gathered}",
+      "solutionExplanation": "方程 dy/dx − y = y²(cos x + sin x) 为次数 m = 2 的伯努利方程。首先检查 y = 0：常函数 y ≡ 0 在整条实轴 ℝ 上显然满足原方程（且不被后续有限常数家族所涵盖）。在 y ≠ 0 的开区间上两边同除以 y² 得 y⁻² y' − y⁻¹ = cos x + sin x。作代换 z = y^(1−2) = y⁻¹，利用 z' = −y⁻² y'（务必保留负号！）化为标准一阶线性方程 z' + z = −(cos x + sin x)。乘以积分因子 μ(x) = eˣ 得 (zeˣ)' = −eˣ(cos x + sin x)。注意到乘积求导恒等式 (eˣ sin x)' = eˣ sin x + eˣ cos x，无需二次分部积分即可直接写出积分 zeˣ = −eˣ sin x + C。回代 z = 1/y 得 1/y = Ce^(−x) − sin x（C ∈ ℝ，显式函数 y = 1/(Ce^(−x) − sin x) 在各避开分母零点 Ce^(−x) = sin x 的开区间上光滑存在，另加全局解 y ≡ 0）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-8-1-1",
+          "goal": "第一步：留住平凡常解 y ≡ 0，设 z = y⁻¹ 守紧 z' = −y⁻² y' 负号化线性",
+          "plain": "见到 y' − y = y²(cos x + sin x) 里的 y²，马上套伯努利模板：第一步先把 y ≡ 0 写进小本本里防丢；第二步两边除以 y² 并设 z = 1/y！最坑的符号盲点就在这一句求导：z' = (y⁻¹)' = −y⁻² y'（负号千万别忘！），把原式 −(−z') 整理成 z' + z = −(cos x + sin x) 全项换号！",
+          "formula": "\\begin{gathered}y^{-2}y'-y^{-1}\\\\[4pt]=\\cos x+\\sin x\\\\[4pt]z=y^{-1},\\;z'=-y^{-2}y'\\\\[4pt]z'+z\\\\[4pt]=-(\\cos x+\\sin x)\\end{gathered}",
+          "detail": "若是忘了 z' 的负号，就会把线性方程错写成 z' − z = cos x + sin x，后续全盘反号。",
+          "check": {
+            "prompt": "用伯努利代换求解 dy/dx − y = y²(cos x + sin x) 时，关于平凡解与线性化变换完全正确的是？",
+            "choices": [
+              "补列平凡解 y ≡ 0；在 y ≠ 0 上设 z = y⁻¹ 得 z' = −y⁻² y'，化为线性方程 z' + z = −(cos x + sin x)",
+              "两边除 y² 设 z = y⁻¹ 后直接得 z' − z = cos x + sin x（且无任何丢失常解）",
+              "应设 z = y² 并把方程化为 z' − 2z = 2(cos x + sin x)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！既在除以 y² 前精准留住了丢失的 y ≡ 0，又严格抓牢了 z' = −y⁻² y' 的全项变号。",
+              "漏掉了 (y⁻¹)' = −y⁻² y' 里的负号（导致线性左端和右端全差负号），并且漏看了除以 y² 排出的全局特解 y ≡ 0。",
+              "伯努利代换指数为 1 − m，本题 m = 2 对应 z = y^(1−2) = y⁻¹，绝非 y²！"
+            ],
+            "prerequisite": "分别对 1/y(x) 用链式法则求导检验，再代入 y ≡ 0 到原方程。"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-1-2",
+          "goal": "第二步：用乘积逆结构 (eˣ sin x)' 一秒出结果，写出 1/y = Ce^(−x) − sin x 与破零域",
+          "plain": "得到 z' + z = −(cos x + sin x) 后乘上积分因子 eˣ 变成 (zeˣ)' = −eˣ(cos x + sin x)！高手只用一秒看穿：(eˣ sin x)' = eˣ sin x + eˣ cos x——这不就是现成摆着的反向导数嘛！一积出 zeˣ = −eˣ sin x + C，整理即得 1/y = Ce^(−x) − sin x（注意：显式支 y 只在不让分母为零的开区间上有定义，且别漏全局 y ≡ 0）！",
+          "formula": "\\begin{gathered}(ze^x)'=-(e^x\\sin x)'\\\\[4pt]\\implies\\frac{1}{y}=Ce^{-x}-\\sin x\\\\[4pt]y\\equiv 0\\;(\\text{全局解})\\\\[4pt]Ce^{-x}\\ne\\sin x\\end{gathered}",
+          "detail": "回代求导验算 y' = (Ce^(−x) + cos x)/(Ce^(−x) − sin x)²，减去 y = (Ce^(−x) − sin x)/(Ce^(−x) − sin x)² 恰等于 (cos x + sin x)y²，完全相等！",
+          "check": {
+            "prompt": "积分 z' + z = −(cos x + sin x) 后得到原伯努利方程完整通解及奇异边界的说法，正确的是？",
+            "choices": [
+              "因 eˣ(cos x + sin x) = (eˣ sin x)'，积得 1/y = Ce^(−x) − sin x；所有实数 x 对任一常数 C 皆光滑存在",
+              "由 (eˣ sin x)' = eˣ(cos x + sin x) 得通解 1/y = Ce^(−x) − sin x（各特解仅限于 Ce^(−x) ≠ sin x 的开区间），另加平凡常解 y ≡ 0",
+              "只能靠两次分部积分算出 zeˣ = eˣ(cos x − sin x)/2 + C，导致回代出现系数 1/2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "前半句公式巧算找对了，但别忘了：当分母 Ce^(−x) − sin x = 0 时显式支 y = 1/(Ce^(−x) − sin x) 爆破间断，且还须保留独立的 y ≡ 0！",
+              "找对了！巧用乘积导数公式一步积出 1/y = Ce^(−x) − sin x，同时严密交代零分母间断界点与丢失的 y ≡ 0。",
+              "因为原本是 eˣ(cos x + sin x)（同加同为正），展开 (eˣ sin x)' = eˣ(sin x + cos x) 直接一步得出，不需要 1/2！"
+            ],
+            "prerequisite": "计算 (eˣ sin x)' 验证积分结果，并考察函数 1/(Ce^(−x) − sin x) 的分母零点。"
+          }
+        },
+        {
+          "id": "jc935-7-4-8-1-3",
+          "goal": "第三步：把右端改为 y²(cos x − sin x) 并定 y(0) = 1/10，迁移定出指数项唯一系数 C",
+          "plain": "换成兄弟符号题来一次敏捷秒杀：y' − y = y²(cos x − sin x)，初值 y(0) = 1/10。照例令 z = y⁻¹ 化成 z' + z = sin x − cos x，乘积分因子 eˣ 瞄一眼：这回是谁的导数？(eˣ cos x)' = eˣ cos x − eˣ sin x，所以 −(eˣ cos x)' 正好就是右端 eˣ(sin x − cos x)！积出 1/y = Ce^(−x) − cos x，用 y(0) = 1/10 瞬间定出唯一系数 C！",
+          "formula": "\\begin{gathered}z'+z=\\sin x-\\cos x\\\\[4pt](ze^x)'=-(e^x\\cos x)'\\\\[4pt]\\implies\\frac{1}{y}=Ce^{-x}-\\cos x\\\\[4pt]y=\\frac{1}{Ce^{-x}+A\\cos x}\\end{gathered}",
+          "detail": "因 e^(−x) 与 cos x 在 x = 0 附近最大存在开区间上线性无关，既满足原伯努利方程又满足 y(0) = 1/10 并写成 1/(Ce^(−x) + A cos x) 的解，系数对 (A, C) 唯一确定。",
+          "transfer": {
+            "prompt": "迁移练习：求解下列伯努利初值问题（在含初值 x = 0 的最大存在开区间上）；特解唯一表为 y = 1/(Ce^(−x) + A cos x)（A, C ∈ ℝ），求常数 C：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}-y\\\\[4pt]=y^2(\\cos x-\\sin x)\\\\[4pt]y(0)=\\frac{1}{10}\\\\[4pt]y=\\frac{1}{Ce^{-x}+A\\cos x}\\\\[4pt](A,C\\in\\mathbb{R}),\\;C=?\\end{gathered}",
+            "answer": 11,
+            "signFeedback": "大小对了，但符号判反了！因 y(0) = 1/10 > 0 使倒数 z(0) = +10，减去带负号的稳态余弦项 −cos 0 = −1 移项相加后，指数项前唯一系数 C 必定严格为正数。",
+            "remediation": "设 z = y⁻¹（务必牢记 z' = −y⁻² y' 的负号！）将方程化为线性方程 z' + z = sin x − cos x，乘以积分因子 eˣ 后观察到 (eˣ cos x)' = eˣ cos x − eˣ sin x，从而直接积分写出 1/y = Ce^(−x) − cos x（唯一匹配的常数 A 形式）；最后代入 x = 0, y = 1/10（z(0) = 10, cos 0 = 1）反解常数 C 即可。",
+            "solution": "\\begin{gathered}(ze^x)'\\\\[4pt]=e^x(\\sin x-\\cos x)\\\\[4pt]=-(e^x\\cos x)'\\\\[4pt]\\implies\\frac{1}{y}=Ce^{-x}-\\cos x\\\\[4pt]y(0)=\\frac{1}{10}\\implies 10=C-1\\\\[4pt]\\implies C=11\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-8-2",
