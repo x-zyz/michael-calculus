@@ -11242,7 +11242,101 @@
       "积分得 ln|u + 3eᵘ| + ln|y| = ln C₁，回代 u = x/y 得通解 x + 3ye^(x/y) = C。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别特征比值 x/y（y ≠ 0），果断把 x 视为 y 的函数并作反齐次代换 u = x/y",
+        "text": "方程括号里满眼都是 e^(x/y) 与 x/y，若死磕 u = y/x 就会算出难以积分的 e^(1/u)！调转主角令 x = uy（dx/dy = u + y u'），在 y ≠ 0 下立刻消去繁琐交叉项，直接化简成 (u + y u')(1 + 3eᵘ) + 3eᵘ(1 − u) = 0（亦可直接认出 d(x + 3y e^(x/y)) = 0）。",
+        "formula": "\\begin{gathered}u=\\frac{x}{y}\\;(y\\ne 0)\\\\[4pt]\\frac{dx}{dy}=u+y\\frac{du}{dy}\\\\[4pt]\\implies\\frac{1+3e^u}{u+3e^u}\\,du+\\frac{dy}{y}=0\\end{gathered}"
+      },
+      {
+        "change": "先记直射线零解 x = u_* y（u_* + 3e^(u_*) = 0，归入 C = 0），再用 (u + 3eᵘ)' 凑出 x + 3y e^(x/y) = C",
+        "text": "分子 1 + 3eᵘ 正好是分母 u + 3eᵘ 对 u 求导！同除 u + 3eᵘ 前先记存在唯一负实根 u_* ∈ (−3, 0) 使 u_* + 3e^(u_*) = 0 对应射线解 x = u_* y（恰合进通解 C = 0）；两端积分合并对数去绝对值并纳回 C = 0 得 x + 3y e^(x/y) = C。",
+        "formula": "\\begin{gathered}d(u+3e^u)=(1+3e^u)\\,du\\\\[4pt]\\ln|u+3e^u|+\\ln|y|=\\ln C_1\\\\[4pt]\\implies x+3ye^{x/y}=C\\end{gathered}"
+      },
+      {
+        "change": "由 F_x = 1 + 3e^(x/y) > 1 知隐式支 x(y) 全局光滑于 y ≠ 0，而显式 y(x) 在 y = x 处竖直切线",
+        "text": "由于对 x 的偏导 1 + 3e^(x/y) 始终严格大于 1，在 y > 0 或 y < 0 上把 x 看成 y 的函数 x(y) 处处单值无限光滑；若强行反解 y(x)，则在 1 − x/y = 0 即直线 y = x 处 dy 系数为零（F_y = 0），积分曲线在此呈现竖直切线。",
+        "formula": "\\begin{gathered}F_x=1+3e^{x/y}>1\\;(y\\ne 0)\\\\[4pt]y=x\\;(F_y=0,\\;\\text{竖直切线})\\\\[4pt]x=u_*y\\;(u_*+3e^{u_*}=0,\\;C=0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过把自变量与因变量对调、采用反齐次代换 u = x/y 求解指数比值方程 (1 + 3e^(x/y))dx + 3e^(x/y)(1 − x/y)dy = 0：避免硬套 y/x 导致 e^(1/u) 死胡同，捕捉唯一负根直解 x = u_* y（C = 0），认出分子乃分母导数得出 x + 3y e^(x/y) = C，并辨清 x(y) 全局光滑 vs y(x) 在 y = x 竖直切线。",
+      "prerequisites": [
+        "反齐次代换 u = x/y 时全导数公式 dx/dy = u + y(du/dy)（在 y ≠ 0 区域）",
+        "分母导数凑微分 ∫[(1 + aeᵘ)/(u + aeᵘ)]du = ln|u + aeᵘ| + C 与隐式求偏导判定竖直/水平切线"
+      ],
+      "strategy": "homogeneous-inverse-u-xy-exp-jc935-7-3-1-6",
+      "solution": "\\begin{gathered}u=\\frac{x}{y}\\;(y\\ne 0)\\\\[4pt]\\frac{dx}{dy}=u+yu'\\\\[4pt](u+yu')(1+3e^u)\\\\[4pt]+3e^u(1-u)=0\\\\[4pt]\\frac{1+3e^u}{u+3e^u}\\,du+\\frac{dy}{y}=0\\\\[4pt]y(u+3e^u)=C\\\\[4pt]\\implies x+3ye^{x/y}=C\\end{gathered}",
+      "solutionExplanation": "观察方程中重复出现整体比例 x/y 与指数 e^(x/y)（定义域天然要求 y ≠ 0）。若硬套 u = y/x 会把指数变成难以积分的 e^(1/u)；此时应当果断视 x 为 y 的函数，设 u = x/y（即 dx/dy = u + y u'）。代入整理展开后，交叉项 3u eᵘ 与 −3u eᵘ 精确相消，化为 [(1 + 3eᵘ)/(u + 3eᵘ)]du + dy/y = 0（亦等效于在 y ≠ 0 上直接认出全微分 d(x + 3y e^(x/y)) = 0）。分离前注意令分母 u + 3eᵘ = 0 存在唯一负根 u_* ∈ (−3, 0)，它给出了两条直射线解 x = u_* y（y > 0 或 y < 0），稍后由通解 C = 0 收回。两端直接按对数积分得 ln|y(u + 3eᵘ)| = ln C₁，去绝对值并吸纳 C = 0 得 x + 3y e^(x/y) = C。最后在几何上，F_x = 1 + 3e^(x/y) > 1 说明 x(y) 在 y > 0 或 y < 0 上均无限光滑，而直线 y = x 上满足 1 − x/y = 0，对应的切线沿竖直方向（dx = 0）。",
+      "steps": [
+        {
+          "id": "jc935-7-3-1-6-1",
+          "goal": "第一步：识破比值 x/y 果断采用代换 u = x/y（dx/dy = u + y du/dy），避免陷入 e^(1/u)",
+          "plain": "一看到 e^(x/y) 千万别死板套公式硬设 u = y/x——指数变成 e^(1/u) 可是积不出来的！正确手感是：方程里谁当比例的分子、谁就在代换时坐分子，直接设 u = x/y 并把 x 看成关于 y 的函数。展开代入后会惊喜地发现 +3u eᵘ 和 −3u eᵘ 自己互相杀掉了，分母正好是 u + 3eᵘ，分子竟然完美等于它的导数 1 + 3eᵘ！",
+          "formula": "\\begin{gathered}x=yu\\implies\\frac{dx}{dy}=u+y\\frac{du}{dy}\\\\[4pt]y(1+3e^u)\\frac{du}{dy}+u+3e^u=0\\\\[4pt]\\implies\\frac{1+3e^u}{u+3e^u}\\,du=-\\frac{dy}{y}\\end{gathered}",
+          "detail": "顺带留意零点与全微分：y = 0 使 e^(x/y) 无定义故不在原方程域内；令分母 u + 3eᵘ = 0 因函数 u + 3eᵘ 严格递增且正负异号有唯一根 u_* ∈ (−3, 0)，构成射线解 x = u_* y（即 C = 0）。",
+          "check": {
+            "prompt": "求解 (1 + 3e^(x/y))dx + 3e^(x/y)(1 − x/y)dy = 0 时，关于变量替换选择与化简最准确的是？",
+            "choices": [
+              "因 e^(x/y) 含整体比例 x/y，反设 u = x/y（dx/dy = u + y u'），交叉项抵消后化为 [(1 + 3eᵘ)/(u + 3eᵘ)]du + dy/y = 0（y ≠ 0）",
+              "不论出现 x/y 还是 y/x，齐次方程都必须固定设 u = y/x、y' = u + xu'",
+              "因为展开后出现 3u eᵘ 项无法分离，所以此方程不是齐次方程"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！看准 x/y 整体结构互换主变量（dx/dy），既完美消掉了 3u eᵘ 交叉项，又一眼匹配出分子是分母导数的对数结构。",
+              "硬设 u = y/x 会冒出 e^(1/u)，不仅难以消元还多出一堆 1/u² 的分母，完全走了弯路！",
+              "(u + yu')(1 + 3eᵘ) + 3eᵘ(1 − u) 展开后，u·3eᵘ 与 −3u eᵘ 恰好一正一负抵消为零，剩下的 u + 3eᵘ 立刻能和 dy/y 分离变量。"
+            ],
+            "prerequisite": "分别计算 (u + y u')(1 + 3eᵘ) + 3eᵘ(1 − u) 展开后的交叉抵消项。"
+          }
+        },
+        {
+          "id": "jc935-7-3-1-6-2",
+          "goal": "第二步：整合通解 x + 3y e^(x/y) = C 并分清 x(y) 全局光滑与 y = x 竖直切线",
+          "plain": "凑好微分直接积成 ln|u + 3eᵘ| + ln|y| = ln C₁，合起来再把 u = x/y 乘进去：x + 3y e^(x/y) = C（恰好把刚提到的负根直解 x = u_* y 在 C = 0 处收回，其实对原方程求全微分也能直接看出来！）。再来辨析曲线几何形状：无论 C 取何值，因 1 + 3e^(x/y) 恒大于 1，所以反过来把 x 看作 y 的函数在 y > 0 或 y < 0 上处处光滑；倒是按传统看 y(x) 时，一走到对角线 y = x 就会遇到竖直切线！",
+          "formula": "\\begin{gathered}y(u+3e^u)=C\\\\[4pt]\\implies x+3ye^{x/y}=C\\;(y\\ne 0)\\\\[4pt]y=x\\implies 3e^1(1-1)=0\\\\[4pt](\\text{在 }y=x\\text{ 处 }y'\\to\\infty)\\end{gathered}",
+          "detail": "直接对函数 x + 3y e^(x/y) = C 求全微分得 dx + 3e^(x/y)dy + 3y e^(x/y)(dx/y − x dy/y²) = (1 + 3e^(x/y))dx + 3e^(x/y)(1 − x/y)dy = 0，一字不差还原原方程。",
+          "check": {
+            "prompt": "写出通解 x + 3y e^(x/y) = C（y ≠ 0）后，关于其奇特射线解与几何切线性质判断正确的是？",
+            "choices": [
+              "因 e^(x/y) > 0 恒正，故 C 必须大于 0 才存在实数解曲线，不存在任何直线解",
+              "射线 y = x（y ≠ 0）是原方程的一条常斜率直线解",
+              "通解取 C = 0 时存在直射线解 x = u_* y（其中 u_* + 3e^(u_*) = 0 为负实根）；对任意 C 曲线视作 x(y) 于 y ≠ 0 处处光滑，而 y = x 上满足 dy 系数为零呈竖直切线"
+            ],
+            "correct": 2,
+            "feedback": [
+              "x 可以取大负数！当 x 足够负时 x + 3y e^(x/y) 也能轻松取 0 甚至任何负值（如在 y = 1 上，u + 3eᵘ 随 u → −∞ 趋于 −∞，故 C ∈ ℝ 全可取且必在 (−3, 0) 内有一处 C = 0 零点）。",
+              "把 y = x 代入 x + 3y e^(x/y) 得 x + 3e x = (1 + 3e)x，这随 x 变化而不是常数！其实 y = x 令 dy 前系数 1 − x/y 为零却让 dx 系数 1 + 3e ≠ 0，代表竖直切线点而非解线。",
+              "对！把零解负根、全微分的竖直切线点 y = x，以及 x(y) 的全局光滑性全部讲清楚了。"
+            ],
+            "prerequisite": "令 y = 1 检查 x + 3eˣ 的值域，并用 1 − x/y = 0 验证竖直切线条件。"
+          }
+        },
+        {
+          "id": "jc935-7-3-1-6-3",
+          "goal": "第三步：把系数 3 改作 2 在 y > 0 迁移求解，并按有理系数提取交点纵坐标",
+          "plain": "自己换一个指数系数练一遍：将 3 全部改成 2——(1 + 2e^(x/y))dx + 2e^(x/y)(1 − x/y)dy = 0（限定上半平面 y > 0），给出初始位置 x|_{y=2} = 2ln 2。一样反设 u = x/y 积分写成 x + 2y e^(x/y) = C，先代入 y = 2 与 x = 2ln 2 算出常数 C，再令 x = 0 反求 y 轴截距并写成 A ln 2 + B 读取有理系数之和！",
+          "formula": "\\begin{gathered}u=\\frac{x}{y}\\implies x+2ye^{x/y}=C\\\\[4pt]\\left.x\\right|_{y=2}=2\\ln 2\\\\[4pt]\\implies C=2\\ln 2+8\\\\[4pt]x=0\\implies 2y=2\\ln 2+8\\\\[4pt]A,B\\in\\mathbb{Q}\\end{gathered}",
+          "detail": "因限定于 y > 0 区域且 F_x = 1 + 2e^(x/y) > 1，反函数轨迹 x(y) 在全开区间 (0, +∞) 光滑存在，于 y 轴 x = 0 处唯一交得正纵坐标 ln 2 + 4。",
+          "transfer": {
+            "prompt": "迁移练习：在上半平面 y > 0 上求解下列指数齐次方程，曲线与 y 轴（x = 0）交点的纵坐标可写为 y_0 = A ln 2 + B（其中 A, B 均限定为有理数），求 A + B：",
+            "promptFormula": "\\begin{gathered}(1+2e^{x/y})dx\\\\[4pt]+2e^{x/y}(1-\\frac{x}{y})dy=0\\\\[4pt]y>0,\\;\\left.x\\right|_{y=2}=2\\ln 2\\\\[4pt]\\left.y\\right|_{x=0}=A\\ln 2+B\\\\[4pt]A,B\\in\\mathbb{Q},\\;A+B=?\\end{gathered}",
+            "answer": 5,
+            "signFeedback": "大小对了，但符号反了！注意到 y 轴位于半平面 y > 0 的部分要求 y_0 > 0，而此处常数项 2ln 2 + 8 严格为正且由 2y·e⁰ = 2y 直接除以正数 2，系数 A 与 B 皆为正，之和必为正数。",
+            "remediation": "反设 u = x/y（将 x 视作 y 的函数，dx/dy = u + y du/dy）化简并积分得出 x + 2y e^(x/y) = C；先代入 y = 2 与 x = 2ln 2（注意此时 x/y = ln 2，从而 e^(ln 2) = 2！）定出常数 C，再令 x = 0（e⁰ = 1）反解纵坐标并拆分出有理系数 A, B 相加。",
+            "solution": "\\begin{gathered}x+2ye^{x/y}=C\\\\[4pt]2\\ln 2+4e^{\\ln 2}=2\\ln 2+8=C\\\\[4pt]x=0\\implies 2y_0=2\\ln 2+8\\\\[4pt]\\implies y_0=\\ln 2+4\\\\[4pt](A=1,\\;B=4)\\implies A+B=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-2-1",
@@ -11268,7 +11362,101 @@
       "代入 x = 0, y = 2 得 −4 = 16C，故 C = −1/4，特解为 y⁴ = 4(y² − x²)。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "初值给在 x = 0, y = 2 处，果断换用 u = x/y（dx/dy = u + y du/dy）彻底避开 x = 0 除零",
+        "text": "若强套 u = y/x，一到初值点 x = 0 立刻遇上 2/0 无穷炸裂！此时 x = 0 而 y = 2 ≠ 0，应当顺势设 u = x/y 化为 (1 − 2u²) + u(u + y du/dy) = 0，简捷无比。",
+        "formula": "\\begin{gathered}u=\\frac{x}{y}\\;(y\\ne 0,\\;x|_{x=0}=0)\\\\[4pt]1-2u^2+u(u+yu')=0\\\\[4pt]\\implies 1-u^2+uyu'=0\\end{gathered}"
+      },
+      {
+        "change": "分离前先留常解 y ≡ 0 与直线解 y = ±x（C = 0），积分得 x² − y² = Cy⁴",
+        "text": "在原微分形式 (y² − 2x²)dy + xy dx = 0 中，y ≡ 0 使两项全零（但不被任何有限常数 C 给出，需单列；而 x = 0 残余 y²dy ≠ 0 非解）；在 uy = 0 时直线解 y = ±x（u = ±1）恰好归入通解 x² − y² = Cy⁴ 的 C = 0。",
+        "formula": "\\begin{gathered}\\frac{u}{u^2-1}\\,du=\\frac{dy}{y}\\\\[4pt]\\implies\\frac{1}{2}\\ln|u^2-1|=\\ln|y|+\\ln C_1\\\\[4pt]x^2-y^2=Cy^4\\;(y\\equiv 0\\text{ 单列})\\end{gathered}"
+      },
+      {
+        "change": "代入 (0, 2) 得 y⁴ = 4(y² − x²)；初值选中上外支 √(2 + 2√(1 − x²)) 光滑于 (−1, 1)",
+        "text": "关于 y² 解二次方程得 y² = 2 ± 2√(1 − x²)：初值 (0, 2) 给出 y²(0) = 4 从而唯一锁定正号外支 y(x) = √(2 + 2√(1 − x²))（而非过原点的内支 2 − 2√(1 − x²)！）；到 x = ±1 处 y = √2 导致 y² − 2x² = 0 呈竖直切线，故最大经典可导区间为 (−1, 1)。",
+        "formula": "\\begin{gathered}x=0,y=2\\implies C=-\\frac{1}{4}\\\\[4pt]y^2=2+2\\sqrt{1-x^2}\\\\[4pt]x\\in(-1,1)\\;(\\pm 1\\text{ 竖直切线})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在初值位于 x = 0（y ≠ 0）的齐次方程 (y² − 2x²)dy + xy dx = 0, y(0) = 2 中熟练应用反代换 u = x/y 避开奇点：分清不能被有限 C 捕获的常解 y ≡ 0 与 C = 0 直线 y = ±x（x = 0 非解），并从二次分支 y² = 2 ± 2√(1 − x²) 中用初值锁死外侧光滑支 y(x) = √(2 + 2√(1 − x²)) 及最大开区间 (−1, 1)。",
+      "prerequisites": [
+        "根据初值点 (0, y₀)（y₀ ≠ 0）正确选用反齐次代换 u = x/y 规避分母为零",
+        "二次方程 y⁴ − 4y² + 4x² = 0 求根公式选支与竖直切线方程 y² − 2x² = 0 界定区间"
+      ],
+      "strategy": "homogeneous-inverse-u-ivp-quartic-branch-jc935-7-3-2-1",
+      "solution": "\\begin{gathered}1-u^2+uy\\frac{du}{dy}=0\\;(u=x/y)\\\\[4pt]\\frac{u}{u^2-1}\\,du=\\frac{dy}{y}\\\\[4pt]\\implies u^2-1=Cy^2\\\\[4pt]x^2-y^2=Cy^4\\\\[4pt]y(0)=2\\implies y^4=4(y^2-x^2)\\\\[4pt]y=\\sqrt{2+2\\sqrt{1-x^2}},\\;x\\in(-1,1)\\end{gathered}",
+      "solutionExplanation": "因为初值给定于 x = 0, y = 2 ≠ 0 处，若设 u = y/x 会立刻遭遇除零障碍；逆向将 x 视为 y 的函数并设 u = x/y（dx/dy = u + y du/dy），方程两边除以 y²dy 迅速化为 (1 − 2u²) + u(u + y du/dy) = 0，即 1 − u² + uy(du/dy) = 0。分离前查零点：在原微分形式下 y ≡ 0 为常解（任何有限常数 C 都无法令 x² − y² = Cy⁴ 退化出 y ≡ 0，须单独列明），直线解 y = ±x（u = ±1）合并到 C = 0，而 x = 0 不是解。分离变量得 [u/(u² − 1)]du = dy/y，借 d(u² − 1) = 2u du 积出 (1/2)ln|u² − 1| = ln|y| + ln C₁，同乘 2 去对数整理成 x² − y² = Cy⁴。代入 x = 0, y = 2 得 −4 = 16C 即 C = −1/4，写为四次代数曲线 y⁴ = 4(y² − x²)。把其看成关于 y² 的二次方程得 y² = 2 ± 2√(1 − x²)：在 x = 0 时上外支给出 y² = 4（合于 y(0) = 2 > 0），下内支仅给出 y² = 0；又因边界 x = ±1 处 y = √2 满足 y² − 2x² = 0（呈竖直切线），故该初值特解显式表达为 y(x) = √(2 + 2√(1 − x²))，最大光滑存在区间为 (−1, 1)。",
+      "steps": [
+        {
+          "id": "jc935-7-3-2-1-1",
+          "goal": "第一步：识破初值 x = 0 换用 u = x/y 化简积分，不丢常解 y ≡ 0 与系数 1/2",
+          "plain": "题目明明给了初值 x = 0, y = 2，好多人一看到“齐次方程”就条件反射设 u = y/x，把 x = 0 代进去当场卡死！记住一条铁律：初值落在了 x = 0（但 y ≠ 0），立马反过来设 u = x/y！分出 [u/(u² − 1)]du = dy/y 后用 d(u² − 1) = 2u du 凑对数，务必保留前缀 1/2 再两倍化简得到 x² − y² = Cy⁴；另外也别忘常解 y ≡ 0 并不能被通解里的有限常数 C 给出。",
+          "formula": "\\begin{gathered}(1-2u^2)+u(u+yu')=0\\\\[4pt]\\frac{u}{u^2-1}\\,du=\\frac{dy}{y}\\\\[4pt]\\implies\\frac{1}{2}\\ln|u^2-1|=\\ln|y|+\\ln C_1\\\\[4pt]\\implies x^2-y^2=Cy^4\\end{gathered}",
+          "detail": "注意原微分形式 (y² − 2x²)dy + xy dx = 0 中，令常函数 y ≡ 0 时 dy 的系数为 −2x²（并非 0），该项归零是因为 dy = 0，连同 xy dx = 0 共同使微分形式恒成立，故 y ≡ 0 是不受有限常数 C 涵盖的常解；至于直线 u = ±1 即 y = ±x 恰好全部收进 C = 0。",
+          "check": {
+            "prompt": "求解 (y² − 2x²)dy + xy dx = 0（初值 y(0) = 2）时，关于代换方向与积分通解的说法完全正确的是？",
+            "choices": [
+              "因初值在 y = 0 之外、但处于 x = 0 上，必设 u = y/x 才能保证代数次数平衡",
+              "因初值在 x = 0, y ≠ 0 上，设 u = x/y（dx/dy = u + y du/dy）化为 [u/(u² − 1)]du = dy/y；积分按 (1/2)ln|u² − 1| = ln|y| + ln C₁ 整理出 x² − y² = Cy⁴（含直线 y = ±x 于 C = 0，常解 y ≡ 0 另附）",
+              "积分左端忘记 1/2 因子，直接合成为 x² − y² = Cy³"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在 x = 0 处设 u = y/x 直接把分母置成 0，导致 u 在初始点无定义；互换主从变量用 u = x/y 既同样保持齐次性，又令初始点对应光滑值 u(2) = 0！",
+              "找对了！选对反代换规避奇点、保住 1/2 平方幂变成 y⁴，并且严谨补充了有限 C 覆盖不到的 y ≡ 0。",
+              "因为 (u² − 1)' = 2u 而分子仅有 u，凑微分必有 1/2 倍，乘 2 后右边变成 2ln|y| 即 y²，再回代 x/y 乘上分母 y² 才得出 Cy⁴！"
+            ],
+            "prerequisite": "分别检验 u = y/x 与 u = x/y 在初值点 (0, 2) 处的取值，并核对 (u² − 1)' = 2u。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-1-2",
+          "goal": "第二步：定出 y⁴ = 4(y² − x²) 并借求根公式锁死唯一外支与区间 (−1, 1)",
+          "plain": "代入 x = 0, y = 2 算出 −4 = 16C 即 C = −1/4，整理出干净的四次方关系 y⁴ = 4(y² − x²)。再多想一层会让你水平暴涨：把这式子当成关于 y² 的一元二次方程 y⁴ − 4y² + 4x² = 0，解出来有正号外支 2 + 2√(1 − x²) 和负号内支 2 − 2√(1 − x²) 两条正曲线！到底哪一条才经过点 (0, 2)？只有正号外支在 x = 0 给 y² = 4（内支给 y² = 0！），而且到 x = ±1 处发生竖直切线，区间严格为 (−1, 1)！",
+          "formula": "\\begin{gathered}y^4-4y^2+4x^2=0\\\\[4pt]y^2=2+2\\sqrt{1-x^2}\\\\[4pt](\\text{外支过 }(0,2))\\\\[4pt]x=\\pm 1,\\;y=\\sqrt{2}:\\;\\text{竖直切线}\\\\[4pt]\\implies x\\in(-1,1)\\end{gathered}",
+          "detail": "另一支内弧 y² = 2 − 2√(1 − x²) 虽也满足代数式 y⁴ = 4(y² − x²)，但它在 x = 0 处退化到原点 y = 0 而不经过 (0, 2)；而在 x = ±1 处两弧沿竖直切线光滑会合。",
+          "check": {
+            "prompt": "对于由初值 y(0) = 2 定出的关系 y⁴ = 4(y² − x²)，关于显式函数 y(x) 分支与存在域最准确的判断是？",
+            "choices": [
+              "经过 (0, 2) 的光滑显式分支为 y(x) = √(2 + 2√(1 − x²))，因端点 x = ±1 处出现 y² − 2x² = 0 对应竖直切线，最大可导存在区间为开区间 (−1, 1)",
+              "因 y⁴ = 4(y² − x²) 中只要取 |y| 充分大就没有限制，故函数可定义在整条实轴 ℝ 上",
+              "应取求根负号分支 y(x) = √(2 − 2√(1 − x²)) 来满足初值 y(0) = 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！二次公式区分出了过 (0, 2) 的上外弧与过原点的下内弧，并且一针见血地用 dy 前系数为零给出端点 ±1 竖直切线区间 (−1, 1)。",
+              "观察根号 √(1 − x²) 就知道 |x| > 1 时四次方程没有任何实数根 y，曲线整个围在 |x| ≤ 1 的有界区域内。",
+              "代入 x = 0 到 √(2 − 2√(1 − x²)) 得到 √(2 − 2) = 0 ≠ 2！只有取 + 号的 √(2 + 2√(1 − x²)) 在原点处得 √4 = 2。"
+            ],
+            "prerequisite": "使用一元二次方程求根公式解出 y² = 2 ± 2√(1 − x²) 并在 x = 0 处代入比对。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-1-3",
+          "goal": "第三步：将初值放大至 y(0) = 4 迁移求算上外支在 x = √3 处的平方 y(√3)²",
+          "plain": "同一个微分方程 (y² − 2x²)dy + xy dx = 0，仅仅把纵轴起点往上一抬到 y(0) = 4。照旧令 u = x/y 推得通解 x² − y² = Cy⁴，代入 (0, 4) 定出新的负常数后写成四次代数关系并开二次方，务必用“初值在 x = 0 时平方为 16”选出带正号的那条外支（切勿错拿去内支的负号根！），再计算 x = √3 处的函数平方！",
+          "formula": "\\begin{gathered}x^2-y^2=Cy^4\\\\[4pt]y(0)=4\\implies C=-\\frac{1}{16}\\\\[4pt]y^4=16(y^2-x^2)\\\\[4pt]y^2=8+4\\sqrt{4-x^2}\\\\[4pt](x\\in(-2,2),\\;\\text{外支})\\end{gathered}",
+          "detail": "当 x = √3 ∈ (−2, 2) 时，四次方程 y⁴ − 16y² + 48 = 0 分解出两个正根 y² = 12 与 y² = 4；唯有连续连通回 (0, 4)（y² = 16）的上外支 y² = 8 + 4√(4 − x²) 取更大正根。",
+          "transfer": {
+            "prompt": "迁移练习：求解同方程满足放大后初值 y(0) = 4 的唯一连通光滑曲线分支，计算 x = √3 处的函数平方 y(√3)²：",
+            "promptFormula": "\\begin{gathered}(y^2-2x^2)\\,dy+xy\\,dx=0\\\\[4pt]y(0)=4\\\\[4pt]y(\\sqrt{3})^2=?\\end{gathered}",
+            "answer": 12,
+            "signFeedback": "绝不可能为负！任意实函数 y(x) 的平方必定严格非负，况且从 y(0) = 4 出发的外支在 (−2, 2) 上恒满足 y² > 8，因此目标平方必为正数。",
+            "remediation": "在初始点 x = 0 处改设 u = x/y 导出通解 x² − y² = Cy⁴，代入 y(0) = 4 定出 C = −1/16 并整理成 y⁴ − 16y² + 16x² = 0；解 y² 的一元二次方程后，用 x = 0 处等于十六选准加号外侧支，最后将 x² = 3 代入算准较大根。",
+            "solution": "\\begin{gathered}x^2-y^2=Cy^4\\\\[4pt]-16=256C\\\\[4pt]\\implies y^4-16y^2+16x^2=0\\\\[4pt]y^2=8+4\\sqrt{4-x^2}\\\\[4pt]y(\\sqrt{3})^2=8+4\\sqrt{4-3}=12\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-2-2",
@@ -11294,7 +11482,101 @@
       "代入初值 x = 1, y = 3 得 9 = C，故特解为 y² = x²(6ln x + 9)。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-power",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "要求 x > 0 且 y ≠ 0；代换 u = y/x 瞬间消元，留心乘 2 后把 3ln x 翻倍成 6ln x",
+        "text": "由右端出现 x/y 与 y/x 可知方程域限制为 x > 0 且 y ≠ 0。令 u = y/x 消去两端的 u 后得 u du = (3/x)dx；积成 (1/2)u² = 3ln x + C₁ 之后，两边同乘 2 千万记得把 3ln x 一并翻倍为 6ln x！",
+        "formula": "\\begin{gathered}u=\\frac{y}{x}\\implies xu'=\\frac{3}{u}\\\\[4pt]\\frac{1}{2}u^2=3\\ln x+C_1\\\\[4pt]\\implies y^2=x^2(6\\ln x+C)\\end{gathered}"
+      },
+      {
+        "change": "代入 (1, 3) 定 C = 9，因 y(1) = 3 > 0 锁定正分支 y = +x√(6ln x + 9)（非 ±）",
+        "text": "虽然题目教材答案有时写成乘积隐式 y² = x²(6ln x + 9)，但作为初值问题 y(1) = 3 > 0 唯一决定显式正支 y(x) = +x√(6ln x + 9)，不能保留负分支 y = −x√(6ln x + 9)。",
+        "formula": "\\begin{gathered}y(1)=3\\implies 9=1^2(0+C)\\\\[4pt]\\implies C=9\\\\[4pt]y(x)=+x\\sqrt{6\\ln x+9}\\;(>0)\\end{gathered}"
+      },
+      {
+        "change": "由 6ln x + 9 > 0 锁定最大光滑存在区间 (e^(−3/2), +∞)（左端点 y → 0⁺ 竖直切线）",
+        "text": "对 x > 0 要使正分支保持有定义且远离分母 y = 0 奇点，必须严格保证 6ln x + 9 > 0 即 ln x > −3/2，从而最大连通可导存在区间为 (e^(−3/2), +∞)（当 x 降到 e^(−3/2)⁺ 时 y → 0⁺ 且 y' → +∞ 竖直切线停步）。",
+        "formula": "\\begin{gathered}6\\ln x+9>0\\iff\\ln x>-\\frac{3}{2}\\\\[4pt]\\implies x\\in\\!\\left(e^{-3/2},\\,+\\infty\\right)\\\\[4pt]x\\to e^{-3/2+}:\\;y\\to 0^+,\\;y'\\to\\infty\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "用齐次代换 u = y/x 消元求解倒数和型初值方程 y' = 3x/y + y/x, y(1) = 3（x > 0）：严防消去 1/2 时漏翻 3ln x（得出 6ln x）、认清 y(1) = 3 > 0 唯一选出正支 +x√(6ln x + 9)，并由 6ln x + 9 > 0 定出最大可导存在区间 (e^(−3/2), +∞)。",
+      "prerequisites": [
+        "齐次方程 y' = a(x/y) + y/x 经 u = y/x 消元为 u du = (a/x)dx",
+        "对数正性门槛 a ln x + C > 0 导出指数左端点 e^(−C/(2a)) 与 y → 0 竖直切线奇异性"
+      ],
+      "strategy": "homogeneous-reciprocal-sum-ivp-domain-jc935-7-3-2-2",
+      "solution": "\\begin{gathered}u+xu'=\\frac{3}{u}+u\\\\[4pt]\\implies u\\,du=\\frac{3\\,dx}{x}\\\\[4pt]\\frac{1}{2}u^2=3\\ln x+C_1\\\\[4pt]\\implies y^2=x^2(6\\ln x+C)\\\\[4pt]y(1)=3\\implies C=9\\\\[4pt]y=x\\sqrt{6\\ln x+9}\\\\[4pt]x\\in\\!\\left(e^{-3/2},\\,+\\infty\\right)\\end{gathered}",
+      "solutionExplanation": "题设 x > 0 且右端 3x/y 要求 y ≠ 0。令 u = y/x（y' = u + xu'），两边的 u 直接消去化为 xu' = 3/u，即 u du = (3/x)dx。两端积分得 (1/2)u² = 3ln x + C₁，同乘 2 去分数时务必将 3ln x 翻倍为 6ln x，合得 y² = x²(6ln x + C)。代入初值 x = 1（ln 1 = 0）、y = 3 得 9 = C，故 y² = x²(6ln x + 9)。进一步指明初值分支与区间界限：因 y(1) = 3 > 0 且原方程禁止 y = 0（若 y → 0⁺ 则右端 3x/y → +∞ 出现竖直切线），显式可导初值分支唯一取正号 y(x) = +x√(6ln x + 9)，且由 6ln x + 9 > 0 定出包含 x = 1 的最大开存在区间为 (e^(−3/2), +∞)。",
+      "steps": [
+        {
+          "id": "jc935-7-3-2-2-1",
+          "goal": "第一步：用 u = y/x 消去 u 项，去分母 1/2 时将 3ln x 加倍为 6ln x",
+          "plain": "右端已经贴心地写成 3(x/y) + y/x，直接令 u = y/x 让 u 与 u 对消变成 xu' = 3/u，分离成 u du = (3/x)dx 一帆风顺！唯一容易漏掉的就在去 1/2 这一刀：两边一起乘 2 后右边 3ln x 必须变成 6ln x（千万别算成 y² = x²(3ln x + C)！）。",
+          "formula": "\\begin{gathered}u+xu'=\\frac{3}{u}+u\\\\[4pt]\\implies\\frac{1}{2}u^2=3\\ln x+C_1\\\\[4pt]\\implies y^2=x^2(6\\ln x+C)\\end{gathered}",
+          "detail": "求导自检：对 y² = x²(6ln x + C) 两边关于 x 求导得 2yy' = 2x(6ln x + C) + 6x = 2y²/x + 6x，除以 2y 立刻还原 y' = y/x + 3x/y。",
+          "check": {
+            "prompt": "化简并积分 y' = 3x/y + y/x（x > 0, y ≠ 0）后，关于代换消元与系数加倍完全正确的是？",
+            "choices": [
+              "令 u = y/x 后化为 xu' = 3/u + 2u，积分须再用分式分解",
+              "积分 (1/2)u² = 3ln x + C₁ 两边同乘 2 后依然保留 3ln x，得 y² = x²(3ln x + C)",
+              "令 u = y/x 消去两侧 u 项得 u du = (3/x)dx，去 1/2 后对数翻倍得 y² = x²(6ln x + C)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把等式左边的 +u 移到右边时应该变号成 −u（和 +u 相消为零），而不是相加变成 +2u！",
+              "把左边的 1/2 乘 2 消掉了，却忘记把右边的 3ln x 也同时乘 2 变成 6ln x。",
+              "找对了！准确完成了移项消 u 与两边乘 2 对 3ln x 的倍增。"
+            ],
+            "prerequisite": "计算 (u + xu' = 3/u + u) 移项后的式子，以及 (u²/2 = 3ln x + C₁) 乘以 2 的结果。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-2-2",
+          "goal": "第二步：代入 y(1) = 3 > 0 锁定正分支并导出最大存在区间 (e^(−3/2), +∞)",
+          "plain": "代入 x = 1, y = 3 算得 C = 9，于是 y² = x²(6ln x + 9)。停一秒检查初值约束：首先，初值要求 y(1) = +3，因此只能取正平方根 y = +x√(6ln x + 9)（负分支会算出 −3！）；其次，原方程右端是 3x/y，所以只要 6ln x + 9 降到 0（也就是 x 降到 e^(−3/2)），y 逼近 0 让斜率冲向正无穷大，再往左实数域干脆没解，最大存在区间就是 (e^(−3/2), +∞)！",
+          "formula": "\\begin{gathered}y(1)=3\\implies y=+x\\sqrt{6\\ln x+9}\\\\[4pt]6\\ln x+9>0\\iff x>e^{-3/2}\\\\[4pt]\\implies x\\in\\!\\left(e^{-3/2},\\,+\\infty\\right)\\end{gathered}",
+          "detail": "当 x 趋向 e^(−3/2)⁺ 时，y(x) → 0⁺ 且 dy/dx = 3x/y + y/x → +∞ 呈现竖直切线；在开区间 (e^(−3/2), +∞) 上正支处处严格正且光滑可导。",
+          "check": {
+            "prompt": "在 x > 0 上，对于由初值 y(1) = 3 定出的特解 y² = x²(6ln x + 9)，关于分支与最大可导区间的判断正确的是？",
+            "choices": [
+              "虽然 y(1) = 3 > 0，但显式特解依然必须写成 ±x√(6ln x + 9) 并在全部 x ∈ (0, +∞) 成立",
+              "因 y(1) = 3 > 0 唯一锁定正支 y = +x√(6ln x + 9)，且由 6ln x + 9 > 0（避免根号负值与 y = 0 竖直切线）得最大可导区间为 (e^(−3/2), +∞)",
+              "因方程含有 ln x 且在 x = 1 定初值，故函数仅能在 [1, +∞) 上存在"
+            ],
+            "correct": 1,
+            "feedback": [
+              "初值已给出确定符号 y(1) = +3，取负号 −x√(6ln x + 9) 违反初值；且在 0 < x < e^(−3/2) 上 6ln x + 9 < 0 无实平方根！",
+              "对！牢牢抓住初值符号选正支、根式非负以及 y = 0（x = e^(−3/2)）导致 3x/y 除零的区间下界。",
+              "在 x ∈ (e^(−3/2), 1)（即 0.223 < x < 1）上，6ln x + 9 依然严格大于零（ln x ∈ (−3/2, 0)），曲线还能顺利向左延伸至 e^(−3/2)⁺！"
+            ],
+            "prerequisite": "代入 x = 1 核对正负支，并解出对数不等式 6ln x + 9 > 0。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-2-3",
+          "goal": "第三步：把系数 3 翻倍为 6、初值改为 y(1) = 2，在 x > 0 迁移求出 y(e)/e",
+          "plain": "把倒数项分子常数翻倍试试：y' = 6x/y + y/x（限定 x > 0），初始条件改为 y(1) = 2。自己按 u = y/x 消元推到 (1/2)u² = 6ln x + C₁，千万记得乘 2 变成 12ln x！用 (1, 2) 算完常数锁定正分支后（验证区间 x > e^(−1/3) 包含 x = e），算出比值 y(e)/e。",
+          "formula": "\\begin{gathered}y'=\\frac{6x}{y}+\\frac{y}{x}\\;(x>0)\\\\[4pt]\\frac{1}{2}u^2=6\\ln x+C_1\\\\[4pt]\\implies u^2=12\\ln x+C\\\\[4pt]y(1)=2\\implies C=4\\\\[4pt](x>e^{-1/3},\\;y(x)>0)\\end{gathered}",
+          "detail": "因 y(1) = 2 > 0 锁定正号分支且最大光滑存在区间为 (e^(−1/3), +∞)，目标点 x = e 稳居其中并给出整数正平方根。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上求解下列倒数和齐次初值问题，并计算目标点处的比值 y(e)/e：",
+            "promptFormula": "\\begin{gathered}y'=\\frac{6x}{y}+\\frac{y}{x}\\;(x>0)\\\\[4pt]y(1)=2,\\quad\\frac{y(e)}{e}=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "大小算对了，但符号反了！由初值 y(1) = 2 > 0 已经唯一锁定正分支 y = +x√(12ln x + 4)，且在最大存在区间 (e^(−1/3), +∞) 内函数始终保持严格为正，绝不会反号。",
+            "remediation": "令 u = y/x 消去两侧 u 项得 u du = (6/x)dx；积成 (1/2)u² = 6ln x + C₁ 后同乘 2 务必将 6ln x 加倍，随后代入 x = 1（ln 1 = 0）、u(1) = 2 定出常数再把 x = e 代回并取正平方根。",
+            "solution": "\\begin{gathered}u\\,du=\\frac{6}{x}\\,dx\\\\[4pt]\\implies u^2=12\\ln x+C\\\\[4pt]2^2=12\\ln 1+C\\implies C=4\\\\[4pt]\\frac{y(e)}{e}=+\\sqrt{12\\ln e+4}\\\\[4pt]=\\sqrt{16}=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-2-3",
@@ -11320,7 +11602,101 @@
       "回代 u = y/x 得 (x + 2y)/(x² + y²) = C，代入 x = 1, y = 2 得 C = 1，故特解为 x² + y² = x + 2y。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "代换 u = y/x 整理后因式分解 2u³ + u² + 2u + 1 = (2u + 1)(u² + 1)，先查零解 x + 2y = 0",
+        "text": "由 x u' = −(1 + 4u − u²)/(2u² + 2u − 2) − u 通分小心化出分子 −(2u³ + u² + 2u + 1)；分两组提公因式刚好分解出 (2u + 1)(u² + 1)！分离前记住 2u + 1 = 0 即直线解 x + 2y = 0（不含奇原点 (0, 0)，归于 C = 0）。",
+        "formula": "\\begin{gathered}2u^3+u^2+2u+1\\\\[4pt]=(2u+1)(u^2+1)\\\\[4pt]xu'=-\\frac{(2u+1)(u^2+1)}{2(u^2+u-1)}\\\\[4pt]x+2y=0\\;(\\text{直线解, }C=0)\\end{gathered}"
+      },
+      {
+        "change": "部分分式精确拆项：−2(u² + u − 1)/[(2u + 1)(u² + 1)] = 2/(2u + 1) − 2u/(u² + 1)（注意负号翻转！）",
+        "text": "先把负号搬回左端或直接按待定系数法分解：你会惊喜地发现不用任何硬凑，(2u + 1) 上面正好配 +2、而 (u² + 1) 上面正好配 −2u，两项通分相减刚好得 −2(u² + u − 1)！于是两端都是完美对数积分。",
+        "formula": "\\begin{gathered}\\left(\\frac{2}{2u+1}-\\frac{2u}{u^2+1}\\right)\\!du=\\frac{dx}{x}\\\\[4pt]\\ln\\frac{|2u+1|}{u^2+1}=\\ln|x|+\\ln C_1\\\\[4pt]\\implies\\frac{x+2y}{x^2+y^2}=C\\end{gathered}"
+      },
+      {
+        "change": "代点 (1, 2) 得圆 x² + y² = x + 2y；上圆弧分支 y(x) 的最大可导区间受竖直切线点限制",
+        "text": "去分母整理成圆方程 (x − 1/2)² + (y − 1)² = 5/4（原点 (0, 0) 为方程奇点！）；初值 (1, 2) 位于圆心 y = 1 上方的上半圆弧 y = 1 + √(5/4 − (x − 1/2)²)，而在左右极端点 y = 1 处（2y² + 2xy − 2x² = 0）切线竖直，最大光滑区间仅为 ((1 − √5)/2, (1 + √5)/2)。",
+        "formula": "\\begin{gathered}(1,2)\\implies C=1\\\\[4pt]\\left(x-\\frac{1}{2}\\right)^2+(y-1)^2=\\frac{5}{4}\\\\[4pt]x\\in\\!\\left(\\frac{1-\\sqrt{5}}{2},\\,\\frac{1+\\sqrt{5}}{2}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过代换 u = y/x 结合三次式因式分解 (2u+1)(u²+1) 与部分分式拆项求解复杂二次齐次方程 (x²+4xy−y²)dx + (2y²+2xy−2x²)dy = 0, y(1) = 2：不丢负号与直解 x + 2y = 0（C = 0），将积分结果整理为圆方程，并用垂直切线定出上半圆弧最大光滑存在域。",
+      "prerequisites": [
+        "齐次代换通分后分组分解三次多项式 2u³ + u² + 2u + 1 = (2u + 1)(u² + 1)",
+        "部分分式拆分 −2(u² + u − 1)/[(2u + 1)(u² + 1)] 与圆方程上半圆弧最大开可导区间判别"
+      ],
+      "strategy": "homogeneous-cubic-factor-circle-ivp-jc935-7-3-2-3",
+      "solution": "\\begin{gathered}xu'=-\\frac{(2u+1)(u^2+1)}{2(u^2+u-1)}\\\\[4pt]\\left(\\frac{2}{2u+1}-\\frac{2u}{u^2+1}\\right)\\!du=\\frac{dx}{x}\\\\[4pt]\\implies\\frac{x+2y}{x^2+y^2}=C\\\\[4pt]y(1)=2\\implies C=1\\\\[4pt]x^2+y^2=x+2y\\\\[4pt]x\\in\\!\\left(\\frac{1-\\sqrt{5}}{2},\\,\\frac{1+\\sqrt{5}}{2}\\right)\\end{gathered}",
+      "solutionExplanation": "先处理奇点 (0, 0)：原方程在原点两项系数皆为零。在 x ≠ 0 上设 u = y/x（y' = u + xu'），将 −(1 + 4u − u²)/(2u² + 2u − 2) − u 通分整理得 xu' = −(2u³ + u² + 2u + 1)/[2(u² + u − 1)] = −(2u + 1)(u² + 1)/[2(u² + u − 1)]（千万细心三次项系数！）。在除以前先记直线解 2u + 1 = 0 即 x + 2y = 0（避开原点，对应后续通解 C = 0）。分离变量并拆部分分式得 [2/(2u + 1) − 2u/(u² + 1)]du = dx/x（负号已吸收进拆项顺序），积分整合对数得 (2u + 1)/(u² + 1) = Cx；回代 u = y/x 上下同乘 x² 得通解 (x + 2y)/(x² + y²) = C（等价于圆族）。代入 x = 1, y = 2 得 C = 5/5 = 1，整理为圆 (x − 1/2)² + (y − 1)² = 5/4；由 (1, 2) 处于圆心纵坐标 y = 1 上方，故唯一光滑显式特解为上半圆弧 y(x) = 1 + √(5/4 − (x − 1/2)²)，而在左右两端 y = 1 处 dy 前系数 2y² + 2xy − 2x² = 0 呈竖直切线，因此最大光滑存在区间仅限于开区间 ((1 − √5)/2, (1 + √5)/2)。",
+      "steps": [
+        {
+          "id": "jc935-7-3-2-3-1",
+          "goal": "第一步：通分整理出 −(2u + 1)(u² + 1) 并精准分解出带正确符号的部分分式",
+          "plain": "这道压轴级计算的关键只在两步基本功：第一，通分计算 −(1 + 4u − u²)/(2u² + 2u − 2) − u 时细心对齐每一项符号，得出 −(2u³ + u² + 2u + 1) 再分组提取 (2u + 1)(u² + 1)；第二，把负号带上翻成分母拆分，正好拆成 2/(2u + 1) 减去 2u/(u² + 1)，两项分子全是对数凑微分的亲生导数！（同时别忘直解 x + 2y = 0 归于 C = 0。）",
+          "formula": "\\begin{gathered}2u^3+u^2+2u+1\\\\[4pt]=(2u+1)(u^2+1)\\\\[4pt]\\frac{-2(u^2+u-1)}{(2u+1)(u^2+1)}\\\\[4pt]=\\frac{2}{2u+1}-\\frac{2u}{u^2+1}\\end{gathered}",
+          "detail": "通分核对拆项：2(u² + 1) − 2u(2u + 1) = 2u² + 2 − 4u² − 2u = −2u² − 2u + 2 = −2(u² + u − 1)，符号与系数百分百吻合！",
+          "check": {
+            "prompt": "整理并分离 (x² + 4xy − y²)dx + (2y² + 2xy − 2x²)dy = 0 时，下面因式分解与拆项结果完全正确的是？",
+            "choices": [
+              "化为 −(2u + 1)(u² + 1)/[2(u² + u − 1)] 后，分离拆项得 [2/(2u + 1) − 2u/(u² + 1)]du = dx/x（另 x + 2y = 0 为 C = 0 直解）",
+              "分离拆项后右端应带负号且两项同加，得 [2/(2u + 1) + 2u/(u² + 1)]du = dx/x",
+              "通分过程中 2u² + 2u − 2 乘以 u 的结果为 2u³ + 2u² + 2u，无法进行因式分解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！分子通分无误差、分组分解一步到位，并且把负号精准塞进了部分分式减法顺序里。",
+              "把 2/(2u+1) 与 +2u/(u²+1) 相加会通出 6u² + 4u + 2，分子里的 u 和 −1 完全跑飞了。",
+              "因原式整理得 x u' = −(1 + 4u − u²)/(2u² + 2u − 2) − u，将 −u 合并进分子正好得 −[(1 + 4u − u²) + (2u³ + 2u² − 2u)]/[2(u² + u − 1)] = −(2u³ + u² + 2u + 1)/[2(u² + u − 1)]，恰可分组分解出 (2u + 1)(u² + 1)！"
+            ],
+            "prerequisite": "分步通分算对 (1 + 4u − u²) + u(2u² + 2u − 2)，再用交叉相乘验算部分分式。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-3-2",
+          "goal": "第二步：定出圆方程 x² + y² = x + 2y 并认清原点奇点与上半圆弧光滑区间",
+          "plain": "积分合出 (x + 2y)/(x² + y²) = C 后，代入初值 x = 1, y = 2 得 C = 1，翻上来写就是圆方程 x² + y² = x + 2y，配方一看原来是个圆心在 (1/2, 1)、半径 √5/2 的小圆圈！从初值 (1, 2) 位于圆心上方（y = 2 > 1）立即知道特解只是“上半半圆弧”，而且圆周走到最左最右两翼端点（高度 y = 1 处）时切线直接竖起，经典可导区严格卡在两个端点之间！",
+          "formula": "\\begin{gathered}x^2+y^2=x+2y\\\\[4pt]\\left(x-\\frac{1}{2}\\right)^2+(y-1)^2=\\frac{5}{4}\\\\[4pt]y=1+\\sqrt{\\frac{5}{4}-\\left(x-\\frac{1}{2}\\right)^2}\\\\[4pt]x\\in\\!\\left(\\frac{1-\\sqrt{5}}{2},\\,\\frac{1+\\sqrt{5}}{2}\\right)\\end{gathered}",
+          "detail": "虽代数圆周经过原点 (0, 0)（原微分形式两项同为零的奇点），但由初值 (1, 2) 唯一确定的显式上半圆弧分支 y(x) = 1 + √(5/4 − (x − 1/2)²) 仅定义在开直径区间 ((1 − √5)/2, (1 + √5)/2) 上，在左右两端点（y = 1）处均呈竖直切线，全程严格位于 y > 1 处且永不触及原点 (0, 0)。",
+          "check": {
+            "prompt": "对于由初值 y(1) = 2 定出的特解曲线 x² + y² = x + 2y，关于其光滑显式支与最大存在域的判断正确的是？",
+            "choices": [
+              "整个圆周 (x − 1/2)² + (y − 1)² = 5/4 上每一点都在作为单一显式函数 y(x) 出现",
+              "在 x = 0 处与 y 轴交点 (0, 2) 是竖直切线断点，无法跨越 y 轴延拓到 x < 0",
+              "由 y(1) = 2 > 1 确定上半圆弧 y(x) = 1 + √(5/4 − (x − 1/2)²)，最大可导区间仅限于左右垂直切线端点之间的 ((1 − √5)/2, (1 + √5)/2)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "圆在 y = 1 处分为上下两支，一个 x 会对应两个 y（非单值函数），并且在 y = 1 处 dy 前系数 2(1)² + 2x(1) − 2x² = 0（带入圆周横坐标 x = (1 ± √5)/2 恰好归零！）呈竖直切线。",
+              "在 (0, 2) 处带入原式 dy 系数为 2(4) + 0 − 0 = 8 ≠ 0，dx 系数为 −4，切线斜率 y'(0) = 1/2 完全光滑有限！曲线从 (1, 2) 可以稳稳延续通过 y 轴一直到左端 (1 − √5)/2。",
+              "对！配出圆心半径、锁定上半圆弧，并准确以左右竖直切线界定开存在区间。"
+            ],
+            "prerequisite": "将圆配方求左右极值点横坐标，并检验 (0, 2) 处斜率 y'(0)。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-3-3",
+          "goal": "第三步：对调 x, y 系数位置并加初值 y(1) = 3，在平滑上半圆弧上迁移求 y(0)",
+          "plain": "瞧把 x 和 y 调个位置得到的孪生兄弟方程：(2x² + 2xy − 2y²)dx + (y² + 4xy − x²)dy = 0，给定初值点 y(1) = 3。不用慌，只要利用变量对称或者反代换 u = x/y 照样整理出对称圆族 (2x + y)/(x² + y²) = C（验证原方程一模一样！），定出圆心 (2, 1) 与半径 √5 后，顺着过 (1, 3) 的上半圆弧跨越 y 轴算出 y(0)！",
+          "formula": "\\begin{gathered}(2x^2+2xy-2y^2)dx\\\\[4pt]+(y^2+4xy-x^2)dy=0\\\\[4pt]\\implies\\frac{2x+y}{x^2+y^2}=C\\\\[4pt]y(1)=3\\implies C=\\frac{1}{2}\\\\[4pt](x-2)^2+(y-1)^2=5\\end{gathered}",
+          "detail": "因圆心纵坐标为 1 而初值 y(1) = 3 > 1 严格处于上半弧，且原点右侧与左侧直至 2 − √5 < 0 内处处光滑（y(0) 处 dy 前系数 4 > 0），故目标点 x = 0 在最大光滑区间 (2 − √5, 2 + √5) 内部。",
+          "transfer": {
+            "prompt": "迁移练习：求解变量对调后的二次齐次圆弧初值问题（保持在光滑上半圆弧上），并计算 y(0)：",
+            "promptFormula": "\\begin{gathered}(2x^2+2xy-2y^2)dx\\\\[4pt]+(y^2+4xy-x^2)dy=0\\\\[4pt]y(1)=3,\\quad y(0)=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小对了，但符号必错！注意到圆方程给出了纵坐标关于中心对称的两点，但初始点 y(1) = 3 处于上半弧且最大存在区间 (2 − √5, 2 + √5) 上半圆弧从 x = 1 向左光滑行至 x = 0 时纵坐标严格保持为正，不可能跳到下方分支。",
+            "remediation": "利用与原题互换 x, y 角色后的对称结构（或令 u = x/y 拆部分分式积分），得到含 (2x + y) 与 (x² + y²) 之比为常数的圆族；代入点 (1, 3) 算出常数再配方确定圆心和半径，选取穿过初始点的上半圆弧分支，最后令 x = 0 求解较大纵坐标。",
+            "solution": "\\begin{gathered}\\frac{2x+y}{x^2+y^2}=C,\\;y(1)=3\\\\[4pt]\\implies C=\\frac{5}{10}=\\frac{1}{2}\\\\[4pt](x-2)^2+(y-1)^2=5\\\\[4pt]x=0\\implies 4+(y-1)^2=5\\\\[4pt]y>1\\implies y(0)=1+1=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-2-4",
@@ -11346,7 +11722,101 @@
       "代入初值 x = 1, y = π/6 得 C = sin(π/6) = 1/2，故特解为 sin(y/x) = 2ln x + 1/2。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-cos",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "限域 x > 0 且 cos(y/x) ≠ 0（sec 无零点，故无常射线解）；注意 1/sec u = cos u",
+        "text": "由右端 2x sec(y/x) 与 x > 0 知方程要求 cos(y/x) ≠ 0（即 y/x ≠ π/2 + nπ）。代入 u = y/x 消去 u 得 xu' = 2sec u，移到左边倒数恰好变成整洁的 cos u du = (2/x)dx（绝非 sin u！且 sec u 恒不为零，不会像 tan u 一样有漏掉的直射线解）。",
+        "formula": "\\begin{gathered}u=\\frac{y}{x}\\;(x>0,\\;\\cos u\\ne 0)\\\\[4pt]xu'=2\\sec u\\\\[4pt]\\implies\\cos u\\,du=\\frac{2\\,dx}{x}\\end{gathered}"
+      },
+      {
+        "change": "积分得出 sin(y/x) = 2ln x + C，代点 (1, π/6) 牢记 sin(π/6) = 1/2",
+        "text": "∫cos u du = sin u 与 ∫(2/x)dx = 2ln x + C 一步积分完成！代入 x = 1, y = π/6 时务必冷静：ln 1 = 0 且 sin(π/6) = 1/2（切莫跟 sin(π/3) = √3/2 搞混）。",
+        "formula": "\\begin{gathered}\\sin\\frac{y}{x}=2\\ln x+C\\\\[4pt]y(1)=\\frac{\\pi}{6}\\implies C=\\frac{1}{2}\\\\[4pt]\\implies\\sin\\frac{y}{x}=2\\ln x+\\frac{1}{2}\\end{gathered}"
+      },
+      {
+        "change": "由 |2ln x + 1/2| < 1（保证 cos(y/x) ≠ 0 与有实反正弦）限定最大区间 (e^(−3/4), e^(1/4))",
+        "text": "特解隐式关系 sin(y/x) = 2ln x + 1/2 并不是整个 (0, +∞) 都成立！由于初值 y(1)/1 = π/6 ∈ (−π/2, π/2) 且一旦 |2ln x + 1/2| = 1 时正割趋于无穷大（竖直切线），显式分支 y(x) = x arcsin(2ln x + 1/2) 的最大存在区间受限于 −1 < 2ln x + 1/2 < 1，即开区间 (e^(−3/4), e^(1/4))！",
+        "formula": "\\begin{gathered}|2\\ln x+1/2|<1\\\\[4pt]\\iff -\\frac{3}{4}<\\ln x<\\frac{1}{4}\\\\[4pt]\\implies x\\in\\!\\left(e^{-3/4},\\,e^{1/4}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "利用倒数恒等式 1/sec u = cos u 与正余弦有界性求解正割齐次初值问题 x y' = y + 2x sec(y/x), y(1) = π/6（x > 0）：认清 sec u ≠ 0 无常射线解、用 sin(π/6) = 1/2 算准常数 C = 1/2，并从 |sin u| < 1（防止 cos u = 0 竖直切线断点）精确求得最大开可导区间 (e^(−3/4), e^(1/4))。",
+      "prerequisites": [
+        "正割倒数化余弦 1/sec u = cos u 及 ∫cos u du = sin u + C（正号）",
+        "含对数正弦不等式 −1 < a ln x + C < 1 求解存在域区间及 arcsin 主值分支匹配"
+      ],
+      "strategy": "homogeneous-sec-inverse-cos-arcsin-interval-jc935-7-3-2-4",
+      "solution": "\\begin{gathered}u+xu'=u+2\\sec u\\;(u=y/x)\\\\[4pt]\\implies\\cos u\\,du=\\frac{2\\,dx}{x}\\\\[4pt]\\sin\\frac{y}{x}=2\\ln x+C\\\\[4pt]y(1)=\\frac{\\pi}{6}\\implies C=\\frac{1}{2}\\\\[4pt]\\sin\\frac{y}{x}=2\\ln x+\\frac{1}{2}\\\\[4pt]x\\in\\!\\left(e^{-3/4},\\,e^{1/4}\\right)\\end{gathered}",
+      "solutionExplanation": "当 x > 0 时方程定义要求 cos(y/x) ≠ 0（即 y/x ≠ π/2 + nπ）。将两边除以 x 并令 u = y/x 得 u + xu' = u + 2sec u，消去 u 得 xu' = 2sec u。因 sec u 处处不为零（无丢失直线解！），倒数分离为 cos u du = (2/x)dx（留神 1/sec u = cos u 而非 sin u）。两端积分得 sin(y/x) = 2ln x + C；代入 x = 1（ln 1 = 0）、y = π/6 得 C = sin(π/6) = 1/2。由于初值点对应角度 u(1) = π/6 ∈ (−π/2, π/2) 且在端点 |sin u| = 1 处会触发 cos u = 0（原方程右端 sec u 发散产生竖直切线，且越界后 |sin u| > 1 无实解），因此初值曲线由主值反正弦唯一写成 y(x) = x arcsin(2ln x + 1/2)，其最大连通可导存在区间由 −1 < 2ln x + 1/2 < 1 精确锁定为 (e^(−3/4), e^(1/4))。",
+      "steps": [
+        {
+          "id": "jc935-7-3-2-4-1",
+          "goal": "第一步：把 1/sec u 正确翻成 cos u 分离积分，定对初值 C = 1/2（且确认无直解丢失）",
+          "plain": "除以 x 并设 u = y/x 后瞬间得到 xu' = 2sec u。别看 sec u 长得冷门，把它除到左端分母里一翻身就成了大家都爱的 cos u！不仅积分立马变成干净的 sin u = 2ln x + C，而且因为 |sec u| ≥ 1 永远不会为零，完全不存在漏掉直线解的隐患！代初值 y(1) = π/6 时留心：sin(π/6) = 1/2，不是 √3/2！",
+          "formula": "\\begin{gathered}\\frac{du}{\\sec u}=\\cos u\\,du=\\frac{2\\,dx}{x}\\\\[4pt]\\implies\\sin\\frac{y}{x}=2\\ln x+C\\\\[4pt]y(1)=\\frac{\\pi}{6}\\implies C=\\frac{1}{2}\\end{gathered}",
+          "detail": "从 u(1) = π/6 且 (sin(y/x))' = (1/x)(y' − y/x)cos(y/x) = 2/x 验算：y' − y/x = 2sec(y/x)，乘 x 立得 x y' = y + 2x sec(y/x)。",
+          "check": {
+            "prompt": "化简并求解初值问题 x y' = y + 2x sec(y/x), y(1) = π/6（x > 0）时，下列完全正确的是？",
+            "choices": [
+              "因 1/sec u = sin u，积得 −cos(y/x) = 2ln x − √3/2",
+              "因 sec u 永不为零无直射线解；用 1/sec u = cos u 积得 sin(y/x) = 2ln x + C，代入 y(1) = π/6 得 C = 1/2",
+              "积分得 sin(y/x) = 2ln x + √3/2，因记成 sin(π/6) = √3/2"
+            ],
+            "correct": 1,
+            "feedback": [
+              "正割 sec u 是余弦 cos u 的倒数（sec u = 1/cos u），而不是正弦的倒数（csc u = 1/sin u）！",
+              "找对了！既明确了正割倒数化余弦与不丢常直线解，又算准了 sin(π/6) = 1/2。",
+              "sin(π/3) = sin 60° = √3/2，而 π/6 是 30°，其正弦值是 1/2。"
+            ],
+            "prerequisite": "回顾三角倒数关系 sec u = 1/cos u 及特殊角 sin(π/6) = 1/2。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-4-2",
+          "goal": "第二步：从 |sin u| < 1 导出最大可导存在区间 (e^(−3/4), e^(1/4))",
+          "plain": "算完 sin(y/x) = 2ln x + 1/2，很多人以为 x > 0 都能用，其实可差远了！等 x 稍微往右走到 e 附近时，2ln e + 1/2 = 2.5，哪有正弦等于 2.5 的实数？而且就算刚踩在 |2ln x + 1/2| = 1 边界上，角度 u 变成 ±π/2 让 sec(y/x) 直接爆炸无穷（竖直切线）！所以显式解 y(x) = x arcsin(2ln x + 1/2) 只能在满足 −1 < 2ln x + 1/2 < 1 的小区间里光滑存活！",
+          "formula": "\\begin{gathered}-1<2\\ln x+\\frac{1}{2}<1\\\\[4pt]\\iff -\\frac{3}{4}<\\ln x<\\frac{1}{4}\\\\[4pt]\\implies x\\in\\!\\left(e^{-3/4},\\,e^{1/4}\\right)\\end{gathered}",
+          "detail": "当 x → e^(1/4)⁻ 时 sin(y/x) → 1⁻ 使 y/x → π/2⁻，切线斜率 y' → +∞；同样 x → e^(−3/4)⁺ 时 y/x → −π/2⁺ 使 y' → +∞，故两边界均须从经典解区间排除。",
+          "check": {
+            "prompt": "对于由初值 y(1) = π/6 定出的特解 sin(y/x) = 2ln x + 1/2（x > 0），关于显式解 y(x) 最大光滑存在区间的严格结论是？",
+            "choices": [
+              "受条件 −1 < 2ln x + 1/2 < 1（保证实值存在且 cos(y/x) ≠ 0 不触发竖直切线）约束，最大可导开区间仅为 (e^(−3/4), e^(1/4))",
+              "因为 ln x 对所有正实数 x > 0 都有定义，所以特解定义在整条正半轴 (0, +∞) 上",
+              "在 x = e^(1/4) 处 sin(y/x) = 1 是正常可导点，故区间可向右越过 e^(1/4) 继续延伸"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！精确解出不等式两端点并认清端点 cos u = 0 时 sec u 爆破的竖直切线原因。",
+              "只要 x < e^(−3/4) 或 x > e^(1/4)，等式右端绝对值立刻大于 1，根本找不到任何实数 y/x 让 sin(y/x) 超过 1！",
+              "在 y/x = π/2 处 cos(π/2) = 0，原方程右端 2x sec(π/2) 无定义（切线竖直），且继续右移会瞬间突破正弦最大值 1！"
+            ],
+            "prerequisite": "分别解出 2ln x + 1/2 = ±1 两个边界并检查此处的 sec(y/x)。"
+          }
+        },
+        {
+          "id": "jc935-7-3-2-4-3",
+          "goal": "第三步：把系数 2 减半成 1 迁移放宽区间，在合法点 x = e^(1/4) 求正弦值",
+          "plain": "把题目里 sec(y/x) 前的 2 改成 1：x y' = y + x sec(y/x)（限定 x > 0），起点照旧放在 y(1) = π/6。少了那个 2 倍后，存在区间立刻扩大成 (e^(−3/2), e^(1/2))，原本的右端点墙壁 e^(1/4) 瞬间变成安全光滑的内点！自己积分定好常数后计算该点处的 sin(y/x)。",
+          "formula": "\\begin{gathered}x\\frac{dy}{dx}=y+x\\sec\\frac{y}{x}\\;(x>0)\\\\[4pt]\\sin\\frac{y}{x}=\\ln x+C\\\\[4pt]y(1)=\\frac{\\pi}{6}\\implies C=\\frac{1}{2}\\\\[4pt]x\\in\\!\\left(e^{-3/2},\\,e^{1/2}\\right)\\end{gathered}",
+          "detail": "因 1/4 < 1/2，新特解 sin(y/x) = ln x + 1/2 在 x = e^(1/4) 处仍严格位于 (−1, 1) 开区间内部且弧长角度处于 (0, π/2)，经典可导分支继续光滑通过此处。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上求解将系数减半后的正割齐次初值问题，并计算目标点处的比值正弦 sin(y(e^(1/4))/e^(1/4))（写成小数）：",
+            "promptFormula": "\\begin{gathered}x\\frac{dy}{dx}=y+x\\sec\\frac{y}{x}\\;(x>0)\\\\[4pt]y(1)=\\frac{\\pi}{6}\\\\[4pt]\\sin\\!\\left(\\frac{y(e^{1/4})}{e^{1/4}}\\right)=?\\end{gathered}",
+            "answer": 0.75,
+            "signFeedback": "大小对了，但符号判反了！因为初值点给出正向常数 C = 1/2 且目标点 x = e^(1/4) > 1 使得 ln x > 0，两部分正数相加必为正，不可能出现负正弦值。",
+            "remediation": "令 u = y/x 分离为 cos u du = dx/x 积分得 sin(y/x) = ln x + C；代入 x = 1（ln 1 = 0）与 sin(π/6) = 1/2 算出常数后，将对数值 1/4 直接代入即可算得目标正弦值。",
+            "solution": "\\begin{gathered}\\cos u\\,du=\\frac{dx}{x}\\implies\\sin\\frac{y}{x}=\\ln x+C\\\\[4pt]C=\\sin\\frac{\\pi}{6}=\\frac{1}{2}\\\\[4pt]\\sin\\!\\left(\\frac{y(e^{1/4})}{e^{1/4}}\\right)\\\\[4pt]=\\frac{1}{4}+\\frac{1}{2}=\\frac{3}{4}=0.75\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-3",
@@ -11372,7 +11842,101 @@
       "由曲线过点 A(1, 2) 得 C = 2，故曲线弧方程为 y = x(2 − 6ln x)。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-derivative",
+      "product",
+      "homogeneous-substitution",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "向上凸弧（y'' < 0）恒处于弦 OP 上方，弧弦面积即为曲边梯形面积减去三角形面积 (1/2)xy",
+        "text": "弧段连接原点 (0, 0) 与 (1, 2) 且“向上凸”（即 y'' < 0），所以任一点 P(x, y) 处的函数弧严格浮在弦线段 OP 上方，于是围成的面积就严格等于 +[∫₀ˣ y(t)dt − (1/2)xy(x)] = (3/2)x²（无需反转减号！）。",
+        "formula": "\\begin{gathered}\\int_0^x y(t)\\,dt-\\frac{1}{2}xy(x)\\\\[4pt]=\\frac{3}{2}x^2\\\\[4pt]y(1)=2,\\;0<x\\le 1\\end{gathered}"
+      },
+      {
+        "change": "两边对 x 求导：小心乘积法则 (xy)' = y + xy' 别漏掉 −(1/2)y 项！",
+        "text": "利用变上限积分求导公式 (∫₀ˣ y(t)dt)' = y(x) 消去积分号；同时对 (1/2)xy(x) 求导务必使用乘积法则得 (1/2)y + (1/2)xy'，从而化简为 (1/2)y − (1/2)xy' = 3x 即 y' = y/x − 6。",
+        "formula": "\\begin{gathered}y-\\frac{1}{2}y-\\frac{1}{2}xy'=3x\\\\[4pt]\\implies y'=\\frac{y}{x}-6\\;(0<x\\le 1)\\end{gathered}"
+      },
+      {
+        "change": "齐次代换 u = y/x 得 u' = −6/x，定 y(1) = 2 写出 y = x(2 − 6ln x) 并自检上凸与原点",
+        "text": "令 u = y/x 得 u' = −6/x，直接积分得 u = C − 6ln x，代入 y(1) = 2 定 C = 2。验证一下上凸性：y'(x) = −4 − 6ln x，从而 y''(x) = −6/x < 0 确实全程向上凸！而且 x → 0⁺ 时极限 y(0⁺) = 0 连续过原点，但切线 y'(0⁺) → +∞ 呈竖直切线！",
+        "formula": "\\begin{gathered}u'=\\frac{-6}{x}\\implies y=x(2-6\\ln x)\\\\[4pt]y''=-\\frac{6}{x}<0\\;(\\text{上凸成立})\\\\[4pt]y(0^+)=0,\\;y'(0^+)=+\\infty\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将几何弧弦积分面积方程 ∫₀ˣ y(t)dt − (1/2)xy(x) = (3/2)x² 经变限求导（严守乘积法则 (xy)' = y + xy' 不丢项）转为一阶齐次方程 y' = y/x − 6 并求解过 (1, 2) 曲线弧：完整验证 y'' = −6/x < 0 印证上凸方向，并阐明连续端点 y(0⁺) = 0 处的垂直切线奇异特征。",
+      "prerequisites": [
+        "变上限积分求导 (∫₀ˣ y(t)dt)' = y(x) 与函数乘积求导法则 (xy)' = y + xy'",
+        "退化齐次方程 u + xu' = u + f(x)（直接消去 u 化为 u' = f(x)/x 积分）"
+      ],
+      "strategy": "integral-eq-product-rule-homogeneous-arc-jc935-7-3-3",
+      "solution": "\\begin{gathered}\\int_0^x y(t)\\,dt-\\frac{1}{2}xy=\\frac{3}{2}x^2\\\\[4pt]\\implies\\frac{1}{2}y-\\frac{1}{2}xy'=3x\\\\[4pt]\\implies y'=\\frac{y}{x}-6\\\\[4pt]u'=\\frac{-6}{x}\\;(u=y/x)\\\\[4pt]y=x(C-6\\ln x)\\\\[4pt]y(1)=2\\implies y=x(2-6\\ln x)\\end{gathered}",
+      "solutionExplanation": "由于弧 OA 向上凸（即 y'' < 0）连接 O(0, 0) 与 A(1, 2)，在 (0, 1] 上曲线位于弦 OP 之上，因此曲边梯形面积减去下方直角三角形面积 (1/2)xy(x) 正等于题设面积 (3/2)x²。消去积分号的关键是两边关于 x 求导：变限积分给出 y(x)，而 (1/2)xy(x) 按乘积法则求导得 (1/2)y + (1/2)xy'（万不可错看成仅有 (1/2)xy'！），相减合并后在 x ∈ (0, 1] 上整理成 y' = y/x − 6。令 u = y/x（y' = u + xu'），两边的 u 消去，化为极简的 du/dx = −6/x，积分并代回得 y = x(C − 6ln x)；代入端点 A(1, 2) 定出 C = 2，即 y = x(2 − 6ln x)。最后做几何自检：二阶导数 y''(x) = −6/x < 0 在 (0, 1] 上严格符合“向上凸”前提；虽在 x = 0 处 y(0⁺) = 0 连续接回原点，但一阶导数 y'(x) = −4 − 6ln x 当 x → 0⁺ 时趋于 +∞（弧在原点处以竖直切线离开）。",
+      "steps": [
+        {
+          "id": "jc935-7-3-3-1",
+          "goal": "第一步：变限求导消去积分号，严防漏掉乘积求导产生的 (1/2)y 项",
+          "plain": "积分微分混合题看起来绕，其实只需要一个动作——等式两边一起对 x 求导！左端变上限积分求导后变成干干净净的 y(x)，紧接着减号后面的 (1/2)xy(x) 却是两个含 x 因子的乘积，必须按乘积求导展开成 (1/2)y + (1/2)xy'！把这两个合在一起才正巧留出 (1/2)y − (1/2)xy' = 3x，一整理居然就是齐次方程 y' = y/x − 6！",
+          "formula": "\\begin{gathered}\\left(\\int_0^x y(t)\\,dt\\right)'=y\\\\[4pt]\\left(\\frac{1}{2}xy\\right)'=\\frac{1}{2}y+\\frac{1}{2}xy'\\\\[4pt]\\implies\\frac{1}{2}y-\\frac{1}{2}xy'=3x\\\\[4pt]\\implies y'=\\frac{y}{x}-6\\end{gathered}",
+          "detail": "如果失手漏掉了 (1/2)y，求导就会直接得出 y − (1/2)xy' = 3x（即 y' = 2y/x − 6），最终定出抛物线反代检验根本算不出面积 (3/2)x²。",
+          "check": {
+            "prompt": "把面积条件 ∫₀ˣ y(t)dt − (1/2)xy(x) = (3/2)x²（弧上凸在弦上方）对 x 求导转化为微分方程，正确的是？",
+            "choices": [
+              "求导得 y − (1/2)xy' = 3x，即 y' = 2y/x − 6",
+              "因弧下凹在弦下方，面积方程必须写成 (1/2)xy − ∫₀ˣ y(t)dt = (3/2)x²",
+              "借变限积分求导与乘积求导得 y − [(1/2)y + (1/2)xy'] = 3x，化为齐次方程 y' = y/x − 6（0 < x ≤ 1）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "在 (1/2)xy(x) 求导时漏掉了前导后不导的 (1/2)y 项！",
+              "题干明确说明弧“向上凸”（即 y'' < 0 弧向上拱起），所以弧线位于弦的上方而非下方，积分为大减三角形面积为小。",
+              "找对了！既用上凸几何判明了积分大减三角，又牢牢套住了乘积求导法则里的每一项。"
+            ],
+            "prerequisite": "复习变上限求导公式与乘积法则 [x·y(x)]' = y(x) + x·y'(x)。"
+          }
+        },
+        {
+          "id": "jc935-7-3-3-2",
+          "goal": "第二步：用 u = y/x 积分定常数得出 y = x(2 − 6ln x)，并验证上凸性与原点竖直切线",
+          "plain": "得到齐次方程 y' = y/x − 6 后一设 u = y/x，左边的 u 与右边的 y/x 又一次当场抵消，只剩 du/dx = −6/x！直接积成 u = C − 6ln x 并代入过点 (1, 2) 就解出了 y = x(2 − 6ln x)。收尾千万多查两步闭环：求二阶导得 y'' = −6/x < 0，完美印证“向上凸”；再看 x → 0⁺ 时 x ln x → 0（所以弧确实连到原点 (0, 0)），而斜率 y' = −4 − 6ln x 趋向 +∞（原点竖直切线）！",
+          "formula": "\\begin{gathered}u+xu'=u-6\\implies u'=-\\frac{6}{x}\\\\[4pt]y=x(2-6\\ln x)\\;(0<x\\le 1)\\\\[4pt]y''=-\\frac{6}{x}<0\\\\[4pt]\\lim_{x\\to 0^+}y=0\\\\[4pt]\\lim_{x\\to 0^+}y'=+\\infty\\end{gathered}",
+          "detail": "从弧积分 ∫₀ˣ t(2 − 6ln t)dt 直接分部积分得 x² − (3/2)x²(2ln x − 1) = (5/2)x² − 3x²ln x，减去 (1/2)x·x(2 − 6ln x) = x² − 3x²ln x 恰恒等于 (3/2)x²。",
+          "check": {
+            "prompt": "解出曲线弧 y(x) = x(2 − 6ln x)（x ∈ (0, 1] 并连续延拓至 x = 0）后，关于几何形态与可微性质的检验完全正确的是？",
+            "choices": [
+              "当 x → 0⁺ 时，y(x) → +∞ 无法回到原点 O(0, 0)",
+              "因 y'' = −6/x < 0 在 (0, 1] 上恒满足向上凸，由洛必达知 x → 0⁺ 时 y(x) → 0 连续接于原点，且原点右导数 y'(0⁺) = +∞ 呈竖直切线",
+              "因为包含 2 − 6ln x，曲线在区间 (0, 1] 上随着 x 减小在某正值点就已经穿过 x 轴变成负值"
+            ],
+            "correct": 1,
+            "feedback": [
+              "因 x 的幂次是 1 次压倒 ln x 的对数增长（lim_{x→0⁺} x ln x = 0），故 lim_{x→0⁺} y(x) = 0，曲线确实过原点 O(0, 0)！",
+              "对！精确闭环验证了弧的上凸凹凸性、x ln x 趋零连续接通原点，以及导数对数爆破对应的原点竖直切线。",
+              "在 x ∈ (0, 1] 上有 ln x ≤ 0，故 −6ln x ≥ 0，从而括号里 2 − 6ln x ≥ 2 处处严格正，弧全程位于第一象限上方。"
+            ],
+            "prerequisite": "求 y = x(2 − 6ln x) 的一阶与二阶导数，并用洛必达法则求 x → 0⁺ 时 x ln x 的极限。"
+          }
+        },
+        {
+          "id": "jc935-7-3-3-3",
+          "goal": "第三步：把面积改作 x² 并令弧经过 (1, 3)，迁移求算 e·y(1/e)",
+          "plain": "自己从积分面积方程式从头做一遍迁移题：连接原点 O(0, 0) 与点 A(1, 3) 的向上凸弧线满足 ∫₀ˣ y(t)dt − (1/2)xy(x) = x²（0 ≤ x ≤ 1）。照规矩对两边求导记牢 (xy)' 乘积两项，化成齐次后一阶积分定常数写出解析式，最后代入 x = 1/e 再乘以 e，正好把前置因子抵消算出整洁有理数！",
+          "formula": "\\begin{gathered}\\int_0^x y(t)\\,dt-\\frac{1}{2}xy=x^2\\\\[4pt]\\implies\\frac{1}{2}y-\\frac{1}{2}xy'=2x\\\\[4pt]y'=\\frac{y}{x}-4,\\;y(1)=3\\\\[4pt]y=x(3-4\\ln x)\\;(0<x\\le 1)\\end{gathered}",
+          "detail": "因 y″(x) = −4/x < 0 所以图像凹向下（切线斜率递减），且在 (0, 1] 上 3 − 4ln x ≥ 3 > 0 严格为正；边界点 x = 0（y = 0）处仅连续（x → 0⁺ 时 y(x) → 0 但无有限导数，y′(0⁺) = +∞），而在内点 x = 1/e ∈ (0, 1) 处光滑定义良好。",
+          "transfer": {
+            "prompt": "迁移练习：连接 O(0, 0) 与 A(1, 3) 的向上凸弧在 [0, 1] 上满足下列积分面积方程，求乘积 e · y(e⁻¹)：",
+            "promptFormula": "\\begin{gathered}\\int_0^x y(t)\\,dt-\\frac{1}{2}xy(x)=x^2\\\\[4pt]y(1)=3,\\quad e\\cdot y(e^{-1})=?\\end{gathered}",
+            "answer": 7,
+            "signFeedback": "大小对了，但符号反了！注意到在 x ∈ (0, 1] 上对数 ln x ≤ 0 使得括号内系数反而随 x 靠近 0 增大（弧严格位于第一象限上方），且外因子 e > 0，故乘积必定严格大于零。",
+            "remediation": "对积分等式两端同时关于 x 求导，务必用乘积法则把 (1/2)xy 拆出 (1/2)y + (1/2)xy' 两项以免丢项；化简成 u' = −4/x 积分写出 y = x(C − 4ln x)，先用 A(1, 3) 定常数再将 x = e⁻¹（注意 ln(e⁻¹) = −1！）代入并乘以 e 即可。",
+            "solution": "\\begin{gathered}\\frac{1}{2}y-\\frac{1}{2}xy'=2x\\\\[4pt]\\implies u'=-\\frac{4}{x}\\\\[4pt]y=x(C-4\\ln x)\\\\[4pt]y(1)=3\\implies y=x(3-4\\ln x)\\\\[4pt]e\\cdot y(e^{-1})=3-4\\ln(e^{-1})\\\\[4pt]=3+4=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-4-1",
@@ -11383,7 +11947,7 @@
     "difficulty": "challenge",
     "title": "平移中心化齐次方程（分式拆分）",
     "prompt": "将下面微分方程化为齐次方程并求其通解。",
-    "formula": "(2x+3y-8)\\,dx-(2x+y-4)\\,dy=0",
+    "formula": "\\begin{gathered}(2x+3y-8)\\,dx\\\\-(2x+y-4)\\,dy=0\\end{gathered}",
     "solution": "\\begin{gathered}\\text{令 }X=x-1,\\\\Y=y-2:\\;\\frac{dY}{dX}=\\frac{2X+3Y}{2X+Y}\\\\u=\\frac{Y}{X}\\\\\\implies\\frac{u+2}{(u-2)(u+1)}\\,du=-\\frac{dX}{X}\\\\\\left(\\frac{4/3}{u-2}-\\frac{1/3}{u+1}\\right)\\!du=-\\frac{dX}{X}\\\\(y-2x)^4=C(x+y-3)\\end{gathered}",
     "explanation": "先解两条直线的交点 (1, 2)，把坐标原点平移到交点处，常数项全消失变成齐次方程，再用部分分式积分。",
     "commonMistake": "回代 X = x − 1, Y = y − 2 时算错 Y − 2X = (y − 2) − 2(x − 1) = y − 2x。",
@@ -11398,7 +11962,101 @@
       "去对数得 (Y − 2X)⁴ = C(Y + X)，回代 X = x − 1, Y = y − 2 得通解 (y − 2x)⁴ = C(x + y − 3)。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-partial-fractions",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "求两直线的交点平移中心 (1, 2)，设 X = x − 1, Y = y − 2 彻底消去常数项",
+        "text": "方程两括号里的系数矩阵行列式 2·1 − 3·2 = −4 ≠ 0（两直线相交，非平行情形），解交点方程组 2h + 3k − 8 = 0 与 2h + k − 4 = 0 得平移中心 (1, 2)；在此处平移坐标即可消除 −8 和 −4。",
+        "formula": "\\begin{gathered}h=1,\\;k=2\\\\[4pt]X=x-1,\\;Y=y-2\\\\[4pt]\\frac{dY}{dX}=\\frac{2X+3Y}{2X+Y}\\end{gathered}"
+      },
+      {
+        "change": "齐次代换 u = Y/X 后补全遗漏直解 x + y − 3 = 0（不含于有限 C），再拆部分分式积分",
+        "text": "整理得 X u' = (2 − u² + u)/(2 + u) = −(u − 2)(u + 1)/(u + 2)；分离变量前先查零点：u ≡ 2（即 y − 2x = 0）稍后并入 C = 0，而 u ≡ −1 即直线 x + y − 3 = 0 也满足原方程却无法由有限常数 C 给出（必须单列补充！）。",
+        "formula": "\\begin{gathered}\\frac{u+2}{(u-2)(u+1)}\\,du=-\\frac{dX}{X}\\\\[4pt]\\left(\\frac{4/3}{u-2}-\\frac{1/3}{u+1}\\right)\\!du=-\\frac{dX}{X}\\\\[4pt]x+y-3=0\\;(\\text{补遗漏直线解})\\end{gathered}"
+      },
+      {
+        "change": "合并幂次写出 (y − 2x)⁴ = C(x + y − 3)，并认清 (1, 2) 奇点、竖直切线与符号限域",
+        "text": "积成 4ln|u − 2| − ln|u + 1| = −3ln|X| + ln C₁ 后化简得 (Y − 2X)⁴ = C(Y + X)，回代得出 (y − 2x)⁴ = C(x + y − 3)。注意平移中心 (1, 2) 为奇点；在 2x + y − 4 = 0 上切线竖直（避开奇点）；且 (y − 2x)⁴ ≥ 0 使 C > 0 曲线仅限于半平面 x + y ≥ 3。",
+        "formula": "\\begin{gathered}(y-2x)^4=C(x+y-3)\\\\[4pt](\\text{含 }C=0:\\;y=2x)\\\\[4pt]2x+y-4=0\\;(\\text{竖直切线})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过平移坐标中心至直线交点 (1, 2) 把非齐次线性分式方程 (2x+3y−8)dx − (2x+y−4)dy = 0 化为齐次方程并拆部分分式求解：分清不可由有限 C 捕获的遗漏直解 x + y − 3 = 0 与 C = 0 直线 y = 2x，精确回代常数项整理出 (y − 2x)⁴ = C(x + y − 3)，并定位竖直切线 2x + y − 4 = 0 与奇中心 (1, 2)。",
+      "prerequisites": [
+        "两相交直线型方程平移中心法 X = x − h, Y = y − k 消除常数项",
+        "部分分式拆分 (u + 2)/[(u − 2)(u + 1)] 与代回原始变量 (Y − 2X) = y − 2x 的幂次还原"
+      ],
+      "strategy": "homogeneous-translate-node-partial-jc935-7-3-4-1",
+      "solution": "\\begin{gathered}X=x-1,\\;Y=y-2\\\\[4pt]u=\\frac{Y}{X}:\\\\[4pt]\\left(\\frac{4/3}{u-2}-\\frac{1/3}{u+1}\\right)\\!du=-\\frac{dX}{X}\\\\[4pt]\\implies(Y-2X)^4=C(X+Y)\\\\[4pt]\\implies(y-2x)^4=C(x+y-3)\\\\[4pt]\\text{补充直解: }x+y-3=0\\end{gathered}",
+      "solutionExplanation": "首先判断两括号直线斜率不等（相交于中心 (h, k) = (1, 2)）。作平移变换 X = x − 1, Y = y − 2 消除常数项得齐次方程 dY/dX = (2X + 3Y)/(2X + Y)（中心 (1, 2) 为两项同零奇点）。令 u = Y/X 得 X u' = (2 + 3u)/(2 + u) − u = −(u − 2)(u + 1)/(u + 2)。分离前务必检查被除法跳过的两根：u ≡ 2（即 y = 2x）对应后面通解 C = 0，而 u ≡ −1（即直线 x + y − 3 = 0）满足原微分形式却无法由 (y − 2x)⁴ = C(x + y − 3) 取任何有限实数 C 给出，须单独补充！对非直线部分分式拆分为 (4/3)/(u − 2) − (1/3)/(u + 1)，乘 3 积分合得 (Y − 2X)⁴ = C(Y + X)。最后回代 X, Y 时小心常数项精确抵消：Y − 2X = (y − 2) − 2(x − 1) = y − 2x，而 X + Y = x + y − 3，于是得到 (y − 2x)⁴ = C(x + y − 3)（当 C > 0 时曲线活在 x + y ≥ 3 半平面，并在 2x + y − 4 = 0 处出现竖直切线）。",
+      "steps": [
+        {
+          "id": "jc935-7-3-4-1-1",
+          "goal": "第一步：平移至交点 (1, 2) 化齐次，拆部分分式并保住遗漏直线解 x + y − 3 = 0",
+          "plain": "两直线系数行列式非零，说明它们在平面上有唯一交点 (1, 2)。把坐标原点搬过去设 X = x − 1, Y = y − 2，常数项 −8 和 −4 当场蒸发，立刻回归熟悉的齐次方程！令 u = Y/X 并整理分母，最易错的是分离前跳过的两根：u = 2（即 y = 2x）一会儿并进 C = 0，可 u = −1（即直线 x + y − 3 = 0）明明满足原方程，通解里的有限常数 C 却永远写不出它，必须单列保存！",
+          "formula": "\\begin{gathered}X=x-1,\\;Y=y-2\\\\[4pt]Xu'=\\frac{2+u-u^2}{2+u}\\\\[4pt]=-\\frac{(u-2)(u+1)}{u+2}\\\\[4pt]\\frac{u+2}{(u-2)(u+1)}\\\\[4pt]=\\frac{4/3}{u-2}-\\frac{1/3}{u+1}\\\\[4pt]x+y-3=0\\;(\\text{补遗漏直线解})\\end{gathered}",
+          "detail": "代回检验 x + y − 3 = 0（即 dy = −dx）：(2x + 3(3−x) − 8)dx − (2x + (3−x) − 4)(−dx) = (−x + 1)dx + (x − 1)dx = 0，严丝合缝且任意有限常数 C 皆不生成之。",
+          "check": {
+            "prompt": "用平移法求解 (2x + 3y − 8)dx − (2x + y − 4)dy = 0 时，关于中心、拆项与零因子直解的说法正确的是？",
+            "choices": [
+              "平移中心为 (1, 2)；部分分式拆分 (u+2)/[(u−2)(u+1)] = (4/3)/(u−2) − (1/3)/(u+1)，且须单列补充不被有限 C 给出的直解 x + y − 3 = 0",
+              "所有零因子直线解都能通过令通解常数 C = 0 自动包含，无需补充任何直线解",
+              "两直线平行无交点，应当直接设线性整体 u = 2x + 3y"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！交点 (1, 2) 解准、部分分式待定系数 4/3 与 −1/3 无误，还敏锐抓住遗漏的直线解 x + y − 3 = 0。",
+              "令 C = 0 只能从 (y − 2x)⁴ = C(x + y − 3) 中得到 y − 2x = 0（即 y = 2x），而直线 x + y − 3 = 0 被放到了右端常数乘法因子上，有限 C 永远无法单独生成它！",
+              "两直线法向量 (2, 3) 与 (2, 1) 不成比例，相交于唯一点 (1, 2)，非平行情形。"
+            ],
+            "prerequisite": "分别把 (1, 2) 代入两括号校验，并用 u = 2 与 u = −1 检验待定系数。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-1-2",
+          "goal": "第二步：整合常数并回代得 (y − 2x)⁴ = C(x + y − 3)，辨明符号域与竖直切线",
+          "plain": "乘上 3 把对数整合出 4ln|u − 2| − ln|u + 1| = −3ln|X| + ln C₁，合写出来就是 (u − 2)⁴/(u + 1) = C/X³，再让 X⁴ 乘过去约掉分母 X³，正好得出 (Y − 2X)⁴ = C(X + Y)！最后回代 X = x − 1, Y = y − 2，记住细心展开：Y − 2X 里的 −2 和 +2 刚好抵消变成纯纯的 y − 2x！另外也看到在 2x + y − 4 = 0 处（除中心外）切线竖直，C > 0 只活在 x + y ≥ 3 一侧。",
+          "formula": "\\begin{gathered}(Y-2X)^4=C(X+Y)\\\\[4pt]Y-2X=y-2x\\\\[4pt]\\implies(y-2x)^4=C(x+y-3)\\\\[4pt](C>0\\implies x+y\\ge 3)\\end{gathered}",
+          "detail": "对 C > 0 曲线，四次方左端迫使曲线局限于 x + y − 3 ≥ 0 的半平面内；在跨越直线 2x + y − 4 = 0（避开中心 (1, 2)）处 dy 前系数归零，形成竖直切线。",
+          "check": {
+            "prompt": "回代得到通解 (y − 2x)⁴ = C(x + y − 3) 后，关于其表达式系数及几何区域约束的判断正确的是？",
+            "choices": [
+              "回代得 (y − 2x + 1)⁴ = C(x + y − 3)，因为中心平移常量未完全相消",
+              "正确回代得 (y − 2x)⁴ = C(x + y − 3)；C > 0 曲线仅存在于半平面 x + y ≥ 3（因四次方非负），且避开 (1, 2) 在 2x + y − 4 = 0 呈竖直切线",
+              "对任意实数 C > 0，图像对称分布在直线 x + y = 3 两侧的两个半平面内"
+            ],
+            "correct": 1,
+            "feedback": [
+              "仔细算一遍 (y − 2) − 2(x − 1) = y − 2 − 2x + 2 = y − 2x：因为中心 (1, 2) 本就位于直线 y = 2x 上，常数项完全抵消！",
+              "对！既确保回代常数项彻底归零，又利用左端四次方非负与 dy 系数为零交待了存在半平面与竖直切线。",
+              "若 x + y < 3 且 C > 0，则右边 C(x + y − 3) 严格为负而左边 (y − 2x)⁴ ≥ 0，实平面内绝不可能有曲线跑到另一侧！"
+            ],
+            "prerequisite": "代算 (y − 2) − 2(x − 1) 与 (x − 1) + (y − 2)，并检验左右半平面符号。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-1-3",
+          "goal": "第三步：微调交点中心为 (2, 1) 求解三次幂型平移方程的初值点函数值 y(5)",
+          "plain": "把前括号和后括号调换出对称的三次方版本：(x + 2y − 4)dx − (2x + y − 5)dy = 0，给定经过点 y(2) = 2。自己先解交点中心 (2, 1)，设 X = x − 2, Y = y − 1 后按齐次分离拆项积分出 (Y − X)³ = C(X + Y)，回代 (x, y) 用初值 (2, 2) 定出 C = 1，最后解出在正分支区间 x = 5 处的唯一实根 y(5)！",
+          "formula": "\\begin{gathered}(h,k)=(2,1)\\\\[4pt]X=x-2,\\;Y=y-1\\\\[4pt]\\frac{dY}{dX}=\\frac{X+2Y}{2X+Y}\\\\[4pt]\\implies(y-x+1)^3=C(x+y-3)\\\\[4pt]y(2)=2\\implies C=1\\end{gathered}",
+          "detail": "令三次函数 g(y) = (y − 4)³ − (y + 2)，因两驻点 y = 4 ± 1/√3 处函数值均严格为负且当 y → +∞ 时 g(y) → +∞，故该方程存在唯一实根；同时连接段 [2, 5] 上全程保持 2x + y − 5 > 0 光滑可导。",
+          "transfer": {
+            "prompt": "迁移练习：求解平移中心化后的对称初值问题（在连续光滑分支上），并计算 x = 5 处唯一实函数值 y(5)：",
+            "promptFormula": "\\begin{gathered}(x+2y-4)\\,dx\\\\[4pt]-(2x+y-5)\\,dy=0\\\\[4pt]y(2)=2,\\quad y(5)=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "绝不可能为负！初值点 y(2) = 2 > 0 且在区间 [2, 5] 上斜率 (x + 2y − 4)/(2x + y − 5) 严格大于零，函数值随 x 递增而攀升，目标点必为正数。",
+            "remediation": "先求交点中心 (2, 1) 并作平移变换 X = x − 2, Y = y − 1 化为齐次方程 dY/dX = (X + 2Y)/(2X + Y)；设 u = Y/X 拆部分分式积分出 (Y − X)³ = C(X + Y)，代回 (x, y) 并用初值 (2, 2) 定出 C = 1，最后令横坐标取值五求解方程唯一实根。",
+            "solution": "\\begin{gathered}h=2,\\;k=1\\\\[4pt]\\implies(Y-X)^3=C(X+Y)\\\\[4pt](y-x+1)^3=C(x+y-3)\\\\[4pt]y(2)=2\\implies 1^3=C\\\\[4pt](y-4)^3=y+2\\\\[4pt]\\implies y(5)=6\\;(2^3=8)\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-4-2",
@@ -11424,7 +12082,101 @@
       "合并对数得 ln(X² + Y²) + arctan(Y/X) = C，回代得通解 ln[(x − 2)² + (y + 1)²] + arctan[(y + 1)/(x − 2)] = C。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-arctan"
+    ],
+    "guidedHints": [
+      {
+        "change": "求交点 (2, −1) 平移化齐次 dY/dX = (Y − 2X)/(X + 2Y)，注意交叉项相消且无直解",
+        "text": "解方程组 2h − k − 5 = 0 与 h + 2k = 0 得平移中心 (2, −1)；设 X = x − 2, Y = y + 1 后再设 u = Y/X 整理成 [(2u + 1)/(u² + 1)]du = −(2/X)dX；因分母 u² + 1 恒 ≥ 1 永不为零，不存在任何直线解！",
+        "formula": "\\begin{gathered}h=2,\\;k=-1\\\\[4pt]X=x-2,\\;Y=y+1\\\\[4pt]\\frac{2u+1}{u^2+1}\\,du=-\\frac{2\\,dX}{X}\\end{gathered}"
+      },
+      {
+        "change": "拆成 2u/(u² + 1) + 1/(u² + 1) 积出对数 + 反正切，合并 2ln|X| 成 ln(X² + Y²)",
+        "text": "把 (2u + 1)/(u² + 1) 拆作分母导数比与反正切标准式，左端积为 ln(u² + 1) + arctan u；关键一步是在移项合并 2ln|X| 时用 2ln|X| = ln(X²)，令 X²(u² + 1) 恰好合并成焦点极径平方 X² + Y²！",
+        "formula": "\\begin{gathered}\\ln(u^2+1)+\\arctan u\\\\[4pt]=-2\\ln|X|+C\\\\[4pt]\\ln(X^2(u^2+1))+\\arctan u=C\\\\[4pt]\\ln(X^2+Y^2)+\\arctan\\frac{Y}{X}=C\\end{gathered}"
+      },
+      {
+        "change": "回代得对数螺线 ln[(x − 2)² + (y + 1)²] + arctan[(y + 1)/(x − 2)] = C（留意 x = 2 分支跳变）",
+        "text": "围绕奇点焦点 (2, −1) 在极坐标下呈光滑连续的对数螺线 r = e^((C − θ)/2)；但在直角坐标下因 arctan[(y + 1)/(x − 2)] 在 x = 2 处跃变 π（另沿直线 x + 2y = 0 避开中心呈竖直切线），显式直角支分别定义于 x > 2 或 x < 2。",
+        "formula": "\\begin{gathered}\\ln\\!\\bigl((x-2)^2+(y+1)^2\\bigr)\\\\[4pt]+\\arctan\\frac{y+1}{x-2}=C\\\\[4pt](x\\ne 2;\\;\\text{焦点 }(2,-1))\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过平移中心 (2, −1) 与齐次代换 u = Y/X 求解产生对数螺线的方程 (2x−y−5)dx + (x+2y)dy = 0：拆出对数与反正切之和、准确合并 ln(u²+1) + 2ln|X| = ln(X²+Y²)（严防忘平方 X），并认清奇焦点 (2, −1)、无直线解（u² + 1 ≥ 1）及 x = 2 处 arctan 分支跃变几何特征。",
+      "prerequisites": [
+        "二次交点平移变换后拆解 (au + b)/(u² + 1) 为分母导数对数项与反正切积分项",
+        "对数合并 ln((Y/X)² + 1) + ln(X²) = ln(X² + Y²) 与螺旋线 arctan 在 x = h 处的分段常数差"
+      ],
+      "strategy": "homogeneous-translate-spiral-arctan-jc935-7-3-4-2",
+      "solution": "\\begin{gathered}X=x-2,\\;Y=y+1\\\\[4pt]\\frac{2u+1}{u^2+1}\\,du=-\\frac{2\\,dX}{X}\\\\[4pt]\\ln(u^2+1)+\\arctan u\\\\[4pt]=-2\\ln|X|+C\\\\[4pt]\\implies\\ln\\!\\bigl((x-2)^2+(y+1)^2\\bigr)\\\\[4pt]+\\arctan\\frac{y+1}{x-2}=C\\end{gathered}",
+      "solutionExplanation": "首先解两直线交点 2h − k − 5 = 0 与 h + 2k = 0，定出中心 (2, −1)（代回检验均归零）。设平移坐标 X = x − 2, Y = y + 1，方程化为齐次型 dY/dX = (Y − 2X)/(X + 2Y)（注意 (2, −1) 为螺旋奇点）。令 u = Y/X，得 X u' = (u − 2)/(1 + 2u) − u = −2(u² + 1)/(1 + 2u)，分离变量成 [(2u + 1)/(u² + 1)]du = −(2/X)dX；因分母 u² + 1 ≥ 1 处处非零，本题完全没有直线解。拆项积分得 ln(u² + 1) + arctan u = −2ln|X| + C，把 −2ln|X| 移过来化作 +ln(X²) 并乘进括号里，瞬间化作半径平方 ln(X² + Y²) + arctan(Y/X) = C，回代即通解 ln[(x − 2)² + (y + 1)²] + arctan[(y + 1)/(x − 2)] = C。极坐标 r = e^((C − θ)/2) 绕焦点 (2, −1) 无穷盘旋，但直角坐标里的 arctan 表达式在跨过竖直线 x = 2 时会相差常数 π，且在 x + 2y = 0（中心外）呈现竖直切线。",
+      "steps": [
+        {
+          "id": "jc935-7-3-4-2-1",
+          "goal": "第一步：平移至焦点 (2, −1) 化齐次，识别 u² + 1 无零点与 (2u + 1)/(u² + 1) 双项拆分",
+          "plain": "联立 2h − k − 5 = 0 与 h + 2k = 0 求出中心点 (2, −1)，别忘了顺手把 (2, −1) 代进原括号验算归零以免算反符号！平移后令 u = Y/X 化简得 [(2u + 1)/(u² + 1)]du = −(2/X)dX——分母 u² + 1 永远大于等于 1，注定没有丢失直射线解的麻烦！把分子 2u + 1 拆给两项：2u/(u² + 1) 积成 ln(u² + 1)，剩下的 1/(u² + 1) 正好积出 arctan u！",
+          "formula": "\\begin{gathered}X=x-2,\\;Y=y+1\\\\[4pt]\\frac{dY}{dX}=\\frac{Y-2X}{X+2Y}\\\\[4pt]\\left(\\frac{2u}{u^2+1}+\\frac{1}{u^2+1}\\right)\\!du\\\\[4pt]=-\\frac{2\\,dX}{X}\\end{gathered}",
+          "detail": "若通分时计算 u' 符号稍有迟疑，立刻检算 (u − 2) − u(1 + 2u) = u − 2 − u − 2u² = −2(u² + 1)，一次项 u 抵消得干干净净，绝无错算！",
+          "check": {
+            "prompt": "将 (2x − y − 5)dx + (x + 2y)dy = 0 平移化为齐次方程并分离变量积分，下列完全正确的是？",
+            "choices": [
+              "因分母有 u² + 1，故直解 y + 1 = ±(x − 2) 包含在实通解之内",
+              "解交点得中心 (2, 1)，设 X = x − 2, Y = y − 1 后拆分出 2ln(u² + 1) + arctan u",
+              "平移中心为 (2, −1)；设 u = Y/X 得 [(2u + 1)/(u² + 1)]du = −(2/X)dX（u² + 1 ≥ 1 无直解），拆项积为 ln(u² + 1) + arctan u = −2ln|X| + C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "在实数范围里 u² + 1 ≥ 1 永远不会等于 0（虚根 ±i 不形成实直线），因此本方程是绕中心盘旋的螺旋线、没有任何实直线解。",
+              "把中心纵坐标 −1 错看成了 +1！把 (2, 1) 代回 x + 2y = 2 + 2 = 4 ≠ 0 一试立刻报错。",
+              "找对了！交点符号无误，且一举搞定了分子拆项对数 + 反正切以及无实零直解的检验。"
+            ],
+            "prerequisite": "代入检验 (2, −1) 使两括号同时为零，并计算 (u − 2) − u(1 + 2u) 的化简结果。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-2-2",
+          "goal": "第二步：正确把 2ln|X| 收进 ln(X² + Y²) 并认清直角式在 x = 2 的分支跳跃",
+          "plain": "得到 ln(u² + 1) + arctan u = −2ln|X| + C 后，把 −2ln|X| 搬回左边化成 +ln(X²) 并和 ln(Y²/X² + 1) 相乘合并，瞬间就把分母消光变身优美圆极径：ln[(x − 2)² + (y + 1)²] + arctan[(y + 1)/(x − 2)] = C（漏掉给 X 平方直接就毁掉了半径结构！）。另外切记直角式只在 x > 2 或 x < 2 半平面里各有连续定常数的 C，螺线一旦跨过竖线 x = 2 常数就必须跳变 π！",
+          "formula": "\\begin{gathered}\\ln(X^2(u^2+1))+\\arctan u=C\\\\[4pt]\\implies\\ln\\!\\bigl((x-2)^2+(y+1)^2\\bigr)\\\\[4pt]+\\arctan\\frac{y+1}{x-2}=C\\;(x\\ne 2)\\end{gathered}",
+          "detail": "记 X = r cos θ, Y = r sin θ 则直角通解化为 ln(r²) + θ = C（即螺旋线 r = e^((C−θ)/2)），充分解释了为何极坐标全周光滑而 arctan(Y/X) 在 x = 2（cos θ = 0）处只能分左右半平面分别赋值。",
+          "check": {
+            "prompt": "整合 ln(u² + 1) + arctan u = −2ln|X| + C 并回代原变量时，关于式子合并与域特征的说法正确的是？",
+            "choices": [
+              "移项把 2ln|X| 化为 ln(X²) 乘入括号，得 ln[(x − 2)² + (y + 1)²] + arctan[(y + 1)/(x − 2)] = C；同一条螺旋线分别在 x > 2 与 x < 2 取不同分段常数 C（跨 x = 2 处 arctan 差 π）",
+              "因为 ln(u² + 1) + 2ln|X| = ln(u²X + X)，所以合并后的半径项为 ln[(y + 1)²/(x − 2) + (x − 2)]",
+              "直角表达式里的 arctan[(y + 1)/(x − 2)] 对整个包含 x = 2 在内的全平面（除焦点）都连续取同一个常数 C"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！既确保把 2ln|X| 变成 ln(X²) 完整合进距离平方，又敏锐指出极角 arctan 在 x = 2 处的分支跳变规律。",
+              "把 2ln|X| 误看成了 1 次方的 ln|X|！系数 2 进对数里面必须变成 X² 乘进去才能约干净 X² 分母。",
+              "在焦点上方 y > −1 处从右逼近 x = 2⁺ 时 arctan → +π/2，从左逼近 x = 2⁻ 时 arctan → −π/2，同一曲线若要在左右连通，常数 C 必须相差 π。"
+            ],
+            "prerequisite": "利用 2ln|X| = ln(X²) 展开 X²((Y/X)² + 1)，并考察 x → 2± 处反正切的左右极限。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-2-3",
+          "goal": "第三步：微调至中心 (1, −2) 迁移求解右半平面螺旋曲线射线交点处的极径对数比",
+          "plain": "换成系数全是 ±1 的干净螺线方程演练一遍：(x − y − 3)dx + (x + y + 1)dy = 0（在右半平面 x > 1 光滑支上），给定起点 y(2) = −2。解交点得 (1, −2)，平移后积出 ln[(x − 1)² + (y + 2)²] + 2arctan[(y + 2)/(x − 1)] = C（注意 arctan 前这次带着系数 2！），用 (2, −2) 定 C = 0，再找曲线踩到射线 y + 2 = x − 1（θ = π/4）时的对数半径比值！",
+          "formula": "\\begin{gathered}(h,k)=(1,-2)\\\\[4pt]X=x-1,\\;Y=y+2\\\\[4pt]\\ln(X^2+Y^2)+2\\arctan\\frac{Y}{X}=C\\\\[4pt](2,-2)\\implies\\ln 1+2\\arctan 0=0\\\\[4pt]Y=X\\;(X>0)\\implies\\arctan 1=\\frac{\\pi}{4}\\end{gathered}",
+          "detail": "因初始点 (2, −2) 对应 θ = 0，而令 dy 系数归零的竖直切线射线 x + y + 1 = 0 位于 θ = −π/4，故从 θ = 0 逆时针延拓至 θ = π/4 期间全程维持 x > 1 且 x + y + 1 > 0，分支光滑行至 Y = X 处。",
+          "transfer": {
+            "prompt": "迁移练习：求解平移螺线初值问题（在右半平面 x > 1 从初值点向 θ = π/4 光滑延伸的分支上），在满足 y + 2 = x − 1 的交点处计算 [ln((x − 1)² + (y + 2)²)]/π：",
+            "promptFormula": "\\begin{gathered}(x-y-3)\\,dx\\\\[4pt]+(x+y+1)\\,dy=0\\\\[4pt]x>1,\\;y(2)=-2\\\\[4pt]y+2=x-1\\text{ 处}\\\\[4pt]\\frac{\\ln((x-1)^2+(y+2)^2)}{\\pi}=?\\end{gathered}",
+            "answer": -0.5,
+            "signFeedback": "数值算对了，但符号反了！由初值点 (2, −2) 算定螺旋常数为 0，在正向夹角 θ = π/4（即 arctan 1 = π/4）处极角项为正，为了使两项之和维持等于零，对数项必须取负值。",
+            "remediation": "先解方程组求出中心 (1, −2) 并平移设 X = x − 1, Y = y + 2 化为齐次方程 dY/dX = (Y − X)/(X + Y)；设 u = Y/X 分离得 [(u + 1)/(u² + 1)]du = −dX/X 积分合并对数并定出乘积常数 C = 0，最后在射线 Y = X（u = 1）处代入正反正切角度即可反求对数项与 π 的比值。",
+            "solution": "\\begin{gathered}\\frac{u+1}{u^2+1}\\,du=-\\frac{dX}{X}\\\\[4pt]\\implies\\ln(X^2+Y^2)+2\\arctan\\frac{Y}{X}=0\\\\[4pt]Y=X\\;(X>0):\\\\[4pt]\\ln(X^2+Y^2)+\\frac{\\pi}{2}=0\\\\[4pt]\\implies\\frac{\\ln((x-1)^2+(y+2)^2)}{\\pi}=-0.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-4-3",
@@ -11435,7 +12187,7 @@
     "difficulty": "challenge",
     "title": "对称系数平移化齐次方程",
     "prompt": "将下面微分方程化为齐次方程并求其通解。",
-    "formula": "(2y-5x-7)\\,dx+(5y-2x-7)\\,dy=0",
+    "formula": "\\begin{gathered}(2y-5x-7)\\,dx\\\\+(5y-2x-7)\\,dy=0\\end{gathered}",
     "solution": "\\begin{gathered}\\text{令 }X=x+1,\\\\Y=y-1:\\;\\frac{dY}{dX}=\\frac{5X-2Y}{5Y-2X}\\\\u=\\frac{Y}{X}\\implies\\frac{5u-2}{u^2-1}\\,du=-\\frac{5\\,dX}{X}\\\\\\left(\\frac{3/2}{u-1}+\\frac{7/2}{u+1}\\right)\\!du=-\\frac{5\\,dX}{X}\\\\(y-x-2)^3(x+y)^7=C\\end{gathered}",
     "explanation": "先平移到交点 (−1, 1) 消去常数项，换元后分母变成平方差 u² − 1，部分分式一拆就能合并成整式乘积。",
     "commonMistake": "交点坐标符号容易搞反，平移前务必把 (−1, 1) 代回原方程两括号检验是否为 0。",
@@ -11450,7 +12202,101 @@
       "去对数得 (Y − X)³(Y + X)⁷ = C，回代 X = x + 1, Y = y − 1 得通解 (y − x − 2)³(x + y)⁷ = C。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "homogeneous-substitution",
+      "separation-rule",
+      "integral-partial-fractions",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "先算准对称中心 (−1, 1) 并代回原括号验证归零，平移消去 −7 化齐次",
+        "text": "解 2k − 5h − 7 = 0 与 5k − 2h − 7 = 0 最易把交点正负号弄错！利用两方程系数对称看出 h = −k，立刻解出 h = −1, k = 1；顺手代回 2(1) − 5(−1) − 7 = 0 证实无误后设 X = x + 1, Y = y − 1。",
+        "formula": "\\begin{gathered}h=-1,\\;k=1\\\\[4pt]X=x+1,\\;Y=y-1\\\\[4pt]\\frac{dY}{dX}=\\frac{5X-2Y}{5Y-2X}\\end{gathered}"
+      },
+      {
+        "change": "代换 u = Y/X 得 5u − 2 与平方差分母 u² − 1，部分分式恰好拆成整数分子乘以 1/2",
+        "text": "分离化出 [(5u − 2)/(u² − 1)]du = −(5/X)dX；分离前注记 u = ±1（即直线 y − x − 2 = 0 与 x + y = 0）稍后共并入 C = 0！用平方差拆分 (5u − 2)/(u² − 1) = (3/2)/(u − 1) + (7/2)/(u + 1)，再全式乘 2 把右边凑成整数 −10/X。",
+        "formula": "\\begin{gathered}\\frac{5u-2}{u^2-1}=\\frac{3/2}{u-1}+\\frac{7/2}{u+1}\\\\[4pt]3\\ln|u-1|+7\\ln|u+1|\\\\[4pt]=-10\\ln|X|+\\ln C_1\\end{gathered}"
+      },
+      {
+        "change": "10 个 X 刚好配成 (Y − X)³ 与 (Y + X)⁷ 相乘，回代得 (y − x − 2)³(x + y)⁷ = C",
+        "text": "把右侧 −10ln|X| 移回来恰好按指数 3 + 7 = 10 分配进两项乘积：(Y − X)³(Y + X)⁷ = C！回代 X = x + 1, Y = y − 1 后注意两直线解都在 C = 0 收齐，且曲线在 5y − 2x − 7 = 0（中心外）呈现竖直切线。",
+        "formula": "\\begin{gathered}(Y-X)^3(Y+X)^7=C\\\\[4pt](y-x-2)^3(x+y)^7=C\\\\[4pt](C=0:\\;y=x+2\\text{ 或 }x+y=0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过先验证中心 (−1, 1) 的符号再做平移与平方差部分分式求解对称方程 (2y−5x−7)dx + (5y−2x−7)dy = 0：严防交点正负号算反、精确分配右端 10 次幂成 (Y − X)³(Y + X)⁷ = C（也可对乘积直接求导验证）、并收齐 C = 0 双直线解与竖直切线 5y − 2x − 7 = 0。",
+      "prerequisites": [
+        "含参交点坐标先代入检验零点的防错习惯（尤其负号系数对称方程组）",
+        "平方差部分分式拆分 (5u − 2)/(u² − 1) 与整数次幂组合 (Y − X)ᵐ(Y + X)ⁿ = C"
+      ],
+      "strategy": "homogeneous-translate-symmetric-power-jc935-7-3-4-3",
+      "solution": "\\begin{gathered}X=x+1,\\;Y=y-1\\\\[4pt]\\frac{5u-2}{u^2-1}\\,du=-\\frac{5\\,dX}{X}\\\\[4pt]3\\ln|u-1|+7\\ln|u+1|\\\\[4pt]=-10\\ln|X|+\\ln C_1\\\\[4pt](Y-X)^3(Y+X)^7=C\\\\[4pt](y-x-2)^3(x+y)^7=C\\end{gathered}",
+      "solutionExplanation": "先由 2k − 5h − 7 = 0 与 5k − 2h − 7 = 0 解交点中心：注意对称结构立即给出 h = −1, k = 1（千万代回原括号自检 2(1)−5(−1)−7 = 0 无误，勿弄反成 (1, −1)！）。令平移坐标 X = x + 1, Y = y − 1 化为齐次方程 dY/dX = (5X − 2Y)/(5Y − 2X)。设 u = Y/X 得 X u' = (5 − 2u)/(5u − 2) − u = −5(u² − 1)/(5u − 2)。在分离前先查两直解 u ≡ 1（即 y − x − 2 = 0）与 u ≡ −1（即 x + y = 0），它们均满足原方程并在后面通解 C = 0 中同时汇合。对 (5u − 2)/(u² − 1) 拆部分分式得 (3/2)/(u − 1) + (7/2)/(u + 1)，乘 2 后积分得 3ln|u − 1| + 7ln|u + 1| = −10ln|X| + ln C₁，恰好按 3 + 7 = 10 将 X 分配进括号化为 (Y − X)³(Y + X)⁷ = C，回代得 (y − x − 2)³(x + y)⁷ = C（亦可通过对该乘积求偏导直接证实两因子；且在 5y − 2x − 7 = 0 除中心外呈现竖直切线）。",
+      "steps": [
+        {
+          "id": "jc935-7-3-4-3-1",
+          "goal": "第一步：算准中心 (−1, 1) 并代回校验，用平方差部分分式拆出系数 3 与 7",
+          "plain": "对称系数方程最容易翻车的就在第一步“求中心正负号”：很多同学心算一下就把 (−1, 1) 写成了 (1, −1)，结果整个常数项越消越大！做完第一步永远花三秒钟把 (−1, 1) 塞回两个括号心算是否都等于 0！确认无误平移设 u = Y/X 后，分母 u² − 1 = (u − 1)(u + 1) 直接给两个直解 u = ±1（一会儿在 C = 0 收回），分子拆项变成 3/2 和 7/2 简直优雅至极。",
+          "formula": "\\begin{gathered}h=-1,\\;k=1\\;(2k-5h=7)\\\\[4pt]Xu'=-\\frac{5(u^2-1)}{5u-2}\\\\[4pt]\\frac{5u-2}{u^2-1}=\\frac{3/2}{u-1}+\\frac{7/2}{u+1}\\end{gathered}",
+          "detail": "待定系数快速心算：u = 1 处 (5 − 2)/2 = 3/2；u = −1 处 (−5 − 2)/(−2) = 7/2；两者相加 (3 + 7)/2 = 5 正合分子 u 系数，零失误！",
+          "check": {
+            "prompt": "平移化简 (2y − 5x − 7)dx + (5y − 2x − 7)dy = 0 时，下面中心定位与部分分式系数完全正确的是？",
+            "choices": [
+              "平移中心为 (1, −1)，设 X = x − 1, Y = y + 1 后拆出系数 3/2 与 7/2",
+              "平移中心为 (−1, 1)（X = x + 1, Y = y − 1）；化为 [(5u − 2)/(u² − 1)]du = −(5/X)dX 并拆出 (3/2)/(u − 1) + (7/2)/(u + 1)（u = ±1 并入 C = 0）",
+              "拆项系数应为 (7/2)/(u − 1) + (3/2)/(u + 1)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把 (1, −1) 代入 2y − 5x − 7 得 −2 − 5 − 7 = −14 ≠ 0！交点正负号恰好弄反了。",
+              "找对了！代入 (−1, 1) 两括号精确归零，拆项系数 3/2 与 7/2 也和 u = ±1 留数核对完全一致。",
+              "把 3/2 与 7/2 弄颠倒了：通分算一下 (7/2)(u + 1) + (3/2)(u − 1) = 5u + 2 而非 5u − 2！"
+            ],
+            "prerequisite": "代入中心坐标进两括号检查是否为 0，再用留数法令 u = ±1 快速验证拆项系数。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-3-2",
+          "goal": "第二步：整合 10 次幂回到整式乘积 (y − x − 2)³(x + y)⁷ = C 并看清分界几何",
+          "plain": "乘上 2 得到 3ln|u − 1| + 7ln|u + 1| = −10ln|X| + ln C₁，右边的 −10 移过来看上去正好是 3 + 7 的和！所以 X¹⁰ 刚好劈成 X³ 塞进 (u − 1)³ 和 X⁷ 塞进 (u + 1)⁷ 里，变成干净到不可思议的多项式乘积 (Y − X)³(Y + X)⁷ = C，代回 X = x + 1, Y = y − 1 就是 (y − x − 2)³(x + y)⁷ = C！（C = 0 一并给出两根对称相交的边界直线。）",
+          "formula": "\\begin{gathered}X^3(u-1)^3\\cdot X^7(u+1)^7=C\\\\[4pt]\\implies(Y-X)^3(Y+X)^7=C\\\\[4pt]Y-X=y-x-2,\\;Y+X=x+y\\\\[4pt](5y-2x-7=0\\text{ 竖直切线})\\end{gathered}",
+          "detail": "也可直接求全微分验证：d[(y − x − 2)³(x + y)⁷] 提公因式后恰好正比于 (2y − 5x − 7)dx + (5y − 2x − 7)dy = 0；且在 5y − 2x − 7 = 0（中心外）呈现竖直切线。",
+          "check": {
+            "prompt": "整合幂次并回代 X = x + 1, Y = y − 1 后，关于最终通解表达式与奇特直线的判断正确的是？",
+            "choices": [
+              "回代得 (y − x + 2)³(x + y − 2)⁷ = C",
+              "右端 10 次幂全部留在外面不能拆进因子里，仅可写成 (y − x − 2)³(x + y)⁷ = Cx¹⁰",
+              "精准整合为 (y − x − 2)³(x + y)⁷ = C；当 C = 0 时同时包含两条直线解 y − x − 2 = 0 与 x + y = 0（避开中心 (−1, 1) 且 dy 前系数为零处为竖直切线）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "X = x + 1, Y = y − 1 相减是 (y − 1) − (x + 1) = y − x − 2，相加才是 (y − 1) + (x + 1) = x + y；常数项加减弄反啦！",
+              "把 X = x + 1 带进来的 u − 1 = Y/X − 1 = (Y − X)/X 本身就带着分母 X³ 和 X⁷，正好把左侧的 10 次分母约光变成整式乘积！",
+              "对！幂次分配无误差、常数项抵消准确，C = 0 对两条直线的完整覆盖也一并讲透。"
+            ],
+            "prerequisite": "分别展开 (y − 1) − (x + 1) 与 (y − 1) + (x + 1)，并检验指数 3 + 7 = 10 的约分。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-3-3",
+          "goal": "第三步：微调系数为 (y − 3x + 2)dx + (3y − x − 2)dy = 0 在光滑区迁移求点",
+          "plain": "自己算一遍系数缩小但对称依旧的孪生题：(y − 3x + 2)dx + (3y − x − 2)dy = 0，给定初值点 y(2) = 3（处在两直解 x + y = 2 与 y = x 围出的上象限区域 x + y > 2 里，曲线平滑不撞竖直切线）。先验准中心 (1, 1) 并设 u = Y/X 分解得出整式乘积 (y − x)(x + y − 2)² = C，代入 (2, 3) 定出常数后求出给定直线条件下的 y 值！",
+          "formula": "\\begin{gathered}(h,k)=(1,1)\\\\[4pt]X=x-1,\\;Y=y-1\\\\[4pt]\\frac{3u-1}{u^2-1}\\,du=-\\frac{3\\,dX}{X}\\\\[4pt]\\implies(y-x)(x+y-2)^2=C\\\\[4pt]y(2)=3\\implies C=9\\;(x+y>2)\\end{gathered}",
+          "detail": "因区域限定 x + y > 2 且在乘积 (y − x)(x + y − 2)² = 9 中 (x + y − 2)² 必为正，故必有 y − x > 0 与正则光滑支存在。",
+          "transfer": {
+            "prompt": "迁移练习：求解对称平移齐次方程在扇区 x + y > 2 上过初值点 y(2) = 3 的分支，当该分支上点满足 y − x = 9 时，求此时纵坐标 y 的值：",
+            "promptFormula": "\\begin{gathered}(y-3x+2)dx\\\\[4pt]+(3y-x-2)dy=0\\\\[4pt]x+y>2,\\quad y(2)=3\\\\[4pt]y-x=9\\text{ 时 }y=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "绝不可能为负！由 y − x = 9 与 x + y − 2 > 0 的算术平方根正分支共同联立求解（注意两数之和严大于 2 且差为正九），相加除 2 后纵坐标必为正数。",
+            "remediation": "解对称方程组先验证平移中心 (1, 1)，设 X = x − 1, Y = y − 1 与 u = Y/X 后把 (3u − 1)/(u² − 1) 用平方差拆为 1/(u − 1) + 2/(u + 1) 并积分整合出 (y − x)(x + y − 2)² = C；代入点 (2, 3) 算出常数 9，再将条件 y − x = 9 代入求出满足扇区 x + y > 2 的唯一正和值，联立二元一次方程求解即可。",
+            "solution": "\\begin{gathered}\\left(\\frac{1}{u-1}+\\frac{2}{u+1}\\right)\\!du\\\\[4pt]=-\\frac{3\\,dX}{X}\\\\[4pt]\\implies(y-x)(x+y-2)^2=9\\\\[4pt]y-x=9\\;(x+y>2)\\\\[4pt]\\implies x+y-2=1\\\\[4pt]\\implies x+y=3,\\;y=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-3-4-4",
@@ -11476,7 +12322,99 @@
       "回代 u = 2x + y 并合并 x 项，得通解 x + 2y + ln|2x + y − 2| = C。"
     ],
     "errorLabel": "一阶齐次微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "先查 4x + 2y = 2(2x + y) 判别两直线平行无交点，改用线性整体代换 u = 2x + y",
+        "text": "想用平移求交点会立刻无解：2h + k = 0 与 4h + 2k − 3 = 0 互不兼容（两直线平行！）。当括号里是一组倍比线性式 2x + y 与 4x + 2y 时，直接设 u = 2x + y 就能瞬间改成可分离变量方程。",
+        "formula": "\\begin{gathered}4x+2y=2(2x+y)\\\\[4pt](\\text{平行无交点})\\\\[4pt]u=2x+y\\implies\\frac{dy}{dx}=\\frac{du}{dx}-2\\\\[4pt]\\implies\\frac{du}{dx}-2=\\frac{u}{3-2u}\\end{gathered}"
+      },
+      {
+        "change": "化为 [(2u − 3)/(u − 2)]du = 3dx，分离前务必单列遗漏直线解 2x + y = 2（无有限 C！）",
+        "text": "通分得 du/dx = (6 − 3u)/(3 − 2u) = 3(u − 2)/(2u − 3)；注意除掉 u − 2 前先检查零因子 u ≡ 2，即全局直线解 2x + y = 2！它满足原方程却没有任何有限常数 C 能从 x + 2y + ln|2x + y − 2| = C 给出，务必补充！",
+        "formula": "\\begin{gathered}\\frac{2u-3}{u-2}\\,du=3\\,dx\\\\[4pt]\\left(2+\\frac{1}{u-2}\\right)\\!du=3\\,dx\\\\[4pt]2x+y=2\\;(\\text{遗漏全球直解})\\end{gathered}"
+      },
+      {
+        "change": "积得 x + 2y + ln|2x + y − 2| = C，并按直线 2x + y = 2 与竖切线 4x + 2y = 3 划分三条光滑带",
+        "text": "积分得 2(2x + y) + ln|2x + y − 2| = 3x + C，移去 3x 合并得 x + 2y + ln|2x + y − 2| = C。显式可导分支 y(x) 被不可达的渐近直线 2x + y = 2（直解）与竖直切线 4x + 2y − 3 = 0（即 2x + y = 3/2）切割在三条独立开带内。",
+        "formula": "\\begin{gathered}x+2y+\\ln|2x+y-2|=C\\\\[4pt]2x+y=\\frac{3}{2}\\;(\\text{竖直切线})\\\\[4pt]2x+y\\ne 2,\\;\\frac{3}{2}\\;(\\text{分三带})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在系数成比例（平行无交点）情形下灵活选用线性代换 u = 2x + y 求解 (2x+y)dx + (4x+2y−3)dy = 0：识破平移法失效改用整体代换，分离前单列被除法漏掉且不被有限 C 涵盖的全球直解 2x + y = 2，把分式 (2u−3)/(u−2) 拆为 2 + 1/(u−2) 准确积分，并分清竖切线 4x + 2y = 3 割出的三条光滑带。",
+      "prerequisites": [
+        "区分相交直线（平移化齐次）与平行直线（直接令 u = ax + by 化可分离）的判定条件 a₁b₂ = a₂b₁",
+        "假分式拆分 (2u − 3)/(u − 2) = 2 + 1/(u − 2) 与对数零点直线解的独立保留"
+      ],
+      "strategy": "parallel-lines-linear-sub-lost-line-jc935-7-3-4-4",
+      "solution": "\\begin{gathered}u=2x+y\\implies u'-2=\\frac{u}{3-2u}\\\\[4pt]\\left(2+\\frac{1}{u-2}\\right)\\!du=3\\,dx\\\\[4pt]2u+\\ln|u-2|=3x+C\\\\[4pt]\\implies x+2y+\\ln|2x+y-2|=C\\\\[4pt]\\text{并补充直解: }2x+y=2\\\\[4pt](4x+2y=3\\text{ 为竖直切线})\\end{gathered}",
+      "solutionExplanation": "先检两括号内一次式系数：4x + 2y = 2(2x + y) 成比例（行列式 2·2 − 1·4 = 0），两直线平行没有交点，平移法无法消常数项！此时直接令 u = 2x + y（则 dy/dx = u' − 2）将方程直接化为关于 u, x 的可分离变量方程：u' − 2 = u/(3 − 2u)，合并得 u' = 3(u − 2)/(2u − 3)。在同除 (u − 2) 前务必留住零因子直线解 u ≡ 2 即 2x + y = 2（代入 (2x + y)dx + (4x + 2y − 3)dy = 2dx + 1·(−2dx) = 0 恒成立，且在 ln|2x + y − 2| 中任何有限常数 C 都给不出它，必须补充在通解中！）。在 u ≠ 2 上把假分式 (2u − 3)/(u − 2) 拆为 2 + 1/(u − 2)，积分得 2u + ln|u − 2| = 3x + C；回代 u = 2x + y 并用 4x − 3x = x 合并得通解 x + 2y + ln|2x + y − 2| = C。进一步在几何上，渐近直线解 2x + y = 2 与 dy 系数零线 4x + 2y − 3 = 0（即 2x + y = 3/2 竖直切线）将全平面分割为 2x + y > 2、3/2 < 2x + y < 2 及 2x + y < 3/2 三个互不交会的光滑可导带区域。",
+      "steps": [
+        {
+          "id": "jc935-7-3-4-4-1",
+          "goal": "第一步：识破平行系数成比例改用 u = 2x + y，并立刻补牢遗漏直解 2x + y = 2",
+          "plain": "前面连续三题都在找交点平移，突然撞上这一题一算交点竟无解——原来 4x + 2y 恰好就是 2(2x + y)，两条直线是平行的！此时别慌，直接令 u = 2x + y 一招制胜（千万记住 y' = u' − 2！）。化成 [(2u − 3)/(u − 2)]du = 3dx 后停一步抓遗漏选手：u ≡ 2 即直线 2x + y = 2 明明让整个原方程恒为零，可后面的 ln|2x + y − 2| 根本容纳不下它，必须当成独立特解写出来！",
+          "formula": "\\begin{gathered}4x+2y=2(2x+y)\\;(\\text{平行})\\\\[4pt]u=2x+y,\\;y'=u'-2\\\\[4pt]\\frac{du}{dx}=2+\\frac{u}{3-2u}=\\frac{3(u-2)}{2u-3}\\\\[4pt]2x+y=2\\;(\\text{补遗漏直线解})\\end{gathered}",
+          "detail": "代回检验直解 y = 2 − 2x（dy = −2dx）：(2x + y)dx + (4x + 2y − 3)dy = 2dx + (4 − 3)(−2dx) = 0，完全满足且随 ln|0| 发散而不落入任何有限常数 C。",
+          "check": {
+            "prompt": "分析微分方程 (2x + y)dx + (4x + 2y − 3)dy = 0 的求解策略与直线解时，最严谨准确的是？",
+            "choices": [
+              "因 4x + 2y = 2(2x + y) 平行无交点，令 u = 2x + y（y' = u' − 2）化成可分离方程，且须独立补充不被有限 C 给出的直解 2x + y = 2",
+              "应先设交点平移坐标 X = x − h, Y = y − k 求出唯一平移中心",
+              "令 4x + 2y − 3 = 0 得到的直线 2x + y = 3/2 才是满足原方程的直线解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！看到系数成比例平行时果断改用 u = 2x + y，并且牢牢留住了不被对数式有限常数 C 包含的直线解 2x + y = 2。",
+              "由于 2h + k = 0 且 4h + 2k − 3 = 0 导出 0 − 3 = 0 矛盾，平行直线没有有限交点！",
+              "把 y = 3/2 − 2x（即 dy = −2dx）代回原方程只剩 (3/2)dx + 0·dy = (3/2)dx ≠ 0，它对应的是竖直切线点而不是解曲线。"
+            ],
+            "prerequisite": "检算 2·2 − 1·4 = 0 判别平行，并把 y = 2 − 2x 与 y = 3/2 − 2x 分别代回原微分形式测试。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-4-2",
+          "goal": "第二步：拆假分式积出 x + 2y + ln|2x + y − 2| = C，辨清 3/2 与 2 分隔的三条可导带",
+          "plain": "分子 2u − 3 比分母 u − 2 次数一样高，直接配成 (2u − 4 + 1)/(u − 2) = 2 + 1/(u − 2) 瞬间积出 2u + ln|u − 2| = 3x + C！最后回代 u = 2x + y 时仔细化简：2(2x + y) 减掉 3x 正正好好留出一个 x，即 x + 2y + ln|2x + y − 2| = C。再多看一眼结构：直解 2x + y = 2 和竖直切线 2x + y = 3/2 把整个平面划成了三条各自独立的经典光滑带！",
+          "formula": "\\begin{gathered}\\left(2+\\frac{1}{u-2}\\right)\\!du=3\\,dx\\\\[4pt]2u+\\ln|u-2|=3x+C\\\\[4pt]\\implies x+2y+\\ln|2x+y-2|=C\\\\[4pt]2x+y\\ne 2,\\;\\frac{3}{2}\\;(\\text{分三带})\\end{gathered}",
+          "detail": "从通解隐式可微分析：对 x + 2y + ln|2x + y − 2| = C 求微分并通乘 (2x + y − 2) 正好得到 (2x + y)dx + (4x + 2y − 3)dy = 0，确认在任一开带（u > 2、3/2 < u < 2、u < 3/2）内显式分支 y(x) 处处光滑。",
+          "check": {
+            "prompt": "化简 [(2u − 3)/(u − 2)]du = 3dx 回代并分析平面曲线分布时，下列全部正确的是？",
+            "choices": [
+              "回代 2u − 3x 后得到 7x + 2y + ln|2x + y − 2| = C",
+              "因为包含对数绝对值，每一条具体积分曲线都可以光滑横穿直线 4x + 2y = 3 与 2x + y = 2",
+              "拆成 2 + 1/(u − 2) 积得 2u + ln|u − 2| = 3x + C，回代消 3x 得 x + 2y + ln|2x + y − 2| = C；渐近线 2x + y = 2 与竖切线 2x + y = 3/2 划分出三条光滑可导带"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把右侧移过来的 +3x 错加到了 4x 上变成 7x！实际上 4x − 3x = x。",
+              "直线 2x + y = 2 让对数绝对值内部归零并阻断跨越（本身是解的渐近线），而 4x + 2y = 3 处 dy 前系数为零触发竖直切线而折返。",
+              "对！精确完成假分式拆分、4x − 3x = x 系数化简，以及两条特殊临界线对可导存在带的分割。"
+            ],
+            "prerequisite": "计算 2(2x + y) − 3x 并检验 2x + y = 3/2 处隐式导数分母。"
+          }
+        },
+        {
+          "id": "jc935-7-3-4-4-3",
+          "goal": "第三步：把系数改为 u = x + y 在带 x + y > 1 上迁移求指定位置横坐标比例",
+          "plain": "换成系数最精简的平行方程练手：(x + y)dx + (2x + 2y − 1)dy = 0，限定处于上侧光滑带 x + y > 1（初值 y(0) = 2 正落在此带上！）。用整体代换 u = x + y（y' = u' − 1）化出 [(2u − 1)/(u − 1)]du = dx 后拆为 2 + 1/(u − 1) 积分回代、定出常数，再沿着曲线找到与直线 x + y = 1 + e² 的交点算横坐标与 e² 之比！",
+          "formula": "\\begin{gathered}u=x+y,\\;\\frac{du}{dx}-1=\\frac{u}{1-2u}\\\\[4pt]\\implies\\left(2+\\frac{1}{u-1}\\right)\\!du=dx\\\\[4pt]x+2y+\\ln(x+y-1)=C\\\\[4pt]y(0)=2\\implies C=4\\end{gathered}",
+          "detail": "因初始点 (0, 2) 处于 2x + 2y − 1 = 3 > 0 且 u(0) = 2 > 1 的上半开带内，曲线在 x + y > 1 内处处光滑延伸并与直线 x + y = 1 + e² 唯一相交。",
+          "transfer": {
+            "prompt": "迁移练习：在光滑带 x + y > 1 上求解下列平行线性代换初值问题，设分支上点 (x_1, y_1) 满足 x_1 + y_1 = 1 + e²，求比值 x_1 / e²：",
+            "promptFormula": "\\begin{gathered}(x+y)\\,dx\\\\[4pt]+(2x+2y-1)\\,dy=0\\\\[4pt]x+y>1,\\quad y(0)=2\\\\[4pt]x_1+y_1=1+e^2\\text{ 时 }\\frac{x_1}{e^2}=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小算对了，但符号反了！由对数真数 x_1 + y_1 − 1 = e² 与初值定出的常数四联立求解后，注意代入消去 y_1 = 1 + e² − x_1 时 x 项前面的负号相互抵消（再检查一下常数项减法方向！）。",
+            "remediation": "设平行整体变量 u = x + y（使 y 的导数等于 u 对 x 导数减一），合并为假分式并拆分为常数与对数项积分得出 x + 二倍 y + ln(x + y − 1) = C；先代入 (0, 2) 定出常数四，再把条件 u_1 = x_1 + y_1 = 1 + e² 整体塞进通解求得纵坐标 y_1，随后回代求和式即可算出横坐标比率。",
+            "solution": "\\begin{gathered}x+2y+\\ln(x+y-1)=4\\\\[4pt]x_1+y_1=1+e^2\\implies\\ln(e^2)=2\\\\[4pt]x_1+2y_1+2=4\\\\[4pt]1+e^2+y_1=2\\implies y_1=1-e^2\\\\[4pt]x_1=2e^2\\implies\\frac{x_1}{e^2}=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-1",
@@ -11502,7 +12440,99 @@
       "解出通解 y = e^(-2x)(3x + C)。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integrating-factor",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "标准型 y' + 2y = 3e^(−2x) 直接求积分因子 μ(x) = e^(∫2dx) = e^(2x) > 0",
+        "text": "方程已是标准一阶线性方程 y' + P(x)y = Q(x)，这里 P(x) = 2, Q(x) = 3e^(−2x)；算出正积分因子 μ(x) = e^(2x) 乘到两边后，因 e^(2x) > 0 处处非零不会引入额外或丢失任何解。",
+        "formula": "\\begin{gathered}y'+2y=3e^{-2x}\\\\[4pt]\\mu(x)=e^{\\int 2\\,dx}=e^{2x}>0\\\\[4pt]\\implies (ye^{2x})'=3\\end{gathered}"
+      },
+      {
+        "change": "两端积分得 ye^(2x) = 3x + C；反解 y 时必须连常数 C 一起乘 e^(−2x)！",
+        "text": "最高频的低级错误是只把 3x 乘上 e^(−2x) 而把 +C 落在了外头（错写成 3x e^(−2x) + C）！实际上通解结构是齐次通解 C e^(−2x) 加上非齐次特解 3x e^(−2x)，常数 C 必与积分因子倒数同乘。",
+        "formula": "\\begin{gathered}ye^{2x}=3x+C\\\\[4pt]\\implies y=e^{-2x}(3x+C)\\\\[4pt](\\text{切勿写成 }3xe^{-2x}+C)\\end{gathered}"
+      },
+      {
+        "change": "因 P(x) = 2 与 Q(x) = 3e^(−2x) 全轴光滑，任意通解曲线在整条 ℝ 上全局存在光滑",
+        "text": "与含有奇异点 1/x 的方程不同，一阶线性常系数方程的系数 P, Q 在 (−∞, +∞) 无限光滑且无奇点，故每条特解 y = e^(−2x)(3x + C) 对所有实数 x ∈ ℝ 存在光滑。",
+        "formula": "\\begin{gathered}y=3xe^{-2x}+Ce^{-2x}\\\\[4pt](x\\in\\mathbb{R}\\text{ 无奇点光滑})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "熟练用积分因子 μ(x) = e^(∫P(x)dx) 将一阶线性方程 dy/dx + 2y = 3e^(−2x) 左端凑为乘积导数 (ye^(2x))' 求解：严防积出 ye^(2x) = 3x + C 后把 +C 遗漏在 e^(−2x) 括号外（对比叠加结构 y_h + y_p），并明确常系数与光滑自由项保障全实轴 ℝ 全局存在解。",
+      "prerequisites": [
+        "一阶线性方程标准型 y' + P(x)y = Q(x) 与积分因子公式 μ(x) = e^(∫P(x)dx)",
+        "乘积求导法则逆用：(y·μ(x))' = y'μ(x) + P(x)y·μ(x) 及常数项 C 同除 μ(x) 的不可遗漏性"
+      ],
+      "strategy": "linear-first-order-const-coeff-resonance-jc935-7-4-1-1",
+      "solution": "\\begin{gathered}\\mu(x)=e^{\\int 2\\,dx}=e^{2x}\\\\[4pt](ye^{2x})'=3\\\\[4pt]\\implies ye^{2x}=3x+C\\\\[4pt]y=e^{-2x}(3x+C)\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "方程已呈标准形式 y' + P(x)y = Q(x)，其中 P(x) = 2, Q(x) = 3e^(−2x) 在整条实轴 ℝ 上光滑无奇点。构造正积分因子 μ(x) = e^(∫2dx) = e^(2x) > 0（乘正因子既等价又不丢失任何解），乘到两边后左端依据乘积法则恰好凑成全导数 (ye^(2x))'，而右端 e^(2x)·3e^(−2x) 精确消为常数 3！两端直接不定积分得 ye^(2x) = 3x + C（务必在此立即添上积分常数 + C！），再同乘 e^(−2x) 得通解 y = e^(−2x)(3x + C)（= Ce^(−2x) + 3x e^(−2x)，可见 C 绝不能放在指数因子外面）。每条解曲线均在 (−∞, +∞) 上处处光滑存在。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-1-1",
+          "goal": "第一步：算出积分因子 e^(2x) 把左端凑成 (ye^(2x))'，右端指数恰好消成常数 3",
+          "plain": "积分因子法用好了简直像变魔术：看到 y' + 2y = 3e^(−2x)，立刻算出 μ(x) = e^(∫2dx) = e^(2x)。两边乘上去之后，左边通过乘积法则悄悄缩成了单独的导数 (ye^(2x))'（不信求导展开就是 y'e^(2x) + 2ye^(2x)），更爽的是右边 e^(2x)·3e^(−2x) 一约干脆变成纯常数 3！另外由于 μ(x) > 0 恒正，这一步等价无失解。",
+          "formula": "\\begin{gathered}\\mu(x)=e^{\\int 2\\,dx}=e^{2x}>0\\\\[4pt]e^{2x}(y'+2y)=(ye^{2x})'=3\\\\[4pt]\\implies ye^{2x}=3x+C\\end{gathered}",
+          "detail": "对 (ye^(2x))' 乘积求导验证：y'e^(2x) + y·(2e^(2x)) = e^(2x)(y' + 2y)，同时因 e^(2x) 处处非零确保通解的完备性。",
+          "check": {
+            "prompt": "用积分因子法处理标准一阶线性方程 y' + 2y = 3e^(−2x) 时，下列推导完全正确的是？",
+            "choices": [
+              "应取积分因子 μ(x) = e^(−2x)，把左端凑成 (ye^(−2x))'",
+              "取 μ(x) = e^(∫2dx) = e^(2x) > 0，左端合为 (ye^(2x))' 且右端化为常数 3，积分即得 ye^(2x) = 3x + C",
+              "先把右端移过来得 y' + 2y = 0 求解齐次通解，再直接代 y_p = 3e^(−2x) 相加"
+            ],
+            "correct": 1,
+            "feedback": [
+              "注意 (ye^(−2x))' = e^(−2x)(y' − 2y) 出的是减号 −2y 而不是加号 +2y！指数里的符号必须严格照抄 +P(x) = +2。",
+              "找对了！积分因子符号无误，乘积求导缩并精准，且一眼看出 e^(2x) 与 e^(−2x) 对消成常数 3。",
+              "因为自由项 e^(−2x) 恰好与齐次通解同指数（共振情形！），设 A e^(−2x) 代回左端全部归零等于 0 ≠ 3e^(−2x)，必须多乘一个 x 才是特解 3x e^(−2x)！"
+            ],
+            "prerequisite": "分别展开 (ye^(2x))' 与 (ye^(−2x))' 对比方程左端符号。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-1-2",
+          "goal": "第二步：同乘 e^(−2x) 保住常数 C 所在的括号，并明确全轴 ℝ 全局光滑性",
+          "plain": "得到 ye^(2x) = 3x + C 之后就差最后一步除以 e^(2x)，千万别掉以轻心！很多同学一急直接写个 y = 3x e^(−2x) + C（顺手把 +C 当成最后补充添上去！），一旦代回检验：常数的导数虽为 0，+2y 却冒出一个孤零零的 2C 无法消掉！所以 C 必须乖乖待在括号里和 3x 一起乘以 e^(−2x)，且全程在 ℝ 光滑无断点！",
+          "formula": "\\begin{gathered}y=e^{-2x}(3x+C)\\\\[4pt]=3xe^{-2x}+Ce^{-2x}\\\\[4pt](x\\in\\mathbb{R}\\text{ 全实轴光滑无奇点})\\end{gathered}",
+          "detail": "代回错答案 y = 3x e^(−2x) + C 验证左端得 3e^(−2x) + 2C ≠ 3e^(−2x)（除非 C = 0）；唯有包含 Ce^(−2x) 才对一切实数 C 与一切 x ∈ ℝ 严格成立。",
+          "check": {
+            "prompt": "由 ye^(2x) = 3x + C 解出通解并判断存在范围，下列说法完全正确的是？",
+            "choices": [
+              "两边除以 e^(2x) 时常数 C 也在右端一起被除，故通解为 y = e^(−2x)(3x + C)，且每条解都在全实轴 ℝ 光滑存在",
+              "常数 C 可单独留出写成 y = 3x e^(−2x) + C，依然对任意 C 满足原方程",
+              "因 e^(−2x) 当 x < 0 时指数为正而增长，该通解仅能在 [0, +∞) 上定义"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！牢牢把常数 C 罩在 e^(−2x) 括号之内，并与常系数及光滑非齐次项确保全实轴定义域完全吻合。",
+              "把 3x e^(−2x) + C 代回 y' + 2y 左端多出一项 +2C，导致 C ≠ 0 时根本不是原方程的解！",
+              "不管指数上 −2x 为正还是为负，e^(−2x) 对一切实数 x ∈ (−∞, +∞) 都无限可微且有限！"
+            ],
+            "prerequisite": "分别把 3x e^(−2x) + C 与 e^(−2x)(3x + C) 代回 y' + 2y 检验等式是否成立。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-1-3",
+          "goal": "第三步：改系数为 3、加初值 y(0) = 2 在全实轴迁移求算 e³y(1)",
+          "plain": "自己把常数 2 换成 3 再配个初值稳稳拿下：dy/dx + 3y = 4e^(−3x)，初始点 y(0) = 2。自己算积分因子 e^(3x) 把左端合并成 (ye^(3x))' = 4，积分加常数后再一起乘 e^(−3x)（记住括号！），利用 y(0) = 2 定出常数再把 x = 1 代入并乘上 e³ 约去指数得整洁答案。",
+          "formula": "\\begin{gathered}y'+3y=4e^{-3x},\\;\\mu=e^{3x}\\\\[4pt]\\implies(ye^{3x})'=4\\\\[4pt]y=e^{-3x}(4x+C)\\;(x\\in\\mathbb{R})\\\\[4pt]y(0)=2\\implies C=2\\end{gathered}",
+          "detail": "因线性系数 3 与右端 4e^(−3x) 全实轴光滑无奇点，初值 y(0) = 2 唯一确定的特解在 (−∞, +∞) 光滑存在并在目标点 x = 1 处严格成立。",
+          "transfer": {
+            "prompt": "迁移练习：求解常系数一阶线性初值问题，并计算目标点 x = 1 处乘积 e³ · y(1) 的值：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}+3y=4e^{-3x}\\\\[4pt]y(0)=2\\\\[4pt]e^3\\cdot y(1)=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "大小对了，但符号反了！注意到右端自由项 4 > 0 使 ye^(3x) 在 [0, 1] 上严格递增且初值 y(0) = 2 > 0，故在 x = 1 处函数值与乘以正数 e³ 之后的结果皆严格为正。",
+            "remediation": "求出正积分因子 μ(x) = e^(3x) 乘到两边合并为 (ye^(3x))' = 4，积分写出 ye^(3x) = 4x + C；将含常数 C 的通解写出 y = e^(−3x)(4x + C) 后代入 y(0) = 2 定出常数 2，再令 x = 1 并乘回 e³ 抵消衰减指数即可。",
+            "solution": "\\begin{gathered}\\mu=e^{3x}\\implies(ye^{3x})'=4\\\\[4pt]y=e^{-3x}(4x+C)\\\\[4pt]y(0)=2\\implies C=2\\\\[4pt]e^3\\cdot y(1)=4(1)+2=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-2",
@@ -11528,7 +12558,100 @@
       "两边除以 x 得通解 y = x² − 2x + 5 + C/x。"
     ],
     "errorLabel": "一阶线性微分方程与积分因子",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "product",
+      "integrating-factor",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别左端 xy' + y = (xy)' 直接就是乘积导数（等价标准型 y' + (1/x)y，μ(x) = |x|）",
+        "text": "不必死板先除以 x 算积分因子 e^(∫dx/x) = |x| 再乘回来——左边 xy' + y 本身就是乘积 xy 的导数 (xy)'！写成 (xy)' = 3x² − 4x + 5 一步就能两端直接积分。",
+        "formula": "\\begin{gathered}(xy)'=xy'+y\\\\[4pt]=3x^2-4x+5\\\\[4pt]\\implies xy=x^3-2x^2+5x+C\\end{gathered}"
+      },
+      {
+        "change": "除以 x 得 y = x² − 2x + 5 + C/x（切莫丢掉常数分母写出 + C！）",
+        "text": "若化为标准型再用积分因子或者由 xy = x³ − 2x² + 5x + C 除以 x，常数 C 必须同样除以 x 变为 +C/x！若随手写个 + C 放在多项式后面（C ≠ 0 时）代回左边会多出孤项 C 破坏等式。",
+        "formula": "\\begin{gathered}y=x^2-2x+5+\\frac{C}{x}\\\\[4pt](x\\ne 0;\\;\\text{勿误写 }+C)\\end{gathered}"
+      },
+      {
+        "change": "奇点 x = 0 拆分两半轴（C ≠ 0 处渐近发散，仅特例 C = 0 光滑穿透 x = 0 至 ℝ）",
+        "text": "题干明确限定 x ≠ 0：当 C ≠ 0 时，由于 C/x 在原点垂直发散爆破，左右两半轴 (−∞, 0) 与 (0, +∞) 互不相通且可选独立常数 C₋, C₊；唯独特例 C = 0 时退化为多项式 y = x² − 2x + 5，能无限光滑穿透 x = 0 并在全实轴 ℝ 满足 xy' + y = 3x² − 4x + 5！",
+        "formula": "\\begin{gathered}C\\ne 0:\\;x<0\\text{ 或 }x>0\\\\[4pt]C=0:\\;y=x^2-2x+5\\\\[4pt](\\text{在 }\\mathbb{R}\\text{ 上光滑})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "在 x ≠ 0 上通过逆用乘积求导公式 (xy)' = xy' + y（无需强绕积分因子）迅速求解 xy' + y = 3x² − 4x + 5：除 x 时严防丢掉分母写成 +C 而精准得 +C/x，并透彻辨析奇点 x = 0 对 C ≠ 0 爆破分割两半轴 vs 唯一特例 C = 0 多项式贯穿全实轴 ℝ 全局光滑的区别。",
+      "prerequisites": [
+        "乘积求导公式逆应用：(xy)' = xy' + y（等效于积分因子 μ = x）",
+        "多项式不定积分 ∫(3x² − 4x + 5)dx 与奇异线 x = 0 对通解连通域及特例 C = 0 的影响"
+      ],
+      "strategy": "linear-product-derivative-pole-c0-jc935-7-4-1-2",
+      "solution": "\\begin{gathered}(xy)'=3x^2-4x+5\\\\[4pt]\\implies xy=x^3-2x^2+5x+C\\\\[4pt]\\implies y=x^2-2x+5+\\frac{C}{x}\\\\[4pt](x\\ne 0;\\;C=0\\text{ 可延拓至 }\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "观察方程左端 xy' + y 正是乘积 xy 关于 x 的导数 (xy)'（若强行化成标准型 y' + (1/x)y = 3x − 4 + 5/x 再求积分因子 μ(x) = e^(∫dx/x) = |x|，实质仍绕回此处！）。直接重写为 (xy)' = 3x² − 4x + 5 后两端不定积分，得 xy = x³ − 2x² + 5x + C；在 x ≠ 0 上两边同除以 x 必须带着常数项一起除，得到显式通解 y = x² − 2x + 5 + C/x（万不可漏分母写成 +C！）。最后务必厘清 x = 0 的特殊行为：因左端首项系数 x 在原点归零，当 C ≠ 0 时 C/x 随 x → 0 爆破无穷，导致左右半轴 (−∞, 0) 与 (0, +∞) 互不相连并允许各自取独立常数 C₋, C₊；唯独特例 C = 0 时 C/x 项消失，解 y = x² − 2x + 5 在包括 x = 0 在内的整条实轴 ℝ 上光滑成立且满足原微分方程（xy' + y|_{x=0} = 5 = 3·0² − 4·0 + 5）。",
+      "steps": [
+        {
+          "id": "jc935-7-4-1-2-1",
+          "goal": "第一步：直认 (xy)' = xy' + y 免绕积分因子弯路，且除以 x 时把常数写对成 +C/x",
+          "plain": "题目已经贴心地写了 xy' + y，千万别傻傻先全式除以 x 变成 y' + (1/x)y 再费劲巴拉去套积分因子——乘以 x 还原回去不正是乘积求导公式 (xy)' 吗！一眼看出 (xy)' = 3x² − 4x + 5 直接逐项积成 xy = x³ − 2x² + 5x + C 后，最后除以 x 务必记得连 C 一起除：+C/x！（别手滑把 +C 留在分式外面！）",
+          "formula": "\\begin{gathered}(xy)'=3x^2-4x+5\\\\[4pt]\\implies xy=x^3-2x^2+5x+C\\\\[4pt]\\implies y=x^2-2x+5+\\frac{C}{x}\\end{gathered}",
+          "detail": "等价核对：乘上 x 之后再代入 xy' + y，(C/x)'·x + (C/x)·1 = −C/x + C/x = 0 相互抵消，而错写成 +C 的答案代回却会冒出多余项 +C！",
+          "check": {
+            "prompt": "用乘积求导逆法解 xy' + y = 3x² − 4x + 5（x ≠ 0）时，下列步骤与结果完全正确的是？",
+            "choices": [
+              "两端先积出 xy = x³ − 2x² + 5x，再在除 x 后补充写成 y = x² − 2x + 5 + C",
+              "用标准公式得积分因子 μ = x²，故通解里含分母项 C/x²",
+              "逆用 (xy)' = xy' + y 直接积分得 xy = x³ − 2x² + 5x + C，除以 x 精确得出通解 y = x² − 2x + 5 + C/x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "把 +C 放在除以 x 之后补充会直接把常数项漏除一次 x！不定积分常数 +C 必须在积分完成后、除以 x 之前就立刻加上。",
+              "化成标准型 y' + (1/x)y 时 P(x) = 1/x，故 e^(∫dx/x) = |x| 是 1 次幂而非 x²！",
+              "找对了！既省去了积分因子套公式的冗余步骤，又牢牢盯住常数项跟着一起除以 x 变成 C/x。"
+            ],
+            "prerequisite": "分别把 x² − 2x + 5 + C/x 与 x² − 2x + 5 + C 代回 xy' + y 验证是否都等于 3x² − 4x + 5。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-2-2",
+          "goal": "第二步：辨明 x = 0 对 C ≠ 0 的爆破分割与唯独 C = 0 全实轴光滑穿过原点",
+          "plain": "通解写成 y = x² − 2x + 5 + C/x（题干也限在 x ≠ 0），但万一追问“能不能穿过原点 x = 0？”该怎么严密作答？答案分两种截然不同的命运：只要 C ≠ 0，C/x 在 x = 0 处一头飙向无穷，左右半轴老死不相往来（各自独立选不同的 C₋, C₊）；唯有精准取到 C = 0，C/x 消失，抛物线 y = x² − 2x + 5 竟能丝滑穿过 x = 0 且在全实轴 ℝ 处处满足原方程！",
+          "formula": "\\begin{gathered}C\\ne 0:\\;\\lim_{x\\to 0}\\frac{C}{x}=\\infty\\\\[4pt]C=0:\\;y=x^2-2x+5\\\\[4pt](\\text{含 }x=0\\text{ 于 }\\mathbb{R}\\text{ 光滑})\\end{gathered}",
+          "detail": "代 x = 0 进原式检验 y = x² − 2x + 5：左端 0·y'(0) + y(0) = 5 与右端 0 − 0 + 5 = 5 完全相等，这是全体积分曲线中唯一在 x = 0 处保持有界光滑（甚至存在所有经典解中的唯一一条全实轴解）的成员。",
+          "check": {
+            "prompt": "对于方程 xy' + y = 3x² − 4x + 5 的通解 y = x² − 2x + 5 + C/x，关于奇点 x = 0 与全实轴解的说法严谨的是？",
+            "choices": [
+              "因为 x ≠ 0 时左右半轴各自存在解，故同一常数 C ≠ 0 的两支也合起来算一条过原点的完整实轴解",
+              "对一切 C ≠ 0，原点 x = 0 都是垂直渐近奇点（左右半轴取独立常数 C₋, C₊ 且无法接通）；唯独特例 C = 0 给出的 y = x² − 2x + 5 能光滑通过 x = 0 成为全实轴 ℝ 上的唯一整体解",
+              "就算取 C = 0，因标准型出现 5/x，y = x² − 2x + 5 在 x = 0 处仍不满足原方程 xy' + y = 3x² − 4x + 5"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 C ≠ 0 时，y(x) 在 x = 0 根本无定义且趋于 ±∞ 断开，绝不能把两个不相连区间硬凑成一条实轴解；而且左侧与右侧其实可以分别取不同常数值 C₋ ≠ C₊。",
+              "对！区分了一般常数 C ≠ 0 的原点爆破断点与特例 C = 0 抛物线全实轴无缝延伸的本质差异。",
+              "原方程并未除以 x，在 x = 0 处原式直接给出 0·y' + y = 5 恰好定出 y(0) = 5！因此 C = 0 是合法通过原点的真正光滑解。"
+            ],
+            "prerequisite": "分别把 x → 0 代入 C ≠ 0 与 C = 0 的解式，并测试 x = 0 时原微分方程两端是否相等。"
+          }
+        },
+        {
+          "id": "jc935-7-4-1-2-3",
+          "goal": "第三步：微调右端多项式并在 x > 0 迁移定初值 y(1) = 6 求解 y(2)",
+          "plain": "自己找个干净的多项式演练一遍：(xy)' = 6x² − 2x + 1（限定在右半轴 x > 0 上），初值点放在 y(1) = 6。一步积分得 xy = 2x³ − x² + x + C，记住连 C 一起除以 x 变成 y = 2x² − x + 1 + C/x，利用 y(1) = 6 算出非零常数 C = 4 后，在连通正半轴上直接计算 y(2)！",
+          "formula": "\\begin{gathered}(xy)'=6x^2-2x+1\\;(x>0)\\\\[4pt]xy=2x^3-x^2+x+C\\\\[4pt]y(1)=6\\implies C=4\\\\[4pt]y=2x^2-x+1+\\frac{4}{x}\\;(x>0)\\end{gathered}",
+          "detail": "因非零常数 C = 4 使 4/x 在原点 x = 0 发散，故过初值点 x = 1 的唯一光滑特解定义域严格为连通正半轴 (0, +∞)，而在目标横坐标 x = 2 ∈ (0, +∞) 处稳妥取值。",
+          "transfer": {
+            "prompt": "迁移练习：在 x > 0 上求解下列一阶线性初值问题，并计算目标点 x = 2 处的函数值 y(2)：",
+            "promptFormula": "\\begin{gathered}xy'+y=6x^2-2x+1\\;(x>0)\\\\[4pt]y(1)=6,\\quad y(2)=?\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "大小算对了，但符号反了！在 x > 0 上特解的各项 2x² − x + 1 > 0 恒为正（x − 1/4 配方底线为 7/8 > 0），再加上初值定出的正分式 4/x > 0，故函数值在正半轴上必定严格大于零。",
+            "remediation": "认出左端为乘积导数 (xy)' 后对右端逐项积分写出 xy = 2x³ − x² + x + C，务必连同积分常数一起除以 x 得出含 C/x 的显式通解；代入 x = 1, y = 6 解出常数 C = 4 后，再代入 x = 2 计算各项和即可。",
+            "solution": "\\begin{gathered}(xy)'=6x^2-2x+1\\\\[4pt]\\implies xy=2x^3-x^2+x+C\\\\[4pt]y(1)=6\\implies 6=2+C\\\\[4pt]\\implies C=4\\\\[4pt]y(2)=8-2+1+\\frac{4}{2}=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-4-1-3",
