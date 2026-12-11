@@ -16986,7 +16986,101 @@
       "逐项积分并回代 u = √y，得 x = ±[(4/3)(√y + C₁)^(3/2) − 4C₁(√y + C₁)^(1/2)] + C₂。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-substitution",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "乘 2y' 凑全导数降成一阶",
+        "text": "方程不显含 x 且 y > 0，可用 p dp/dy = 1/(4√y)（等价于两边同乘 2y' 凑全导数），直接积出 (y')²。",
+        "formula": "\\begin{gathered}(y'^{2})'=2y'y''\\\\2y'y''=\\frac{y'}{2\\sqrt{y}}=(\\sqrt{y})'\\\\(y')^{2}=\\sqrt{y}+C_{1}\\end{gathered}"
+      },
+      {
+        "change": "分离变量并作根式代换 u = √y",
+        "text": "开方得 dx = ±dy/√(√y + C₁)；令 u = √y（y = u²），把 dy = 2u du 拆成 (u + C₁) - C₁。",
+        "formula": "\\begin{gathered}u=\\sqrt{y},\\;dy=2u\\,du\\\\\\frac{2u\\,du}{\\sqrt{u+C_{1}}}\\\\=2(u+C_{1})^{\\frac{1}{2}}\\\\-\\frac{2C_{1}}{\\sqrt{u+C_{1}}}\\end{gathered}"
+      },
+      {
+        "change": "逐项积分并辨析转向点与 y = 0 边界",
+        "text": "按幂函数积分后回代 u = √y；若 C₁ < 0，曲线在 √y = -C₁ 处平滑转向并全局存在；若 C₁ ≥ 0 则会触及受禁边界 y = 0。",
+        "formula": "\\begin{gathered}x=\\pm\\frac{4}{3}(\\sqrt{y}+C_{1})^{\\frac{3}{2}}\\\\\\mp 4C_{1}(\\sqrt{y}+C_{1})^{\\frac{1}{2}}+C_{2}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含 x 方程乘 2y' 凑全导数降阶法、u = √y 拆分积分与转向点边界分类。",
+      "prerequisites": [
+        "缺 x 二阶方程的积分因子 2y'（或 y'' = p dp/dy）降阶法",
+        "根式代换与分子拆项 ∫u/√(u + C₁) du 的幂函数积分"
+      ],
+      "strategy": "题设 y > 0 排除了 y = 0，且 y'' > 0 故不存在常解。两边同乘 2y' 立即得 [(y')²]' = (√y)'；降为一阶后再作代换 u = √y 并把分子 2u 改写为 2(u + C₁) - 2C₁ 完成积分。",
+      "solution": "\\begin{gathered}x=\\pm\\frac{4}{3}(\\sqrt{y}+C_{1})^{\\frac{3}{2}}\\\\\\mp 4C_{1}(\\sqrt{y}+C_{1})^{\\frac{1}{2}}+C_{2}\\\\(y>0,\\;\\sqrt{y}\\ge -C_{1})\\end{gathered}",
+      "solutionExplanation": "由于 y > 0 且 y'' = 1/(4√y) > 0，方程没有常函数解，也不能跨过受禁边界 y = 0。利用 y'' = p dp/dy（即同乘 2y'）积分得 (y')² = √y + C₁，从而 √y + C₁ ≥ 0。作代换 u = √y（dy = 2u du）并拆分子 u = (u + C₁) - C₁ 积分得反函数显式族。若 C₁ < 0，最小高度 y_min = C₁² > 0 处满足 y' = 0, y'' > 0，形成光滑极小值转向点，负分支与正分支在 x = C₂ 处无缝拼接为全实轴上的光滑解；若 C₁ ≥ 0，曲线在有限点处触及 y → 0⁺ 且仅存于一侧开半轴。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-9-1",
+          "goal": "同乘 2y' 化为全导数求出一阶平方",
+          "formula": "\\begin{gathered}2y'y''=\\frac{y'}{2\\sqrt{y}}\\\\(y')^{2}=\\sqrt{y}+C_{1}\\\\y'=\\pm\\sqrt{\\sqrt{y}+C_{1}}\\end{gathered}",
+          "plain": "利用 (√y)' = y'/(2√y)，乘 2y' 后系数正好配齐。",
+          "detail": "方程不显含 x，等价于令 p = y', y'' = p dp/dy 积分 p dp = dy/(4√y)：p²/2 = (1/2)√y + c，同乘 2（或直接乘 2y'）都给出 (y')² = √y + C₁。注意必须保持 y > 0 及 √y + C₁ ≥ 0。",
+          "check": {
+            "prompt": "对 y'' = 1/(4√y)（y > 0）两边同乘 2y' 并积分一次，正确的关系式是？",
+            "choices": [
+              "(y')² = √y + C₁",
+              "(y')² = 2√y + C₁",
+              "(y')² = (1/2)√y + C₁"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！2y'·(1/(4√y)) = y'/(2√y) = (√y)'，积分一次恰好就是 √y + C₁。",
+              "多乘了一个 2；注意 (√y)' 的分母本身已经含有 2，即 1/(2√y)。",
+              "漏乘了 2y' 中的系数 2，导致右端系数少了一半。"
+            ],
+            "prerequisite": "复合函数求导 (√y)' 与 2y' 积分因子"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-9-2",
+          "goal": "代换 u = √y 并拆项积分求出 x(y)",
+          "formula": "\\begin{gathered}dx=\\pm\\frac{2u\\,du}{\\sqrt{u+C_{1}}}\\\\u=(u+C_{1})-C_{1}\\\\x=\\pm\\frac{4}{3}(u+C_{1})^{\\frac{3}{2}}\\\\\\mp 4C_{1}(u+C_{1})^{\\frac{1}{2}}+C_{2}\\end{gathered}",
+          "plain": "务必带上换元微分因子 dy = 2u du，再拆项成两个幂函数积分。",
+          "detail": "从 dy/dx = ±√(√y + C₁) 分离变量，令 u = √y 则 y = u², dy = 2u du。把被积函数写成 2(u + C₁)^{1/2} - 2C₁(u + C₁)^{-1/2}，分别积出 (4/3)(u + C₁)^{3/2} 与 -4C₁(u + C₁)^{1/2}，最后回代 u = √y。",
+          "check": {
+            "prompt": "作代换 u = √y 计算 2∫[u/√(u + C₁)] du，整理后不含常数项的原函数是？",
+            "choices": [
+              "(2/3)(u + C₁)^{3/2} - 2C₁(u + C₁)^{1/2}",
+              "(4/3)(u + C₁)^{3/2} + 4C₁(u + C₁)^{1/2}",
+              "(4/3)(u + C₁)^{3/2} - 4C₁(u + C₁)^{1/2}"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘了积分幂次 1/2 加一后的倒数因子 2/3，或漏掉了 dy = 2u du 中的系数 2。",
+              "拆分分子 u = (u + C₁) - C₁ 时把第二项 -C₁ 的负号弄成了正号。",
+              "对！2·(2/3)(u + C₁)^{3/2} - 2C₁·2(u + C₁)^{1/2} = (4/3)(u + C₁)^{3/2} - 4C₁(u + C₁)^{1/2}。"
+            ],
+            "prerequisite": "无理函数根式换元积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-9-3",
+          "goal": "利用初值定位转向点并求反函数坐标",
+          "formula": "\\begin{gathered}C_{1}=-1,\\;C_{2}=0\\\\\\implies x=\\frac{4}{3}(\\sqrt{y}-1)^{\\frac{3}{2}}\\\\+4(\\sqrt{y}-1)^{\\frac{1}{2}}\\\\(x>0)\\end{gathered}",
+          "plain": "若初值处 y' = 0 而 y'' > 0，则该点是光滑转向极小值，往右取 + 号分支。",
+          "detail": "当 C₁ < 0 时，最低点处 √y = -C₁ 且 √y + C₁ = 0，因此 C₂ 就是极小值转向点的横坐标。由于 y'' > 0，转向点右侧严格递增（取正支）、左侧严格递减（取负支），从而在正半轴上给定高度 y 可唯一算出对应时刻或坐标 x。",
+          "transfer": {
+            "prompt": "已知方程 y'' = 1/(4√y)（y > 0）满足初值 y(0) = 1, y'(0) = 0，求 x > 0 上满足 y(x) = 100 的唯一横坐标 x。",
+            "promptFormula": "\\begin{gathered}y''=\\frac{1}{4\\sqrt{y}}\\;\\;(y>0)\\\\y(0)=1,\\;y'(0)=0\\\\y(x)=100,\\;x>0\\end{gathered}",
+            "answer": 48,
+            "signFeedback": "请检查把 C₁ < 0 代入公式 -4C₁(√y + C₁)^{1/2} 时的正负号（负负得正），切勿写成减号。",
+            "remediation": "请先由 (y')² = √y + C₁ 代入 y(0), y'(0) 定出 C₁，再由 x(y₀) = 0 定出 C₂，并在 x > 0 上因 y'' > 0 取正支后将目标高度开方代入。",
+            "solution": "\\begin{gathered}(y')^{2}=\\sqrt{y}+C_{1}\\\\y'(0)=0,\\;y(0)=1\\\\\\implies C_{1}=-1\\\\x>0\\text{ 取正支},\\;C_{2}=0\\\\x=\\frac{4}{3}(\\sqrt{y}-1)^{\\frac{3}{2}}\\\\+4(\\sqrt{y}-1)^{\\frac{1}{2}}\\\\y=100\\implies\\sqrt{y}-1=9\\\\x=\\frac{4}{3}\\cdot 27+4\\cdot 3=48\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-1-10",
@@ -17012,7 +17106,101 @@
       "再积分 (1/2) ln|sin(2y − C₁)| = x + C₀，得 sin(2y − C₁) = C₂e^(2x)（含 C₂ = 0 时的常数解）。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-arctan",
+      "integral-cot"
+    ],
+    "guidedHints": [
+      {
+        "change": "因式分解并先留常数支 p ≡ 0",
+        "text": "方程不显含 x，令 p = y', y'' = p dp/dy 并移项提出公因式 p，区分常数解 y ≡ C 与非零分支。",
+        "formula": "\\begin{gathered}p=y',\\;y''=p\\frac{dp}{dy}\\\\p\\left[\\frac{dp}{dy}-2(1+p^{2})\\right]=0\\end{gathered}"
+      },
+      {
+        "change": "分离变量求解 y' = tan(2y - C₁)",
+        "text": "对 p ≠ 0 分离变量 dp/(1 + p²) = 2 dy，积分得 arctan p = 2y - C₁ 并取正切。",
+        "formula": "\\begin{gathered}\\frac{dp}{1+p^{2}}=2\\,dy\\\\\\arctan p=2y-C_{1}\\\\p=\\tan(2y-C_{1})\\end{gathered}"
+      },
+      {
+        "change": "再积分得正弦指数隐式族并检查爆破界",
+        "text": "化为 cot(2y - C₁)dy = dx 积分出 (1/2)ln|sin(2y - C₁)| = x + c，整理为 sin(2y - C₁) = C₂e^{2x}；C₂ = 0 收回常解，C₂ ≠ 0 时最大存在右端点为 (-1/2)ln|C₂|。",
+        "formula": "\\begin{gathered}\\sin(2y-C_{1})=C_{2}e^{2x}\\\\|C_{2}|e^{2x}<1\\;(C_{2}\\ne 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握含三次导数项自治方程因式分解降阶、两次反三角/三角对数积分及有限时间铅直爆破分析。",
+      "prerequisites": [
+        "缺 x 型方程降阶公式 y'' = p dp/dy 与公因子 p ≡ 0 检验",
+        "∫dp/(1+p²) = arctan p 与 ∫cot u du = ln|sin u| 积分公式"
+      ],
+      "strategy": "令 p = y', y'' = p dp/dy 后先提出 p，记录常解 p ≡ 0。对非零分支两次分离变量分别给出 arctan p = 2y - C₁ 和 (1/2)ln|sin(2y - C₁)| = x + c，化为指数隐式关系后 C₂ = 0 恰合并了全部常解。",
+      "solution": "\\begin{gathered}\\sin(2y-C_{1})=C_{2}e^{2x}\\\\(C_{2}=0\\text{ 含常数解 }y\\equiv C)\\end{gathered}",
+      "solutionExplanation": "令 p = y', y'' = p dp/dy，原方程写成 p[dp/dy - 2(1 + p²)] = 0。当 p ≡ 0 时得到所有全局常函数解 y ≡ C。当 p ≠ 0 时有 dp/(1 + p²) = 2 dy，积分得 p = tan(2y - C₁)。再化为 cot(2y - C₁) dy = dx，积分 (1/2)ln|sin(2y - C₁)| = x + C₀，改写并纳入符号得 sin(2y - C₁) = C₂e^{2x}。当 C₂ = 0 时恰对应 sin(2y - C₁) = 0 即全部分支常数解；当 C₂ ≠ 0 时因 |sin(2y - C₁)| < 1（若等于 1 则 p = tan(±π/2) 无定义，切线铅直），显式光滑解 y(x) 仅存在于左侧半无穷开区间 x < -(1/2)ln|C₂| 上。",
+      "steps": [
+        {
+          "id": "jc935-7-5-1-10-1",
+          "goal": "提公因式 p 后分离变量解出正切斜率",
+          "formula": "\\begin{gathered}p\\frac{dp}{dy}=2(1+p^{2})p\\\\\\frac{dp}{1+p^{2}}=2\\,dy\\;(p\\ne 0)\\\\y'=\\tan(2y-C_{1})\\end{gathered}",
+          "plain": "千万不能直接划掉 p 丢了常数解；约掉 p 后按反正切积分。",
+          "detail": "原式移项提取 p 得 p[dp/dy - 2(1 + p²)] = 0。必须先明确 p ≡ 0（全部常解 y ≡ C），再在 p ≠ 0 处分离变量得 arctan p = 2y - C₁，从而 dy/dx = tan(2y - C₁)（暗含 cos(2y - C₁) ≠ 0）。",
+          "check": {
+            "prompt": "方程 y'' = 2(y')³ + 2y' 降阶并在 p ≠ 0 处积分一次，所得斜率表达式（或常数支）是？",
+            "choices": [
+              "arctan p = y - C₁，忽略 p ≡ 0",
+              "p = tan(2y - C₁) 及常数支 p ≡ 0",
+              "p = -tan(2y - C₁) 且无常数解"
+            ],
+            "correct": 1,
+            "feedback": [
+              "分离变量时丢了右边系数 2，并且直接约去 p 丢失了常解。",
+              "对！提取 p 先保留常数解 y ≡ C，非零支由 dp/(1 + p²) = 2 dy 积出 arctan p = 2y - C₁。",
+              "积分与移项都没有出现负号，也漏掉了 y ≡ C。"
+            ],
+            "prerequisite": "缺 x 降阶因式分解与反正切积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-10-2",
+          "goal": "对余切微分积分并合并指数常数",
+          "formula": "\\begin{gathered}\\cot(2y-C_{1})\\,dy=dx\\\\\\frac{1}{2}\\ln|\\sin(2y-C_{1})|\\\\=x+c\\\\\\sin(2y-C_{1})=C_{2}e^{2x}\\end{gathered}",
+          "plain": "注意 ∫cot(2y - C₁) dy 会产生因子 1/2，乘到右边后变成 e^{2x}。",
+          "detail": "将 dy/dx = tan(2y - C₁) 倒数分离得 cot(2y - C₁) dy = dx，因为 d(2y - C₁) = 2 dy，左端积分前须配 1/2，得 (1/2)ln|sin(2y - C₁)| = x + c。同乘 2 后取指数并让 C₂ 吸收正负号和 0，得到通解 sin(2y - C₁) = C₂e^{2x}。",
+          "check": {
+            "prompt": "对 dy/dx = tan(2y - C₁) 分离变量积分整理后，右端 x 的指数形式应为？",
+            "choices": [
+              "C₂e^{2x}",
+              "C₂e^{x}",
+              "C₂e^{x/2}"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！积分 ∫cot(2y - C₁)dy = (1/2)ln|sin(2y - C₁)|，两边乘 2 再取指数得 C₂e^{2x}。",
+              "计算 ∫cot(2y - C₁) dy 时忘记凑 d(2y - C₁) 的外系数 1/2。",
+              "在等式两边整理系数 1/2 时乘反成了除以 2。"
+            ],
+            "prerequisite": "复合余切函数的对数积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-1-10-3",
+          "goal": "在有限存在域内处理三角初值问题",
+          "formula": "\\begin{gathered}\\sin(2y-C_{1})=C_{2}e^{2x}\\\\|C_{2}|e^{2x}<1\\;(C_{2}\\ne 0)\\end{gathered}",
+          "plain": "利用 (y₀, y'₀) 先从 arctan p 定角常数，再定正弦前的系数。",
+          "detail": "若给出 (x₀, y₀, y'₀)，先用 arctan y'₀ 定出角度偏移常数，再利用 |sin| < 1 确定左半轴最大存在区间，在有效区间内部反解所需函数值；当右端趋于 ±1 时曲线斜率趋于无穷。",
+          "transfer": {
+            "prompt": "已知 y'' = 3(y')³ + 3y' 满足 y(0) = π/18, y'(0) = 1/√3，求 1 / sin(3y(-ln 2)) 的值。",
+            "promptFormula": "\\begin{gathered}y''=3(y')^{3}+3y'\\\\y(0)=\\frac{\\pi}{18}\\\\y'(0)=\\frac{1}{\\sqrt{3}}\\\\\\frac{1}{\\sin(3y(-\\ln 2))}=?\\end{gathered}",
+            "answer": 16,
+            "signFeedback": "请检查第一步分离变量后应为 arctan p = 3y + c，以及第二步 ∫cot(3y) dy = (1/3)ln|sin(3y)| 整理后的指数倍数为 +3x。",
+            "remediation": "先代入 y(0) 和 y'(0) 到 arctan p = 3y + c 验证角度偏移是否为零，再定出 sin(3y) = C₂e^{3x} 的系数并确认 -ln 2 落在存在区间 x < (ln 2)/3 内。",
+            "solution": "\\begin{gathered}\\frac{dp}{1+p^{2}}=3\\,dy\\\\\\arctan p=3y+c\\\\p(0)=\\frac{1}{\\sqrt{3}}\\\\y(0)=\\frac{\\pi}{18}\\implies c=0\\\\y'=\\tan(3y)\\\\\\implies\\sin(3y)=C_{2}e^{3x}\\\\y(0)=\\frac{\\pi}{18}\\implies C_{2}=\\frac{1}{2}\\\\\\sin(3y(-\\ln 2))\\\\=\\frac{1}{2}e^{-3\\ln 2}=\\frac{1}{16}\\\\\\frac{1}{\\sin(3y(-\\ln 2))}=16\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-2",
@@ -17038,7 +17226,101 @@
       "积分得 f(x) = ln sec(x + π/4) + C₂，代入 f(0) = 1/2 得 C₂ = 1/2 − (1/2) ln 2。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-derivative",
+      "separation-rule",
+      "integral-arctan",
+      "integral-tan"
+    ],
+    "guidedHints": [
+      {
+        "change": "代 x = 0 挖初值并两边求导",
+        "text": "先令 x = 0 使变上限积分归零，立即算出隐藏初值 f(0) = 1/2；再对原恒等式两边求导消除积分号。",
+        "formula": "\\begin{gathered}x=0\\implies 1=2f(0)\\\\f(0)=\\frac{1}{2}\\\\2f'f''=2f'+2(f')^{3}\\end{gathered}"
+      },
+      {
+        "change": "在 f' ≠ 0 处化出 f'' = 1 + (f')²",
+        "text": "由 f'(0) = 1 ≠ 0，在 0 附近约去 2f' 得不显含 f 的方程 f'' = 1 + (f')²；分离变量求出 f'(x)。",
+        "formula": "\\begin{gathered}f''=1+(f')^{2}\\\\f'(x)=\\tan\\left(x+\\frac{\\pi}{4}\\right)\\end{gathered}"
+      },
+      {
+        "change": "积分定常数并分析 C² 光滑延拓域",
+        "text": "积分得 ln sec(x + π/4) + C₂，代入 f(0) = 1/2 定出 C₂；即使经过 f'(-π/4) = 0，因 f ∈ C² 且 f''(-π/4) = 1 ≠ 0，解唯一地延拓至极大开区间 (-3π/4, π/4)。",
+        "formula": "\\begin{gathered}f(x)=\\ln\\sec\\left(x+\\frac{\\pi}{4}\\right)\\\\+\\frac{1}{2}-\\frac{1}{2}\\ln 2\\\\x\\in\\left(-\\frac{3\\pi}{4},\\frac{\\pi}{4}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握含变上限积分方程通过代零点求隐藏初值、求导消积及在 C² 条件下唯一确定极大存在区间的解法。",
+      "prerequisites": [
+        "微积分基本定理（变上限积分求导）",
+        "不显含 y 的可降阶方程 p' = 1 + p² 与正切积分"
+      ],
+      "strategy": "先令 x = 0 让 ∫₀ˣ 清零求出 f(0) = 1/2；再两边求导得 2f'[f'' - 1 - (f')²] = 0。因 f ∈ C² 且在驻点 x = -π/4 处有连续二阶导 f'' = 1 ≠ 0，不能滑入常数支 f' ≡ 0，故在极大区间 (-3π/4, π/4) 上按 p = tan(x + π/4) 唯一积分。",
+      "solution": "\\begin{gathered}f(x)=\\ln\\sec\\left(x+\\frac{\\pi}{4}\\right)\\\\+\\frac{1}{2}-\\frac{1}{2}\\ln 2\\\\x\\in\\left(-\\frac{3\\pi}{4},\\frac{\\pi}{4}\\right)\\end{gathered}",
+      "solutionExplanation": "第 1 步令 x = 0，由 [f'(0)]² = 2f(0) + 0 得 f(0) = 1/2。第 2 步两边对 x 求导得 2f'(x)[f''(x) - 1 - (f'(x))²] = 0。因为 f'(0) = 1 > 0，在 x = 0 附近约去 2f' 得 f'' = 1 + (f')²，积分得 f'(x) = tan(x + π/4)。注意到 f'(x) 在 (-3π/4, π/4) 内于 x = -π/4 穿过零，但由于题设 f 具有二阶连续导数，而 tan(x + π/4) 的导数为 sec²(x + π/4) = 1 ≠ 0（常解分支的二阶导则为 0），不能在 x = -π/4 处拼接常函数，故 f' = tan(x + π/4) 在整个极大区间 (-3π/4, π/4) 唯一成立，直到端点 cos(x + π/4) = 0 处发散。最后必须反向验算与原积分方程等价：在 (-3π/4, π/4) 上设残差 R(x) = [f'(x)]² - 2f(x) - 2∫₀ˣ [f'(t)]³ dt，则 R'(x) = 2f'(x)[f''(x) - 1 - (f'(x))²] ≡ 0 且 R(0) = 1² - 2(1/2) - 0 = 0，故 R(x) ≡ 0。",
+      "steps": [
+        {
+          "id": "jc935-7-5-2-1",
+          "goal": "代 x = 0 挖出隐藏初值并求导化方程",
+          "formula": "\\begin{gathered}1=2f(0)+0\\\\\\implies f(0)=\\frac{1}{2}\\\\2f'f''=2f'+2(f')^{3}\\\\f''=1+(f')^{2}\\end{gathered}",
+          "plain": "变上限积分在 x = 0 处必为零，求导后再在 f' ≠ 0 处约去 2f'。",
+          "detail": "积分方程通常把函数值初值藏在下限点处：令 x = 0 立即得 1² = 2f(0)，即 f(0) = 1/2。接着两边对 x 求导，左端用链式法则得 2f'f''，右端由变上限积分求导公式得 2f' + 2(f')³。因 f'(0) = 1 ≠ 0，局部有 f'' = 1 + (f')²。",
+          "check": {
+            "prompt": "对 [f'(x)]² = 2f(x) + 2∫₀ˣ [f'(t)]³ dt 令 x = 0 且两边求导，能同时读出哪组正确条件？",
+            "choices": [
+              "f(0) = 1 且 f'' = 2 + 2(f')²",
+              "f(0) = 1/2 且 f'' = 1 + (f')²",
+              "f(0) = 0 且 f'' = 1 + 3(f')²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "忘记把 [f'(0)]² = 1 除以 2f(0) 中的 2，求导后也没约去因子 2。",
+              "对！令 x = 0 得 1 = 2f(0) 即 f(0) = 1/2；两边求导后约去非零因子 2f' 得 f'' = 1 + (f')²。",
+              "变上限积分求导直接取出被积函数 [f'(x)]³ 而不需再对其求导，且 f(0) 也不为零。"
+            ],
+            "prerequisite": "变上限积分求导与隐藏初值提取"
+          }
+        },
+        {
+          "id": "jc935-7-5-2-2",
+          "goal": "积分求解并由 C² 延拓至极大区间",
+          "formula": "\\begin{gathered}\\arctan p=x+\\frac{\\pi}{4}\\\\f(x)=\\\\-\\ln|\\cos(x+\\frac{\\pi}{4})|\\\\+C_{2}\\\\C_{2}=\\frac{1}{2}-\\frac{1}{2}\\ln 2\\end{gathered}",
+          "plain": "用 f'(0) = 1 定出 π/4，再由 f(0) = 1/2 与 ln cos(π/4) 定出 C₂。",
+          "detail": "令 p = f' 分离变量得 arctan p = x + C₁，代入 p(0) = 1 得 C₁ = π/4，故 f'(x) = tan(x + π/4)。由于 f ∈ C² 且在 x = -π/4 处二阶导始终为 1，无法转入常数解 f' ≡ 0，解唯一延拓到极大区间 (-3π/4, π/4)（此时 cos > 0）。再积分得 f(x) = ln sec(x + π/4) + C₂，代入 f(0) = 1/2 和 sec(π/4) = √2 得 C₂ = 1/2 - (1/2)ln 2。进一步验算原积分方程残差 R(x) = [f'(x)]² - 2f(x) - 2∫₀ˣ [f'(t)]³ dt：在 (-3π/4, π/4) 上有 R'(x) = 2f'(x)[f''(x) - 1 - (f'(x))²] ≡ 0，且 R(0) = 1 - 2(1/2) - 0 = 0，从而 R(x) ≡ 0，证明所得 f 确为原积分方程的等价解。",
+          "check": {
+            "prompt": "已知 f'(x) = tan(x + π/4) 且 f(0) = 1/2，则积分出的常数项 C₂（与 ln sec(x + π/4) 相加）应为？",
+            "choices": [
+              "1/2 + (1/2)ln 2",
+              "1/2 - ln 2",
+              "1/2 - (1/2)ln 2"
+            ],
+            "correct": 2,
+            "feedback": [
+              "加错了符号；应由 f(0) = ln √2 + C₂ = 1/2 减去 (1/2)ln 2。",
+              "忘记 sec(π/4) = √2 = 2^{1/2}，对数化简时少乘了指数 1/2。",
+              "对！ln sec(π/4) = ln(2^{1/2}) = (1/2)ln 2，故 C₂ = 1/2 - (1/2)ln 2。"
+            ],
+            "prerequisite": "三角函数积分与对数初值匹配"
+          }
+        },
+        {
+          "id": "jc935-7-5-2-3",
+          "goal": "处理变上限含参系数积分方程初值",
+          "formula": "\\begin{gathered}f(x)=\\ln\\sec\\left(x+\\frac{\\pi}{4}\\right)\\\\+\\frac{1}{2}-\\frac{1}{2}\\ln 2\\end{gathered}",
+          "plain": "变系数 [f'(x)]² = A f(x) + 2∫ 可按完全相同的三步流程求解。",
+          "detail": "面对任意含 [f']² 与 2∫₀ˣ (f')³ dt 的二阶积分方程，切记三件事：先代下限求 f(0)、求导时按 2f' 消阶别漏系数、并在包含 0 的最大余弦正区间内验算目标点。",
+          "transfer": {
+            "prompt": "设二阶连续可微函数 f(x) 满足 [f'(x)]² = 8f(x) + 2∫₀ˣ [f'(t)]³ dt 且 f'(0) = 2√3，求 e^{3 - 2f(-π/12)} 的值。",
+            "promptFormula": "\\begin{gathered}[f'(x)]^{2}=8f(x)\\\\+2\\int_{0}^{x}[f'(t)]^{3}\\,dt\\\\f'(0)=2\\sqrt{3}\\\\e^{3-2f(-\\pi/12)}=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "请检查求导后约去 2f' 应得 f'' = 4 + (f')²，再核对 p = 2 tan(2x + π/3) 积分时外系数 2 与 d(2x + π/3) 是否抵消、以及负对数前的符号。",
+            "remediation": "先令 x = 0 由 [f'(0)]² = 8f(0) 求出隐藏初值 f(0)，再求出 f'(x) = 2 tan(2x + π/3) 并确认 -π/12 在最大连续区间 (-5π/12, π/12) 内，最后代入求对数与指数。",
+            "solution": "\\begin{gathered}x=0\\implies 12=8f(0)\\\\\\implies f(0)=\\frac{3}{2}\\\\f''=4+(f')^{2}\\\\\\frac{1}{2}\\arctan\\frac{f'}{2}=x+c_{1}\\\\f'(0)=2\\sqrt{3}\\\\f'(x)=2\\tan\\left(2x+\\frac{\\pi}{3}\\right)\\\\f(x)=-\\ln\\cos\\left(2x+\\frac{\\pi}{3}\\right)\\\\+\\frac{3}{2}-\\ln 2\\\\f\\left(-\\frac{\\pi}{12}\\right)=\\frac{3}{2}-\\frac{1}{2}\\ln 3\\\\e^{3-2f(-\\pi/12)}\\\\=e^{\\ln 3}=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-1",
@@ -17064,7 +17346,101 @@
       "两边平方得 y² = 4 − (x − 1)² = 3 + 2x − x²，因 y(1) = 2 > 0，特解为 y = √(3 + 2x − x²)。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-power",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "乘 2y'/y³ 得全导数积分一次",
+        "text": "由 y³ y'' = -4 知 y ≠ 0 且无常数解。化为 y'' + 4/y³ = 0 后同乘 2y' 凑全导数，并直接代入初值定常数 C₁。",
+        "formula": "\\begin{gathered}\\left((y')^{2}-\\frac{4}{y^{2}}\\right)'=0\\\\y(1)=2,\\;y'(1)=0\\\\\\implies C_{1}=-1\\\\(y')^{2}=\\frac{4-y^{2}}{y^{2}}\\end{gathered}"
+      },
+      {
+        "change": "分离变量并凑 d(4 - y²) 积分",
+        "text": "由 0 < |y| ≤ 2 分离 y dy/√(4 - y²) = ±dx，利用 d(4 - y²) = -2y dy 积出 -√(4 - y²)。",
+        "formula": "\\begin{gathered}\\frac{y\\,dy}{\\sqrt{4-y^{2}}}=\\pm\\,dx\\\\-\\sqrt{4-y^{2}}=\\pm x+C_{2}\\end{gathered}"
+      },
+      {
+        "change": "定出极大半圆弧与端点边界",
+        "text": "代入 (1, 2) 得 C₂ = ∓1 并平方得 (x - 1)² + y² = 4；取与 y(1) = 2 > 0 一致的上半圆弧，且光滑解仅存于开区间 (-1, 3)。",
+        "formula": "\\begin{gathered}y=\\sqrt{3+2x-x^{2}}\\\\(x\\in(-1,3))\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 y³y'' + 4 = 0 在极值转向点处的光滑穿越、根式凑微分积分及半圆开区间边界确定。",
+      "prerequisites": [
+        "缺 x 二阶方程的积分因子 2y'（或 y'' = p dp/dy）降阶与立即定常数技巧",
+        "∫y dy / √(a² - y²) = -√(a² - y²) 凑微分积分"
+      ],
+      "strategy": "题设 y³y'' = -4 排除了 y = 0 及常解。同乘 2y'/y³ 得 [(y')² - 4/y²]' = 0，立刻用 y(1)=2, y'(1)=0 定出 C₁ = -1。尽管 x = 1 处 y' = 0，但 y''(1) = -1/2 < 0，它是光滑极大值转向点，因此由 y(1) = 2 > 0 可在整个极大开区间 (-1, 3) 上拼接出上半圆弧特解。",
+      "solution": "\\begin{gathered}y=\\sqrt{3+2x-x^{2}}\\\\(x\\in(-1,3))\\end{gathered}",
+      "solutionExplanation": "因 y³y'' = -4，实解不能取 y = 0 也不存在常数解。利用缺 x 方程特征（y'' = p dp/dy 或同乘 2y'/y³），一次积分得 (y')² - 4/y² = C₁；立即代入 y(1) = 2, y'(1) = 0 得 C₁ = -1，即 (y')² = (4 - y²)/y²，强迫 0 < |y| ≤ 2。注意 x = 1 虽有 y'(1) = 0，但并非区间端点，而是平滑极大值转向点（y''(1) = -1/2 < 0），其左右斜率分别取正号与负号且导数在 x = 1 处连续为 0。二次分离积分得 -√(4 - y²) = ±(x - 1)，平方并与 y(1) = 2 > 0 匹配正支，得 y = √(3 + 2x - x²)。当 x → -1⁺ 或 x → 3⁻ 时 y → 0⁺ 且 |y'| → ∞，故最大光滑定义域为严格开区间 (-1, 3)。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-1-1",
+          "goal": "积出一次积分并由初值立即定 C₁",
+          "formula": "\\begin{gathered}\\left((y')^{2}-\\frac{4}{y^{2}}\\right)'=0\\\\(y')^{2}-\\frac{4}{y^{2}}=C_{1}\\\\y(1)=2,\\;y'(1)=0\\\\\\implies C_{1}=-1\\end{gathered}",
+          "plain": "看到初值同时给出 y 与 y'，第一次积分完就立刻代初值算 C₁。",
+          "detail": "原方程等价于 p dp/dy = -4/y³，积分得 (y')²/2 = 2/y² + c，故 (y')² = 4/y² + C₁。用 y(1) = 2, y'(1) = 0 解出 C₁ = -1 后立即化简为 (y')² = (4 - y²)/y²，极大化简化后续根式积分。",
+          "check": {
+            "prompt": "对 y³y'' + 4 = 0 积分一次并代入 y(1) = 2, y'(1) = 0 后，所得 (y')² 为？",
+            "choices": [
+              "(y')² = (4 - y²)/y²",
+              "(y')² = (4 + y²)/y²",
+              "(y')² = (y² - 4)/y²"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！由 (y')² - 4/y² = C₁ 代入 (2, 0) 得 C₁ = -1，从而 (y')² = 4/y² - 1 = (4 - y²)/y²，且要求 |y| ≤ 2。",
+              "把 C₁ 的符号算成了 +1。",
+              "把 p dp/dy = -4/y³ 的积分号算反了，注意 4/y² 移项前自带负号。"
+            ],
+            "prerequisite": "自治方程一次积分与初值代入"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-1-2",
+          "goal": "分离变量积分并由正初值定出半圆方程",
+          "formula": "\\begin{gathered}\\frac{y\\,dy}{\\sqrt{4-y^{2}}}=\\pm\\,dx\\\\-\\sqrt{4-y^{2}}=\\pm(x-1)\\\\y=\\sqrt{3+2x-x^{2}}\\\\(-1<x<3)\\end{gathered}",
+          "plain": "对 y > 0 分支凑微分积出 -√(4 - y²)，再在开区间 (-1, 3) 内开方取正支。",
+          "detail": "在 y > 0 上 |y| = y，分离变量得 y dy / √(4 - y²) = ±dx。凑 d(4 - y²) = -2y dy 得 -√(4 - y²) = ±x + c；由 x = 1, y = 2 处根式为零直接确定方程为 √(4 - y²) = |x - 1|。平方得 y² = 4 - (x - 1)² = 3 + 2x - x²，取正根即 y = √(3 + 2x - x²)（不含端点 x = -1, 3）。",
+          "check": {
+            "prompt": "对方程 y³y'' + 4 = 0，y(1) = 2, y'(1) = 0 求得特解 y = √(3 + 2x - x²)，该经典光滑解的最大存在区间是？",
+            "choices": [
+              "整个实轴 (-∞, +∞)",
+              "严格开区间 (-1, 3)",
+              "闭区间 [-1, 3]"
+            ],
+            "correct": 1,
+            "feedback": [
+              "在 x < -1 或 x > 3 处根号下 3 + 2x - x² < 0，无实值解。",
+              "对！在 x = -1 与 x = 3 处 y → 0⁺ 且斜率发散（原方程禁止 y = 0），故只在 (-1, 3) 上光滑存在。",
+              "虽然代数表达式在端点 -1 和 3 处等于 0，但原方程除以 y³ 要求 y ≠ 0 且端点处导数趋于无穷，不能包含端点。"
+            ],
+            "prerequisite": "最大存在区间与边界铅直切线分析"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-1-3",
+          "goal": "同构圆弧转向点特解的数值求解",
+          "formula": "\\begin{gathered}y^{2}+(x-1)^{2}=4\\\\y=\\sqrt{4-(x-1)^{2}}\\;(y>0)\\end{gathered}",
+          "plain": "对于 y³y'' + R² = 0，在极值条件 y(x₀) = R, y'(x₀) = 0 下恒给出半径为 R 的上半圆弧。",
+          "detail": "把 4 推广为 R² 时，条件 y(x₀) = R, y'(x₀) = 0 说明圆心在 (x₀, 0)、半径为 R。只要目标横坐标严格位于 (x₀ - R, x₀ + R) 内部，即可直接由圆弧正支计算函数值。",
+          "transfer": {
+            "prompt": "已知微分方程 y³y'' + 25 = 0 满足初值 y(1) = 5, y'(1) = 0，求 y(4) 的值。",
+            "promptFormula": "\\begin{gathered}y^{3}y''+25=0\\\\y(1)=5,\\;y'(1)=0\\\\y(4)=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "请检查一次积分时 ∫(-25/y³) dy = 25/(2y²) 的符号，从而 (y')² = 25/y² - 1；如果加减号出错，得到的不是圆而是双曲线且常数算不对。",
+            "remediation": "请先由 (y')² - 25/y² = C₁ 代入 (1, 5, 0) 定常数，再由 y > 0 积分得到半圆方程 (x - 1)² + y² = 25，最后确认目标横坐标落在两零点所夹开区间内并取正平方根。",
+            "solution": "\\begin{gathered}(y')^{2}-\\frac{25}{y^{2}}=C_{1}\\\\y(1)=5,\\;y'(1)=0\\\\\\implies C_{1}=-1\\\\-\\sqrt{25-y^{2}}=\\pm(x-1)\\\\y=\\sqrt{25-(x-1)^{2}}\\\\(-4<x<6)\\\\y(4)=\\sqrt{25-9}=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-2",
@@ -17090,7 +17466,101 @@
       "积分得 y = −(1/k) ln(kx + 1) + C₂，由 y(0) = 1 得特解 y = 1 − (1/k) ln(kx + 1)。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power",
+      "integral-log-derivative",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "识别缺 y 并令 p = y' 降阶",
+        "text": "方程不显含 y 且初值 p(0) = -1 ≠ 0（排除了常解分支 p ≡ 0），令 p = y', y'' = dp/dx 分离变量。",
+        "formula": "\\begin{gathered}p=y',\\;\\frac{dp}{dx}=kp^{2}\\\\\\frac{dp}{p^{2}}=k\\,dx\\;(p\\ne 0)\\end{gathered}"
+      },
+      {
+        "change": "积分求出一阶导数并用 p(0) 定 C₁",
+        "text": "对 p⁻² 积分得 -1/p = kx + C₁；由 y'(0) = -1 定出 C₁ = 1，故 y' = -1/(kx + 1)。",
+        "formula": "\\begin{gathered}-\\frac{1}{p}=kx+C_{1}\\\\p(0)=-1\\implies C_{1}=1\\\\y'=-\\frac{1}{kx+1}\\end{gathered}"
+      },
+      {
+        "change": "凑对数积分并标注包含 0 的半轴域",
+        "text": "在包含 0 且使 kx + 1 > 0 的开区间内积分（k > 0 时 x > -1/k，k < 0 时 x < -1/k），无需加绝对值；代入 y(0) = 1 定出 C₂ = 1。",
+        "formula": "\\begin{gathered}y=1-\\frac{1}{k}\\ln(kx+1)\\\\(kx+1>0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握不显含 y 方程的 p = y' 分离变量降阶、对数换元 1/k 因子及参数符号下的半轴定义域划分。",
+      "prerequisites": [
+        "缺 y 型二阶方程降阶法 p = y', y'' = dp/dx",
+        "分式积分 ∫dx/(kx + 1) = (1/k)ln|kx + 1| + C 与正初值区间符号判断"
+      ],
+      "strategy": "不显含 y（与缺 x 不同），令 p = y' 化为一阶可分离变量方程 dp/p² = k dx（p(0) = -1 ≠ 0 排除 p ≡ 0）。积分并代入 p(0) = -1 得 p = -1/(kx + 1)，再在包含 0 的半轴 kx + 1 > 0 上积分并代入 y(0) = 1 即可。",
+      "solution": "\\begin{gathered}y=1-\\frac{1}{k}\\ln(kx+1)\\\\(kx+1>0)\\end{gathered}",
+      "solutionExplanation": "由 p = y' 得 dp/dx = kp²。虽然方程原本允许常数解 p ≡ 0（y ≡ C），但初值 p(0) = -1 ≠ 0 立即将其排除，从而解在包含 x = 0 的最大存在区间内保持 p ≠ 0。分离积分得 -1/p = kx + C₁，由 p(0) = -1 得 C₁ = 1，即 y' = -1/(kx + 1)。因为初值点 x = 0 满足 kx + 1 = 1 > 0，极大开区间取决于 k 的符号：k > 0 时为 (-1/k, +∞)，k < 0 时为 (-∞, -1/k)。在此区间内 kx + 1 恒正，故无需绝对值，积分得 y = -(1/k)ln(kx + 1) + C₂，代入 y(0) = 1 得 C₂ = 1；当 x 趋近 -1/k 时 |y| 与 |y'| 均发散。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-2-1",
+          "goal": "令 p = y' 分离变量并定出 y'(x)",
+          "formula": "\\begin{gathered}\\frac{dp}{p^{2}}=k\\,dx\\\\-\\frac{1}{p}=kx+C_{1}\\\\p(0)=-1\\implies C_{1}=1\\\\y'=-\\frac{1}{kx+1}\\end{gathered}",
+          "plain": "注意 ∫p⁻² dp = -1/p 带负号，代入 p(0) = -1 后恰使 C₁ = +1。",
+          "detail": "原方程不显含 y，所以令 p = y', y'' = dp/dx（无需 y'' = p dp/dy）。因 p(0) = -1 ≠ 0，常解 p ≡ 0 被初值排除，故分离变量积分得 -1/p = kx + C₁。把 x = 0, p = -1 代入得 -1/(-1) = 1 = C₁，从而 y' = -1/(kx + 1)。",
+          "check": {
+            "prompt": "对 y'' - k(y')² = 0（y'(0) = -1）令 p = y' 分离变量积分一次后，正确的 y'(x) 是？",
+            "choices": [
+              "y' = 1/(kx - 1)",
+              "y' = -1/(kx - 1)",
+              "y' = -1/(kx + 1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "积分 ∫p⁻² dp 漏掉了负号（应为 -1/p）。",
+              "把 -1/p 在 p(0) = -1 时的取值算反，-1/(-1) = +1 而非 -1。",
+              "对！-1/p = kx + C₁ 由 p(0) = -1 得 C₁ = 1，反解即得 y' = -1/(kx + 1)。"
+            ],
+            "prerequisite": "缺 y 二阶方程降阶与负幂积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-2-2",
+          "goal": "积分 y' 并确认含 0 的最大定义域",
+          "formula": "\\begin{gathered}y=-\\frac{1}{k}\\ln(kx+1)+C_{2}\\\\y(0)=1\\implies C_{2}=1\\\\y=1-\\frac{1}{k}\\ln(kx+1)\\\\(kx+1>0)\\end{gathered}",
+          "plain": "积分 -1/(kx + 1) 必须除以 x 的系数 k，并在 kx + 1 > 0 区间内去掉绝对值。",
+          "detail": "由 d(kx + 1) = k dx（且题设 k ≠ 0），∫[-1/(kx + 1)] dx = -(1/k)ln|kx + 1| + C₂。因为初值在 x = 0 处且 k·0 + 1 = 1 > 0，包含 0 的最大连续区间由 kx + 1 > 0 决定，此时绝对值直接省略，再代 y(0) = 1 得 C₂ = 1。",
+          "check": {
+            "prompt": "对 y' = -1/(kx + 1)（k ≠ 0, y(0) = 1）在含 x = 0 的连续区间上积分，正确特解是？",
+            "choices": [
+              "y = 1 - (1/k)ln(kx + 1)",
+              "y = 1 - ln(kx + 1)",
+              "y = 1 + (1/k)ln(kx + 1)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！凑微分 d(kx + 1) = k dx 带来因子 1/k，且含 0 连通区间满足 kx + 1 > 0。",
+              "漏掉了凑微分 dx = d(kx + 1)/k 中的因子 1/k。",
+              "丢掉了 y' 前的负号，使原函数单调性彻底反向。"
+            ],
+            "prerequisite": "线性分母的对数换元积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-2-3",
+          "goal": "求具体参数 k 下的特解函数值",
+          "formula": "\\begin{gathered}kx+1>0\\text{（含 }x=0\\text{）}\\\\k>0\\implies x\\in(-\\frac{1}{k},+\\infty)\\end{gathered}",
+          "plain": "当 k > 0 时正半轴全落在最大存在域 (-1/k, +∞) 内，可直接代入 x > 0 求值。",
+          "detail": "计算 y(x) 时不仅要代入正确的 1/k 因子与初始高度 y(0)，也要先确认目标自变量满足 kx + 1 > 0，没有落到奇点 x = -1/k 的另一侧。",
+          "transfer": {
+            "prompt": "已知微分方程 y'' - 3(y')² = 0 满足初值 y(0) = 2, y'(0) = -1，求 e^{6 - 3y(2)} 的值。",
+            "promptFormula": "\\begin{gathered}y''-3(y')^{2}=0\\\\y(0)=2,\\;y'(0)=-1\\\\e^{6-3y(2)}=?\\end{gathered}",
+            "answer": 7,
+            "signFeedback": "请检查 -1/p = 3x + C₁ 中常数 C₁ 的符号与积分后 -(1/3)ln(3x + 1) 的负号；若符号写反，指数结果会变成倒数。",
+            "remediation": "请先令 p = y' 求出 y' = -1/(3x + 1)，积分时带入因子 1/3 并用 y(0) 定出常数项，确认 x = 2 在定义域 (-1/3, +∞) 内后再代入计算 6 - 3y(2)。",
+            "solution": "\\begin{gathered}\\frac{dp}{p^{2}}=3\\,dx\\\\-\\frac{1}{p}=3x+C_{1}\\\\p(0)=-1\\\\\\implies y'=-\\frac{1}{3x+1}\\\\y=-\\frac{1}{3}\\ln(3x+1)+C_{2}\\\\y(0)=2\\\\y=2-\\frac{1}{3}\\ln(3x+1)\\\\6-3y(2)=\\ln 7\\\\e^{6-3y(2)}=7\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-3",
@@ -17116,7 +17586,101 @@
       "由 y(0) = 0 第三次积分得 y = (e^(kx) − 1)/k³ − x/k² − x²/(2k)。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "newton-leibniz",
+      "integral-exp",
+      "integral-power",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "用变上限定积分直接积分一次",
+        "text": "方程只含 x 且 y''(0) = 0，直接写成从 0 到 x 的定积分 y''(x) = ∫₀ˣ e^{kt} dt，自动减去下限 0 处的值 1。",
+        "formula": "\\begin{gathered}y''(x)=\\int_{0}^{x}e^{kt}\\,dt\\\\=\\frac{e^{kx}-1}{k}\\end{gathered}"
+      },
+      {
+        "change": "连续从 0 到 x 再积分两次",
+        "text": "利用 y'(0) = 0 与 y(0) = 0，每次同样用 ∫₀ˣ 积分，注意常数项 -1/k 积分后逐次生成 -x/k 与 -x²/(2k)。",
+        "formula": "\\begin{gathered}y'(x)=\\frac{e^{kx}-1}{k^{2}}-\\frac{x}{k}\\\\y(x)=\\frac{e^{kx}-1}{k^{3}}\\\\-\\frac{x}{k^{2}}-\\frac{x^{2}}{2k}\\end{gathered}"
+      },
+      {
+        "change": "验证全实轴零初值与泰勒结构",
+        "text": "因 e^{kx} 在 (-∞, +∞) 连续（k ≠ 0），特解在全实轴处处光滑，实质为 e^{kx}/k³ 减去它在 x = 0 的二次泰勒多项式。",
+        "formula": "\\begin{gathered}y(0)=y'(0)=y''(0)=0\\\\(x\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握零初值高阶直接积分方程使用 ∫₀ˣ 变上限积分同步消除积分常数的技巧。",
+      "prerequisites": [
+        "牛顿—莱布尼茨公式与从 0 到 x 积分自动满足零初值的原理",
+        "指数函数 ∫₀ˣ e^{kt} dt 与幂函数定积分计算"
+      ],
+      "strategy": "右端仅依赖 x 且全实轴连续（不要用缺 x 公式），同时三阶初值全在 x = 0 处取 0。每次用定积分 ∫₀ˣ 并通过牛顿—莱布尼茨减去下限 0 的值（特别是 e⁰ = 1），连续三次即可自动生成精确零初值全局解。",
+      "solution": "\\begin{gathered}y=\\frac{e^{kx}-1}{k^{3}}\\\\-\\frac{x}{k^{2}}-\\frac{x^{2}}{2k}\\\\(k\\ne 0,\\;x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "因为 y''' = e^{kx} 只含 x（k ≠ 0）且在全实轴 (-∞, +∞) 光滑，只需直接积分三次。采用牛顿—莱布尼茨公式从 0 到 x 积最不容易出错：首先 y''(x) = y''(0) + ∫₀ˣ e^{kt} dt = (e^{kx} - 1)/k（绝不可漏减 e⁰ = 1）；接着 y'(x) = ∫₀ˣ (e^{kt} - 1)/k dt = (e^{kx} - 1)/k² - x/k；第三次 y(x) = (e^{kx} - 1)/k³ - x/k² - x²/(2k)。它在全实轴 (-∞, +∞) 唯一成立，恰把 e^{kx}/k³ 在原点的零阶、一阶、二阶泰勒展开项全部消零。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-3-1",
+          "goal": "从 0 到 x 积分求出二阶导数 y''",
+          "formula": "\\begin{gathered}y''(x)=\\int_{0}^{x}e^{kt}\\,dt\\\\=\\left[\\frac{e^{kt}}{k}\\right]_{0}^{x}=\\frac{e^{kx}-1}{k}\\end{gathered}",
+          "plain": "下限 t = 0 代入 e^{k·0} = 1，务必减去 -1/k。",
+          "detail": "因 y''(0) = 0 且 y''' = e^{kx}，利用牛顿—莱布尼茨公式直接积分：∫₀ˣ e^{kt} dt = (e^{kx} - 1)/k。很多同学直接把 e^{kx}/k 当成 y''，忘了常数 e⁰ = 1，在 x = 0 处就会算出 y''(0) = 1/k ≠ 0。",
+          "check": {
+            "prompt": "已知 y''' = e^{kx}（k ≠ 0）且 y''(0) = 0，第一次积分后的 y''(x) 应为？",
+            "choices": [
+              "e^{kx}/k",
+              "(e^{kx} + 1)/k",
+              "(e^{kx} - 1)/k"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘记减去下限 x = 0 处 e^{0} = 1 的值，导致 y''(0) = 1/k ≠ 0。",
+              "把牛顿—莱布尼茨公式 F(x) - F(0) 的减号错写成了加号。",
+              "对！∫₀ˣ e^{kt} dt = e^{kx}/k - 1/k = (e^{kx} - 1)/k，且在 x = 0 处等于 0。"
+            ],
+            "prerequisite": "指数定积分与零初值代换"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-3-2",
+          "goal": "再两次从 0 到 x 积分求出 y' 与 y",
+          "formula": "\\begin{gathered}y'(x)=\\frac{e^{kx}-1}{k^{2}}-\\frac{x}{k}\\\\y(x)=\\frac{e^{kx}-1}{k^{3}}\\\\-\\frac{x}{k^{2}}-\\frac{x^{2}}{2k}\\end{gathered}",
+          "plain": "每积一次指数分母增一阶、下限常数再添一个 -x^{m}/(m! k)。",
+          "detail": "再次用 y'(0) = 0 积分 ∫₀ˣ [(e^{kt} - 1)/k] dt = (e^{kx} - 1)/k² - x/k；第三次由 y(0) = 0 积分得 (e^{kx} - 1)/k³ - x/k² - x²/(2k)。可直观记住结果相当于用 e^{kx}/k³ 减去它在 x = 0 处的二阶泰勒展开。",
+          "check": {
+            "prompt": "继续利用 y'(0) = y(0) = 0 积分两次求得 y(x)，其中多项式减项应为？",
+            "choices": [
+              "-x/k² - x²/k",
+              "-x/k² - x²/(2k)",
+              "-x/k - x²/(2k²)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "积分 -x/k 时忘记乘以 1/2。",
+              "对！∫₀ˣ (-1/k²)dt = -x/k²，∫₀ˣ (-t/k)dt = -x²/(2k)。",
+              "把两项分母中 k 的幂次弄颠倒了；常数 -1/k² 来自 (e^{kx} - 1)/k² 的下限 -1/k²。"
+            ],
+            "prerequisite": "连续定积分与多项式幂次系数"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-3-3",
+          "goal": "在具体参数 k 下计算零初值特解数值",
+          "formula": "\\begin{gathered}y(x)=\\frac{e^{kx}-1}{k^{3}}\\\\-\\frac{x}{k^{2}}-\\frac{x^{2}}{2k}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+          "plain": "通乘 k³ 把指数系数化为 1，就能直接读出 -1 - kx - k²x²/2 的整数或分数和。",
+          "detail": "在全实轴上检验求值时，检查 k³ y(x) - e^{kx} 是否正好等于 -(1 + kx + k²x²/2)；如果指数项没有扣掉每一阶的 e⁰ = 1，最后常数部分必定算错。",
+          "transfer": {
+            "prompt": "已知三阶微分方程 y''' = e^{2x} 满足零初值 y(0) = y'(0) = y''(0) = 0，求 8y(2) - e⁴ 的值。",
+            "promptFormula": "\\begin{gathered}y'''=e^{2x}\\\\y(0)=y'(0)=y''(0)=0\\\\8y(2)-e^{4}=?\\end{gathered}",
+            "answer": -13,
+            "signFeedback": "请仔细核对每次从 0 到 x 积分下限相减产生的负号（-1 - 2x - 2x² 在各阶项上全为负值），切勿把下限减项误写成正号。",
+            "remediation": "请分别检验 y''(0) = y'(0) = y(0) = 0 是否全部成立，确认特解在 x = 0 处扣除了前二阶泰勒展开项后，再将 x = 2 代入 8y(x) - e^{2x}。",
+            "solution": "\\begin{gathered}y''=\\frac{e^{2x}-1}{2}\\\\y'=\\frac{e^{2x}-1}{4}-\\frac{x}{2}\\\\y=\\frac{e^{2x}-1}{8}-\\frac{x}{4}-\\frac{x^{2}}{4}\\\\8y(2)-e^{4}\\\\=-1-4-8=-13\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-4",
@@ -17142,7 +17706,101 @@
       "代入 x = 0, y = 0 得 C₂ = −π/4，故 e^(-2y) = sin(π/2 ∓ 2x) = cos 2x，即 y = −(1/2) ln cos 2x。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-substitution",
+      "integral-arcsin"
+    ],
+    "guidedHints": [
+      {
+        "change": "乘 2y' 凑全导数并用零初值定 C₁",
+        "text": "方程不显含 x 且 y'' = 2e^{4y} > 0（无常数解）；同乘 2y'（等价于 p dp/dy = 2e^{4y}）积出 (y')² = e^{4y} + C₁，并由 y(0)=y'(0)=0 定得 C₁ = -1。",
+        "formula": "\\begin{gathered}2y'y''=4y'e^{4y}\\\\=(e^{4y})'\\\\(y')^{2}=e^{4y}+C_{1}\\\\y(0)=0,\\;y'(0)=0\\\\\\implies C_{1}=-1\\end{gathered}"
+      },
+      {
+        "change": "代换 u = e^{-2y} 凑出反正弦积分",
+        "text": "分离变量 dy/√(e^{4y} - 1) = ±dx 时分子分母同乘 e^{-2y}，令 u = e^{-2y} 得 du = -2e^{-2y} dy。",
+        "formula": "\\begin{gathered}u=e^{-2y}\\;(0<u\\le 1)\\\\-\\frac{1}{2}\\frac{du}{\\sqrt{1-u^{2}}}=\\pm\\,dx\\\\-\\frac{1}{2}\\arcsin(e^{-2y})\\\\=\\pm x+C_{2}\\end{gathered}"
+      },
+      {
+        "change": "定出极大存在区间与偶对称极小转向点",
+        "text": "由 y(0) = 0 得 C₂ = -π/4，故 e^{-2y} = sin(π/2 ∓ 2x) = cos 2x；因偶函数 cos 2x 无缝连接 x < 0 与 x > 0，特解在 (-π/4, π/4) 光滑存在。",
+        "formula": "\\begin{gathered}e^{-2y}=\\cos 2x\\\\y=-\\frac{1}{2}\\ln\\cos 2x\\\\x\\in\\left(-\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握指数型自治方程同乘 2y' 降阶、e^{-2y} 凑反正弦积分及转向点偶函数拼接法。",
+      "prerequisites": [
+        "缺 x 方程的 2y' 全导数积分与立即代入初值",
+        "换元 u = e^{-ky} 配合 ∫du/√(1 - u²) = arcsin u 积分"
+      ],
+      "strategy": "不显含 x，乘 2y' 积分并代初值立得 (y')² = e^{4y} - 1（x = 0 为光滑极小值转向点）。随后通过 e^{-2y} 把根式化为 √(1 - e^{-4y}) 凑出 arcsin(e^{-2y})，利用 cos(∓2x) = cos 2x 把左右两半支合并为单一光滑解。",
+      "solution": "\\begin{gathered}y=-\\frac{1}{2}\\ln\\cos 2x\\\\x\\in\\left(-\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)\\end{gathered}",
+      "solutionExplanation": "因 y'' = 2e^{4y} > 0，无任何常数解。降阶积分得 (y')² = e^{4y} + C₁，代入 y(0) = y'(0) = 0 立即得 C₁ = -1，从而 y ≥ 0（0 < e^{-2y} ≤ 1）。点 x = 0 处 y'(0) = 0 且 y''(0) = 2 > 0，是光滑极小值转向点：x < 0 取负斜率支、x > 0 取正斜率支。作代换 u = e^{-2y}（注意 du = -2e^{-2y} dy 自带因子 -1/2）积分得 -(1/2)arcsin(e^{-2y}) = ±x - π/4，即 e^{-2y} = sin(π/2 ∓ 2x) = cos(∓2x) = cos 2x。借余弦偶性，两支在 x = 0 处合为同一 C^∞ 解 y = -(1/2)ln cos 2x，最大存在区间受 cos 2x > 0 限制为 (-π/4, π/4)，于端点 ±π/4 处发散至 +∞。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-4-1",
+          "goal": "同乘 2y' 积分并代入零初值求 (y')²",
+          "formula": "\\begin{gathered}(y')^{2}=e^{4y}+C_{1}\\\\y(0)=0,\\;y'(0)=0\\\\\\implies C_{1}=-1\\\\(y')^{2}=e^{4y}-1\\end{gathered}",
+          "plain": "注意 (e^{4y})' = 4e^{4y}y'，方程右端 2e^{4y} 乘 2y' 正好凑出 4e^{4y}y'。",
+          "detail": "原方程两边同乘 2y' 得 [(y')²]' = (e^{4y})'（若漏系数 2 就会多算或少算指数倍）。立刻代入 y(0) = 0, y'(0) = 0 得 0 = e⁰ + C₁，故 C₁ = -1 且要求 y ≥ 0。",
+          "check": {
+            "prompt": "对 y'' = 2e^{4y}（y(0) = 0, y'(0) = 0）乘 2y' 积分并定常数后，(y')² 等于？",
+            "choices": [
+              "(y')² = e^{4y} - 1",
+              "(y')² = 4e^{4y} - 4",
+              "(y')² = (1/2)e^{4y} - 1/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！2y'·2e^{4y} = 4e^{4y}y' = (e^{4y})'，再代 (0, 0) 得 C₁ = -1。",
+              "错把 (e^{4y})' 的求导链式因子 4 直接乘在原函数外面，没有与 4y'e^{4y} 抵消。",
+              "漏乘了左端的系数 2，导致右边指数项少了一倍。"
+            ],
+            "prerequisite": "指数函数复合导数与一次积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-4-2",
+          "goal": "用 u = e^{-2y} 凑反正弦并确定最大区间",
+          "formula": "\\begin{gathered}\\frac{e^{-2y}\\,dy}{\\sqrt{1-e^{-4y}}}=\\pm\\,dx\\\\-\\frac{1}{2}\\arcsin(e^{-2y})\\\\=\\pm x-\\frac{\\pi}{4}\\\\e^{-2y}=\\cos 2x\\\\\\left(|x|<\\frac{\\pi}{4}\\right)\\end{gathered}",
+          "plain": "积分必须保留因子 -1/2，使得最后 cos 前角频率是 2x。",
+          "detail": "从 dy/√(e^{4y} - 1) = ±dx 同乘 e^{-2y} 化出 e^{-2y}dy / √(1 - e^{-4y})。因 d(e^{-2y}) = -2e^{-2y}dy，积分给出 -(1/2)arcsin(e^{-2y}) = ±x + C₂；代入 (0, 0) 得 C₂ = -π/4。两边乘 -2 得 arcsin(e^{-2y}) = π/2 ∓ 2x，取正弦并由偶性统一为 cos 2x（|x| < π/4）。",
+          "check": {
+            "prompt": "积分 ∫[e^{-2y}/√(1 - e^{-4y})] dy 的正确原函数（不计常数）是？",
+            "choices": [
+              "-(1/4)arcsin(e^{-2y})",
+              "-2 arcsin(e^{-2y})",
+              "-(1/2)arcsin(e^{-2y})"
+            ],
+            "correct": 2,
+            "feedback": [
+              "误将微分因子 2 与指数 4 混淆，多除了一个 2。",
+              "把换元微分系数 -1/2 弄颠倒成了 -2。",
+              "对！因 d(e^{-2y}) = -2e^{-2y}dy，提取 -1/2 恰化出标准式 arcsin(e^{-2y})。"
+            ],
+            "prerequisite": "指数倒数换元与反正弦积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-4-3",
+          "goal": "按一般指数系数求解对称偶型特解",
+          "formula": "\\begin{gathered}y=-\\frac{1}{2}\\ln\\cos 2x\\\\x\\in\\left(-\\frac{\\pi}{4},\\frac{\\pi}{4}\\right)\\end{gathered}",
+          "plain": "同构模型 y'' = (k/2)e^{ky} 对应极小值解 -(2/k)ln cos((k/2)x)。",
+          "detail": "面对一般形如 y'' = a e^{by}（a = b/2）且 y(0) = y'(0) = 0 的方程，x = 0 总是光滑偶极小值转向点；只要严格追踪 u = e^{-by/2} 产生的系数 2/b 并在 cos((b/2)x) > 0 的区间内计算，就不会弄错根号与倍数。",
+          "transfer": {
+            "prompt": "已知微分方程 y'' = 3e^{6y} 满足初始条件 y(0) = 0, y'(0) = 0，求 e^{3y(π/9)} 的值。",
+            "promptFormula": "\\begin{gathered}y''=3e^{6y}\\\\y(0)=0,\\;y'(0)=0\\\\e^{3y(\\pi/9)}=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "请检查两倍乘入后 6y'e^{6y} = (e^{6y})' 应得 (y')² = e^{6y} - 1，以及 d(e^{-3y}) = -3e^{-3y} dy 产生的因子 -1/3（因此内角为 3x）。",
+            "remediation": "请按换元 u = e^{-3y} 推出 e^{-3y} = cos(3x)（x ∈ (-π/6, π/6)），再代入 x = π/9 利用 cos(π/3) = 1/2 求倒数。",
+            "solution": "\\begin{gathered}2y'y''=6y'e^{6y}\\\\\\implies(y')^{2}=e^{6y}-1\\\\\\frac{e^{-3y}\\,dy}{\\sqrt{1-e^{-6y}}}=\\pm\\,dx\\\\-\\frac{1}{3}\\arcsin(e^{-3y})\\\\=\\pm x-\\frac{\\pi}{6}\\\\e^{-3y}=\\cos(3x)\\\\\\left(|x|<\\frac{\\pi}{6}\\right)\\\\e^{3y(\\pi/9)}=\\frac{1}{\\cos(\\pi/3)}\\\\=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-5",
@@ -17168,7 +17826,100 @@
       "代入 y(0) = 1 得 C₂ = 4，故特解为 y = (x + 1)⁴。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-power"
+    ],
+    "guidedHints": [
+      {
+        "change": "乘 2y' 积分并用初值定出 C₁ = 0",
+        "text": "由 √y 知要求 y ≥ 0。方程不显含 x，同乘 2y' 积分得 (y')² = 16y^{3/2} + C₁，代入 y(0) = 1, y'(0) = 4 得 C₁ = 0。",
+        "formula": "\\begin{gathered}2y'y''=24y'\\sqrt{y}\\\\=(16y^{\\frac{3}{2}})'\\\\(y')^{2}=16y^{\\frac{3}{2}}+C_{1}\\\\y(0)=1,\\;y'(0)=4\\\\\\implies C_{1}=0\\end{gathered}"
+      },
+      {
+        "change": "按 y'(0) 符号选定正分支分离变量",
+        "text": "C₁ = 0 时不必做换元，开方后根据 y'(0) = 4 > 0 在 y > 0 邻域内取正号分支 y' = +4y^{3/4} 再分离变量。",
+        "formula": "\\begin{gathered}y'=4y^{\\frac{3}{4}}\\\\y^{-\\frac{3}{4}}\\,dy=4\\,dx\\\\4y^{\\frac{1}{4}}=4x+C_{2}\\end{gathered}"
+      },
+      {
+        "change": "定出特解并说明 y = 0 处的非唯一性",
+        "text": "代入 y(0) = 1 得 C₂ = 4，从而在 y > 0 的开区间 (-1, +∞) 上唯一得 y = (x + 1)⁴；注意 y = 0 处 √y 不满足 Lipschitz 条件，越过 x = -1 后可与 y ≡ 0 拼接出非唯一全局 C² 解。",
+        "formula": "\\begin{gathered}y=(x+1)^{4}\\\\(x>-1\\text{ 唯一且为正})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 C₁ = 0 时直接开方降阶与由 y'(0) 符号定向定枝，同时理解 √y 在 y = 0 处导致局部非唯一延拓的原因。",
+      "prerequisites": [
+        "缺 x 方程同乘 2y' 积分与幂函数指数加减运算",
+        "由初始导数符号舍去多余开方分支，以及在 y = 0 处非唯一性的认识"
+      ],
+      "strategy": "不显含 x，乘 2y' 积分后立刻利用 y(0) = 1, y'(0) = 4 算得 C₁ = 0，避免复杂的根式积分。开方得 y' = ±4y^{3/4} 后务必用 y'(0) = 4 > 0 定出正号，在 y > 0 域 (-1, +∞) 内唯一积分得 (x + 1)⁴。",
+      "solution": "\\begin{gathered}y=(x+1)^{4}\\\\(x\\in(-1,+\\infty)\\text{ 唯一})\\end{gathered}",
+      "solutionExplanation": "方程要求 y ≥ 0。乘 2y' 积分（(16y^{3/2})' = 24y'y^{1/2}）得 (y')² = 16y^{3/2} + C₁。代入 y(0) = 1, y'(0) = 4 恰得 C₁ = 0。开方时因为 y'(0) = 4 > 0，在 y > 0 附近舍去负号并取 y' = 4y^{3/4}，分离变量 ∫y^{-3/4}dy = 4y^{1/4} = 4x + C₂；由 y(0) = 1 得 C₂ = 4，即在 (-1, +∞) 上唯一强制解得 y = (x + 1)⁴。还应注意：(x + 1)⁴ 本身在全实轴 ℝ（含 x = -1）上都满足 y'' = 12√y，但初值仅在 (-1, +∞) 强制唯一；由于右端 √y 在 y = 0 处不满足 Lipschitz 条件，越过 x = -1 向左延拓并不唯一——既可在 (-∞, -1] 上保持常解 y ≡ 0，也可在任意区间 [a, -1]（a ≤ -1）内停留于 y = 0 后再于 x < a 离开并沿 y = (a - x)⁴ 上升，均可构成同一初值问题的全域 C²（乃至 C³）解。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-5-1",
+          "goal": "乘 2y' 积出一次幂关系并定出 C₁ = 0",
+          "formula": "\\begin{gathered}2y'y''=24y'y^{\\frac{1}{2}}\\\\(y')^{2}=16y^{\\frac{3}{2}}+C_{1}\\\\y(0)=1,\\;y'(0)=4\\\\\\implies C_{1}=0\\end{gathered}",
+          "plain": "注意 ∫24 y^{1/2} dy = 24·(2/3)y^{3/2} = 16y^{3/2}，代入初值正好消除常数。",
+          "detail": "两边同乘 2y' 后右端是 24y^{1/2}y'，积分时乘以 2/3 得到 16y^{3/2}。随即代入 y(0) = 1, y'(0) = 4 得到 16 = 16 + C₁，从而 C₁ = 0，这是先代初值的核心收益。",
+          "check": {
+            "prompt": "对 y'' = 12√y 两边同乘 2y' 并积分一次，不考虑常数 C₁ 时右端的幂函数项是？",
+            "choices": [
+              "8y^{3/2}",
+              "16y^{3/2}",
+              "24y^{3/2}"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏乘了左端 2y' 的因子 2（只按 12√y 积分一次）。",
+              "对！∫24y^{1/2} dy = 24·(2/3)y^{3/2} = 16y^{3/2}，代入 (1, 4) 后恰得 C₁ = 0。",
+              "忘记对 y^{1/2} 积分时要乘以倒数因子 2/3。"
+            ],
+            "prerequisite": "分式幂函数积分与 2y' 因子"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-5-2",
+          "goal": "按斜率正号开方积分并认识 y = 0 边界",
+          "formula": "\\begin{gathered}y'=4y^{\\frac{3}{4}}\\;\\;(y'(0)>0)\\\\y^{-\\frac{3}{4}}\\,dy=4\\,dx\\\\4y^{\\frac{1}{4}}=4x+4\\\\y=(x+1)^{4}\\;(x>-1)\\end{gathered}",
+          "plain": "开方得 y' = ±4y^{3/4} 时须看 y'(0) 的正负号来定向；越过 y = 0 可发生拼接非唯一。",
+          "detail": "由 (y')² = 16y^{3/2} 且 y'(0) = 4 > 0，只能取正号支 y' = +4y^{3/4}（若 y'(0) < 0 则必须改取负号支）。积分 4y^{1/4} = 4x + C₂，代入 y(0) = 1 得 y^{1/4} = x + 1，故在 (-1, +∞) 上唯一强制给出 y = (x + 1)⁴。尽管 (x + 1)⁴ 在整条实轴上都满足原方程，但到达左侧边界 x = -1（y = 0）后，既可永远停留在 y ≡ 0（x ≤ -1），也可在任意 [a, -1] 上等待于 0 再从 x < a 按 (a - x)⁴ 向上离开，形成不唯一的全局延拓。",
+          "check": {
+            "prompt": "已知 (y')² = 16y^{3/2} 且 y(0) = 1，如果把初值斜率改为 y'(0) = -4，则分离变量时应选取哪一支与该斜率匹配？",
+            "choices": [
+              "y' = -4y^{3/4}，得到 y = (1 - x)⁴（x < 1）",
+              "仍取 y' = +4y^{3/4}，只是常数取 C₂ = -4",
+              "y' = -4y^{1/4}，得到 y = (1 - x)²"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！负的初值斜率必须选择负根分支 y' = -4y^{3/4}，在 (1, -4) 附近唯一给出 y = (1 - x)⁴（x < 1）。",
+              "若取正号分支 y' = +4y^{3/4}，无论常数 C₂ 取多少，在 y = 1 处导数都等于 +4 而不是 -4。",
+              "误把 3/2 次方开平方算成了 1/4 次方（应为 3/4 次方）。"
+            ],
+            "prerequisite": "开方分支选择与幂次减半规则"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-5-3",
+          "goal": "按负斜率分支求解同构 C₁ = 0 初值问题",
+          "formula": "\\begin{gathered}y'=\\pm 2y^{\\frac{3}{4}}\\\\y'(0)<0\\implies y'=-2y^{\\frac{3}{4}}\\end{gathered}",
+          "plain": "开方前一定先核对 C₁ 是否为 0，再严格用 y'(0) 的正负号选择 ± 号。",
+          "detail": "在定解问题中，一旦 C₁ = 0 使一阶方程退化为 y' = ±a y^{3/4}，正斜率向右上方升高（定义在右侧开半轴），而负斜率向左上方回溯（定义在使基数为正的左侧半轴）；若漏改符号就会求出完全镜像错位的解。",
+          "transfer": {
+            "prompt": "已知微分方程 y'' = 3√y 满足初始条件 y(0) = 1, y'(0) = -2，求包含 0 且保持 y > 0 的光滑分支上 y(-4) 的值。",
+            "promptFormula": "\\begin{gathered}y''=3\\sqrt{y}\\\\y(0)=1,\\;y'(0)=-2\\\\y(-4)=?\\end{gathered}",
+            "answer": 81,
+            "signFeedback": "请特别注意初值斜率 y'(0) = -2 < 0，开方后必须取负号支 y' = -2y^{3/4}，若错取正号支，在 x = -4 处甚至会穿过 y = 0 奇点并算错底数。",
+            "remediation": "请先乘 2y' 积分验证 C₁ = 0，随后由 y'(0) < 0 取 y' = -2y^{3/4} 分离变量得 4y^{1/4} = -2x + 4，化简出 (-∞, 2) 上的正函数支再代入 x = -4。",
+            "solution": "\\begin{gathered}2y'y''=6y'\\sqrt{y}\\\\\\implies(y')^{2}=4y^{\\frac{3}{2}}+C_{1}\\\\y(0)=1,\\;y'(0)=-2\\\\\\implies C_{1}=0\\\\y'(0)<0\\implies y'=-2y^{\\frac{3}{4}}\\\\4y^{\\frac{1}{4}}=-2x+4\\\\\\implies y=\\left(1-\\frac{x}{2}\\right)^{4}\\\\x=-4\\in(-\\infty,2)\\\\y(-4)=3^{4}=81\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-3-6",
@@ -17194,7 +17945,101 @@
       "解得 e^(2y) = (e^(2x) + e^(-2x))/2，故特解为 y = (1/2) ln[(e^(2x) + e^(-2x))/2]。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-autonomous-reduction",
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-sqrt-difference-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "缺 x 降阶并用零初值积分求 p",
+        "text": "方程不显含 x，令 p = y', y'' = p dp/dy。注意到常解 p ≡ ±1 被初值 p(0) = 0 排除（|p| < 1），在 0 附近分离变量积分。",
+        "formula": "\\begin{gathered}p\\frac{dp}{dy}=2(1-p^{2})\\\\\\int_{0}^{p}\\frac{t\\,dt}{1-t^{2}}\\\\=\\int_{0}^{y}2\\,ds\\\\p=\\pm\\sqrt{1-e^{-4y}}\\end{gathered}"
+      },
+      {
+        "change": "代换 u = e^{2y} 化为双曲平方差根式积分",
+        "text": "由 1 - e^{-4y} ≥ 0 知 y ≥ 0；分离变量 dy/√(1 - e^{-4y}) = ±dx 后分子分母同乘 e^{2y} 并令 u = e^{2y}（du = 2e^{2y} dy）。",
+        "formula": "\\begin{gathered}u=e^{2y}\\;(u\\ge 1)\\\\\\frac{1}{2}\\int_{1}^{u}\\frac{dw}{\\sqrt{w^{2}-1}}=\\pm x\\\\\\ln(u+\\sqrt{u^{2}-1})=\\pm 2x\\end{gathered}"
+      },
+      {
+        "change": "倒数相加消去根式得全局光滑双曲余弦解",
+        "text": "把 u + √(u² - 1) = e^{±2x} 与其倒数 u - √(u² - 1) = e^{∓2x} 相加得 e^{2y} = (e^{2x} + e^{-2x})/2；左右支在极小转向点 x = 0 合并为全域光滑解。",
+        "formula": "\\begin{gathered}e^{2y}=\\frac{e^{2x}+e^{-2x}}{2}\\\\y=\\frac{1}{2}\\ln\\frac{e^{2x}+e^{-2x}}{2}\\\\(x\\in\\mathbb{R})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握 y'' + 2(y')² = 2 的两次自治降阶积分、u + √(u² - 1) 倒数消根技巧及全域光滑双曲余弦解。",
+      "prerequisites": [
+        "缺 x 型方程 p dp/dy 分离变量与从初值点定积分消除常数",
+        "标准积分 ∫du/√(u² - 1) = ln|u + √(u² - 1)| 与倒数共轭化简"
+      ],
+      "strategy": "不显含 x，令 p = y' 后由 p(0) = 0 排除了稳态斜率 p ≡ ±1，且 y''(0) = 2 > 0 说明 x = 0 为光滑极小转向点（y ≥ 0）。两次定积分把问题化为 ln(e^{2y} + √(e^{4y} - 1)) = ±2x，最后借共轭乘积 (u + √(u² - 1))(u - √(u² - 1)) = 1 消根，合并得到全实轴解。",
+      "solution": "\\begin{gathered}y=\\frac{1}{2}\\ln\\frac{e^{2x}+e^{-2x}}{2}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "方程不显含 x，令 p = y', y'' = p dp/dy 得 p dp/dy = 2(1 - p²)。虽然原方程存在直线解 p ≡ ±1（斜率为 ±1），但初值 p(0) = 0 将其排除，使得局部始终有 1 - p² > 0。从初值 (0, 0) 积分：-(1/2)ln(1 - p²) = 2y，故 p = ±√(1 - e^{-4y}) 且 y ≥ 0。由于 x = 0 处 y'(0) = 0, y''(0) = 2 > 0，它是光滑极小转向点：x < 0 取负支、x > 0 取正支。对两者作同一代换 u = e^{2y} ≥ 1 均给出 ln(u + √(u² - 1)) = ±2x，即 u + √(u² - 1) = e^{±2x}；取倒数并有理化得 u - √(u² - 1) = e^{∓2x}，两式相加除 2 即得 e^{2y} = cosh(2x)，从而 y = (1/2)ln[(e^{2x} + e^{-2x})/2]。因 cosh(2x) ≥ 1 恒成立（且导数 y' = tanh(2x) ∈ (-1, 1)），它在 (-∞, +∞) 上全域无穷次可微。",
+      "steps": [
+        {
+          "id": "jc935-7-5-3-6-1",
+          "goal": "用 p dp/dy 降阶并从初值积分出 p(y)",
+          "formula": "\\begin{gathered}\\int_{0}^{p}\\frac{t\\,dt}{1-t^{2}}\\\\=\\int_{0}^{y}2\\,ds\\\\-\\frac{1}{2}\\ln(1-p^{2})=2y\\\\p=\\pm\\sqrt{1-e^{-4y}}\\;\\;(y\\ge 0)\\end{gathered}",
+          "plain": "注意分母导数 d(1 - t²) = -2t dt 带系数 -1/2，乘到右边成 -4y。",
+          "detail": "因 y'(0) = 0 排除 p ≡ ±1，在 |p| < 1 区间内对 p dp/(1 - p²) = 2 dy 从 (0, 0) 积到 (y, p)，得 -(1/2)ln(1 - p²) = 2y，从而 1 - p² = e^{-4y}，即 p = ±√(1 - e^{-4y})。",
+          "check": {
+            "prompt": "对 y'' + 2(y')² = 2（y(0) = y'(0) = 0）降阶积分一次，得到的 e 指数幂应为？",
+            "choices": [
+              "p = ±√(1 - e^{-2y})",
+              "p = ±√(1 + e^{-4y})",
+              "p = ±√(1 - e^{-4y})"
+            ],
+            "correct": 2,
+            "feedback": [
+              "漏把 -(1/2)ln(1 - p²) = 2y 两边的系数 -1/2 乘到右端，导致少乘 2。",
+              "把 1 - p² = e^{-4y} 移项求解 p² 时正负号颠倒。",
+              "对！-(1/2)ln(1 - p²) = 2y 给出 ln(1 - p²) = -4y，故 p = ±√(1 - e^{-4y}) 且 y ≥ 0。"
+            ],
+            "prerequisite": "分母导数型对数积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-6-2",
+          "goal": "代换 u = e^{2y} 积分并利用倒数消去根号",
+          "formula": "\\begin{gathered}u=e^{2y}\\;(u\\ge 1)\\\\\\frac{1}{2}\\ln(u+\\sqrt{u^{2}-1})=\\pm x\\\\u+\\sqrt{u^{2}-1}=e^{\\pm 2x}\\\\u-\\sqrt{u^{2}-1}=e^{\\mp 2x}\\\\e^{2y}=\\frac{e^{2x}+e^{-2x}}{2}\\end{gathered}",
+          "plain": "利用平方差 (u + √(u² - 1))(u - √(u² - 1)) = 1 直接取倒数相加即可。",
+          "detail": "将 dy/√(1 - e^{-4y}) = e^{2y}dy / √(e^{4y} - 1) 令 u = e^{2y}（du = 2e^{2y}dy），分离定积分给出 (1/2)ln(u + √(u² - 1)) = ±x。由互为倒数的共轭对相加除 2，无论取 +x 还是 -x 均给出同一偶函数 e^{2y} = (e^{2x} + e^{-2x})/2，定义域为全实轴。",
+          "check": {
+            "prompt": "已知 u + √(u² - 1) = e^{±2x}，欲从中直接解出 u 的正确化简方法及结果是？",
+            "choices": [
+              "两边直接平方得 u² + u² - 1 = e^{±4x}",
+              "利用倒数 u - √(u² - 1) = e^{∓2x} 两式相加除 2，得 u = (e^{2x} + e^{-2x})/2",
+              "把 √(u² - 1) 移项后忘加倒数，得 u = e^{2x} - e^{-2x}"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(a + b)² 漏掉了交叉项 2ab，平方展开不成立。",
+              "对！因为 (u + √(u² - 1))(u - √(u² - 1)) = u² - (u² - 1) = 1，倒数即共轭项，相加除 2 立刻得 cosh 2x。",
+              "没有做有理化相消，任意移项不满足平方差恒等式。"
+            ],
+            "prerequisite": "无理共轭倒数化简与双曲余弦"
+          }
+        },
+        {
+          "id": "jc935-7-5-3-6-3",
+          "goal": "同构双曲型降阶问题的精确指数求值",
+          "formula": "\\begin{gathered}y=\\frac{1}{2}\\ln\\frac{e^{2x}+e^{-2x}}{2}\\\\(x\\in\\mathbb{R})\\end{gathered}",
+          "plain": "当 ab > 0 时，y'' + a(y')² = b 对应的 u = e^{ay} 可直接化为双曲余弦函数求值。",
+          "detail": "对于广义方程 y'' + a(y')² = b（y(0) = y'(0) = 0），令 u = e^{ay} 则 u'' = a e^{ay}(y'' + a(y')²) = ab u 且 u(0) = 1, u'(0) = 0；仅当 ab > 0 时（如 a > 0, b > 0）才能得到双曲余弦解 u = e^{ay} = cosh(√(ab) x) = (e^{√(ab) x} + e^{-√(ab) x})/2，代入目标点 x = ln m 即可化为有理数值。",
+          "transfer": {
+            "prompt": "已知微分方程 y'' + (y')² = 4 满足初始条件 y(0) = 0, y'(0) = 0，求 8e^{y(ln 2)} 的值。",
+            "promptFormula": "\\begin{gathered}y''+(y')^{2}=4\\\\y(0)=0,\\;y'(0)=0\\\\8e^{y(\\ln 2)}=?\\end{gathered}",
+            "answer": 17,
+            "signFeedback": "请检查一次积分 -(1/2)ln(1 - p²/4) = y 后得到 p = ±2√(1 - e^{-2y})，以及再代换 u = e^y 后外因子 1/2 得 e^y = cosh(2x)（注意指数里是 ±2x 而不是 ±x）。",
+            "remediation": "请先令 p = y' 求出 p² = 4(1 - e^{-2y})，再令 u = e^y 对 dy/√(1 - e^{-2y}) = ±2 dx 积分并通过共轭倒数求出 e^y = (e^{2x} + e^{-2x})/2 后代入 x = ln 2。",
+            "solution": "\\begin{gathered}\\frac{p\\,dp}{4-p^{2}}=dy\\\\p=\\pm 2\\sqrt{1-e^{-2y}}\\\\\\int_{1}^{e^{y}}\\frac{du}{\\sqrt{u^{2}-1}}=\\pm 2x\\\\e^{y}+\\sqrt{e^{2y}-1}=e^{\\pm 2x}\\\\e^{y}=\\frac{e^{2x}+e^{-2x}}{2}\\\\8e^{y(\\ln 2)}=8\\cdot\\frac{4+\\frac{1}{4}}{2}=17\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-4",
@@ -17220,7 +18065,99 @@
       "再积分得 y = x³ + 3x + C₂，代入 y(0) = 2 得积分曲线 y = x³ + 3x + 2。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "由相切几何条件翻译出两个初值",
+        "text": "曲线在 P(0, 2) 与直线 y = 3x + 2 相切（点 P 确在该直线上），这同步提供了高度条件 y(0) = 2 与切线斜率 y'(0) = 3。",
+        "formula": "\\begin{gathered}y(0)=2\\\\y'(0)=3\\end{gathered}"
+      },
+      {
+        "change": "第一次积分并用切线斜率定 C₁",
+        "text": "方程 y'' = 6x 只含 x（无需降阶代换），直接积分一次并用 y'(0) = 3 定出 C₁ = 3。",
+        "formula": "\\begin{gathered}y'=3x^{2}+C_{1}\\\\y'(0)=3\\implies C_{1}=3\\end{gathered}"
+      },
+      {
+        "change": "第二次积分并用过点高度定 C₂",
+        "text": "再积分一次并用 y(0) = 2 定出 C₂ = 2，得全实轴 (-∞, +∞) 唯一三次曲线。",
+        "formula": "\\begin{gathered}y=x^{3}+3x+C_{2}\\\\y(0)=2\\implies y=x^{3}+3x+2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握几何相切条件到二阶初值（y(x₀), y'(x₀)）的完整转化及二次直接积分定曲线。",
+      "prerequisites": [
+        "曲线与直线相切的等价条件：交点函数值相等且切线斜率相等",
+        "直接积分型方程 y'' = f(x) 的两步积分"
+      ],
+      "strategy": "相切一词同时蕴含“经过该点”和“斜率等于直线斜率”两条独立信息（正好配齐二阶方程所需的两个定解条件），而 y'' = 6x 只含自变量 x，连续两次基本幂函数积分并分别代入即完成求解。",
+      "solution": "y=x^{3}+3x+2",
+      "solutionExplanation": "先核对点 P(0, 2) 确实位于直线 y = 3x + 2 上，于是相切等价于给出两条初始条件：过点 y(0) = 2 且切线斜率 y'(0) = 3。因为 y'' = 6x 在全实轴 (-∞, +∞) 连续且不显含 y, y'，直接积分两次即可：y' = 3x² + C₁ 代入 y'(0) = 3 得 C₁ = 3；再积分 y = x³ + 3x + C₂ 代入 y(0) = 2 得 C₂ = 2，故唯一光滑积分曲线为 y = x³ + 3x + 2（x ∈ ℝ）。",
+      "steps": [
+        {
+          "id": "jc935-7-5-4-1",
+          "goal": "从切线条件读出完整二阶初值并求 y'",
+          "formula": "\\begin{gathered}y(0)=2,\\;y'(0)=3\\\\y'=\\int 6x\\,dx=3x^{2}+C_{1}\\\\y'(0)=3\\implies y'=3x^{2}+3\\end{gathered}",
+          "plain": "切线直线 y = 3x + 2 的斜率 3 就是 y'(0) 的数值。",
+          "detail": "常见错解只用到 y(0) = 2，导致留有未知常数 C₁ 无法继续；在 P(0, 2) 与直线 y = 3x + 2 相切意味着切线斜率等于一阶导数 y'(0) = 3，从而立即定出 y' = 3x² + 3。",
+          "check": {
+            "prompt": "积分曲线经过 P(0, 2) 且在此点与直线 y = 3x + 2 相切，能为 y'' = 6x 提供的完整初值条件是？",
+            "choices": [
+              "仅有 y(0) = 2，没有斜率条件",
+              "y(0) = 3 且 y'(0) = 2",
+              "y(0) = 2 且 y'(0) = 3"
+            ],
+            "correct": 2,
+            "feedback": [
+              "丢掉了相切所表示的导数相等条件，少一个条件就无法确定两个积分常数。",
+              "把截距 2 与斜率 3 的数值角色写颠倒了。",
+              "对！过点 (0, 2) 给出 y(0) = 2，与斜率为 3 的直线相切给出 y'(0) = 3。"
+            ],
+            "prerequisite": "切线方程与初值条件的对应"
+          }
+        },
+        {
+          "id": "jc935-7-5-4-2",
+          "goal": "再次积分并定出全局积分曲线",
+          "formula": "\\begin{gathered}y=\\int(3x^{2}+3)\\,dx\\\\y=x^{3}+3x+C_{2}\\\\y(0)=2\\implies y=x^{3}+3x+2\\end{gathered}",
+          "plain": "对 3x² + 3 积分后代入 y(0) = 2 即可唯一确定全局三次多项式。",
+          "detail": "逐项积分得 y = x³ + 3x + C₂；在非零切点 x₀ ≠ 0 的题目中切忌直接把 C₂ 当成 y(x₀)，必须把 x = x₀ 代入所有多项式项后减去它们的值再求 C₂。",
+          "check": {
+            "prompt": "若 y' = 3x² + 3 且满足 y(0) = 2，则积分曲线在全实轴上的方程为？",
+            "choices": [
+              "y = x³ + 3x + 2",
+              "y = x³ + 2",
+              "y = 3x³ + 3x + 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！∫3x² dx = x³，∫3 dx = 3x，代入 y(0) = 2 得 C₂ = 2。",
+              "漏掉了对常数项 3 积分得到的一次项 3x。",
+              "积分 3x² 时忘记除以幂次 3。"
+            ],
+            "prerequisite": "幂函数直接积分"
+          }
+        },
+        {
+          "id": "jc935-7-5-4-3",
+          "goal": "处理非零切点 P(x₀, y₀) 的切线定解问题",
+          "formula": "\\begin{gathered}y(x_{0})=y_{0}\\\\y'(x_{0})=k_{\\text{切线}}\\end{gathered}",
+          "plain": "切点不在 y 轴上时，务必分别在 x = x₀ 处代入求 C₁ 和 C₂。",
+          "detail": "当切点横坐标 x₀ ≠ 0 时，常数 C₁ ≠ y'(x₀) 且 C₂ ≠ y(x₀)：必须先把 x₀ 代入 y'(x) 解出 C₁，再把积分后的所有 x₀ 幂次和一次项合并计算，反解出常数 C₂。",
+          "transfer": {
+            "prompt": "求微分方程 y'' = 12x 经过点 P(1, 3) 且在该点与直线 y = 4x - 1 相切的积分曲线上 y(2) 的值。",
+            "promptFormula": "\\begin{gathered}y''=12x\\\\P(1,3)\\text{ 相切 }y=4x-1\\\\y(2)=?\\end{gathered}",
+            "answer": 15,
+            "signFeedback": "请检查在 x = 1 处分别代入 y'(1) = 4 和 y(1) = 3 时一次项系数 C₁ 的正负号；若直接把 C₁ 当成 4 就会算偏切线斜率。",
+            "remediation": "请先从直线 y = 4x - 1 读出切点斜率 y'(1) = 4，由 y'(x) = 6x² + C₁ 反解 C₁；积分后再把 x = 1 代入三次多项式与 y(1) = 3 匹配定常数 C₂，最后求 y(2)。",
+            "solution": "\\begin{gathered}y(1)=3,\\;y'(1)=4\\\\y'=6x^{2}+C_{1}\\\\y'(1)=6+C_{1}=4\\\\\\implies C_{1}=-2,\\;y'=6x^{2}-2\\\\y=2x^{3}-2x+C_{2}\\\\y(1)=2-2+C_{2}=3\\\\\\implies C_{2}=3\\\\y(2)=16-4+3=15\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-5-5",
@@ -17246,7 +18183,101 @@
       "再对 t 积分并代入 s(0) = 0，得 s(t) = (mg/k)t + (m²g/k²)(e^(-(k/m)t) − 1)。"
     ],
     "errorLabel": "可降阶的高阶微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-exp",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "引入速度 v = ds/dt 降阶为一阶方程",
+        "text": "物理域为 t ≥ 0。方程 m s'' = mg - k s' 不显含位移 s，令 v = ds/dt 化为一阶可分离变量方程，注意初值 v(0) = 0 < mg/k。",
+        "formula": "\\begin{gathered}v=\\frac{ds}{dt},\\;\\frac{dv}{dt}=g-\\frac{k}{m}v\\\\v(0)=0,\\;s(0)=0\\end{gathered}"
+      },
+      {
+        "change": "分离变量求解速度随时间规律",
+        "text": "因为 v(0) = 0 ≠ mg/k 排除了平衡常速支 v ≡ mg/k（且保持 g - (k/m)v > 0），分离变量求得趋近终端速度 mg/k 的单调增函数 v(t)。",
+        "formula": "\\begin{gathered}\\frac{dv}{g-\\frac{k}{m}v}=dt\\\\v(t)=\\frac{mg}{k}\\left(1-e^{-\\frac{k}{m}t}\\right)\\end{gathered}"
+      },
+      {
+        "change": "对速度积分并利用 e⁰ = 1 确定下沉位移",
+        "text": "对 v(t) 从 0 到 t 积分求 s(t)；由于 e^{0} = 1 ≠ 0，必须减掉 t = 0 处的常数项以保证 s(0) = 0（同时检验两项量纲均为长度）。",
+        "formula": "\\begin{gathered}s(t)=\\frac{mg}{k}t\\\\+\\frac{m^{2}g}{k^{2}}\\left(e^{-\\frac{k}{m}t}-1\\right)\\\\(t\\ge 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握物理阻尼二阶牛顿方程通过 v = ds/dt 降阶、单调趋近终端速度分析及严格初值位移积分。",
+      "prerequisites": [
+        "位移—速度二阶物理模型的缺 s 降阶 v = ds/dt",
+        "一阶线性/可分离速度方程求解与 e^{-(k/m)t} 积分系数翻转"
+      ],
+      "strategy": "以向下为正方向列出牛顿第二定律 m d²s/dt² = mg - k ds/dt（t ≥ 0），因不显含 s 令 v = ds/dt 降阶。由静止出发 v(0) = 0 < mg/k，整个运动过程始终保持 v < mg/k 且严格加速趋近终端速度 v_∞ = mg/k；最后对 v(t) 积分并用 s(0) = 0 扣除下限常数即可。",
+      "solution": "\\begin{gathered}s(t)=\\frac{mg}{k}t\\\\+\\frac{m^{2}g}{k^{2}}\\left(e^{-\\frac{k}{m}t}-1\\right)\\\\(t\\ge 0)\\end{gathered}",
+      "solutionExplanation": "物理过程定义在 t ≥ 0（s(0) = 0, v(0) = 0）。引入速度 v = ds/dt 得 dv/dt = g - (k/m)v。虽然平衡常数解 v ≡ mg/k 使右端为零，但静止初值 v(0) = 0 将其排除，且 0 ≤ v(t) < mg/k 对所有 t ≥ 0 严格成立。分离变量 ∫₀ᵛ du/[g - (k/m)u] = t 给出 -(m/k)ln(1 - kv/(mg)) = t，即速度 v(t) = (mg/k)(1 - e^{-(k/m)t})（单调上升趋近终端速度 mg/k，量纲 m/s）。再次积分并利用 s(0) = 0 与 e⁰ = 1 得 C₂ = -m²g/k²，从而 s(t) = (mg/k)t + (m²g/k²)(e^{-(k/m)t} - 1)，两项量纲同为长度。",
+      "steps": [
+        {
+          "id": "jc935-7-5-5-1",
+          "goal": "令 v = ds/dt 降阶并求出速度函数 v(t)",
+          "formula": "\\begin{gathered}\\frac{dv}{g-\\frac{k}{m}v}=dt\\\\-\\frac{m}{k}\\ln\\left(1-\\frac{k}{mg}v\\right)=t\\\\v(t)=\\frac{mg}{k}\\left(1-e^{-\\frac{k}{m}t}\\right)\\end{gathered}",
+          "plain": "凑微分 d(g - (k/m)v) = -(k/m)dv，并注意 0 ≤ v < mg/k。",
+          "detail": "从静止下沉得到 v(0) = 0 < mg/k，排除了平衡常速支 v ≡ mg/k；沿该物理分支解不能在有限时间内到达或跨过平衡值 mg/k，因此在全部时间 t ≥ 0 上必保持 0 ≤ v(t) < mg/k，从而 g - (k/m)v > 0（并非仅由 m, k, g > 0 本身就自动保证）。分离变量对数积分后乘以 -k/m 取指数，便得到单调递增逼近极限速度 mg/k 的速度曲线 v(t)。",
+          "check": {
+            "prompt": "探针静止出发满足 dv/dt = g - (k/m)v（v(0) = 0, k, m, g > 0），下列关于 v(t) 及其时间常数的正确表达式是？",
+            "choices": [
+              "v(t) = (mg/k)(1 - e^{-(m/k)t})，指数内参数为 m/k",
+              "v(t) = (mg/k)(1 - e^{-(k/m)t})，随时间递增趋于 mg/k",
+              "v(t) = (k/(mg))(1 - e^{-(k/m)t})"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把时间衰减常数 k/m 倒置成了 m/k；检验量纲时 [k] = N·s/m = kg/s，故 (k/m)t 无量纲。",
+              "对！-(m/k)ln(1 - kv/(mg)) = t 两边乘 -k/m 取指数正得 v(t) = (mg/k)(1 - e^{-(k/m)t})。",
+              "把平衡速度的分子和分母颠倒了，量纲也不再是速度。"
+            ],
+            "prerequisite": "指数阻尼速度方程与量纲检查"
+          }
+        },
+        {
+          "id": "jc935-7-5-5-2",
+          "goal": "对 v(t) 从 0 到 t 积分求下沉位移 s(t)",
+          "formula": "\\begin{gathered}\\int_{0}^{t}\\left(1-e^{-\\frac{k}{m}\\tau}\\right)d\\tau\\\\=t+\\frac{m}{k}\\left(e^{-\\frac{k}{m}t}-1\\right)\\\\s(t)=\\frac{mg}{k}t\\\\+\\frac{m^{2}g}{k^{2}}\\left(e^{-\\frac{k}{m}t}-1\\right)\\end{gathered}",
+          "plain": "积分 -e^{-(k/m)τ} 产生正号，同时 t = 0 处必须减掉 1 保证 s(0) = 0。",
+          "detail": "记住 ∫[-e^{-(k/m)τ}]dτ = +(m/k)e^{-(k/m)τ}（负号相互抵消），外乘 mg/k 系数后即得 +m²g/k²。再用 s(0) = 0 扣除 t = 0 时的 e⁰ = 1，恰成 (m²g/k²)(e^{-(k/m)t} - 1)，此时大时间近似 s(t) ≈ (mg/k)t - m²g/k²（滞后常数位移 m²g/k²）。",
+          "check": {
+            "prompt": "由 v(t) = (mg/k)(1 - e^{-(k/m)t}) 与 s(0) = 0 积分求出 s(t)，其中指数和常数项应为？",
+            "choices": [
+              "+(m²g/k²)e^{-(k/m)t}",
+              "-(m²g/k²)(e^{-(k/m)t} - 1)",
+              "+(m²g/k²)(e^{-(k/m)t} - 1)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忘记代入 s(0) = 0 减去 e⁰ = 1 带来的初始偏置，导致 s(0) ≠ 0。",
+              "把 -e^{-(k/m)t} 积分时的两个负号忘了一个，导致正负号反掉，若为负号则会算出负的滞后。",
+              "对！∫₀ᵗ (-e^{-(k/m)τ}) dτ = (m/k)(e^{-(k/m)t} - 1)，外乘 mg/k 正得 +(m²g/k²)(e^{-(k/m)t} - 1)。"
+            ],
+            "prerequisite": "指数定积分与零初值位移修正"
+          }
+        },
+        {
+          "id": "jc935-7-5-5-3",
+          "goal": "代入具体物理参数求稳态渐近位移差",
+          "formula": "\\begin{gathered}s(t)-v_{\\infty}t\\\\=\\frac{m^{2}g}{k^{2}}\\left(e^{-\\frac{k}{m}t}-1\\right)\\\\\\to -\\frac{m^{2}g}{k^{2}}\\end{gathered}",
+          "plain": "当 t → +∞ 时，指数衰减趋零，实际位移比匀速下落始终滞后恒定距离 m²g/k²。",
+          "detail": "具体计算物理算例时，先定出终端速度 v_∞ = mg/k 与指数衰减项系数 m/k，再代 s(0) = 0 验证初始位置为零后，便可直接读出大时间渐近线与实际位移的恒定差值。",
+          "transfer": {
+            "prompt": "同模型中，设探针质量 m = 3 kg、有效重力加速度 g = 8 m/s²、阻尼常数 k = 2 N·s/m，从静止下沉（s(0) = s'(0) = 0）。求极限 lim_{t→+∞} [12t - s(t)] 的值。",
+            "promptFormula": "\\begin{gathered}3s''=24-2s'\\;(t\\ge 0)\\\\s(0)=0,\\;s'(0)=0\\\\\\lim_{t\\to+\\infty}[12t-s(t)]=?\\end{gathered}",
+            "answer": 18,
+            "signFeedback": "注意由于探针是从静止逐渐加速到终端速度 12 m/s，实际位移 s(t) 始终小于匀速 12t，故 12t - s(t) 极限应为正数；请检查积分 -e^{-(2/3)t} 时分子 3/2 与正负号。",
+            "remediation": "先由 3v' = 24 - 2v 算出 v(t) = 12(1 - e^{-(2/3)t})，再从 0 到 t 积分求 s(t)（不要漏除 2/3 并减下限常数），最后在 t → +∞ 时令指数项趋于零。",
+            "solution": "\\begin{gathered}\\frac{dv}{dt}=8-\\frac{2}{3}v,\\;v(0)=0\\\\v(t)=12\\left(1-e^{-\\frac{2}{3}t}\\right)\\\\s(t)=12t\\\\+18\\left(e^{-\\frac{2}{3}t}-1\\right)\\\\\\lim_{t\\to+\\infty}[12t-s(t)]\\\\=18\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-6-1-1",
@@ -17272,7 +18303,95 @@
       "因此必有 c₁ = c₂ = 0，该函数组在 (-∞, +∞) 内线性无关。"
     ],
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "guidedHints": [
+      {
+        "change": "写出整个区间上的恒等线性组合条件",
+        "text": "线性无关要求 c₁x² + c₂x³ ≡ 0 在整个区间 (-∞, +∞) 上恒成立时只能取 c₁ = c₂ = 0，而不能只在 x = 0 一点验证。",
+        "formula": "\\begin{gathered}c_{1}x^{2}+c_{2}x^{3}\\equiv 0\\\\(x\\in(-\\infty,+\\infty))\\end{gathered}"
+      },
+      {
+        "change": "计算 x ≠ 0 处的比值与全实轴朗斯基行列式",
+        "text": "在 x ≠ 0 上比值 y₂/y₁ = x 不是常数，或直接计算朗斯基行列式 W(x) = x²(3x²) - (2x)x³ = x⁴ 并不恒等于零。",
+        "formula": "\\begin{gathered}\\frac{y_{2}}{y_{1}}=x\\;(x\\ne 0)\\\\W(x)=\\begin{vmatrix}x^{2}&x^{3}\\\\2x&3x^{2}\\end{vmatrix}=x^{4}\\not\\equiv 0\\end{gathered}"
+      },
+      {
+        "change": "区分逐点为零与恒为零，得出线性无关结论",
+        "text": "尽管在单点 x = 0 有 W(0) = 0，但只要在区间上不恒为零（W(x) = x⁴ > 0 于 x ≠ 0），就能保证 c₁ = c₂ = 0，故二者线性无关。",
+        "formula": "\\begin{gathered}W(x)=x^{4}\\not\\equiv 0\\\\\\implies c_{1}=c_{2}=0\\\\(\\text{线性无关})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握两个函数在区间上线性无关的判定法（非常数比值法与朗斯基行列式判别边界）。",
+      "prerequisites": [
+        "函数组在区间 I 上线性相关与线性无关的恒等定义",
+        "二阶朗斯基（Wronskian）行列式 W = y₁y₂' - y₁'y₂ 的定义与计算"
+      ],
+      "strategy": "要证 c₁y₁ + c₂y₂ ≡ 0 在整个区间 (-∞, +∞) 仅能取 c₁ = c₂ = 0：法一取两个不同非零点（或看 x ≠ 0 上比值 y₂/y₁ = x 非常数）；法二算朗斯基行列式 W(x) = x⁴ 虽在 x = 0 取 0 但不恒为零（更可见于非正常线性齐次方程奇点 x = 0 处），足证函数组线性无关。",
+      "solution": "\\begin{gathered}\\frac{y_{2}}{y_{1}}=x\\neq\\text{常数}\\\\W(x)=x^{4}\\not\\equiv 0\\\\\\text{故 }x^{2}\\text{ 与 }x^{3}\\text{ 线性无关}\\end{gathered}",
+      "solutionExplanation": "判断在区间 (-∞, +∞) 上是否线性无关，关键是检验等式 c₁x² + c₂x³ = 0 对全部 x ∈ ℝ 恒成立能否迫使 c₁ = c₂ = 0。只看单点 x = 0（此时两人值与 W(0) 都为 0）是常见的错觉！在 x ≠ 0 上取 y₂/y₁ = x 不是常数（例如代入 x = 1 与 x = 2 可直接解出 c₁ = c₂ = 0）；或者计算朗斯基行列式 W(x) = y₁y₂' - y₁'y₂ = 3x⁴ - 2x⁴ = x⁴，它在 (-∞, +∞) 上不恒为零，立即推出线性无关。（拓展提示：对任意可微函数组，只要 W ≢ 0 必线性无关；而反过来“W ≡ 0 必线性相关”只在二者同为某正规二阶齐次线性方程在该区间上的解时才自动成立。）",
+      "steps": [
+        {
+          "id": "jc935-7-6-1-1-1",
+          "goal": "用全区间恒等定义与比值法判别相关性",
+          "formula": "\\begin{gathered}c_{1}x^{2}+c_{2}x^{3}\\equiv 0\\\\x=1:\\;c_{1}+c_{2}=0\\\\x=-1:\\;c_{1}-c_{2}=0\\\\\\implies c_{1}=c_{2}=0\\end{gathered}",
+          "plain": "线性相关性看的是整个区间上是否“成固定比例”，绝不能只代 x = 0 一点。",
+          "detail": "设 c₁x² + c₂x³ ≡ 0 对一切实数 x 成立（等价于在 x ≠ 0 上判断 y₂/y₁ 是否等于常数）。既可在 x ≠ 0 上直接看出 y₂/y₁ = x 是非常数函数，也可取 x = 1 和 x = -1 两点列出齐次方程组立即得到 c₁ = c₂ = 0。",
+          "check": {
+            "prompt": "为何不能仅凭“当 x = 0 时 x² = 0 且 x³ = 0”就断定它们在 (-∞, +∞) 线性相关？",
+            "choices": [
+              "线性相关要求存在不全为零的常数 c₁, c₂ 使 c₁y₁ + c₂y₂ 在整个区间恒等于零，而不是仅在一点等于零",
+              "因为 x³ 是奇函数、x² 是偶函数，任意奇函数与偶函数都一定线性相关",
+              "只有在 x = 1 处函数值相等才算线性相关"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！线性组合必须对区间内所有 x 恒为零；x² 与 x³ 仅在 x = 0 共零，且比值 x 随位置变化，不可能有非零常系数线性组合恒为零。",
+              "非零偶函数与非零奇函数其实是线性无关的（除非其中至少一个恒为零），这里表述刚好把结论说反。",
+              "单个点上的函数值相等并不等同于全区间成比例关系。"
+            ],
+            "prerequisite": "函数线性无关的定义"
+          }
+        },
+        {
+          "id": "jc935-7-6-1-1-2",
+          "goal": "用朗斯基行列式 W(x) 检验并理解 W(0) = 0",
+          "formula": "\\begin{gathered}W(x)=y_{1}y_{2}'-y_{1}'y_{2}\\\\=x^{2}(3x^{2})-(2x)x^{3}\\\\=x^{4}\\not\\equiv 0\\end{gathered}",
+          "plain": "朗斯基行列式允许在个别孤立点（如 x = 0）取零，只要不恒为零就能断定线性无关。",
+          "detail": "计算 W(x) = 3x⁴ - 2x⁴ = x⁴。尽管 W(0) = 0（这说明 x², x³ 不可能同时是某个定义在包含 0 的连续系数标准二阶方程 y'' + p(x)y' + q(x)y = 0 的解），但在每个满足 x ≠ 0 的点处都有 W(x) = x⁴ > 0，因此在任意正长度区间上 W(x) 都不恒等于零，足证它们线性无关。",
+          "check": {
+            "prompt": "关于 y₁ = x² 与 y₂ = x³ 的朗斯基行列式 W(x) = x⁴ 及相关结论，正确的是？",
+            "choices": [
+              "只要在一点 x = 0 有 W(0) = 0，函数组就已经线性相关",
+              "W(x) 在 (-∞, +∞) 不恒为零即足以判定线性无关；而 W ≡ 0 则在一般可微函数下未必直接推出线性相关",
+              "W(x) = y₁'y₂ - y₁y₂' = -x⁴，且两个函数只有在 W 处处非零时才无关"
+            ],
+            "correct": 1,
+            "feedback": [
+              "只在某一点 W(x₀) = 0 并不意味着线性相关；只有 W 至少在某一点非零，就必然线性无关。",
+              "对！W(x₀) ≠ 0 对任一点成立即可推出 c₁ = c₂ = 0；至于 W ≡ 0 则需在同一正规齐次线性 ODE 解空间内才保证线性相关。",
+              "二阶朗斯基行列式的标准顺序是第一行 y₁, y₂，第二行 y₁', y₂'，故为 y₁y₂' - y₁'y₂；且并不需要处处非零，只要不恒为零即可。"
+            ],
+            "prerequisite": "朗斯基行列式的判定条件与局限性"
+          }
+        },
+        {
+          "id": "jc935-7-6-1-1-3",
+          "goal": "计算一般幂函数对的朗斯基行列式值",
+          "formula": "\\begin{gathered}W(x)=\\begin{vmatrix}y_{1}&y_{2}\\\\y_{1}'&y_{2}'\\end{vmatrix}\\\\=y_{1}y_{2}'-y_{1}'y_{2}\\end{gathered}",
+          "plain": "按主对角线乘积 y₁y₂' 减去副对角线 y₁'y₂，别写反先后顺序。",
+          "detail": "面对任意互不相同的非负整数次幂多项式组 x^m 与 x^n（m ≠ n），它们在整条实轴 (-∞, +∞) 上都有定义且无穷次可微，直接套用 W(x) = y₁y₂' - y₁'y₂ = (n - m)x^{m + n - 1}；因为它在一切 x ≠ 0 处均非零（在任何正长度区间都不恒为零），该多项式组在 ℝ 上必线性无关。注意减号顺序影响正负号。",
+          "transfer": {
+            "prompt": "已知 (-∞, +∞) 上的两个函数 y₁ = x² 与 y₂ = x⁴，计算它们的朗斯基行列式 W(x) = y₁y₂' - y₁'y₂ 在 x = 2 处的值。",
+            "promptFormula": "\\begin{gathered}y_{1}=x^{2},\\;y_{2}=x^{4}\\\\W(x)=y_{1}y_{2}'-y_{1}'y_{2}\\\\W(2)=?\\end{gathered}",
+            "answer": 64,
+            "signFeedback": "请检查朗斯基行列式的相减顺序：W(x) = y₁y₂' - y₁'y₂（次幂较小的系数前为正号），若写反成 y₁'y₂ - y₁y₂' 会导致符号为负。",
+            "remediation": "先分别算出 y₁' = 2x 与 y₂' = 4x³，再按主对角线减副对角线代入 W(x) = x²(4x³) - (2x)x⁴ 并化简为单项式后代入 x = 2。",
+            "solution": "\\begin{gathered}y_{1}'=2x,\\;y_{2}'=4x^{3}\\\\W(x)=x^{2}(4x^{3})-(2x)x^{4}\\\\=4x^{5}-2x^{5}=2x^{5}\\\\W(2)=2\\cdot 2^{5}=64\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-6-1-2",
