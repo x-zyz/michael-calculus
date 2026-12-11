@@ -8385,7 +8385,101 @@
       "整理得通解 y = 1/(k ln|2 − x − k| + C)（以及奇解/特解 y = 0）。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "先移项合并所有 y' 得 (2 − x − k)y' = ky²，再分别检查 k = 0 与常解 y ≡ 0",
+        "text": "若参数 k = 0，原方程直接退化为 (2 − x)y' = 0，此时全体常函数 y ≡ c（任意常数 c，在 ℝ 上全局成立）皆为解，k ≠ 0 的分式通解不能在 k = 0 处套用；若 k ≠ 0，则除以 y² 前须先记录常函数 y ≡ 0（在 ℝ 上处处成立，且不被有限常数 C 给出）。",
+        "formula": "\\begin{gathered}(2-x-k)y'=ky^2\\\\[4pt]k=0\\implies y\\equiv c\\\\[4pt]k\\ne 0:\\;y\\equiv 0\\;(\\text{常解})\\end{gathered}"
+      },
+      {
+        "change": "当 k ≠ 0, y ≠ 0 且 x ≠ 2 − k 时分离变量，积分注意 d(2 − x − k) = −dx 的负号",
+        "text": "两边同除以 y²(2 − x − k) 分离变量，左右分别按幂函数 ∫y⁻²dy = −1/y 与分母导数型对数积分（分母对 x 求导带负号，故右端出现 −k ln|2 − x − k|）。",
+        "formula": "\\begin{gathered}\\frac{dy}{y^2}=\\frac{k}{2-x-k}\\,dx\\\\[4pt](x\\ne 2-k)\\\\[4pt]-\\frac{1}{y}=-k\\ln|2-x-k|-C\\end{gathered}"
+      },
+      {
+        "change": "同乘 −1 取倒数写出 y，并标注 x = 2 − k 与分母零点对区间的分割",
+        "text": "当 C = 0, k = 0 时的常解与此处不同；对于 k ≠ 0，显式解 y = 1/(k ln|2 − x − k| + C) 在奇点 x = 2 − k 两侧（x < 2 − k 与 x > 2 − k）及分母零点 |2 − x − k| = e^(−C/k) 处均产生垂直渐近/爆破间断，最大存在区间不得跨越这些点。",
+        "formula": "\\begin{gathered}y=\\frac{1}{k\\ln|2-x-k|+C}\\\\[4pt]\\text{及 }y\\equiv 0\\;(k\\ne 0)\\\\[4pt]|2-x-k|\\ne e^{-C/k}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过合并导数因子求解含参方程 (2−x−k)y' = ky²：单独讨论退化参数 k = 0（给出全部常函数解 y ≡ c），在 k ≠ 0 时先保留被除法漏掉的常解 y ≡ 0，积分时盯紧 d(2−x−k) = −dx 的负号，并识别奇点 x = 2 − k 与分母零点对最大存在区间的分割。",
+      "prerequisites": [
+        "幂函数反演积分 ∫y⁻²dy = −y⁻¹ + C",
+        "内层含 −x 时分母导数型积分 ∫dx/(a − x) = −ln|a − x| + C 的符号变化",
+        "分离变量除以 h(y)g(x) 前先判别参数零值、常数解与奇点间断"
+      ],
+      "strategy": "separable-parameter-collect-yp-jc935-7-2-1-4",
+      "solution": "\\begin{gathered}(2-x-k)y'=ky^2\\\\[4pt]\\frac{dy}{y^2}=\\frac{k}{2-x-k}\\,dx\\\\[4pt](k\\ne 0,\\;y\\ne 0,\\;x\\ne 2-k)\\\\[4pt]y=\\frac{1}{k\\ln|2-x-k|+C}\\\\[4pt]\\text{补充常解: }y\\equiv 0\\\\[4pt](k=0\\text{ 时为 }y\\equiv c)\\end{gathered}",
+      "solutionExplanation": "先将散落的 y' 项全部合并到左端：2y' − xy' − ky' = ky²，即 (2 − x − k)y' = ky²。先看特殊参数 k = 0：方程化为 (2 − x)y' = 0，于是任意常函数 y ≡ c（c ∈ ℝ）都是全局解（而通解公式里的 k ln|2 − x − k| 在 k = 0, C = 0 时退化失效）。当 k ≠ 0 时，除以 y² 会丢失全局常数解 y ≡ 0（没有任何有限常数 C 能把 1/(k ln|2−x−k|+C) 变成常零）；对 y ≠ 0 且 x ≠ 2 − k，分离变量并积分得 −1/y = −k ln|2 − x − k| − C（注意 d(2 − x − k) = −dx），翻符号取倒数得 y = 1/(k ln|2 − x − k| + C)。其定义域被奇点 x = 2 − k 以及分母零点 k ln|2 − x − k| + C = 0（即 |2 − x − k| = e^(−C/k)）分割为互不相连的最大开区间。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-4-1",
+          "goal": "第一步：合并导数公因子，分清参数 k = 0 退化解与 k ≠ 0 时的常解 y ≡ 0",
+          "plain": "先把分散在两边的 y' 归拢到一起写成 (2 − x − k)y' = ky²。接下来千万别一上来就盲目同除：先看参数 k = 0 的特殊情况，这时右端整块为零，方程变成 (2 − x)y' = 0，所有常数函数 y ≡ c 都是解！而在一般情况 k ≠ 0 下，同除以 y² 前也必须先把使右端为零的常数解 y ≡ 0 单独收好，因为后面的分数通解永远写不出 y ≡ 0。",
+          "formula": "\\begin{gathered}(2-x-k)y'=ky^2\\\\[4pt]k=0:\\;y\\equiv c\\in\\mathbb{R}\\\\[4pt]k\\ne 0:\\;y\\equiv 0\\;\\text{先单列}\\end{gathered}",
+          "detail": "奇点 x = 2 − k 也由合并后的系数 2 − x − k = 0 直接暴露出来，因此 k ≠ 0 时后续积分必须分别在 x < 2 − k 与 x > 2 − k 两个区间上进行，绝对价值符号不能丢。",
+          "check": {
+            "prompt": "将 2y' − xy' = k(y² + y') 合并为 (2 − x − k)y' = ky² 并准备分离变量时，下面判断严谨的是哪一项？",
+            "choices": [
+              "当 k = 0 时方程退化为任意常数解 y ≡ c；当 k ≠ 0 时，除以 y² 会漏掉常数解 y ≡ 0（不可由有限 C 给出），且分离仅在 x ≠ 2 − k 时合法",
+              "不论 k 取何值，y = 1/(k ln|2 − x − k| + C) 已经自动把 y ≡ 0 与 k = 0 的全部解包进去了",
+              "只要 x < 2 − k，方程就不存在常数解，只有分式解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！合并参数与导数后，务必先检查 k = 0（退化为常函数族 y ≡ c）及 k ≠ 0 下 y² = 0（常数解 y ≡ 0）；同时也看到 x = 2 − k 是必须避开的奇异分割点。",
+              "把 C = ∞ 看成有限常数是不合法的：分母再大也不是有限实数 C；并且 k = 0 时若 C = 0，公式直接出现 1/0 失效。",
+              "常解 y ≡ 0 对所有 x ∈ ℝ 都有定义且导数为 0，不管在 x < 2 − k 还是整个 ℝ 上都满足原方程。"
+            ],
+            "prerequisite": "先代入 k = 0 与常函数 y ≡ 0 验证原方程恒成立，再观察 y² = 0 与 2 − x − k = 0 的零点。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-4-2",
+          "goal": "第二步：抓紧分母内层导数负号，正确积分并厘清分母零点爆破边界",
+          "plain": "分离好变量 dy/y² = [k/(2 − x − k)]dx 后，左边是熟悉的 ∫y⁻²dy = −1/y。右边才是坑点：很多人顺手就把 ∫dx/(2 − x − k) 积成了 +ln|2 − x − k|，完全忘了 2 − x − k 对 x 求导多出一个 −1！左右两边凑在一起各自带负号，同乘 −1 恰好整整齐齐都转正，翻倒数后分母一旦为零就是解函数垂直渐近线爆破的地方。",
+          "formula": "\\begin{gathered}\\int y^{-2}\\,dy=-\\frac{1}{y}\\\\[4pt]\\int\\frac{k\\,dx}{2-x-k}=-k\\ln|2-x-k|-C\\\\[4pt]\\implies y=\\frac{1}{k\\ln|2-x-k|+C}\\end{gathered}",
+          "detail": "当 k ≠ 0 时，除了奇点 x = 2 − k 外，每当 |2 − x − k| = e^(−C/k) 时分母 k ln|2 − x − k| + C 为零，y 趋向无穷，因此同一曲线在不同爆破点之间的分段互不连通。",
+          "check": {
+            "prompt": "积分 dy/y² = [k/(2 − x − k)]dx（k ≠ 0）并化简显式解及考察有解区间时，下列哪一项完全正确？",
+            "choices": [
+              "左端 −1/y 等于右端 +k ln|2 − x − k| + C，故分母为 C − k ln|2 − x − k|",
+              "左右各得 +1/y 与 +k ln|2 − x − k|，且对一切 x ≠ 2 − k 显式解始终有界连续",
+              "右端因 d(2 − x − k) = −dx 得 −k ln|2 − x − k| − C，两端反号后 y = 1/(k ln|2 − x − k| + C)，且区间还受分母零点 |2 − x − k| = e^(−C/k) 限制"
+            ],
+            "correct": 2,
+            "feedback": [
+              "右端丢了内层导数 d(2 − x − k)/dx = −1 带来的负号！再对 k ln|2 − x − k| 求导就会发现差一个负号。",
+              "两处错误：∫y⁻²dy 是 −y⁻¹ 而非 +y⁻¹；另外分母 k ln|2 − x − k| + C 必然存在零点，导致局部垂直渐近线爆破。",
+              "对！d(2 − x − k) = −dx 的负号恰好与 −1/y 的负号同时消去，同时你准确抓住了奇点 x = 2 − k 之外的分母零点爆破限制。"
+            ],
+            "prerequisite": "分别对 −1/y 和 −k ln|2 − x − k| 求导核对符号，并解方程 k ln|2 − x − k| + C = 0。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-4-3",
+          "goal": "第三步：把分母负号消元套路迁移到新初值方程 (1 − x)y' = y²",
+          "plain": "换一个干净的参数版本自己算一遍：(1 − x)y' = y²（限定 x < 1），初值 y(0) = 1。一样先分离成 dy/y² = dx/(1 − x)，小心 d(1 − x) = −dx 的负号，写出带常数 C 的表达式，用 y(0) = 1 定出 C，最后把 x = 1 − e 代进公式算 y(1 − e)（先瞄一眼 1 − e 确实在最大开区间 (−∞, 1 − e⁻¹) 里头）。",
+          "formula": "\\begin{gathered}(1-x)y'=y^2\\;(x<1)\\\\[4pt]y(0)=1\\implies C=1\\\\[4pt]y(x)=\\frac{1}{\\ln(1-x)+1}\\\\[4pt]x\\in(-\\infty,\\,1-e^{-1})\\end{gathered}",
+          "detail": "当 x < 1 − e⁻¹ 时，1 − x > e⁻¹ 从而 ln(1 − x) + 1 > 0；而 x = 1 − e 满足 1 − e < 0 < 1 − e⁻¹ 且此时 ln(1 − (1 − e)) = ln e = 1，稳稳处于包含 x = 0 的最大存在区间内部。",
+          "transfer": {
+            "prompt": "迁移练习：求解满足以下条件（x < 1）的初值问题，并计算目标点 x = 1 − e 处的函数值（结果写成小数）：",
+            "promptFormula": "\\begin{gathered}(1-x)y'=y^2\\\\[4pt]x<1,\\quad y(0)=1\\\\[4pt]y(1-e)=?\\end{gathered}",
+            "answer": 0.5,
+            "signFeedback": "分母绝对值算对了，但符号判反了！看清原方程右端是 y² > 0、左端系数 1 − x > 0 且初值 y(0) = 1 > 0；此外积分后分母应随 x 减小而增大，在 x = 1 − e（位于 x = 0 左侧、最大区间内部）分母严格为正，因此函数值必须是正数。",
+            "remediation": "按 dy/y² = dx/(1 − x) 分离变量，注意右端内层导数 d(1 − x) = −dx 产生的负号，与左端 −1/y 的负号同时抵消；用 x = 0 时 1 − x = 1、y = 1 定出分母常数项，确认 x = 1 − e 时 1 − x = e 处于分母恒正区间后再代入求倒数。",
+            "solution": "\\begin{gathered}\\frac{dy}{y^2}=\\frac{dx}{1-x}\\\\[4pt]-\\frac{1}{y}=-\\ln(1-x)-C\\\\[4pt]y=\\frac{1}{\\ln(1-x)+C}\\\\[4pt]y(0)=1\\implies C=1\\\\[4pt]y(1-e)=\\frac{1}{\\ln e+1}\\\\[4pt]=\\frac{1}{2}=0.5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-5",
@@ -8411,7 +8505,100 @@
       "去对数并令 C = ±C₁（包含 C = 0 的退化解），得通解 tan x tan²y = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "diff-tan",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "先检查方程定义域 cos x ≠ 0, cos y ≠ 0，及除法前漏掉的零因子退化解 C = 0",
+        "text": "方程中出现 sec²x、tan x 与 sec²y、tan y，天然限定 cos x ≠ 0 且 cos y ≠ 0；此外，同除 tan x tan y 前须注意水平常函数解 y ≡ nπ（tan y = 0）及微分形式下的竖直线 x ≡ mπ（tan x = 0），两者均对应通解中的 C = 0。",
+        "formula": "\\begin{gathered}\\cos x\\ne 0,\\;\\cos y\\ne 0\\\\[4pt]\\tan y=0\\implies y\\equiv n\\pi\\;(C=0)\\\\[4pt]\\tan x=0\\implies x\\equiv m\\pi\\;(C=0)\\end{gathered}"
+      },
+      {
+        "change": "分离变量后识别 sec²u du = d(tan u) 凑微分结构，并保住系数 2",
+        "text": "在 tan x tan y ≠ 0 处分离为 (2sec²y/tan y)dy = −(sec²x/tan x)dx；因 (tan u)' = sec²u，两端皆为 g'(u)/g(u) 型对数积分，且系数 2 化为 ln(tan²y)。",
+        "formula": "\\begin{gathered}\\frac{2\\sec^2 y}{\\tan y}\\,dy=-\\frac{\\sec^2 x}{\\tan x}\\,dx\\\\[4pt]2\\ln|\\tan y|=\\ln C_1\\\\[4pt]-\\ln|\\tan x|\\;(C_1>0)\\end{gathered}"
+      },
+      {
+        "change": "去对数得到 tan x tan²y = C，并指明 tan²y ≥ 0 对实解存在区间的制约",
+        "text": "令 C = ±C₁（并吸收 C = 0）得通解 tan x tan²y = C。因实数范围内 tan²y ≥ 0，当 C > 0 时实曲线仅存在于 tan x > 0 的区间（反之 C < 0 需 tan x < 0），且同一区间上包含正负两个对称分支。",
+        "formula": "\\begin{gathered}\\tan x\\tan^2 y=C\\\\[4pt]C>0\\implies\\tan x>0\\\\[4pt]C<0\\implies\\tan x<0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "利用 (tan u)' = sec²u 的天然配对结构求解三角可分离方程 sec²x tan y dx + 2sec²y tan x dy = 0：分离前先交代 cos x, cos y ≠ 0 定义域与 C = 0 退化解（常解 y ≡ nπ 与竖直线 x ≡ mπ），保住系数 2 对幂次的影响，并识别 tan²y ≥ 0 对实解区间的符号限制。",
+      "prerequisites": [
+        "正切导数公式 (tan u)' = sec²u 与正切无穷间断点 cos u = 0",
+        "分母导数型积分 ∫(g'(u)/g(u))du = ln|g(u)| + C 与对数系数幂化公式 k ln|u| = ln(|u|ᵏ)"
+      ],
+      "strategy": "separable-tan-sec2-squared-jc935-7-2-1-5",
+      "solution": "\\begin{gathered}\\frac{2\\sec^2 y}{\\tan y}\\,dy=-\\frac{\\sec^2 x}{\\tan x}\\,dx\\\\[4pt](\\cos x\\cos y\\ne 0)\\\\[4pt](\\tan x\\tan y\\ne 0)\\\\[4pt]\\ln|\\tan x\\tan^2 y|=\\ln C_1\\\\[4pt]\\implies\\tan x\\tan^2 y=C\\\\[4pt](\\text{含 }C=0:\\;y\\equiv n\\pi\\text{ 与 }x\\equiv m\\pi)\\end{gathered}",
+      "solutionExplanation": "先确认方程系数 sec²x tan y 与 sec²y tan x 的共同定义域要求 cos x ≠ 0 且 cos y ≠ 0。在同除以 tan x tan y 前先检查令乘积为零的情形：tan y = 0 给出常函数解 y ≡ nπ，tan x = 0 给出微分形式的竖直线 x ≡ mπ（两者都在通解 C = 0 中统一表示）。当 tan x tan y ≠ 0 时分离变量并借助 d(tan u) = sec²u du 积分得 2ln|tan y| = −ln|tan x| + ln C₁（C₁ > 0），移项合并对数得 ln|tan x tan²y| = ln C₁，去绝对值与对数并包含 C = 0 得通解 tan x tan²y = C。注意到平方项 tan²y ≥ 0，故 C > 0 时仅有 tan x > 0 的区域存在实数曲线（C < 0 时则需 tan x < 0），且除 C = 0 与间断点外，每个允许区间上都有 tan y = ±√(C/tan x) 两支平滑曲线。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-5-1",
+          "goal": "第一步：识别 sec²u 与 tan u 的凑微分对子，同时交代定义域与 C = 0 退化解",
+          "plain": "满眼都是 sec² 和 tan，先别慌，记牢正切函数的导数正好就是正割平方 (tan u)' = sec²u，所以 sec² 和 tan 简直是天造地设的凑微分搭档！动手同除以 tan x tan y 前先打好两道预防针：第一，sec 和 tan 本身都不允许分母 cos x = 0 或 cos y = 0；第二，使 tan y = 0 的常函数解 y ≡ nπ 和使 tan x = 0 的竖直线 x ≡ mπ 会在后面 C = 0 时汇合进来。",
+          "formula": "\\begin{gathered}\\frac{2\\sec^2 y}{\\tan y}\\,dy=-\\frac{\\sec^2 x}{\\tan x}\\,dx\\\\[4pt](\\sec^2 u\\,du=d(\\tan u))\\\\[4pt]y\\equiv n\\pi,\\;x\\equiv m\\pi\\;(C=0)\\end{gathered}",
+          "detail": "原方程直接写为微分形式 M dx + N dy = 0，x ≡ mπ 与 y ≡ nπ（避开 π/2 + kπ）均直接使两项同时为零。",
+          "check": {
+            "prompt": "对 sec²x tan y dx + 2sec²y tan x dy = 0 分离变量并检查定义域与零因子解时，最完整准确的是？",
+            "choices": [
+              "令 tan x = tan y = 0 没有任何几何意义，只需保留一般积出来的非零常数 C ≠ 0 分支",
+              "方程本身要求 cos x, cos y ≠ 0；同除 tan x tan y 前须留意常解 y ≡ nπ 与竖直线 x ≡ mπ（并入 C = 0），且每端因 d(tan u) = sec²u du 直接凑成 d(tan u)/tan u",
+              "因为 (sec u)' = sec u tan u，所以分母应该配成 sec x 与 sec y 而不是 tan x 与 tan y"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏掉零因子会使通解失去所有常数解 y ≡ nπ 以及满足微分形式的竖直线 x ≡ mπ；把 C 写成全体实数才算不缺解。",
+              "找对了！sec²u dx 与 1/tan u 配成 d(tan u)/tan u 一步到位，且你把 cos u ≠ 0 与 C = 0 退化零因子都检查周全了。",
+              "你把 sec²u 看成了单个 sec u；若分母凑成 sec u，那么留在外头的是 sec u du，并不能再约掉剩下的 tan u 因子。"
+            ],
+            "prerequisite": "回顾基本求导公式 (tan u)' = sec²u，并将 y ≡ nπ 与 x ≡ mπ 代入原微分形式检验。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-5-2",
+          "goal": "第二步：对数系数 2 化为 tan²y，并判断实解域与正负双支",
+          "plain": "凑完微分两端积成 2ln|tan y| = −ln|tan x| + ln C₁，这里最易漏的就是 2 倍必须收进对数里变成幂次 tan²y！把 −ln|tan x| 移到左边相加就是乘积：tan x tan²y = C（包含 C = 0）。再多问一句几何约束：因为平方项 tan²y 永远大于等于零，所以当常数 C 取正数时，这条曲线只能出现在 tan x > 0 的区间上！",
+          "formula": "\\begin{gathered}2\\ln|\\tan y|+\\ln|\\tan x|\\\\[4pt]=\\ln C_1\\\\[4pt]\\implies\\tan x\\tan^2 y=C\\\\[4pt](\\tan^2 y\\ge 0:\\;C\\tan x\\ge 0)\\end{gathered}",
+          "detail": "当 C ≠ 0 时，只要 tan x 与 C 同号（且 cos x ≠ 0），tan y = ±√(C/tan x) 便在对应开区间内给出两支光滑对称的函数曲线。",
+          "check": {
+            "prompt": "化简 2ln|tan y| = −ln|tan x| + ln C₁（C₁ > 0）并分析通解实曲线存在条件，结论正确的是？",
+            "choices": [
+              "化为 tan x tan²y = C；因 tan²y ≥ 0，当 C > 0 时实曲线仅存在于 tan x > 0 的区间（C < 0 时仅存在于 tan x < 0 的区间）",
+              "把系数 2 直接消掉写成 tan x tan y = C，且对任意 C ≠ 0 在所有 x ≠ π/2 + nπ 上都有实数解 y",
+              "因 ln C₁ 要求里面全为正，故 C 只能取大于 0 的数，不可能取负数或 0"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！系数 2 变成 tan²y 后不仅确定了乘积幂次，而且它的非负性立刻强制 tan x 必须与非零常数 C 同号，非常严谨。",
+              "把系数 2 丢掉会改变乘积幂次，且 tan²y = C/tan x 在右侧为负时没有实数 y！",
+              "ln|tan x tan²y| = ln C₁ 只要求加了绝对值后的乘积等于 C₁ > 0，去绝对值并吸纳 y ≡ nπ、x ≡ mπ 后，C 可取任意正负实数乃至 0。"
+            ],
+            "prerequisite": "使用对数性质 a ln|u| = ln(|u|ᵃ)，去掉绝对值后根据平方项非负检验不等式 C/tan x ≥ 0。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-5-3",
+          "goal": "第三步：把 y 端系数改为 3 并在第一象限用初值定出常数求解 tan y",
+          "plain": "现在把第二个三角项的系数改成 3：sec²x tan y dx + 3sec²y tan x dy = 0，限定 x, y ∈ (0, π/2)（第一象限里正切和正割全为正，连绝对值都省了！），给你初值 y(π/4) = π/4。自己套一遍凑微分得出乘积通解，代入点 (π/4, π/4) 定出常数后，求出当 tan x = 1/8 时的 tan y。",
+          "formula": "\\begin{gathered}\\frac{3\\sec^2 y}{\\tan y}\\,dy=-\\frac{\\sec^2 x}{\\tan x}\\,dx\\\\[4pt]y(\\pi/4)=\\pi/4\\\\[4pt]\\implies\\tan x\\tan^3 y=1\\\\[4pt](x,y\\in(0,\\pi/2))\\end{gathered}",
+          "detail": "在开区间 (0, π/2) 上 cos u, tan u 均严格大于零，tan x = 1/8 对应的角度 x ∈ (0, π/2) 也在连续存在域内，由 tan x · tan³y = 1 可唯一开三次方得正值 tan y。",
+          "transfer": {
+            "prompt": "迁移练习：在 x, y ∈ (0, π/2) 内求解以下三角微分方程的初值问题，并计算当 tan x = 1/8 时 tan y 的值：",
+            "promptFormula": "\\begin{gathered}\\sec^2 x\\tan y\\,dx\\\\[4pt]+3\\sec^2 y\\tan x\\,dy=0\\\\[4pt]y(\\pi/4)=\\pi/4\\\\[4pt]\\tan x=\\frac{1}{8}\\text{ 时 }\\tan y=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "数值算对了，但符号反了！注意题设明确给出 x, y 都处于开区间 (0, π/2) 内，在第一象限里正切函数值严格大于零，绝对不能取负号。",
+            "remediation": "分离变量得 3sec²y/tan y dy = −sec²x/tan x dx，积分后将系数 3 收成幂次得到 tan x 与 tan y 三次方的乘积等于常数 C；利用 tan(π/4) = 1 定出 C = 1，再将 tan x = 1/8 代入等式后开三次方（并取正值）。",
+            "solution": "\\begin{gathered}\\frac{3\\sec^2 y}{\\tan y}\\,dy=-\\frac{\\sec^2 x}{\\tan x}\\,dx\\\\[4pt]\\tan x\\tan^3 y=C\\\\[4pt]y(\\pi/4)=\\pi/4\\implies C=1\\\\[4pt]\\frac{1}{8}\\tan^3 y=1\\implies\\tan y=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-6",
@@ -8437,7 +8624,99 @@
       "两边同乘 −ln 2 并令 C = −C₁ ln 2，得通解 2^x + 2^(-y) = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-exponential-base"
+    ],
+    "guidedHints": [
+      {
+        "change": "用指数加法法则把 2^(x+y) 拆成 2^x · 2^y；因 2^y > 0 恒非零，无丢失常解",
+        "text": "把 e 或一般底数里的和拆成积是首要动作：2^(x+y) = 2^x · 2^y。因为指数函数 2^y 处处严格为正、永远不会等于零，所以同除 2^y 分离变量不会漏掉任何常数解。",
+        "formula": "\\begin{gathered}\\frac{dy}{dx}=2^x\\cdot 2^y\\;(2^y>0)\\\\[4pt]\\implies 2^{-y}\\,dy=2^x\\,dx\\end{gathered}"
+      },
+      {
+        "change": "套用一般指数积分 ∫a^u du = a^u / ln a，并注意 2^(−y) 带出来的负号",
+        "text": "很多同学算 2^(−y) 积分只记得除以 ln 2 却忘了外面的 −1，实际上 (2^(−y))' = −2^(−y) ln 2；两边分别积分后同乘 −ln 2 并合并常数。",
+        "formula": "\\begin{gathered}-\\frac{2^{-y}}{\\ln 2}=\\frac{2^x}{\\ln 2}+C_1\\\\[4pt]\\implies 2^x+2^{-y}=C\\end{gathered}"
+      },
+      {
+        "change": "由 2^x > 0, 2^(−y) > 0 确定实解必需 C > 0 且最大区间为 (−∞, log₂ C)",
+        "text": "并非任何常数 C 都有曲线：两正指数项之和必然大于零，故 C ≤ 0 无实数解！对于每个 C > 0，仅当 2^x < C 即 x < log₂ C 时 y = −log₂(C − 2^x) 才存在（在 log₂ C 左侧无穷爆破）。",
+        "formula": "\\begin{gathered}C>0\\;(\\text{必须为正})\\\\[4pt]x\\in(-\\infty,\\,\\log_2 C)\\\\[4pt]x\\to(\\log_2 C)^-\\implies y\\to+\\infty\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "利用指数同底加法分解 2^(x+y) = 2^x · 2^y 求解可分离方程 dy/dx = 2^(x+y)：认清 2^y > 0 不会漏掉常数解，积分 2^(−y) 时抓牢负号与 /ln 2，并由两指数项恒正推得存在实解要求 C > 0 及最大区间 (−∞, log₂ C) 的有限爆破边界。",
+      "prerequisites": [
+        "同底数幂性质 a^(x+y) = a^x · a^y 与负指数 a^(−y) = 1/a^y > 0",
+        "一般指数积分公式 ∫a^u du = a^u/ln a + C 与复合积分 ∫2^(−y)dy = −2^(−y)/ln 2 + C"
+      ],
+      "strategy": "separable-exponential-sum-blowup-jc935-7-2-1-6",
+      "solution": "\\begin{gathered}2^{-y}\\,dy=2^x\\,dx\\;(2^y>0)\\\\[4pt]-\\frac{2^{-y}}{\\ln 2}=\\frac{2^x}{\\ln 2}+C_1\\\\[4pt]2^x+2^{-y}=C\\;(C>0)\\\\[4pt]x\\in(-\\infty,\\,\\log_2 C)\\end{gathered}",
+      "solutionExplanation": "利用指数法则将 dy/dx = 2^(x+y) 拆成 2^x · 2^y。因为指数函数 2^y > 0 处处不为零，两边同乘 2^(−y) 不损失任何常数解，直接分离得 2^(−y)dy = 2^x dx。分别按一般指数公式 ∫2^u du = 2^u/ln 2 积分（左端因 d(−y) = −dy 必带负号），得 −2^(−y)/ln 2 = 2^x/ln 2 + C₁。两边同乘 −ln 2 并令 C = −C₁ ln 2，即得隐式通解 2^x + 2^(−y) = C。最后必须补充范围限制：由于实函数 2^x > 0 且 2^(−y) > 0，故该通解仅当 C > 0 时才表示实数解曲线，且解出显式形式 y(x) = −log₂(C − 2^x) 的最大存在区间受限于 2^x < C，即 (−∞, log₂ C)（当 x 趋近 log₂ C 左侧时解会在有限点发散至 +∞）。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-6-1",
+          "goal": "第一步：拆分 2^(x+y) 并算对 2^(−y) 积分中的负号与 ln 2 分母",
+          "plain": "见到指数上面写着 x + y，立刻用同底幂相乘拆成 2^x · 2^y，而且 2^y 永远大于零，可以放心除到左边而不用担心漏掉常函数解！分离完写成 2^(−y)dy = 2^x dx 后注意两点：一是底数不是 e 而是 2，积分时底下要多除以一个 ln 2；二是左端指数是 −y，凑微分的 −1 千万别弄丢！",
+          "formula": "\\begin{gathered}\\frac{dy}{dx}=2^x\\cdot 2^y\\\\[4pt]\\implies 2^{-y}\\,dy=2^x\\,dx\\\\[4pt]-\\frac{2^{-y}}{\\ln 2}=\\frac{2^x}{\\ln 2}+C_1\\end{gathered}",
+          "detail": "对 −2^(−y)/ln 2 求导自检：(−2^(−y)/ln 2)' = −(2^(−y) ln 2 · (−1))/ln 2 = 2^(−y)，负号与 ln 2 刚好全部精准还原。",
+          "check": {
+            "prompt": "分离并积分 dy/dx = 2^(x+y) 时，关于常数解与左端积分结果的正确表述是？",
+            "choices": [
+              "因 2^y = 0 给出一族常数解 y ≡ 0，需要单独补记在通解旁",
+              "同除以 2^y 无丢失常解（2^y > 0），且 ∫2^(−y)dy = −2^(−y)·ln 2 + C",
+              "因 2^y > 0 恒非零故无常解，且 ∫2^(−y)dy = −2^(−y)/ln 2 + C（带负号并除以 ln 2）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "实指数 2^y > 0 永远严格大于零，绝不会等于 0，y ≡ 0 代入左端得 0 而右端 2^x ≠ 0。",
+              "把 ln 2 乘在分子上是求导公式的做法，积分时恰好要把 ln 2 放在分母里！",
+              "找对了！指数函数恒正决定了无需额外补常解，且积分 −2^(−y)/ln 2 同时照顾了负指数导数符号与一般底数对数分母。"
+            ],
+            "prerequisite": "分别复习 (a^u)' = a^u ln a 与 ∫a^u du = a^u/ln a + C（注意链式系数 −1）。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-6-2",
+          "goal": "第二步：从 2^x + 2^(−y) = C 识别 C > 0 必要性及有限点爆破上界 log₂ C",
+          "plain": "同乘 −ln 2 把常数整理成 2^x + 2^(−y) = C 后，很多题做完这句就收工了，可真正容易丢分的是后面的边界：如果有人随便取个 C = −1 行不行？不行，两个正数加起来不可能为负或零！而且哪怕取对了 C > 0，当 x 增大到让 2^x 逼近 C 时，2^(−y) 被逼成 0⁺，y 自己直接冲向 +∞——这种“在有限 x 处提前爆破”的特性是 2^y 增长超线性导致的！",
+          "formula": "\\begin{gathered}2^x+2^{-y}=C\\;(C>0)\\\\[4pt]y=-\\log_2(C-2^x)\\\\[4pt]\\text{最大存在区间: }(-\\infty,\\,\\log_2 C)\\end{gathered}",
+          "detail": "例如取 C = 1 时解只能活在 x ∈ (−∞, 0) 上；随 x → 0⁻，解函数值 y → +∞。",
+          "check": {
+            "prompt": "对于通解 2^x + 2^(−y) = C 的常数取值与实函数解 y(x) 最大存在区间，下列判断正确的是？",
+            "choices": [
+              "一旦 C > 0，对任意实数 x ∈ (−∞, +∞) 都能保证 y(x) 处处有定义且有限",
+              "必须满足 C > 0 才有实解，且对每个 C > 0 其最大存在区间仅限于 (−∞, log₂ C)",
+              "常数 C 可任意取负值或 0，只需在 2^x > C 时改用对数绝对值即可"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 x ≥ log₂ C 时 2^x ≥ C，从而 C − 2^x ≤ 0，无法作为正指数 2^(−y) 的取值！",
+              "对！两正数之和迫使 C > 0，且必须始终保持 C − 2^x > 0，将每一条具体解曲线限制在 (−∞, log₂ C) 上。",
+              "方程并未带来绝对值：−ln(−u) 不是 2^(−y) > 0 的结果；2^x + 2^(−y) ≤ 0 在实数域内空无一解。"
+            ],
+            "prerequisite": "解不等式 2^(−y) = C − 2^x > 0 求 x 的最大取值范围。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-6-3",
+          "goal": "第三步：把底数换作 3，在最大存在区间内部求解初值 y(1) = −2 下的 y(2)",
+          "plain": "现在把底数从 2 换成 3：dy/dx = 3^(x+y)，已知起点条件 y(1) = −2。一样拆分再积分出 3^x + 3^(−y) = C（这次因为积分同乘 −ln 3 后完全抵消，连 ln 3 都看不到！）。用 (1, −2) 定出正数 C 后，先检查 x = 2 是不是稳稳小于上界 log₃ C，确认无爆破后再反解 y(2)。",
+          "formula": "\\begin{gathered}3^{-y}\\,dy=3^x\\,dx\\\\[4pt]3^x+3^{-y}=C\\\\[4pt]y(1)=-2\\implies C=3+9=12\\\\[4pt]2<\\log_3 12\\;(3^2=9<12)\\end{gathered}",
+          "detail": "最大存在区间为 (−∞, log₃ 12)；因为 3² = 9 < 12，所以目标自变量 x = 2 严格位于 (−∞, log₃ 12) 内部，方程存在唯一光滑解继续延伸至此点。",
+          "transfer": {
+            "prompt": "迁移练习：求解以 3 为底的指数可分离初值问题，并计算目标点 x = 2 处的函数值 y(2)：",
+            "promptFormula": "\\begin{gathered}\\frac{dy}{dx}=3^{x+y},\\quad y(1)=-2\\\\[4pt]y(2)=?\\end{gathered}",
+            "answer": -1,
+            "signFeedback": "大小对了，但符号弄反了！代入 x = 2 到 3^x + 3^(−y) = 12 后得到的是 3^(−y) = 3，注意指数位置是负 y 而非正 y，因此取对数后 y 必须带负号。",
+            "remediation": "拆成 3^x · 3^y 并分离变量为 3^(−y)dy = 3^x dx；注意左端积分带负号，两边同乘 −ln 3 后写成 3^x + 3^(−y) = C。代入 x = 1 与 y = −2（留意 3^(−(−2)) = 3² = 9）定出常数 C = 12，确认 x = 2 < log₃ 12 后解 3^(−y(2)) = 12 − 9 求得目标值。",
+            "solution": "\\begin{gathered}3^{-y}\\,dy=3^x\\,dx\\\\[4pt]\\implies 3^x+3^{-y}=C\\\\[4pt]3^1+3^{-(-2)}=3+9=12=C\\\\[4pt]3^2+3^{-y(2)}=12\\\\[4pt]\\implies 3^{-y(2)}=3\\\\[4pt]\\implies -y(2)=1\\implies y(2)=-1\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-7",
@@ -8463,7 +8742,100 @@
       "合并对数并令 C = ±C₁（含 C = 0 对应 x = 0），得通解 (eˣ − 1)(eʸ + 1) = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "diff-exp",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "第一项提公因子 e^x，第二项提公因子 e^y，把指数加法拆开因式分解",
+        "text": "e^(x+y) 其实就是 e^x · e^y：前面两项都有 e^x，后面两项都有 e^y，分别提出来后就变成干净的乘积形式 e^x(e^y + 1)dx + e^y(e^x − 1)dy = 0。",
+        "formula": "\\begin{gathered}e^x(e^y+1)\\,dx\\\\[4pt]+e^y(e^x-1)\\,dy=0\\end{gathered}"
+      },
+      {
+        "change": "注意 e^y + 1 > 1 永不为零（无常解），而 e^x − 1 = 0 给出竖直线 x = 0（对应 C = 0）",
+        "text": "同除以 (e^x − 1)(e^y + 1) 前先核实：e^y + 1 恒大于 1，绝不存在使它为零的水平常函数解；唯有 e^x − 1 = 0 即 x = 0 是原微分形式的一条竖直线解，后来恰好归并到 C = 0 中。",
+        "formula": "\\begin{gathered}e^y+1>1\\;(\\text{无常数解})\\\\[4pt]e^x-1=0\\iff x=0\\;(C=0)\\end{gathered}"
+      },
+      {
+        "change": "利用 d(e^u ± 1) = e^u du 积分并合并对数，最后分 C 符号写清 e^y > 0 存在区间",
+        "text": "在 x ≠ 0 处积分得 ln(e^y + 1) = −ln|e^x − 1| + ln C₁，去绝对值并纳回 C = 0 得 (e^x − 1)(e^y + 1) = C；显式解 y(x) 存在要求 e^y = C/(e^x − 1) − 1 > 0，故 C > 0 限在 (0, ln(1+C))、−1 < C < 0 限在 (ln(1+C), 0)、C ≤ −1 可取整个 (−∞, 0)。",
+        "formula": "\\begin{gathered}(e^x-1)(e^y+1)=C\\\\[4pt]e^y=\\frac{C}{e^x-1}-1>0\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过提公因子化简混杂指数微分方程 (e^(x+y)+e^x)dx + (e^(x+y)−e^y)dy = 0：识破 e^y + 1 > 1 无常数解、x = 0 对应 C = 0 竖直解，用 d(e^u ± 1) = e^u du 凑对数，并依 C 的取值区间完整剖析 e^y > 0 决定的显式最大存在区间。",
+      "prerequisites": [
+        "指数拆乘与提公因式：e^(x+y) ± e^x = e^x(e^y ± 1)",
+        "凑微分 d(e^u + a) = e^u du 与对数式 ln(e^y + 1) + ln|e^x − 1| = ln C₁ 的合并"
+      ],
+      "strategy": "separable-exp-factor-domain-jc935-7-2-1-7",
+      "solution": "\\begin{gathered}e^x(e^y+1)\\,dx\\\\[4pt]+e^y(e^x-1)\\,dy=0\\\\[4pt]\\frac{e^y}{e^y+1}\\,dy\\\\[4pt]=-\\frac{e^x}{e^x-1}\\,dx\\;(x\\ne 0)\\\\[4pt](e^x-1)(e^y+1)=C\\\\[4pt](C>0:\\;0<x<\\ln(1+C))\\end{gathered}",
+      "solutionExplanation": "看到两括号中都有混合项 e^(x+y) = e^x e^y 时，第一括号提 e^x、第二括号提 e^y，原式立刻变身为 e^x(e^y + 1)dx + e^y(e^x − 1)dy = 0。分隔前先判零因子：e^y + 1 严格大于 1，故不存在任何常函数解 y ≡ c；而 e^x − 1 = 0（即 x = 0）满足原微分形式，是一条竖直线解。在 x ≠ 0 上分离得 [e^y/(e^y + 1)]dy = −[e^x/(e^x − 1)]dx，利用 (e^u)' = e^u 积分得 ln(e^y + 1) = −ln|e^x − 1| + ln C₁（C₁ > 0），整理并吸纳 C = 0（即 x = 0）得到 (e^x − 1)(e^y + 1) = C。求实显式解 y(x) 时必须保证 e^y = C/(e^x − 1) − 1 > 0：若 C > 0 则需 0 < e^x − 1 < C，即 (0, ln(1+C))；若 C = 0 仅有竖直线 x = 0；若 −1 < C < 0 则需 ln(1+C) < x < 0；若 C ≤ −1 则对全体 x < 0 均满足 C/(e^x − 1) > 1。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-7-1",
+          "goal": "第一步：各提公因子 e^x 与 e^y 完成因式分解，分清无水平常解、竖直解 x = 0",
+          "plain": "原本 (e^(x+y) + e^x) 与 (e^(x+y) − e^y) 看起来像一锅乱炖，但只要想起 e^(x+y) = e^x · e^y，前面括号人人带 e^x，后面括号人人带 e^y，各自往外一提公因子，立刻现出可分离原型！除以 (e^x − 1)(e^y + 1) 前检查一遍：e^y + 1 永远比 1 大，找不到任何常函数解；倒是 x = 0 能让 e^x − 1 = 0 且让 dx 这一侧取在竖直线上，最后化归成 C = 0。",
+          "formula": "\\begin{gathered}e^x(e^y+1)\\,dx\\\\[4pt]+e^y(e^x-1)\\,dy=0\\\\[4pt]e^y+1>1\\implies\\text{无常函数解}\\\\[4pt]e^x-1=0\\iff x=0\\;(C=0)\\end{gathered}",
+          "detail": "因为 e^y + 1 > 0 且 e^x − 1 仅在 x = 0 处为零，所以在左半平面 x < 0 与右半平面 x > 0 上分离出来的分式都完全有意义且连续。",
+          "check": {
+            "prompt": "把 (e^(x+y) + e^x)dx + (e^(x+y) − e^y)dy = 0 提公因子并准备分离变量时，以下判断正确的是？",
+            "choices": [
+              "改写为 e^x(e^y + 1)dx + e^y(e^x − 1)dy = 0；由于 e^y + 1 恒大于 1，不存在常函数解 y ≡ c，而 e^x − 1 = 0 给出竖直线解 x = 0",
+              "y ≡ 0 与 y ≡ −ln 1 均使原式左边恒为零，因此它们构成两条常数解",
+              "必须展开后再乘以 e^(−x−y) 才能积分，否则 e^x 和 e^y 依然耦合在一起"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！各自提完 e^x、e^y 就彻底拆开了变量，且你正确分清了正因子 e^y + 1（无常解）与竖直零因子 x = 0（归入 C = 0）。",
+              "代入 y ≡ 0 时，dx 项系数为 e^x(1 + 1) = 2e^x ≠ 0，根本不能满足微分方程！实数域内 e^y 无法取负值 −1。",
+              "乘以 e^(−x−y) 虽然也可把括号变成 e^(−y)+1 与 e^(−x)−1，但不必兜圈子，提公因子一步就能分离。"
+            ],
+            "prerequisite": "分别代入 y ≡ 0、x = 0 进原微分形式测试是否恒为零。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-7-2",
+          "goal": "第二步：用 d(e^u ± 1) = e^u du 积分并导出由 e^y > 0 决定的显式区间",
+          "plain": "分离变成 [e^y/(e^y + 1)]dy = −[e^x/(e^x − 1)]dx，分子恰好是分母求导出来的 e^y、e^x！积完去掉对数记 (e^x − 1)(e^y + 1) = C，注意 e^y + 1 > 0 自己不需要绝对值符号。这里还有一个非常考验基本功的问题：给定不同的常数 C，是不是全实轴 x ≠ 0 上都有显式实数 y(x)？远远不是——解出来的 e^y 必须严格大于零！",
+          "formula": "\\begin{gathered}(e^x-1)(e^y+1)=C\\\\[4pt]C>0:\\;0<x<\\ln(1+C)\\\\[4pt]C\\le -1:\\;x\\in(-\\infty,0)\\\\[4pt]-1<C<0:\\;\\ln(1+C)<x<0\\end{gathered}",
+          "detail": "当 C = 0 时仅存竖直线 x = 0；当 C > 0 时一旦 x 增大到 ln(1 + C)，e^y → 0⁺ 使 y(x) → −∞；当 −1 < C < 0 时仅在 (ln(1+C), 0) 上 e^y > 0；唯有 C ≤ −1 在整个 x < 0 上始终有 e^y > 0。",
+          "check": {
+            "prompt": "对于通解 (e^x − 1)(e^y + 1) = C，当取 C = 2 时，满足方程的实函数解 y(x) 的最大存在区间是？",
+            "choices": [
+              "整个右半轴 (0, +∞)",
+              "有限开区间 (0, ln 3)",
+              "左半轴 (−∞, 0)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "当 x ≥ ln 3 时，e^x − 1 ≥ 2，导致 e^y = 2/(e^x − 1) − 1 ≤ 0，无法求得实数 y！",
+              "对！C = 2 > 0 迫使 e^x − 1 > 0（x > 0）且 2/(e^x − 1) > 1（e^x < 3），精确定出最大开区间 (0, ln 3)。",
+              "在 x < 0 上 e^x − 1 < 0，故 2/(e^x − 1) < 0，减 1 更负，不存在实数解。"
+            ],
+            "prerequisite": "令 e^y = C/(e^x − 1) − 1 > 0，并按 C > 0、−1 < C < 0、C ≤ −1 分类解出 e^x 范围。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-7-3",
+          "goal": "第三步：微调左括号常数作迁移练习，求有限区间内目标点的 e^y",
+          "plain": "把前一个括号里的常数 1 改成 2：(e^(x+y) + 2e^x)dx + (e^(x+y) − e^y)dy = 0，限定 x > 0 并给定 y(ln 2) = 0。老办法先各自提公因子分离并积分成 (e^x − 1)(e^y + 2) = C，由 x = ln 2, y = 0 算出 C，核对目标 x = ln(3/2) 落在最大开区间 (0, ln(5/2)) 内后直接解出 e^y。",
+          "formula": "\\begin{gathered}e^x(e^y+2)\\,dx\\\\[4pt]+e^y(e^x-1)\\,dy=0\\\\[4pt](e^x-1)(e^y+2)=C\\\\[4pt]y(\\ln 2)=0\\implies C=3\\\\[4pt]x\\in\\!\\left(0,\\,\\ln\\frac{5}{2}\\right)\\end{gathered}",
+          "detail": "由于 e^x − 1 = 3/(e^y + 2) 需满足 e^y = 3/(e^x − 1) − 2 > 0，故最大存在区间为 (0, ln(5/2))；因 1 < 3/2 < 5/2，目标点 x = ln(3/2) 严格落在该区间内。",
+          "transfer": {
+            "prompt": "迁移练习：求解当 x > 0 时以下初值问题的特解，并计算 x = ln(3/2) 处指数函数 e^{y(ln(3/2))} 的值：",
+            "promptFormula": "\\begin{gathered}(e^{x+y}+2e^x)\\,dx\\\\[4pt]+(e^{x+y}-e^y)\\,dy=0\\\\[4pt]x>0,\\quad y(\\ln 2)=0\\\\[4pt]e^{y(\\ln(3/2))}=?\\end{gathered}",
+            "answer": 4,
+            "signFeedback": "绝不可能为负！实函数 y 的自然指数 e^y 在整个定义域内严格大于零，绝不能取负数；请检查由 (e^x − 1)(e^y + 2) = 3 减去 2 时的符号。",
+            "remediation": "前项提公因子 e^x 得 (e^y + 2)、后项提公因子 e^y 得 (e^x − 1)，分离变量积分得出 (e^x − 1)(e^y + 2) = C；代入 e^(ln 2) = 2 与 e^0 = 1 定出 C = 3，最后代回 e^x = 3/2 算 e^y。",
+            "solution": "\\begin{gathered}\\frac{e^y}{e^y+2}\\,dy=-\\frac{e^x}{e^x-1}\\,dx\\\\[4pt](e^x-1)(e^y+2)=C\\\\[4pt](2-1)(1+2)=3=C\\\\[4pt]\\left(\\frac{3}{2}-1\\right)(e^y+2)=3\\\\[4pt]\\implies e^y=4\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-8",
@@ -8489,7 +8861,99 @@
       "去对数并重记常数，得通解 cos x cos y = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-tan"
+    ],
+    "guidedHints": [
+      {
+        "change": "分离前先记零因子 y ≡ π/2 + nπ（常数解）与 x ≡ π/2 + mπ（竖直线解），两者合为 C = 0",
+        "text": "在两端同除以 cos x cos y 前，不要漏掉使乘积为零的情形：y ≡ π/2 + nπ 是水平常函数解，x ≡ π/2 + mπ 是原微分形式的竖直线解；最终通解 cos x cos y = C 取 C = 0 时恰好全部包含。",
+        "formula": "\\begin{gathered}\\cos y=0\\implies y\\equiv\\frac{\\pi}{2}+n\\pi\\\\[4pt]\\cos x=0\\implies x\\equiv\\frac{\\pi}{2}+m\\pi\\\\[4pt](\\text{统一归入 }C=0)\\end{gathered}"
+      },
+      {
+        "change": "分离成 tan y dy = −tan x dx 后记牢 ∫tan u du = −ln|cos u| + C（也可直认全微分 −d(cos x cos y) = 0）",
+        "text": "使用正切积分 ∫tan u du = −ln|cos u| 时千万不要丢掉负号（或者把原方程左边一眼看成积求导公式的逆运算 −d(cos x cos y) = 0，连分离都免了）。",
+        "formula": "\\begin{gathered}\\tan y\\,dy=-\\tan x\\,dx\\\\[4pt]-\\ln|\\cos y|=\\ln C_1\\\\[4pt]+\\ln|\\cos x|\\\\[4pt]\\iff -d(\\cos x\\cos y)=0\\end{gathered}"
+      },
+      {
+        "change": "合并得 cos x cos y = C，并用 |cos x cos y| ≤ 1 限定 |C| ≤ 1（|C| < 1 时需 |cos x| > |C| 得局部光滑支）",
+        "text": "若取 |C| > 1，由于两余弦乘积绝对值不超过 1，实平面上空无一点满足；|C| = 1 仅余孤立点 (mπ, nπ)；当 0 < |C| < 1 时，满足 |cos x| > |C| 的区间上 sin y ≠ 0，显式支光滑可导（端点处呈竖直切线）。",
+        "formula": "\\begin{gathered}\\cos x\\cos y=C\\;(|C|\\le 1)\\\\[4pt]0<|C|<1:\\;|\\cos x|>|C|\\\\[4pt](\\sin y\\ne 0)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握正余弦乘积对称方程 sin x cos y dx + cos x sin y dy = 0 的双重视角——分离变量用 ∫tan u du = −ln|cos u| 或直接认出全微分 −d(cos x cos y) = 0；并用几何上界 |cos x cos y| ≤ 1 阐明 |C| ≤ 1 限制及局部显式可导分支条件 |cos x| > |C|。",
+      "prerequisites": [
+        "正切函数积分公式 ∫tan u du = −ln|cos u| + C（与 ∫cot u du = ln|sin u| + C 的正负对照）",
+        "乘积微分法则 d(cos x cos y) = −sin x cos y dx − cos x sin y dy 与余弦函数有界性 |cos t| ≤ 1"
+      ],
+      "strategy": "separable-cos-product-bound-jc935-7-2-1-8",
+      "solution": "\\begin{gathered}\\tan y\\,dy=-\\tan x\\,dx\\\\[4pt]-\\ln|\\cos y|=\\ln C_1\\\\[4pt]+\\ln|\\cos x|\\\\[4pt](\\text{或 }-d(\\cos x\\cos y)=0)\\\\[4pt]\\cos x\\cos y=C\\;(|C|\\le 1)\\\\[4pt](C=0\\text{ 含 }\\cos x=0,\\;\\cos y=0)\\end{gathered}",
+      "solutionExplanation": "先从乘积导数视角看：d(cos x cos y) = −(sin x cos y dx + cos x sin y dy)，原方程即 d(cos x cos y) = 0，直接给隐式通解 cos x cos y = C（天然已包含 cos y = 0 对应的常解 y ≡ π/2 + nπ 与 cos x = 0 对应的竖直线 x ≡ π/2 + mπ）。若按分离变量推进，除以 cos x cos y 后得 tan y dy = −tan x dx；积分时必须紧记 ∫tan u du = −ln|cos u| 中的负号（因 d(cos u) = −sin u du），得 −ln|cos y| = ln|cos x| + ln C₁，整理并包含 C = 0 亦得 cos x cos y = C。最后必须补充常数界限：因为 |cos x cos y| ≤ 1，当 |C| > 1 时不存在任何实数解；|C| = 1 时仅退化为孤立格点 (mπ, nπ)；唯有 0 < |C| < 1 时在满足 |cos x| > |C|（从而 |cos y| < 1, sin y ≠ 0）的开区间内存在可导的显式曲线分支。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-8-1",
+          "goal": "第一步：分离变量后牢记 ∫tan u du = −ln|cos u| 的负号（或逆用乘积全微分）",
+          "plain": "方程里四处都是 sin 和 cos 交叉配对，既可以规规矩矩分离变量，也可以直接用“求导眼力”一眼看穿！按分离变量走，同除 cos x cos y 后得到 tan y dy = −tan x dx，记住正切积分里躲着一个“由 cos u 求导带出来的负号”，算完把两边 −ln 消掉，如果少了这个负号，积出来的就不是乘积 cos x cos y = C 而是完全错误的商 cos y/cos x = C！",
+          "formula": "\\begin{gathered}\\frac{\\sin y}{\\cos y}\\,dy=-\\frac{\\sin x}{\\cos x}\\,dx\\\\[4pt]\\int\\tan u\\,du=-\\ln|\\cos u|+C_0\\\\[4pt]\\implies\\cos x\\cos y=C\\end{gathered}",
+          "detail": "直接验算微商：d(cos x cos y) = −sin x cos y dx − cos x sin y dy，符号全等！分离前丢掉的 cos y = 0（y ≡ π/2 + nπ）与 cos x = 0（x ≡ π/2 + mπ）也在 C = 0 时完全合体。",
+          "check": {
+            "prompt": "用分离变量法（或乘积微分）解 sin x cos y dx + cos x sin y dy = 0 时，下面做法完全正确无误的是？",
+            "choices": [
+              "两端积成 +ln|cos y| = −ln|cos x| + ln C₁，合并得 cos y = C cos x",
+              "误用 ∫(sin u/cos u)du = ln|sin u|，最终得到 sin x sin y = C",
+              "利用 ∫tan u du = −ln|cos u| + C_0（并记含 C = 0 对应 cos x = 0 或 cos y = 0），导出乘积通解 cos x cos y = C"
+            ],
+            "correct": 2,
+            "feedback": [
+              "你恰恰漏掉了 ∫tan u du = −ln|cos u| 前面的负号，把负号留在了右边 −ln|cos x|！请对 cos x cos y 求全微分核对即可。",
+              "∫(cos u/sin u)du = ln|sin u| 才是正弦分母的结果，本题分母是 cos x、cos y。",
+              "找对了！无论是利用正切积分的负号还是直接认出全微分 −d(cos x cos y) = 0，都能毫不遗漏地锁定乘积型通解 cos x cos y = C。"
+            ],
+            "prerequisite": "分别对 ln|cos u| 与 d(cos x cos y) 求微分，确认符号变化。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-8-2",
+          "goal": "第二步：从有界性 |cos x cos y| ≤ 1 推导 |C| ≤ 1 及局部显式分支边界",
+          "plain": "拿到了看起来超级简练的 cos x cos y = C，别忘了代检验算一句：如果题目随便问 C = 3 的解曲线长啥样，这曲线根本画不出来！因为不论 x, y 取什么实数，余弦乘余弦的绝对值死死卡在 1 以内。而且即使选了 0 < |C| < 1，在图像上也只能圈出一个个封闭椭圆状回路——在回路上下与极值点两端 |cos x| = |C| 处，sin y = 0 切线是竖直的！",
+          "formula": "\\begin{gathered}|\\cos x\\cos y|\\le 1\\implies|C|\\le 1\\\\[4pt]0<|C|<1:\\;|\\cos x|>|C|\\\\[4pt]|\\cos x|=|C|\\implies\\sin y=0\\end{gathered}",
+          "detail": "|C| = 1 时只能由两个余弦同时取 ±1 实现，退化为孤立格点 (mπ, nπ)，不能作为连续函数解曲线。",
+          "check": {
+            "prompt": "对于实平面上的通解关系 cos x cos y = C，关于常数 C 的取值与光滑显式函数解 y(x) 存在性的严格判断是？",
+            "choices": [
+              "有实解要求 |C| ≤ 1；对于 0 < |C| < 1，显式光滑分支 y(x) 仅在 |cos x| > |C| 的开区间上成立，在 |cos x| = |C| 处出现竖直切线",
+              "对任意实数 C（哪怕 C = 2）与任意实数 x，都能反解出一条贯穿全域的实函数 y(x)",
+              "只有当 C = 1 时才形成一条处处光滑的连续曲线，C = 0 时没有解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！余弦有界性立即截断 |C| > 1，并在 0 < |C| < 1 时把显式可导支精确限定在使 sin y ≠ 0 的 |cos x| > |C| 开区间内。",
+              "当 C = 2 时没有任何实数对能使 cos x cos y = 2；即使取 C = 1/2，在 cos x = 0 附近也没法保证 |cos y| ≤ 1。",
+              "结论正好相反：C = 1 仅满足于孤立点 (mπ, nπ) 上（cos x, cos y 需同时为 ±1），而 C = 0 正是网格状水平常解与竖直线解。"
+            ],
+            "prerequisite": "利用 |cos y| = |C/cos x| ≤ 1 与显式分支导数分母 sin y ≠ 0 列出不等式。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-8-3",
+          "goal": "第三步：把自变量缩放成 2x 迁移验证并定初值求 cos y(0)",
+          "plain": "在自变量位置加个倍角因子试一试：2sin(2x)cos y dx + cos(2x)sin y dy = 0，给定初值 y(π/6) = π/3。因为 2sin(2x) 正好就是 −(cos 2x)'，分离成 tan y dy = −2tan(2x) dx 或者直接认出全微分 −d(cos(2x)cos y) = 0，一样爽快！用 (π/6, π/3) 定出非零常数后，再看 [0, π/6] 上 cos(2x) 全程大于该常数，平滑连通到 x = 0 算 cos y(0)。",
+          "formula": "\\begin{gathered}\\tan y\\,dy=-2\\tan(2x)\\,dx\\\\[4pt]\\cos(2x)\\cos y=C\\\\[4pt]y(\\pi/6)=\\pi/3\\implies C=\\frac{1}{4}\\\\[4pt]x\\in[0,\\pi/6]:\\\\[4pt]\\cos(2x)\\ge\\frac{1}{2}>\\frac{1}{4}\\end{gathered}",
+          "detail": "在区间 [0, π/6] 上 cos(2x) 从 1 单调降到 1/2，始终严格大于 1/4，因此 cos y = 1/(4cos(2x)) 严格小于 1，分支光滑延伸到达 x = 0。",
+          "transfer": {
+            "prompt": "迁移练习：求解倍角三角可分离初值问题，并计算 x = 0 处的 cos y(0) 值（写成小数）：",
+            "promptFormula": "\\begin{gathered}2\\sin(2x)\\cos y\\,dx\\\\[4pt]+\\cos(2x)\\sin y\\,dy=0\\\\[4pt]y(\\pi/6)=\\pi/3\\\\[4pt]\\cos y(0)=?\\end{gathered}",
+            "answer": 0.25,
+            "signFeedback": "数值大小算对了，但符号判反了！注意在 [0, π/6] 区间内倍角余弦 cos(2x) 始终大于零，并且初值点 y(π/6) = π/3 处的 cos y 同样为正，两因子同号相乘且路径中 cos(2x) 处处大于常乘积本身，因此 cos y(0) 只能为正。",
+            "remediation": "识别 d(cos(2x)) = −2sin(2x)dx，分离变量 tan y dy = −2tan(2x)dx（或直接按 −d(cos(2x)cos y) = 0 积分）得出乘积 cos(2x)cos y = C；代入 x = π/6（cos(π/3) = 1/2）与 y = π/3（cos(π/3) = 1/2）算出常数 C，再令 x = 0 保持 cos 0 = 1 反推目标余弦。",
+            "solution": "\\begin{gathered}-d(\\cos(2x)\\cos y)=0\\\\[4pt]\\implies\\cos(2x)\\cos y=C\\\\[4pt]\\cos\\frac{\\pi}{3}\\cos\\frac{\\pi}{3}=\\frac{1}{4}=C\\\\[4pt]\\cos 0\\cdot\\cos y(0)=\\frac{1}{4}=0.25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-9",
@@ -8515,7 +8979,100 @@
       "两边同乘 3 并令 C = 3C₁，得通解 (y − 2)³ + x³ = C。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-power",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "先验证常函数 y ≡ 2 不是解（0 + x² ≠ 0），再把 y − 2 看成整体作第一类换元积分",
+        "text": "遇到 (y − 2)²dy = −x²dx 切勿傻傻展开成 y² − 4y + 4 再逐项积分！令 u = y − 2 则 du = dy，一步就能整块积成 (1/3)(y − 2)³；同时顺手验证常函数 y ≡ 2 代入得 0 + x² = 0，不是原方程的解。",
+        "formula": "\\begin{gathered}(y-2)^2\\,dy=-x^2\\,dx\\\\[4pt]u=y-2\\implies du=dy\\\\[4pt]y\\equiv 2\\implies x^2=0\\;(\\text{非解})\\end{gathered}"
+      },
+      {
+        "change": "两端同乘 3 并令 C = 3C₁，写出简洁三次通解 (y − 2)³ + x³ = C",
+        "text": "两边的分母 1/3 一旦一起乘以 3 吸收进任意常数，就得到优雅对称的三次和方程 (y − 2)³ + x³ = C（比展开二次式后再配回完全立方轻松得多）。",
+        "formula": "\\begin{gathered}\\frac{1}{3}(y-2)^3=-\\frac{1}{3}x^3+C_1\\\\[4pt]\\implies (y-2)^3+x^3=C\\end{gathered}"
+      },
+      {
+        "change": "区分显式分支在 C ≠ 0（在 x₀ = ∛C 处有竖直切线）与特殊情形 C = 0（直线 y = 2 − x 全局光滑）的本质差异",
+        "text": "尽管显式表达式 y = 2 + ∛(C − x³) 对全体 x ∈ ℝ 都连续，但求导分母出现 (C − x³)^(2/3)：当 C ≠ 0 时，在 x₀ = ∛C ≠ 0 处 y = 2 而 x₀² ≠ 0，不存在有限导数 y'（竖直切线！），必须把经典可导区间拆成 (−∞, ∛C) 与 (∛C, +∞)；唯独特例 C = 0 退化为直线 y = 2 − x，在包含 x = 0 的整条实轴 ℝ 上无限光滑！",
+        "formula": "\\begin{gathered}C\\ne 0:\\;x\\ne\\sqrt[3]{C}\\\\[4pt](\\text{此处有竖直切线})\\\\[4pt]C=0:\\;y=2-x\\;(\\text{在 }\\mathbb{R}\\text{ 光滑})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "用整体换元积分迅速求解 (y − 2)²y' + x² = 0，并深度辨析连续与可导区间的分离：识别 y ≡ 2 非解，掌握 C ≠ 0 时由竖直切线点 x₀ = ∛C 引起的经典可导区间分割，同时明确 C = 0 时退化直线 y = 2 − x 在全实轴 ℝ（含 x = 0）全局光滑的特殊例外。",
+      "prerequisites": [
+        "整体代换 ∫(y − a)²dy = (1/3)(y − a)³ + C",
+        "一阶隐式方程在 y' 系数为零而其余项非零处出现竖直切线（导数无定义）"
+      ],
+      "strategy": "separable-shifted-cube-vertical-tangent-jc935-7-2-1-9",
+      "solution": "\\begin{gathered}(y-2)^2\\,dy=-x^2\\,dx\\\\[4pt]\\frac{1}{3}(y-2)^3=-\\frac{1}{3}x^3+C_1\\\\[4pt]\\implies (y-2)^3+x^3=C\\\\[4pt]C\\ne 0:\\;x<\\sqrt[3]{C}\\text{ 或 }x>\\sqrt[3]{C}\\\\[4pt]C=0:\\;y=2-x\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "移项并分离变量得 (y − 2)²dy = −x²dx（首先检查系数零点 y ≡ 2：代入原式左端得 0 + x² ≠ 0，故 y ≡ 2 不是方程的解）。以 u = y − 2 整体代换积分得 (1/3)(y − 2)³ = −(1/3)x³ + C₁，同乘 3 并令 C = 3C₁ 即得通解 (y − 2)³ + x³ = C。若解出显式关系 y(x) = 2 + (C − x³)^(1/3)，连续定义域虽可写为全部实轴 ℝ，但考察经典微分方程可导性时必须把 C = 0 与 C ≠ 0 严格拆开：当 C ≠ 0 时，在点 x₀ = ∛C ≠ 0 处 y(x₀) = 2 而 x₀² ≠ 0，原方程变为 0·y' + x₀² = 0 不成立（几何上是曲线在 y = 2 处形成竖直切线），从而经典光滑解只能定义在互不跨点的 (−∞, ∛C) 或 (∛C, +∞) 上；相反，在特殊情形 C = 0 下，(y − 2)³ = −x³ 直接化简为直线 y = 2 − x（导数恒为 −1），在包含 x = 0 的整个实数轴 ℝ 上均处处光滑满足原方程。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-9-1",
+          "goal": "第一步：整体把 (y − 2) 看作凑微分变量直接积分，避免展开降效",
+          "plain": "分离变成 (y − 2)²dy = −x²dx 之后，千万别按老套路把平方展开成三项再算完去凑立方——把 y − 2 整个看成新变量 u（毕竟 dy 和 d(y − 2) 完全一模一样！），一笔就能积出 (1/3)(y − 2)³。顺手还要点清楚：令前面括号为零的 y ≡ 2 并不是常数解，因为代回原式还剩下一个活生生的 x²！",
+          "formula": "\\begin{gathered}(y-2)^2\\,d(y-2)=-x^2\\,dx\\\\[4pt]\\frac{1}{3}(y-2)^3=-\\frac{1}{3}x^3+C_1\\\\[4pt]\\implies (y-2)^3+x^3=C\\end{gathered}",
+          "detail": "对 (y − 2)³ + x³ = C 两边同时关于 x 求导得 3(y − 2)²y' + 3x² = 0，消掉常数 3 立刻完美还原原方程。",
+          "check": {
+            "prompt": "用整体代换解 (y − 2)²y' + x² = 0 时，关于常解检验与积分化简的说法最准确的是？",
+            "choices": [
+              "因 (y − 2)² 含零点，常函数 y ≡ 2 是原方程的一条特解",
+              "常函数 y ≡ 2 代入得 x² = 0 故非原方程解；直接令 u = y − 2 积分再乘以 3 得 (y − 2)³ + x³ = C",
+              "展开积成 y³/3 − 2y² + 4y = −x³/3 + C₁ 后绝对不能改写成完全立方形式"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把方程等号右端当成 0 是常解检验最容易出的错：y ≡ 2 会让左端变成 0 + x²，这在任何开区间上都不恒等于 0。",
+              "找对了！既一眼看穿 y ≡ 2 不是常数解，又用 d(y − 2) = dy 免去了冗长展开，简洁地保留了对称立方结构。",
+              "注意到 (y − 2)³ = y³ − 6y² + 12y − 8，展开后仅仅多出来常数项 −8/3，可以完全合并进右侧任意常数里，形式其实是等价的。"
+            ],
+            "prerequisite": "把 y ≡ 2 代回 (y − 2)²y' + x² 核对，并用链式法则验证 ((y − 2)³)' = 3(y − 2)²y'。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-9-2",
+          "goal": "第二步：辨析 C ≠ 0 在 x₀ = ∛C 处的竖直切线断点，与特例 C = 0 的全局光滑直线",
+          "plain": "通解写成三次和 (y − 2)³ + x³ = C 后，很多教材习题集只给出连续函数 y = 2 + ∛(C − x³) 就收手了，但真正抠经典微分方程的定义，会立刻冒出一个关键细节：当 C ≠ 0 时，在曲线穿过直线 y = 2 的那个点 x₀ = ∛C 上，y' 的分母直接为零而分子 x₀² ≠ 0——曲线在这里一头垂直扎下去（竖直切线），导数不存在！但神奇的是，一旦恰好取 C = 0，立方根抵消立方，解退化成直线 y = 2 − x，在 x = 0 和全部实轴上统统光滑！",
+          "formula": "\\begin{gathered}C\\ne 0:\\;y'=\\frac{-x^2}{(C-x^3)^{2/3}}\\\\[4pt](\\text{在 }x_0=\\sqrt[3]{C}\\text{ 竖直切线})\\\\[4pt]C=0:\\;y=2-x\\;(\\mathbb{R}\\text{ 上光滑})\\end{gathered}",
+          "detail": "当 C ≠ 0 时，经典可导解必须严格限制在 (−∞, ∛C) 或 (∛C, +∞) 上；只有在 C = 0 这条唯一特殊的直线上，y'(0) = −1 有限且在 ℝ 上全程可微。",
+          "check": {
+            "prompt": "对于由 (y − 2)³ + x³ = C 定义的显式函数 y(x) = 2 + ∛(C − x³)，关于其在 ℝ 上处处可导（作经典解）的判断正确的是？",
+            "choices": [
+              "因为三次开方对一切实数都有定义，所以无论 C 取何值，y(x) 都在整条实轴 ℝ 上处处可导",
+              "所有 C ≠ 0 都能在 ℝ 上光滑，唯独 C = 0 在 x = 0 处出现尖点不可导",
+              "仅当 C = 0 时退化为直线 y = 2 − x 在全部 ℝ 上光滑；当 C ≠ 0 时在 x₀ = ∛C 处产生竖直切线，经典可导区间被分成 (−∞, ∛C) 与 (∛C, +∞)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "函数本身连续不代表它可导！立方根函数 t^(1/3) 在 t = 0 处的斜率无穷大，当 C − x³ = 0 且分子 x² ≠ 0 时就会暴露竖直切线。",
+              "把 C = 0 与 C ≠ 0 的性质刚好记反了！在 C = 0 时 (y − 2)³ = −x³ 等价于一次直线 y = 2 − x，恰巧连唯一可能的断点 x = 0 都一并抹平了。",
+              "对！你敏锐抓住了特例 C = 0（直线全局可导）与一般情形 C ≠ 0（在 x₀ = ∛C 存在竖直切线分割区间）之间的根本区别。"
+            ],
+            "prerequisite": "分别对 C = 0 化简 (y − 2)³ = −x³，以及用导数公式检验 C ≠ 0 在 x → ∛C 时 y' 的极限。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-9-3",
+          "goal": "第三步：加上系数 8 求解初值问题并定位垂直切线割裂的最大开可导区间端点 x₀",
+          "plain": "现在把 x² 前面的系数扩大到 8、括号中心换成 3：(y − 3)²y' + 8x² = 0，给定初始条件 y(0) = 7。老办法把 y − 3 看作整体一笔积完并同乘 3 消去分数，利用 (0, 7) 算出右侧正非零常数后，找出令括号里恰好等于零（也就是出现竖直切线、经典可导解撞墙终止）的唯一实右端点 x₀！",
+          "formula": "\\begin{gathered}(y-3)^2\\,dy=-8x^2\\,dx\\\\[4pt](y-3)^3+8x^3=C\\\\[4pt]y(0)=7\\implies C=64\\ne 0\\\\[4pt](-\\infty,\\,x_0):\\;8x_0^3=64\\end{gathered}",
+          "detail": "因非零常数使得在右端点处 x₀ ≠ 0 且 y(x₀) = 3，经典光滑分支从 x = 0 向右最多只能延续到竖直切线坐标 x₀（向左侧则能无限光滑延伸至 −∞）。",
+          "transfer": {
+            "prompt": "迁移练习：求解满足以下初值条件的可分离方程，已知包含 x = 0 的最大开可导区间为 (−∞, x₀)，求上端点 x₀ 的值：",
+            "promptFormula": "\\begin{gathered}(y-3)^2y'+8x^2=0\\\\[4pt]y(0)=7\\\\[4pt]\\text{含 }0\\text{ 的最大可导区间}\\\\[4pt](-\\infty,x_0),\\;x_0=?\\end{gathered}",
+            "answer": 2,
+            "signFeedback": "大小对了，但符号判反了！观察方程常数项 64 − 8x³：把负数代入三次方会得负值、反倒使差值变大不会归零；只有位于原点右侧使立方项同样取正时，括号里才会出现使竖直切线产生的零点。",
+            "remediation": "先用整体积分并乘以三化出三次方和等式，代入起点坐标 x = 0 与 y = 7 定出右侧非零常数六十四；再令 (y − 3) 归零并解八倍三次方等于六十四的方程找出唯一正实根。",
+            "solution": "\\begin{gathered}(y-3)^2\\,dy=-8x^2\\,dx\\\\[4pt](y-3)^3+8x^3=C\\\\[4pt]y(0)=7\\implies (7-3)^3=64=C\\\\[4pt]64-8x_0^3=0\\\\[4pt]\\implies x_0^3=8\\implies x_0=2\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-1-10",
@@ -8541,7 +9098,101 @@
       "两边同乘 6 并去对数整理，得通解 y⁶(6 − x) = Cx。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-partial-fractions",
+      "integral-reciprocal",
+      "integral-log-derivative"
+    ],
+    "guidedHints": [
+      {
+        "change": "改写为 x(6 − x)dy = y dx，先标出零因子解 y ≡ 0（常解）与竖直线 x = 0, 6",
+        "text": "同除以 y·x(6 − x) 前先看令乘积为零的直解：水平常数函数 y ≡ 0 对所有实数均成立（对应 C = 0）；此外微分形式 y dx + x(x − 6)dy = 0 还容许竖直线 x = 0 与 x = 6。",
+        "formula": "\\begin{gathered}x(6-x)\\,dy=y\\,dx\\\\[4pt]y\\equiv 0\\;(C=0)\\\\[4pt]x=0,\\;x=6\\;(\\text{竖直线})\\end{gathered}"
+      },
+      {
+        "change": "用部分分式拆 1/[x(6 − x)] = (1/6)[1/x + 1/(6 − x)]，积分注意 d(6 − x) = −dx 的负号",
+        "text": "对二次分母作部分分式拆分后，第一项积为 ln|x|，第二项 1/(6 − x) 对 x 积分必须带出内层导数负号 −ln|6 − x|（若错积为 +ln|6 − x| 会直接把 6 − x 乘在分子上而非分母上！）。",
+        "formula": "\\begin{gathered}\\frac{1}{x(6-x)}\\\\[4pt]=\\frac{1}{6}\\!\\left(\\frac{1}{x}+\\frac{1}{6-x}\\right)\\\\[4pt]\\ln|y|=\\ln C_1\\\\[4pt]+\\frac{1}{6}\\ln\\left|\\frac{x}{6-x}\\right|\\end{gathered}"
+      },
+      {
+        "change": "同乘 6 化整为 y⁶(6 − x) = Cx，并由 y⁶ ≥ 0 分开 C > 0（仅 (0, 6)）与 C < 0 的分布区间",
+        "text": "因为 y⁶ 非负，当 C > 0 时曲线全活在 (0, 6) 上（含正负两支，在 x = 0 处呈竖直切线，在 x = 6 处无穷爆破）；当 C < 0 时仅分布在 (−∞, 0) 与 (6, +∞) 互不相连的区间上。",
+        "formula": "\\begin{gathered}y^6(6-x)=Cx\\\\[4pt]C>0\\implies x\\in(0,6)\\\\[4pt]C<0\\implies x<0\\text{ 或 }x>6\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将可分离变量方程与二次分母部分分式结合求解 y dx + (x² − 6x)dy = 0：分离前交代常解 y ≡ 0 与竖直线 x = 0, 6，精准计算 ∫dx/(6 − x) = −ln|6 − x| 的负号，并利用 y⁶ ≥ 0 剖析 C > 0 对应 (0, 6) 双支与 x = 0 垂直切线、x = 6 渐近线。",
+      "prerequisites": [
+        "两个不同一次因子的部分分式分解 1/[x(a − x)] = (1/a)[1/x + 1/(a − x)]",
+        "复合对数积分 ∫dx/(a − x) = −ln|a − x| + C（警惕 −1 链式负号）"
+      ],
+      "strategy": "separable-partial-fraction-x6-jc935-7-2-1-10",
+      "solution": "\\begin{gathered}\\frac{dy}{y}=\\frac{dx}{x(6-x)}\\\\[4pt]=\\frac{1}{6}\\!\\left(\\frac{1}{x}+\\frac{1}{6-x}\\right)\\!dx\\\\[4pt]\\ln|y|=\\ln C_1\\\\[4pt]+\\frac{1}{6}\\ln\\left|\\frac{x}{6-x}\\right|\\\\[4pt]\\implies y^6(6-x)=Cx\\\\[4pt](y\\equiv 0\\text{ 含于 }C=0)\\end{gathered}",
+      "solutionExplanation": "将方程改写为 x(6 − x)dy = y dx。先查零因子：y ≡ 0 为全局常数解（统一在通解 C = 0 中），x = 0 与 x = 6 则是原微分形式下的竖直线。当 y ≠ 0 且 x ≠ 0, 6 时分离变量得 dy/y = dx/[x(6 − x)]，把分母部分分式拆为 (1/6)[1/x + 1/(6 − x)]；积分时务必抓紧 d(6 − x) = −dx 的负号，得 ln|y| = (1/6)(ln|x| − ln|6 − x|) + ln C₁（C₁ > 0）。两边同乘 6 去对数绝对值并吸纳 C = 0 得 y⁶(6 − x) = Cx。由于实数范围内 y⁶ ≥ 0，当 C > 0 时曲线仅存于 (0, 6) 上（两支 y = ±(Cx/(6 − x))^(1/6)，在 x = 0 处呈竖直切线、在 x = 6 处趋于无穷）；当 C < 0 时则分别位于 (−∞, 0) 和 (6, +∞) 两段不跨奇点的区间上。",
+      "steps": [
+        {
+          "id": "jc935-7-2-1-10-1",
+          "goal": "第一步：部分分式拆分 1/[x(6 − x)] 并抓稳 ∫dx/(6 − x) 里的负号",
+          "plain": "移项变成 dy/y = dx/[x(6 − x)] 后，右端一下子撞上二次分母 x(6 − x)。套用线性因子部分分式公式拆成两个倒数之和，加号放在中间非常漂亮——但紧接着积分时陷阱就来了：1/(6 − x) 求原函数因为 6 − x 对 x 求导多出 −1，积出来是 −ln|6 − x|，绝对不能直接写成 +ln|6 − x|！如果算错符号，合并对数就会把 6 − x 错放成乘法！",
+          "formula": "\\begin{gathered}\\frac{1}{x(6-x)}\\\\[4pt]=\\frac{1}{6}\\!\\left(\\frac{1}{x}+\\frac{1}{6-x}\\right)\\\\[4pt]\\int\\frac{dx}{6-x}=-\\ln|6-x|\\\\[4pt]\\ln|y|=\\ln C_1\\\\[4pt]+\\frac{1}{6}\\ln\\left|\\frac{x}{6-x}\\right|\\end{gathered}",
+          "detail": "先代回 x = 3 附近微元验算：(1/6)(1/x + 1/(6 − x)) = (1/6)·[(6 − x + x)/(x(6 − x))] = 1/[x(6 − x)]，同时 (ln|x/(6 − x)|)' = 1/x − (−1)/(6 − x) = 6/[x(6 − x)]，完全自洽。",
+          "check": {
+            "prompt": "对 dy/y = dx/[x(6 − x)]（x ≠ 0, 6, y ≠ 0）作部分分式拆分与积分时，下列结果完全正确的是？",
+            "choices": [
+              "拆成 (1/6)[1/x + 1/(6 − x)]，因 d(6 − x) = −dx 积得 ln|y| = (1/6)(ln|x| − ln|6 − x|) + ln C₁，最终得 y⁶(6 − x) = Cx",
+              "拆成 (1/6)[1/x + 1/(6 − x)]，两项都直接取正对数，得到 ln|y| = (1/6)ln|x(6 − x)| + ln C₁",
+              "拆成 [1/x + 1/(6 − x)] 而漏掉系数 1/6，最终得出 y(6 − x) = Cx"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！既有正确的部分分式系数 1/6，又抓稳了 ∫dx/(6 − x) = −ln|6 − x| 的关键负号，确保 6 − x 乘在了分式与最终通解正确的一侧。",
+              "把 1/(6 − x) 积成 +ln|6 − x| 丢掉了内层导数 −1！求导检查 (ln|6 − x|)' = −1/(6 − x)，符号正好写反。",
+              "把 (6 − x) + x 算成 1 而忘记分子是 6：一定要多乘一个 1/6 来抵消相加后冒出来的 6。"
+            ],
+            "prerequisite": "通分检验 (1/x + 1/(6 − x)) 的分子，并对 −ln|6 − x| 求导核对符号。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-10-2",
+          "goal": "第二步：从 y⁶(6 − x) = Cx 识别零因子及 C 正负号支配的存在区间与奇点特性",
+          "plain": "两头清掉 6 次方和对数写成 y⁶(6 − x) = Cx，先核对除法漏掉的选手：常解 y ≡ 0 稳妥归进 C = 0，而原微分形式的竖直线 x = 0 与 x = 6 也各有交代。再来瞧 C ≠ 0 的曲线图谱：左端六次方 y⁶ 永远非负，于是 C > 0 时曲线只能关在 x ∈ (0, 6) 里画成对称两支——x = 0 处像六次根号一样竖直切下，x = 6 处直接冲向无穷！而 C < 0 的曲线就全跑到区间外头去了！",
+          "formula": "\\begin{gathered}y^6=\\frac{Cx}{6-x}\\ge 0\\\\[4pt]C>0:\\;x\\in(0,6)\\\\[4pt](y=\\pm\\sqrt[6]{\\cdots})\\\\[4pt]C<0:\\;(-\\infty,0)\\text{ 或 }(6,+\\infty)\\end{gathered}",
+          "detail": "对于 C > 0，在开区间 (0, 6) 上每一支 y = ±(Cx/(6 − x))^(1/6) 处处光滑；在端点 x → 0⁺ 时 |y| ~ (Cx/6)^(1/6) 的切线竖直，在 x → 6⁻ 时分母为零呈垂直渐近线。",
+          "check": {
+            "prompt": "对于通解 y⁶(6 − x) = Cx（并结合原微分形式 y dx + (x² − 6x)dy = 0），关于零因子与 C ≠ 0 时实曲线存在区间的判断正确的是？",
+            "choices": [
+              "C > 0 的显式实函数分支能够光滑穿过 x = 0 和 x = 6，定义在整条实轴 (−∞, +∞) 上",
+              "只有当 x > 6 时方程才有实函数解，在 (0, 6) 上不存在任何解曲线",
+              "常解 y ≡ 0 并入 C = 0（竖直线 x = 0, 6 仅满足微分形式）；因 y⁶ ≥ 0，C > 0 的实双支限于 (0, 6) 且分别在 0 呈竖直切线、在 6 处爆破，C < 0 则限于 (−∞, 0) 或 (6, +∞)"
+            ],
+            "correct": 2,
+            "feedback": [
+              "两处受阻：x < 0 或 x > 6 会让 Cx/(6 − x) < 0（此时 C > 0 无实偶次方根），且 x = 0 是竖直切线点、x = 6 是渐近线奇点，曲线绝对过不去。",
+              "若在 x > 6 上取正的 C > 0，右侧分式为负而左端 y⁶ ≥ 0，根本没有实解；唯有 C < 0 时曲线才分布在 (6, +∞) 与 (−∞, 0) 上。",
+              "对！六次方的非负性与奇点 x = 0, 6 把整条实轴清晰划分成了 C > 0 的内部单段与 C < 0 的外部两段，常解和竖直线也交待到位。"
+            ],
+            "prerequisite": "列出 Cx/(6 − x) ≥ 0 的分式不等式并检查分母与零点。"
+          }
+        },
+        {
+          "id": "jc935-7-2-1-10-3",
+          "goal": "第三步：把分母 6 改为 4 迁移至初值问题，在 (0, 4) 内求四次幂函数值",
+          "plain": "现在把二次项换成 x² − 4x：y dx + (x² − 4x)dy = 0，给定在中间好端端落于 (0, 4) 里的初值 y(2) = 1。同理重写成 x(4 − x)dy = y dx，部分分式记得带出 1/4 系数与 ∫dx/(4 − x) 的负号，合整成 y⁴(4 − x) = Cx。代入中点 (2, 1) 定出 C 后，再顺手代 x = 3（仍在合法区间 (0, 4) 内）计算四次幂 y(3)⁴。",
+          "formula": "\\begin{gathered}\\frac{dy}{y}=\\frac{1}{4}\\!\\left(\\frac{1}{x}+\\frac{1}{4-x}\\right)\\!dx\\\\[4pt]y^4(4-x)=Cx\\\\[4pt]y(2)=1\\implies C=1\\\\[4pt]x\\in(0,4)\\text{ 连续光滑}\\end{gathered}",
+          "detail": "定出 C = 1 后最大存在区间恰好为 (0, 4)；目标自变量 x = 3 严格处于 (0, 4) 内部且 y(2) = 1 > 0 锁定正分支 y = (x/(4 − x))^(1/4)。",
+          "transfer": {
+            "prompt": "迁移练习：在区间 (0, 4) 上求解下列初值问题，并计算指定点处四次方 y(3)⁴ 的值：",
+            "promptFormula": "\\begin{gathered}y\\,dx+(x^2-4x)\\,dy=0\\\\[4pt]x\\in(0,4),\\quad y(2)=1\\\\[4pt]y(3)^4=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "大小对了，但符号必错！任何实函数值的四次方恒非负，且在开区间 (0, 4) 内表达式 4 − x 与 x 均严格为正，结果绝不可能是负数。",
+            "remediation": "先写成 x(4 − x)dy = y dx 并用部分分式拆分出四分之一倍的倒数之和，注意对 (4 − x) 倒数积分时内层导数带来的负号，乘以四化简乘积形式；再用中点初值定出常数，确认目标点处于 (0, 4) 内后代入求解四次方。",
+            "solution": "\\begin{gathered}\\frac{dy}{y}=\\frac{1}{4}\\!\\left(\\frac{1}{x}+\\frac{1}{4-x}\\right)\\!dx\\\\[4pt]\\ln|y|=\\ln C_1\\\\[4pt]+\\frac{1}{4}\\ln\\left|\\frac{x}{4-x}\\right|\\\\[4pt]y^4(4-x)=Cx\\\\[4pt]1^4(4-2)=2C\\implies C=1\\\\[4pt]y(3)^4(4-3)=3\\\\[4pt]\\implies y(3)^4=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-1",
@@ -8567,7 +9218,100 @@
       "故 e^y = (e^(3x) + 2)/3，取对数得特解 y = ln[(e^(3x) + 2)/3]。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-exp",
+      "integral-substitution"
+    ],
+    "guidedHints": [
+      {
+        "change": "改写 e^(3x − y) = e^(3x)·e^(−y)；因 e^(−y) > 0 恒非零，无漏解之虞",
+        "text": "先把指数里的差拆成同底幂相除，分离成 e^y dy = e^(3x) dx；由于 e^(−y) 对一切实数严格大于零，同乘 e^y 分离不会丢失任何常数解。",
+        "formula": "\\begin{gathered}y'=e^{3x}e^{-y}\\\\[4pt]\\implies e^y\\,dy=e^{3x}\\,dx\\\\[4pt](e^{-y}>0\\text{ 恒非零})\\end{gathered}"
+      },
+      {
+        "change": "利用凑微分 ∫e^(3x)dx = (1/3)e^(3x) + C（别丢 1/3！），并记牢 e⁰ = 1",
+        "text": "右端内层是 3x，用第一类换元 u = 3x, dx = du/3 积出 (1/3)e^(3x) + C；紧接着代入初值 x = 0, y = 0 时千万稳住：任何非零数的零次幂都是 1 而不是 0！",
+        "formula": "\\begin{gathered}e^y=\\frac{1}{3}e^{3x}+C\\\\[4pt]x=0,\\;y=0\\implies 1=\\frac{1}{3}+C\\\\[4pt]\\implies C=\\frac{2}{3}\\end{gathered}"
+      },
+      {
+        "change": "因 C = 2/3 > 0 保证 (e^(3x) + 2)/3 > 2/3 > 0 处处成立，本初值特解在全实轴 ℝ 全局光滑",
+        "text": "虽然一般通解中若取 C < 0 会导致对数真数在某些 x 处变成非正而截断存在区间，但本题由初值定出 C = 2/3 > 0，真数 (e^(3x) + 2)/3 恒大于 2/3 > 0，故 y(x) = ln[(e^(3x) + 2)/3] 在整个 (−∞, +∞) 上皆存在光滑。",
+        "formula": "\\begin{gathered}y=\\ln\\frac{e^{3x}+2}{3}\\\\[4pt]\\frac{e^{3x}+2}{3}>\\frac{2}{3}>0\\\\[4pt](\\text{全轴 }x\\in\\mathbb{R}\\text{ 光滑})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过拆解指数差 e^(3x−y) 求解初值问题 y' = e^(3x−y), y(0) = 0：抓住 e^(−y) > 0 无常解、第一类换元系数 1/3、初值 e⁰ = 1（勿当成 0）三大基础点，并对比 C < 0 截断与本题 C = 2/3 > 0 保障全实轴 ℝ 全局光滑存在的关键区别。",
+      "prerequisites": [
+        "自然指数拆差 e^(a−b) = e^a · e^(−b) 与零次幂性质 e⁰ = 1",
+        "换元积分 ∫e^(kx)dx = (1/k)e^(kx) + C（k ≠ 0）与自然对数定义域真数严格大于零"
+      ],
+      "strategy": "separable-exp-diff-ivp-global-jc935-7-2-2-1",
+      "solution": "\\begin{gathered}e^y\\,dy=e^{3x}\\,dx\\\\[4pt]e^y=\\frac{1}{3}e^{3x}+C\\\\[4pt]y(0)=0\\implies 1=\\frac{1}{3}+C\\\\[4pt]\\implies C=\\frac{2}{3}>0\\\\[4pt]y=\\ln\\frac{e^{3x}+2}{3}\\;(x\\in\\mathbb{R})\\end{gathered}",
+      "solutionExplanation": "将右端 e^(3x−y) 改写为 e^(3x)·e^(−y)。由于 e^(−y) > 0 永不为零，不存在任何常函数解，直接分离变量得 e^y dy = e^(3x)dx。积分时用 u = 3x 换元切记带出因子 1/3，得通解 e^y = (1/3)e^(3x) + C。代入初值 x = 0, y = 0 时注意 e⁰ = 1（不是 0！），列出 1 = 1/3 + C 得 C = 2/3。再反解 y = ln[(e^(3x) + 2)/3]：注意与一般 C < 0 情形（真数只对 x > (1/3)ln(−3C) 为正）截然不同，本题 C = 2/3 > 0 使真数恒大于 2/3 > 0，因而特解在整条实轴 (−∞, +∞) 上处处有定义且光滑。",
+      "steps": [
+        {
+          "id": "jc935-7-2-2-1-1",
+          "goal": "第一步：分离变量后准确乘出 1/3 并用 e⁰ = 1 算对常数 C",
+          "plain": "指数里做减法，第一步先用指数性质拆成 e^(3x)·e^(−y)，并且 e^(−y) 永远大于零，没有常解会被漏掉！翻过去分离写成 e^y dy = e^(3x) dx，积分右端千万记住把内层 3x 倒数 1/3 放前头。后面代入 x = 0, y = 0 最容易手滑：别下意识把 e⁰ 当作 0 来算——实数 e⁰ = 1，所以方程左边等于 1 而右边是 1/3 + C！",
+          "formula": "\\begin{gathered}e^y\\,dy=e^{3x}\\,dx\\\\[4pt]\\implies e^y=\\frac{1}{3}e^{3x}+C\\\\[4pt]e^0=1=\\frac{1}{3}+C\\implies C=\\frac{2}{3}\\end{gathered}",
+          "detail": "对 y = ln[(e^(3x) + 2)/3] 求导验算：y' = e^(3x)/[(e^(3x) + 2)/3] = e^(3x)/e^y = e^(3x − y)，且 y(0) = ln 1 = 0。",
+          "check": {
+            "prompt": "分离并积分 y' = e^(3x−y) 且代入初值 y(0) = 0 后，下列常数与表达式完全正确的是？",
+            "choices": [
+              "积得 e^y = 3e^(3x) + C，代入 e⁰ = 1 得 C = −2",
+              "积得 e^y = (1/3)e^(3x) + C，代入 e⁰ = 1 得 C = 2/3，即 e^y = (e^(3x) + 2)/3",
+              "积得 e^y = (1/3)e^(3x) + C，代入 e⁰ = 0 得 C = 0"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把换元系数 1/3 写成了 3 倍（求导才乘 3，积分要除以 3）！求导检查 (3e^(3x))' = 9e^(3x) 就穿帮了。",
+              "找对了！既记牢了积分系数 1/3，又准确用了 e⁰ = 1 来算定常数 C = 2/3。",
+              "把 e⁰ 当成 0 是高频口算失误：任何底数 e 的零次幂都等于 1，不可能等于 0。"
+            ],
+            "prerequisite": "回忆 ∫e^(kx)dx = (1/k)e^(kx) + C（k = 3）及实数基本值 e⁰ = 1。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-1-2",
+          "goal": "第二步：检查一般通解 C < 0 截断域 vs 本初值 C = 2/3 > 0 的全实轴全局光滑性",
+          "plain": "得到 e^y = (1/3)e^(3x) + C 后需要再取个自然对数变成 y(x) = ln((1/3)e^(3x) + C)。问一个进阶一点的问题：是不是不管初值给得让 C 是多少，解都能活遍 (−∞, +∞)？完全不是！万一某个初值定出 C < 0，那当 x 往左走让 (1/3)e^(3x) + C ≤ 0 时，对数瞬间失去定义！恰恰因为本题定出的 C = 2/3 > 0，真数里永远大于 2/3，特解才能潇潇洒洒跑满全实轴 ℝ！",
+          "formula": "\\begin{gathered}e^y=\\frac{1}{3}e^{3x}+C>0\\\\[4pt]C=\\frac{2}{3}>0\\implies x\\in\\mathbb{R}\\\\[4pt]C<0:\\;x>\\frac{1}{3}\\ln(-3C)\\end{gathered}",
+          "detail": "当 C = 0 时也有全局解 y = 3x − ln 3；只有 C < 0 时才存在左端点 x_* = (1/3)ln(−3C) 使得 x → x_*⁺ 时 y(x) → −∞。",
+          "check": {
+            "prompt": "关于本题通解 y = ln[(1/3)e^(3x) + C] 及本题初值解 y = ln[(e^(3x) + 2)/3] 的最大存在区间，判断正确的是？",
+            "choices": [
+              "因真数 (e^(3x) + 2)/3 > 2/3 > 0 对一切实数恒成立，本初值特解的全局存在区间是整条实轴 (−∞, +∞)；但一般通解在 C < 0 时仅限于 x > (1/3)ln(−3C)",
+              "由于真数里带了分母 3，对数解在 x = 0 处必须断开，仅能定义在 (0, +∞) 上",
+              "只要对指数函数做积分，无论通解里的 C 取正负都能活遍整条实轴 ℝ"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！区分了特定正数 C = 2/3 保障全实轴定义域与一般负数 C 触发左边界爆破的本质差别。",
+              "常分母 3 永远不会让 x 位置无意义，且在 x < 0 时 e^(3x) 仍严格为正，+2 之后真数仍大于 2/3 > 0。",
+              "若取 C = −1，则在 x ≤ (1/3)ln 3 处有 (1/3)e^(3x) − 1 ≤ 0，无法取对数得实函数 y(x)。"
+            ],
+            "prerequisite": "解不等式 (1/3)e^(3x) + C > 0 并分别检验 C ≥ 0 与 C < 0。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-1-3",
+          "goal": "第三步：把 3x 改成 2x 迁移实战，在全局特解上求 e^{y(ln 3)}",
+          "plain": "自己换一个指数倍率演练一遍：y' = e^(2x − y)，初值照旧给在 y(0) = 0。一样拆出 e^y dy = e^(2x)dx，积分时留心系数变成了 1/2，代入 x = 0, e⁰ = 1 算出 C > 0 确认全实轴全局光滑，最后代进 x = ln 3 算 e^{y(ln 3)}（别忘了指数乘法 e^(2 ln 3) = (e^(ln 3))² = 9！）。",
+          "formula": "\\begin{gathered}y'=e^{2x-y},\\;y(0)=0\\\\[4pt]e^y=\\frac{1}{2}e^{2x}+C\\\\[4pt]y(0)=0\\implies C=\\frac{1}{2}>0\\\\[4pt]e^{2\\ln 3}=(e^{\\ln 3})^2=9\\end{gathered}",
+          "detail": "常数 C = 1/2 > 0 同样保证 e^y = (e^(2x) + 1)/2 > 1/2 > 0 遍布全实轴 ℝ，在目标点 x = ln 3 处稳健取值。",
+          "transfer": {
+            "prompt": "迁移练习：求解以下一阶可分离初值问题，并计算目标点处的 e^{y(ln 3)} 值：",
+            "promptFormula": "\\begin{gathered}y'=e^{2x-y},\\quad y(0)=0\\\\[4pt]e^{y(\\ln 3)}=?\\end{gathered}",
+            "answer": 5,
+            "signFeedback": "绝不可能为负！任意实函数 y 的自然指数函数值 e^y 永远严格大于零，况且本题有界真数 (e^(2x) + 1)/2 恒大于 1/2，因此所求目标量必为正数。",
+            "remediation": "改写为 e^y dy = e^(2x)dx，积分右端别忘乘 1/2，随后用 e⁰ = 1 代入 x = 0, y = 0 解出正数常数 C = 1/2；最后代入 x = ln 3 先化简 e^(2 ln 3) = 3² = 9 再求算整个右端的值。",
+            "solution": "\\begin{gathered}e^y\\,dy=e^{2x}\\,dx\\\\[4pt]e^y=\\frac{1}{2}e^{2x}+C\\\\[4pt]1=\\frac{1}{2}+C\\implies C=\\frac{1}{2}\\\\[4pt]e^{y(\\ln 3)}=\\frac{e^{2\\ln 3}+1}{2}\\\\[4pt]=\\frac{9+1}{2}=5\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-2",
@@ -8593,7 +9337,99 @@
       "代入初值 x = π/6, y = π/2 得 1 = C·(1/2)，故 C = 2，特解为 sin y = 2sin x。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-cot"
+    ],
+    "guidedHints": [
+      {
+        "change": "同除 sin x sin y 前先标零因子（常解 y ≡ nπ 与竖直线 x ≡ mπ），再用正符号 ∫cot u du = +ln|sin u| + C",
+        "text": "与 ∫tan u du = −ln|cos u| 带负号恰好相反，余切积分 ∫(cos u/sin u)du = +ln|sin u| 没有任何负号！同除前还需注意使正弦为零的水平常解 y ≡ nπ（归入 C = 0）与微分形式下的竖直线 x ≡ mπ。",
+        "formula": "\\begin{gathered}\\cot y\\,dy=\\cot x\\,dx\\\\[4pt]\\int\\cot u\\,du=+\\ln|\\sin u|+C_0\\\\[4pt]y\\equiv n\\pi\\;(C=0),\\;x\\equiv m\\pi\\end{gathered}"
+      },
+      {
+        "change": "化简得通解 sin y = C sin x 并代点 (π/6, π/2) 定出隐式曲线 sin y = 2 sin x",
+        "text": "合并对数并吸收 C = 0 后写出通解 sin y = C sin x；形式代入 x = π/6, y = π/2（sin(π/2) = 1, sin(π/6) = 1/2）解出常数 C = 2，得到隐式曲线方程 sin y = 2 sin x。",
+        "formula": "\\begin{gathered}\\sin y=C\\sin x\\\\[4pt]1=C\\cdot\\frac{1}{2}\\implies C=2\\\\[4pt]\\sin y=2\\sin x\\end{gathered}"
+      },
+      {
+        "change": "【关键边界】直接把 (π/6, π/2) 代回原方程得 0 = √3/2 矛盾：该点有竖直切线，不存在包含 x = π/6 的经典可导 y(x)",
+        "text": "形式代入 sin x cos y·y' = sin y cos x 在 (π/6, π/2) 处左边得 (1/2)·0·y' = 0 而右边得 1·√3/2 ≠ 0！所以不存在有限的 y'(π/6)（且对 x > π/6 附近 2 sin x > 1 无实解 y），任何包含 x = π/6 的开区间上都没有经典可导函数 y(x)！几何上 sin y = 2 sin x 是仅活在 |x| ≤ π/6 上、在 (π/6, π/2) 具有竖直切线的光滑隐式曲线（逆函数 x(y) = arcsin((1/2)sin y) 在此光滑且 dx/dy = 0）。",
+        "formula": "\\begin{gathered}(\\pi/6,\\pi/2)\\text{ 处 }\\cos y=0:\\\\0\\cdot y'=\\frac{\\sqrt{3}}{2}\\ne 0\\\\[4pt]\\text{竖直切线, 无经典 }y(x)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握余切积分 ∫cot u du = +ln|sin u| 求解 sin x cos y dy = sin y cos x dx 并定出隐式特解 sin y = 2 sin x；更要看透教材此初值点 (π/6, π/2) 的奇异本质——直接代回原式出现 0 = √3/2 矛盾、且右侧 2 sin x > 1 无实解，该点实为隐式曲线在 |x| ≤ π/6 边界处的竖直切线（无包含 x = π/6 的经典可导解 y(x)）。",
+      "prerequisites": [
+        "余切积分 ∫cot u du = ln|sin u| + C 与正切积分 ∫tan u du = −ln|cos u| + C 的正负号区分",
+        "一阶隐式微分形式 M(x,y)dx + N(x,y)dy = 0 在 N = 0 而 M ≠ 0 处对应竖直切线（非经典可导 y(x)）"
+      ],
+      "strategy": "separable-cot-vertical-tangent-ic-jc935-7-2-2-2",
+      "solution": "\\begin{gathered}\\cot y\\,dy=\\cot x\\,dx\\\\[4pt]\\ln|\\sin y|=\\ln C_1\\\\[4pt]+\\ln|\\sin x|\\\\[4pt]\\implies\\sin y=C\\sin x\\\\[4pt]y(\\pi/6)=\\pi/2\\\\[4pt]\\implies\\sin y=2\\sin x\\\\[4pt](\\pi/6,\\pi/2)\\text{ 竖直切线,}\\\\[4pt]\\text{无含 }\\pi/6\\text{ 的可导 }y(x)\\end{gathered}",
+      "solutionExplanation": "先处理常解与分离前零点：y ≡ nπ 为常函数解（对应 C = 0），x ≡ mπ 满足微分形式。在 sin x sin y ≠ 0 处分离为 cot y dy = cot x dx，套用 ∫cot u du = +ln|sin u|（注意正号，勿与 ∫tan u du 的负号相混）得 ln|sin y| = ln|sin x| + ln C₁，合为通解 sin y = C sin x。形式代入 x = π/6, y = π/2 得 C = 2，即隐式方程 sin y = 2 sin x。但必须严正指出该初值点的奇异性：在 (π/6, π/2) 处，若把原式看成显式常微分方程 sin x cos y · y' = sin y cos x，则 cos(π/2) = 0 使左端恒为零，而右端 1·(√3/2) ≠ 0，故不存在有限导数 y'(π/6)（且对稍大的 x > π/6 有 2 sin x > 1 无实解），包含 x = π/6 的任何开区间内都不存在经典可导函数解 y(x)！在几何上，sin y = 2 sin x 是限制在 |x| ≤ π/6（模 π 周期平移）上的光滑隐式曲线：反过来将 x 视为 y 的函数 x(y) = arcsin((1/2)sin y) 在 y = π/2 处反而处处光滑且 dx/dy = 0，说明 (π/6, π/2) 是一处竖直切线点，将其内部的 (−π/6, π/6) 分成两支经典显式解 y = arcsin(2 sin x) 与 y = π − arcsin(2 sin x)。",
+      "steps": [
+        {
+          "id": "jc935-7-2-2-2-1",
+          "goal": "第一步：牢记 ∫cot u du = +ln|sin u| 无负号，并补全零因子与通解 sin y = C sin x",
+          "plain": "移项分完就变成清爽的对称式 cot y dy = cot x dx。一看到三角就容易迷糊符号——正切 tan 是 −ln|cos| 带负号，可本题是余切 cot = cos/sin，对分母 sin 求导恰好就是 +cos，一丁点负号都不带！分离前别漏检查水平常数解 y ≡ nπ（并进 C = 0）和竖直线 x ≡ mπ，去掉绝对值整理就是 sin y = C sin x。",
+          "formula": "\\begin{gathered}\\frac{\\cos y}{\\sin y}\\,dy=\\frac{\\cos x}{\\sin x}\\,dx\\\\[4pt]\\ln|\\sin y|=\\ln C_1\\\\[4pt]+\\ln|\\sin x|\\\\[4pt]\\implies\\sin y=C\\sin x\\end{gathered}",
+          "detail": "如果误把 ∫cot u du 记成带负号的表达式，结果就会跑偏成 sin x sin y = C；顺手微分 d(sin y − C sin x) = cos y dy − C cos x dx，代回原方程立马验证无误。",
+          "check": {
+            "prompt": "用分离变量法求 sin x cos y dy = sin y cos x dx 的通解时，以下做法正确的是？",
+            "choices": [
+              "因 ∫cot u du = −ln|sin u|，最终得到通解 sin x sin y = C",
+              "因为 y ≡ nπ 已在乘法项中，无需理会 C = 0，只能积出一般常数 C > 0 的单支曲线",
+              "先注记常解 y ≡ nπ（并入 C = 0）与竖直线 x ≡ mπ，再按 ∫cot u du = +ln|sin u| 积出正对数，合并得 sin y = C sin x"
+            ],
+            "correct": 2,
+            "feedback": [
+              "正弦的导数是 +cos 而非 −cos，所以 ∫(cos u/sin u)du 没有负号；若写成 sin x sin y = C 微分检验会差一个正负号。",
+              "去绝对值后令 C = ±C₁ 再吸收 y ≡ nπ 对应 C = 0 才能囊括全部常规解，强行限制 C > 0 会丢掉一半曲线与常解。",
+              "找对了！没有把 ∫cot 与 ∫tan 的负号混为一谈，又交代了零因子退化解的归并方式。"
+            ],
+            "prerequisite": "计算 (ln|sin u|)' 核对 ∫cot u du 的符号，并检查 y ≡ nπ 代入原式的效果。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-2-2",
+          "goal": "第二步：代入 (π/6, π/2) 定隐式曲线 sin y = 2 sin x，同时识破该点的竖直切线奇异性",
+          "plain": "教材常规做法直接把 (π/6, π/2) 代进通解得出 C = 2，从而写下 sin y = 2 sin x。但咱们做题必须把这件怪事讲透：万一真把 x = π/6, y = π/2 代回原方程 sin x cos y·y' = sin y cos x 里试一下，左边赫然变成 0·y' = 0，可右边却是 √3/2 ≠ 0！这就说明任何包含 x = π/6 的开区间上根本不存在经典可导函数 y(x)（再往右一点 2 sin x > 1 干脆没实解）——(π/6, π/2) 其实是一条光滑隐式曲线的竖直切线点！",
+          "formula": "\\begin{gathered}C=2\\implies\\sin y=2\\sin x\\\\[4pt]\\cos(\\pi/2)=0\\\\[4pt]\\cos(\\pi/6)\\ne 0\\\\[4pt]\\text{无含 }\\pi/6\\text{ 可导 }y(x)\\\\[4pt]x(y)=\\arcsin\\!\\left(\\frac{1}{2}\\sin y\\right)\\text{ 光滑}\\end{gathered}",
+          "detail": "原教材答案保留隐式关系 sin y = 2 sin x（|x| ≤ π/6），在 y = π/2 附近于开区间 (−π/6, π/6) 上分解为相邻的两支光滑显式函数 y = arcsin(2 sin x) 与 y = π − arcsin(2 sin x)（沿 y 方向平移 2kπ 同样满足该关系），在左、右端点处各自垂直光滑汇合。",
+          "check": {
+            "prompt": "对于本题初值条件 y(π/6) = π/2 及所得关系 sin y = 2 sin x，下列数学剖析最严格准确的是？",
+            "choices": [
+              "在点 (π/6, π/2) 处 y'(π/6) = 0，因此存在包含 x = π/6 的开区间上的经典极值曲线解 y(x)",
+              "形式代入得隐式曲线 sin y = 2 sin x；但因 (π/6, π/2) 处 cos y = 0 而右端 sin y cos x ≠ 0（0 = √3/2 矛盾），不存在含 x = π/6 的经典可导函数 y(x)，该点实为光滑隐式曲线（即光滑逆函数 x(y)）的竖直切线点",
+              "因为 sin y = 2 sin x 在 x = π/4 时给出 sin y = √2，所以解曲线可以光滑延伸到 (0, π/2)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "恰恰反了：dx/dy = 0 说明倒过来的导数才是 0，也就是说原来方向上的切线斜率 dy/dx 趋向无穷（竖直切线），且 x > π/6 时 2 sin x > 1 根本没有实数 y 值！",
+              "对！你既保留了原题给出的隐式关系 sin y = 2 sin x，又一针见血地用代回检验与逆函数 x(y) 阐明了竖直切线与无经典可导 graph y(x) 的根本界限。",
+              "实数三角函数不可能使 sin y = √2 > 1！超出 |2 sin x| ≤ 1 即离开 |x| ≤ π/6 就没有实曲线了。"
+            ],
+            "prerequisite": "把 (x, y) = (π/6, π/2) 直接代回 sin x cos y·y' = sin y cos x 及 dy/dx 的倒数 dx/dy 检验。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-2-3",
+          "goal": "第三步：改换正则初值 y(π/2) = π/6，迁移构造全实轴光滑显式解并求 sin y(π/6)",
+          "plain": "瞧瞧把初始位置颠倒一下有多神奇：同一条方程 sin x cos y dy = sin y cos x dx，把初值换成正则点 y(π/2) = π/6（这里 cos(π/6) = √3/2 ≠ 0，导数安安稳稳等于零，绝无矛盾！）。算完通解 sin y = C sin x 后定出的常数恰好保证右边绝对值全程不超过 1/2，整条显式解在 (−∞, +∞) 全域光滑，轻松求出 sin y(π/6)！",
+          "formula": "\\begin{gathered}\\sin y=C\\sin x\\\\[4pt]y(\\pi/2)=\\pi/6\\implies C=\\frac{1}{2}\\\\[4pt]\\left|\\frac{1}{2}\\sin x\\right|\\le\\frac{1}{2}<1\\;(x\\in\\mathbb{R})\\\\[4pt]y(x)=\\arcsin\\!\\left(\\frac{1}{2}\\sin x\\right)\\end{gathered}",
+          "detail": "因初始点 (π/2, π/6) 处系数 sin(π/2)cos(π/6) = √3/2 ≠ 0 且所得 |sin y| ≤ 1/2 保证 cos y ≥ √3/2 > 0 全局非零，故本题初值存在唯一且贯穿整条实轴 ℝ 的经典光滑函数解 y(x)。",
+          "transfer": {
+            "prompt": "迁移练习：对同一个方程改配正则初值条件 y(π/2) = π/6，求全局光滑解在 x = π/6 处的正弦值 sin y(π/6)（写成小数）：",
+            "promptFormula": "\\begin{gathered}\\sin x\\cos y\\,dy=\\sin y\\cos x\\,dx\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=\\frac{\\pi}{6}\\\\[4pt]\\sin y\\!\\left(\\frac{\\pi}{6}\\right)=?\\end{gathered}",
+            "answer": 0.25,
+            "signFeedback": "大小对了，但符号反了！由初值 y(π/2) = π/6 得正的常数 C = 1/2（与 sin(π/6) > 0 同号），且目标点处的 sin(π/6) 同样为正，因此两部分正数相乘必为正数。",
+            "remediation": "分离得 cot y dy = cot x dx，务必使用不带负号的余切积分 ∫cot u du = ln|sin u| 得到 sin y = C sin x；利用正则初值处 sin(π/2) = 1 与 sin(π/6) = 1/2 算出常数 C，再把目标自变量代入即可直接得出 sin y(π/6)。",
+            "solution": "\\begin{gathered}\\cot y\\,dy=\\cot x\\,dx\\\\[4pt]\\implies\\sin y=C\\sin x\\\\[4pt]\\sin\\frac{\\pi}{6}=C\\sin\\frac{\\pi}{2}\\implies C=\\frac{1}{2}\\\\[4pt]\\sin y\\!\\left(\\frac{\\pi}{6}\\right)=\\frac{1}{2}\\cdot\\frac{1}{2}=0.25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-3",
@@ -8619,7 +9455,101 @@
       "代入 x = π/2, y = e 得 1 = C·tan²(π/4) = C，故特解为 y = e^(tan²(x/2))。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "diff-log",
+      "integral-log-derivative",
+      "diff-tan"
+    ],
+    "guidedHints": [
+      {
+        "change": "先限域 y > 0 并记出常解 y ≡ 1（C = 0），在 x ∈ (0, π) 上避开奇点 sin x = 0",
+        "text": "方程出现 ln y 迫使定义域 y > 0；除以 y ln y sin x 前，先看常函数 y ≡ 1（ln 1 = 0，满足全实轴 ℝ，对应后面 C = 0），同时初始点 x = π/2 落在连续区间 (0, π) 内（此处 sin x > 0）。",
+        "formula": "\\begin{gathered}y>0,\\;x\\in(0,\\pi)\\\\[4pt]y\\equiv 1\\;(\\ln y=0)\\;\\text{常解}\\\\[4pt]\\frac{dy}{y\\ln y}=\\frac{2\\,dx}{\\sin x}\\end{gathered}"
+      },
+      {
+        "change": "左用 d(ln y) = dy/y，右借半角化 1/sin x = (1/2 sec²(x/2))/tan(x/2) 积得 2ln|tan(x/2)|",
+        "text": "卡库虽未单列 ∫csc x dx 卡片，但用倍角公式 sin x = 2sin(x/2)cos(x/2) 与 (tan(x/2))' = (1/2)sec²(x/2) 即可直接写成标准导数比分子/分母结构！别忘保留外头的系数 2 化成平方。",
+        "formula": "\\begin{gathered}\\frac{1}{\\sin x}=\\frac{\\frac{1}{2}\\sec^2(x/2)}{\\tan(x/2)}\\\\[4pt]\\ln|\\ln y|=2\\ln\\left|\\tan\\frac{x}{2}\\right|+\\ln C_1\\\\[4pt]\\implies\\ln y=C\\tan^2\\frac{x}{2}\\end{gathered}"
+      },
+      {
+        "change": "定出 C = 1 得 y = e^(tan²(x/2))，辨析 x → π⁻ 无穷爆破与奇点 x = 0 处的光滑延拓/拼接特性",
+        "text": "在 (0, π) 上初值唯一锁定 C = 1（而在 x → π⁻ 时 tan(x/2) → +∞ 造成无穷爆破）。更有趣的是奇点 x = 0（sin 0 = 0）：该公式在 x = 0 处 y(0)=1, y'(0)=0 可无限光滑延拓至 (−π, π)，且正因为 sin 0 = 0 失去唯一性，左右两段甚至可取不同常数 C₋, C₊ 在 x = 0 处 C¹ 光滑拼接！",
+        "formula": "\\begin{gathered}y(\\pi/2)=e\\implies C=1\\\\[4pt]y=e^{\\tan^2(x/2)}\\\\[4pt]x\\to\\pi^-:\\;y\\to+\\infty\\\\[4pt](x=0\\text{ 可取独立 }C_\\pm\\text{ 拼接})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "通过凑对数微分 d(ln y) = dy/y 与半角恒等式推导 ∫csc x dx = ln|tan(x/2)| 求解 y'sin x = 2y ln y, y(π/2) = e：保住系数 2（化为 tan²(x/2)）与常解 y ≡ 1，并精确定位 (0, π) 上唯一特解在 x → π⁻ 的无穷爆破及奇点 x = 0 处的光滑延拓与分片拼接性。",
+      "prerequisites": [
+        "复合凑微分 d(ln y)/ln y 与倍角化简 1/sin x = [(tan(x/2))']/tan(x/2)",
+        "系数幂化与奇点 sin x = 0 对唯一性区间的影响"
+      ],
+      "strategy": "separable-csc-log-halfangle-singular-jc935-7-2-2-3",
+      "solution": "\\begin{gathered}\\frac{dy}{y\\ln y}=\\frac{2\\,dx}{\\sin x}\\\\[4pt]x\\in(0,\\pi)\\\\[4pt]\\ln|\\ln y|=2\\ln\\left|\\tan\\frac{x}{2}\\right|+\\ln C_1\\\\[4pt]\\ln y=C\\tan^2\\frac{x}{2}\\\\[4pt](y\\equiv 1\\text{ 含于 }C=0)\\\\[4pt]y(\\pi/2)=e\\implies C=1\\\\[4pt]y=e^{\\tan^2(x/2)}\\;(x\\in(0,\\pi))\\\\[4pt]x=0\\text{ 可延拓至 }(-\\pi,\\pi)\\end{gathered}",
+      "solutionExplanation": "由 ln y 知定义域要求 y > 0。除以 y ln y sin x 前先记常数解 y ≡ 1（使 ln y = 0 处处成立，对应通解中 C = 0）。取包含初值点 x = π/2 且使 sin x ≠ 0 的区间 (0, π) 分离变量得 dy/(y ln y) = (2/sin x)dx。左端借 (ln y)' = 1/y 积得 ln|ln y|；右端因当前公式卡库未单设 ∫csc x dx，直接利用 sin x = 2sin(x/2)cos(x/2) 写出 1/sin x = [(1/2)sec²(x/2)]/tan(x/2)，由正切求导与分母导数型积分立刻积得 ln|tan(x/2)|（乘上系数 2 即 2ln|tan(x/2)|），化简通解得 ln y = C tan²(x/2)。代入 y(π/2) = e（即 ln y = 1, tan(π/4) = 1）得 C = 1，故在 (0, π) 上唯一特解为 y = e^(tan²(x/2))。端点分析：当 x → π⁻ 时 tan(x/2) → +∞ 导致本质爆破 y → +∞；而在左边界奇点 x = 0（sin 0 = 0）处，表达式恰满足 y(0) = 1, y'(0) = 0 并可 C^∞ 光滑延拓至 (−π, π)，且由于在 x = 0 处系数 sin x 退化为零破坏了唯一性，一般解甚至可在 (−π, 0) 与 (0, π) 两侧独立选取 C₋, C₊ 在原点完成 C¹ 光滑拼接。",
+      "steps": [
+        {
+          "id": "jc935-7-2-2-3-1",
+          "goal": "第一步：识别双重对数凑微分结构（用半角导数比推 ∫csc x dx）并留住平方系数 2",
+          "plain": "这道题最亮眼的地方就是两头都在套对数！左边看着怪，把 1/y 拎到 dy 旁边变成 d(ln y)/ln y，立刻积成双层对数 ln|ln y|！右边 ∫dx/sin x 万一记不清公式，用半角 sin x = 2sin(x/2)cos(x/2) 上下同除以 cos²(x/2)，分母成 tan(x/2) 而分子正好就是它的导数 (1/2)sec²(x/2)！最后别漏了题面上的系数 2，进对数变成平方 tan²(x/2)！",
+          "formula": "\\begin{gathered}\\frac{d(\\ln y)}{\\ln y}=\\frac{2\\cdot\\frac{1}{2}\\sec^2(x/2)}{\\tan(x/2)}\\,dx\\\\[4pt]\\ln|\\ln y|=2\\ln\\left|\\tan\\frac{x}{2}\\right|+\\ln C_1\\\\[4pt]\\implies\\ln y=C\\tan^2\\frac{x}{2}\\end{gathered}",
+          "detail": "检查分离前零点：y ≡ 1（即 ln y = 0）让原方程左右同时恒为 0，刚好对应 C = 0；而在 (0, π) 内 sin x > 0 且 tan(x/2) > 0，直接定正值后无须保留绝对值。",
+          "check": {
+            "prompt": "分离并积分 y'sin x = 2y ln y（y > 0, x ∈ (0, π)）时，最准确无误的是？",
+            "choices": [
+              "两端各自凑分母导数得 ln|ln y| = 2ln|tan(x/2)| + ln C₁，合为 ln y = C tan²(x/2)（并包含常解 y ≡ 1 对应 C = 0）",
+              "右端 ∫(2/sin x)dx 错积为 −2ln|cos x|，最终得 ln y = C/cos²x",
+              "忘把系数 2 收成幂次且漏掉常解 y ≡ 1，直接写成 y = C tan(x/2)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "找对了！从 (ln y)' = 1/y 与 1/sin x = [(1/2)sec²(x/2)]/tan(x/2) 双管齐下，既保留了平方次数，又准确把常解 y ≡ 1 归于 C = 0。",
+              "∫tan x dx 才是 −ln|cos x|；本题是 ∫(1/sin x)dx = ∫csc x dx = ln|tan(x/2)|，与 −ln|cos x| 导数差远了。",
+              "两处硬伤：左端对 d(ln y)/ln y 积分得到的是 ln|ln y|（反解后指在 e 的指数上，不是直接 y），且系数 2 必须升成 tan²(x/2)。"
+            ],
+            "prerequisite": "分别对 2ln|tan(x/2)| 与 ln|ln y| 求导，验证各自精确还原 2/sin x 与 y'/(y ln y)。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-3-2",
+          "goal": "第二步：定出 C = 1 后辨明 (0, π) 唯一性、π⁻ 无穷爆破与 x = 0 的奇点拼接",
+          "plain": "把 x = π/2, y = e（注意 ln e = 1 且 tan(π/4) = 1）代进去轻松算定 C = 1，得到优雅的特解 y = e^(tan²(x/2))。再多追问边界：向右走到 π⁻ 时，半角趋于 π/2 使 tan 冲向 +∞，函数在 x = π 爆破没法过关！而向左走到 x = 0（恰好 sin 0 = 0 是奇点！）时函数却风平浪静地等于 1 且导数为 0，不但能一路光滑延拓到 (−π, π)，连左右两侧换个不同的 C₋、C₊ 都能在原点光滑拼一起！",
+          "formula": "\\begin{gathered}y(\\pi/2)=e\\implies 1=C\\cdot 1\\\\[4pt]y=e^{\\tan^2(x/2)}\\\\[4pt]x\\to\\pi^-:\\;\\tan\\frac{x}{2}\\to+\\infty\\\\[4pt]x=0:\\;y=1,\\;y'=0\\end{gathered}",
+          "detail": "因此仅在避开奇点 x = 0 与 x = π 的开区间 (0, π) 上初值唯一锁定 C = 1；跨过 x = 0 时，任意取 C₋ 与 C₊ 在 (−π, 0) 和 (0, π) 拼接成 y(0)=1, y'(0)=0 同样满足原微分方程。",
+          "check": {
+            "prompt": "关于初值特解 y = e^(tan²(x/2)) 在区间端点 x = 0 与 x = π 处的性态，最严谨的是哪一项？",
+            "choices": [
+              "在 x = π 处函数同样光滑有限，故特解可以毫无障碍地延拓到全体实数轴 ℝ",
+              "因为 x = 0 处 sin 0 = 0 使方程奇异，所以 y = e^(tan²(x/2)) 本身在 x = 0 处不连续也不可导",
+              "在 (0, π) 上由初值唯一确定；当 x → π⁻ 时 tan(x/2) → +∞ 呈无穷爆破；在奇点 x = 0 处可光滑延拓至 (−π, π)（且两侧独立常数 C₋, C₊ 均可在原点 C¹ 拼接）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "在 x = π 处 x/2 = π/2 使 tan(π/2) 不存在，当 x → π⁻ 时指数奔向 +∞，根本过不去！",
+              "方程奇异不代表这个具体显式式子就必不连续：恰恰相反，tan²(x/2) 在 x = 0 附近无限光滑且 tan(0) = 0，使得 e^(tan²(x/2)) 在 (−π, π) 上 C^∞ 光滑，只是失去了跨越 x = 0 时的解唯一性！",
+              "对！区分开右侧本质爆破界限 x = π 与左侧奇点 x = 0 处既光滑延拓又能非唯一拼接的双重特征，严谨度满分。"
+            ],
+            "prerequisite": "分别检验 x → π⁻ 时 tan²(x/2) 的极限，以及 x = 0 时 e^(C tan²(x/2)) 的值与一阶导数。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-3-3",
+          "goal": "第三步：把右端常数 2 换成 4、初值改成 e²，在 (0, π) 内迁移求解 ln y(2π/3)",
+          "plain": "加码一倍系数练习一下：y'sin x = 4y ln y（依然在区间 (0, π) 上），初始值设在 y(π/2) = e²。先凑分母导数并在指数幂次里把 2 升成 4：ln y = C tan⁴(x/2)。用 π/2（tan(π/4) = 1）和 ln(e²) = 2 定出常数，最后代进同在 (0, π) 内的 2π/3（留意半角成 π/3 时正切等于 √3！）直接算四次方得结果。",
+          "formula": "\\begin{gathered}y'\\sin x=4y\\ln y,\\;x\\in(0,\\pi)\\\\[4pt]\\ln y=C\\tan^4\\frac{x}{2}\\\\[4pt]y(\\pi/2)=e^2\\implies C=2\\\\[4pt]\\tan\\frac{2\\pi/3}{2}=\\tan\\frac{\\pi}{3}=\\sqrt{3}\\end{gathered}",
+          "detail": "因目标自变量 2π/3 位于唯一光滑区间 (0, π) 内部且 C = 2 > 0，函数值处处严格大于 1，可放心用解析式求算自然对数 ln y(2π/3)。",
+          "transfer": {
+            "prompt": "迁移练习：在区间 (0, π) 上求解下列初值问题，并计算目标点处的 ln y(2π/3) 值：",
+            "promptFormula": "\\begin{gathered}y'\\sin x=4y\\ln y,\\;x\\in(0,\\pi)\\\\[4pt]y\\!\\left(\\frac{\\pi}{2}\\right)=e^2\\\\[4pt]\\ln y\\!\\left(\\frac{2\\pi}{3}\\right)=?\\end{gathered}",
+            "answer": 18,
+            "signFeedback": "大小算对了，但符号反了！由初值点 ln(e²) = 2 > 0 定出通解常数 C > 0，而偶数次幂 tan⁴(x/2) 在 (0, π) 内恒正，因此函数自然对数绝不可能是负数。",
+            "remediation": "分离得 dy/(y ln y) = (4/sin x)dx，利用半角代换积分出 4ln|tan(x/2)| 并升为四次幂，得 ln y = C tan⁴(x/2)；代入 x = π/2 与 ln(e²) = 2 定出正数常数 C = 2，再把半角 (2π/3)/2 = π/3 算得的正切值做四次方并与 C 相乘。",
+            "solution": "\\begin{gathered}\\frac{dy}{y\\ln y}=\\frac{4\\,dx}{\\sin x}\\\\[4pt]\\ln y=C\\tan^4\\frac{x}{2}\\\\[4pt]y(\\pi/2)=e^2\\implies 2=C\\cdot 1^4\\\\[4pt]\\ln y\\!\\left(\\frac{2\\pi}{3}\\right)=2(\\sqrt{3})^4\\\\[4pt]=2\\cdot 9=18\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-4",
@@ -8645,7 +9575,100 @@
       "代入初值 x = 0, y = π/6 得 (1 + 1)·(1/2) = C = 1，故特解为 (eˣ + 1)sin y = 1。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-log-derivative",
+      "integral-cot"
+    ],
+    "guidedHints": [
+      {
+        "change": "1 + e^(−x) > 1 永不为零；除以 sin y 前先留出常解 y ≡ nπ（对应 C = 0）",
+        "text": "因 e^(−x) > 0 使得 1 + e^(−x) > 1 处处成立，左端不会出现除零奇点；而分离时同除 sin y 会失去常函数解 y ≡ nπ，它们恰好构成最终乘积解 (e^x + 1)sin y = C 中的 C = 0 情形。",
+        "formula": "\\begin{gathered}1+e^{-x}>1\\;(\\text{恒正})\\\\[4pt]\\sin y=0\\implies y\\equiv n\\pi\\;(C=0)\\end{gathered}"
+      },
+      {
+        "change": "将 1/(1 + e^(−x)) 上下同乘 e^x 化为 e^x/(e^x + 1)，右端配成 −cot y dy 积分",
+        "text": "看见负指数别傻站着，上下同时乘上 e^x 瞬间凑出分子是分母导数的 e^x/(e^x + 1)（直接积出 ln(e^x + 1)，无须绝对值）；右端 −∫cot y dy = −ln|sin y| 的负号纯粹来自移项，∫cot 自己不带负号！",
+        "formula": "\\begin{gathered}\\frac{e^x}{e^x+1}\\,dx=-\\frac{\\cos y}{\\sin y}\\,dy\\\\[4pt]\\ln(e^x+1)=\\ln C_1\\\\[4pt]-\\ln|\\sin y|\\end{gathered}"
+      },
+      {
+        "change": "代入 (0, π/6) 得 (e^x + 1)sin y = 1，并检查 0 < 1/(e^x + 1) < 1 保障全轴 ℝ 全局光滑",
+        "text": "与 C > 1 时会在 x = ln(C − 1) 处迫使 sin y = 1（cos y = 0 碰壁）不同，本题常数 C = 1 让 sin y = 1/(e^x + 1) 对一切实数 x 严格落于 (0, 1) 内，cos y > 0 恒成立，从而显式解 y(x) = arcsin(1/(e^x + 1)) 贯穿整条实轴 (−∞, +∞) 光滑无比！",
+        "formula": "\\begin{gathered}(e^x+1)\\sin y=1\\\\[4pt]0<\\frac{1}{e^x+1}<1\\;(x\\in\\mathbb{R})\\\\[4pt]y=\\arcsin\\frac{1}{e^x+1}\\in(0,\\pi/2)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握负指数凑微分技巧——将 1/(1 + e^(−x)) 分子分母同乘 e^x 化作 e^x/(e^x + 1) 来求解 sin y dx + (1 + e^(−x))cos y dy = 0, y(0) = π/6：分离前记明常解 y ≡ nπ，区分移项负号与 ∫cot y dy 本身正号，并证伪 C > 1 截断、确认本题 C = 1 在全实轴 ℝ 全局光滑。",
+      "prerequisites": [
+        "分式凑微分常用变换 1/(1 + e^(−x)) = e^x/(e^x + 1) 与分母导数对数积分",
+        "余切积分 ∫cot y dy = +ln|sin y| + C 及有界条件 |sin y| < 1 对显式可导性的保障"
+      ],
+      "strategy": "separable-negexp-rationalize-cot-global-jc935-7-2-2-4",
+      "solution": "\\begin{gathered}\\frac{e^x}{e^x+1}\\,dx=-\\frac{\\cos y}{\\sin y}\\,dy\\\\[4pt]\\ln(e^x+1)=\\ln C_1\\\\[4pt]-\\ln|\\sin y|\\\\[4pt]\\implies(e^x+1)\\sin y=C\\\\[4pt]y(0)=\\frac{\\pi}{6}\\implies C=1\\\\[4pt](e^x+1)\\sin y=1\\\\[4pt](x\\in\\mathbb{R},\\;y\\in(0,\\pi/2))\\end{gathered}",
+      "solutionExplanation": "首先注意到 1 + e^(−x) > 1 永不为零，同时记住同除以 sin y 时应先标记常数解 y ≡ nπ（后统一归入 C = 0）。分离得 dx/(1 + e^(−x)) = −(cos y/sin y)dy 后，破局点在于将左端上下同乘 e^x 化为 e^x/(e^x + 1)，分子恰好是分母的导数，直接积出 ln(e^x + 1)（因 e^x + 1 > 1 无需绝对值）；右端移项后出现负号得 −ln|sin y| + ln C₁，合并去对数并纳入 C = 0 即通解 (e^x + 1)sin y = C。代入 x = 0, y = π/6 得 (1 + 1)(1/2) = C = 1，从而特解为 (e^x + 1)sin y = 1。不同于 C > 1 时会在 x = ln(C − 1) 处撞上 sin y = 1（cos y = 0 竖直切线）而截断存在域，此处 C = 1 确保 0 < 1/(e^x + 1) < 1 在全实轴 ℝ 上恒成立，故显式解 y(x) = arcsin(1/(e^x + 1)) ∈ (0, π/2) 在整条实轴 ℝ 上无限光滑存在。",
+      "steps": [
+        {
+          "id": "jc935-7-2-2-4-1",
+          "goal": "第一步：把 1/(1 + e^(−x)) 同乘 e^x 凑出 d(e^x + 1)，同时分清常解 y ≡ nπ",
+          "plain": "卡在 1/(1 + e^(−x)) 的积分上是很多人的通病——分子孤零零一个 1，分母导数是 −e^(−x)，看着对不上口！其实上下一起乘以 e^x，分母瞬间变成 e^x + 1 而分子刚好变成它的亲导数 e^x，顺手一凑就是 ln(e^x + 1)！别忘了同除 sin y 前先顺嘴留出常数解 y ≡ nπ（一会在 C = 0 合体），且移到右端的 −(cos y/sin y)dy 积出来保留负号变成 −ln|sin y|。",
+          "formula": "\\begin{gathered}\\frac{1}{1+e^{-x}}=\\frac{e^x}{e^x+1}\\\\[4pt]\\ln(e^x+1)=\\ln C_1\\\\[4pt]-\\ln|\\sin y|\\\\[4pt]\\implies(e^x+1)\\sin y=C\\end{gathered}",
+          "detail": "对 ln(e^x + 1) + ln|sin y| = ln C₁ 求导得 e^x/(e^x+1) dx + (cos y/sin y)dy = 0，再同乘 (1 + e^(−x))sin y 即完美还原原方程。",
+          "check": {
+            "prompt": "把 sin y dx + (1 + e^(−x))cos y dy = 0 分离变量并积分化简，下列步骤完全正确的是？",
+            "choices": [
+              "直接对 1/(1 + e^(−x)) 积分误写为 ln|1 + e^(−x)|，合并成 (1 + e^(−x))sin y = C",
+              "左右同乘 e^x 把左端化为 e^x/(e^x + 1) dx 积出 ln(e^x + 1)，右端积成 −ln|sin y| + ln C₁，合为 (e^x + 1)sin y = C（含 y ≡ nπ 对应 C = 0）",
+              "右端因 −(cos y/sin y) 出现双负号抵消，积得 (e^x + 1)/sin y = C"
+            ],
+            "correct": 1,
+            "feedback": [
+              "求导 ln(1 + e^(−x)) 会在分子上多出一个 −e^(−x)，绝不是 1！必须先上下同乘 e^x 才凑得出 d(e^x + 1)。",
+              "找对了！同乘 e^x 这步化简精准打通积分，而且常解 y ≡ nπ 与两端符号也悉数拿捏到位。",
+              "∫cot y dy = +ln|sin y| 自己不带负号，因此留在外面的只有移项产生的唯一一个负号，移回左端应是相加成乘积。"
+            ],
+            "prerequisite": "分别检验 (ln(1 + e^(−x)))' 与 (ln(e^x + 1))'，核对哪一个等于 1/(1 + e^(−x))。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-4-2",
+          "goal": "第二步：定出 C = 1 并辨析 0 < 1/(e^x + 1) < 1 赋予的全实轴 ℝ 全局光滑性",
+          "plain": "把 x = 0, y = π/6 代进去得 (1 + 1)·(1/2) = 1，写下特解 (e^x + 1)sin y = 1。现在多做一步值域自检：反解出 sin y = 1/(e^x + 1)，随着 x 在实轴上随便乱跑，e^x 从 0⁺ 跑到 +∞，分母 e^x + 1 永远严格大于 1！这意味着 sin y 死死被按在 (0, 1) 之间，既碰不到让 cos y = 0 的 1，也不会出界，整条显式分支 y(x) 贯穿实轴 (−∞, +∞) 一路光滑！",
+          "formula": "\\begin{gathered}y(0)=\\frac{\\pi}{6}\\implies C=1\\\\[4pt]\\sin y=\\frac{1}{e^x+1}\\in(0,1)\\\\[4pt]y=\\arcsin\\frac{1}{e^x+1}\\;(x\\in\\mathbb{R})\\end{gathered}",
+          "detail": "对比如果初值算出 C > 1（比如 C = 2），在 x = ln(C − 1) 处 sin y = 1 迫使 cos y = 0 失去显式光滑性、只能活在 (ln(C − 1), +∞)；恰恰本题 C = 1 消除了这一障碍。",
+          "check": {
+            "prompt": "对于初值特解 (e^x + 1)sin y = 1（初始点 y(0) = π/6），关于显式函数 y(x) 存在区间与有界性的判断正确的是？",
+            "choices": [
+              "因对一切 x ∈ ℝ 都有 0 < 1/(e^x + 1) < 1，显式解 y(x) = arcsin(1/(e^x + 1)) 在全实轴 (−∞, +∞) 上全局存在且光滑，恒落在 (0, π/2) 内",
+              "因为包含 e^x，函数仅在 x ≥ 0 时存在，当 x < 0 时 sin y 会超过 1",
+              "随 x → −∞ 时 y(x) → 0，而随 x → +∞ 时 y(x) → π/2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！无论 x 多负，e^x 始终严格为正，因此分母 e^x + 1 永大于 1、倒数恒严小于 1 且恒正，确保 cos y > 0 贯穿整条实轴。",
+              "x < 0 时仍有 e^x > 0，故 e^x + 1 > 1，倒数 1/(e^x + 1) 始终严在 (0, 1) 内，永远不会超过 1！",
+              "极限方向记反了：x → −∞ 时 e^x → 0⁺ 从而 sin y → 1⁻（y → π/2）；x → +∞ 时 e^x → +∞ 从而 sin y → 0⁺（y → 0⁺）。"
+            ],
+            "prerequisite": "分别计算 x → −∞ 与 x → +∞ 时 1/(e^x + 1) 的单调变化与界限。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-4-3",
+          "goal": "第三步：改写为 2x 与 2dx 系数配对，在全局特解上迁移计算 sin y((1/2)ln 3)",
+          "plain": "把 x 放大成 2x，左端添个因子 2 恰好配平凑微分：2sin y dx + (1 + e^(−2x))cos y dy = 0，初值照旧取 y(0) = π/6。上下同乘 e^(2x) 一看，分子是 2e^(2x) 正好等于 (e^(2x) + 1)'，一滴系数浪费都没有！定完常数确认同样全轴光滑后，直接把 x = (1/2)ln 3 代进式子算正弦。",
+          "formula": "\\begin{gathered}\\frac{2e^{2x}}{e^{2x}+1}\\,dx\\\\[4pt]=-\\frac{\\cos y}{\\sin y}\\,dy\\\\[4pt](e^{2x}+1)\\sin y=C\\\\[4pt]y(0)=\\pi/6\\implies C=1\\\\[4pt]e^{2\\cdot(\\frac{1}{2}\\ln 3)}=e^{\\ln 3}=3\\end{gathered}",
+          "detail": "因常数 C = 1 使得 0 < 1/(e^(2x) + 1) < 1 在全体实数上始终成立，该初值支在 (−∞, +∞) 全局存在光滑，在 x = (1/2)ln 3 处有良好定义。",
+          "transfer": {
+            "prompt": "迁移练习：求解含倍角速率指数的初值问题，并计算目标点 x = (1/2)ln 3 处的正弦值（写成小数）：",
+            "promptFormula": "\\begin{gathered}2\\sin y\\,dx\\\\[4pt]+(1+e^{-2x})\\cos y\\,dy=0\\\\[4pt]y(0)=\\frac{\\pi}{6}\\\\[4pt]\\sin y\\!\\left(\\frac{1}{2}\\ln 3\\right)=?\\end{gathered}",
+            "answer": 0.25,
+            "signFeedback": "大小对了，但符号反了！注意到对任意实数指数项加一总是正数，再结合初值点处 sin(π/6) > 0 定出了正常数，因此整个显式轨迹的 sin y(x) 恒严落在 (0, 1) 内为正。",
+            "remediation": "分离出 2/(1 + e^(−2x)) dx = −(cos y/sin y)dy，将左端上下同乘 e^(2x) 刚好配出分母 e^(2x) + 1 的导数 2e^(2x)；合并对数写成 (e^(2x) + 1)sin y = C 并用 (0, π/6) 定出常数 C = 1，最后将目标自变量代回指数化简 e^(ln 3) 即可算出正弦。",
+            "solution": "\\begin{gathered}\\frac{2e^{2x}}{e^{2x}+1}\\,dx\\\\[4pt]=-\\frac{\\cos y}{\\sin y}\\,dy\\\\[4pt]\\ln(e^{2x}+1)=\\ln C_1\\\\[4pt]-\\ln|\\sin y|\\\\[4pt](e^{2x}+1)\\sin y=1\\\\[4pt](e^{\\ln 3}+1)\\sin y=1\\\\[4pt]\\implies\\sin y=\\frac{1}{4}=0.25\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-5",
@@ -8671,7 +9694,99 @@
       "代入 x = 1, y = 4 得 C = 4，故特解为 x³y = 4。"
     ],
     "errorLabel": "可分离变量的一阶方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "separation-rule",
+      "integral-reciprocal"
+    ],
+    "guidedHints": [
+      {
+        "change": "分离变量前先看零因子常解 y ≡ 0（C = 0）与竖直线 x = 0，再移项保住负号",
+        "text": "同除以 xy 前先记：常数函数 y ≡ 0 满足原方程（并入最终通解 x³y = C 的 C = 0），而 x = 0 是原微分形式的竖直线。移项时切记变号成 x dy = −3y dx，即 dy/y = −3dx/x。",
+        "formula": "\\begin{gathered}x\\,dy=-3y\\,dx\\\\[4pt]y\\equiv 0\\;(C=0),\\;x=0\\\\[4pt]\\frac{dy}{y}=-3\\frac{dx}{x}\\;(x\\ne 0)\\end{gathered}"
+      },
+      {
+        "change": "由 −3ln|x| = ln(|x|⁻³) 整理出反比例通解 x³y = C（勿漏负号写成 y = Cx³！）",
+        "text": "忘记移项负号把通解写成 y = Cx³ 是本题最高频失误；实际指数为负三次方，移回同侧相乘写成 x³y = C，随即可随时求导验证 (x³y)' = x³y' + 3x²y = x²(xy' + 3y) = 0！",
+        "formula": "\\begin{gathered}\\ln|y|=-3\\ln|x|+\\ln C_1\\\\[4pt]\\implies x^3y=C\\\\[4pt](\\text{切勿漏负号错成 }y=Cx^3)\\end{gathered}"
+      },
+      {
+        "change": "代入 (1, 4) 定 C = 4，并指明因 x = 0 渐近爆破，含 x = 1 的最大开区间仅为 (0, +∞)",
+        "text": "因为 C = 4 ≠ 0，显式解 y = 4/x³ 在 x = 0 处发散至无穷，无法跨越原点连接到左半轴；因此满足初值 y(1) = 4 的经典特解最大开存在区间严格为 (0, +∞)（不能写成 x ≠ 0 两段拼接）。",
+        "formula": "\\begin{gathered}1^3\\cdot 4=4=C\\\\[4pt]y=\\frac{4}{x^3}\\\\[4pt]\\text{最大存在区间: }(0,+\\infty)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "用标准反比例对数积分求解幂律型一阶初值方程 x dy + 3y dx = 0, y(1) = 4：分离前先标常解 y ≡ 0 与竖直线 x = 0，移项严防负号丢失（得出 x³y = C 而非 y = Cx³），并因 x = 0 奇点爆破把含初值 x = 1 的最大开存在区间严格限定在 (0, +∞)。",
+      "prerequisites": [
+        "对数负系数幂化 −k ln|x| = ln(|x|⁻ᵏ) 与倒数积分 ∫dx/x = ln|x| + C（不跨越零点）",
+        "初值问题存在区间的连通性要求：不得跨越发散奇点 x = 0 拼接左右分支"
+      ],
+      "strategy": "separable-euler-power-pole-interval-jc935-7-2-2-5",
+      "solution": "\\begin{gathered}\\frac{dy}{y}=-3\\frac{dx}{x}\\;(x\\ne 0)\\\\[4pt]\\ln|y|=-3\\ln|x|+\\ln C_1\\\\[4pt]\\implies x^3y=C\\\\[4pt]y(1)=4\\implies x^3y=4\\\\[4pt]y=\\frac{4}{x^3},\\;x\\in(0,+\\infty)\\end{gathered}",
+      "solutionExplanation": "先处理除以 xy 时被排除的零因子：常函数 y ≡ 0 是全局常数解（统一在通解 C = 0 中），竖直线 x = 0 也满足原微分形式。在 x ≠ 0, y ≠ 0 处将 3y dx 移至等式另一侧（务必带出负号！）得 dy/y = −3dx/x，积分并利用对数性质得 ln|y| = ln(|x|⁻³) + ln C₁，去绝对值与对数并合并 C = 0 得 x³y = C（求导 (x³y)' = x²(xy' + 3y) = 0 瞬间验真伪，绝不会错算成 y = Cx³）。代入初值 x = 1, y = 4 定出 C = 4，即 x³y = 4。最后强调存在区间：因为 C = 4 ≠ 0 使显式解 y = 4/x³ 在 x = 0 处垂直渐近爆破，所以包含初值点 x = 1 的经典解最大开存在区间仅是连通右半轴 (0, +∞)，切不可跨过 x = 0 并用左侧分支。",
+      "steps": [
+        {
+          "id": "jc935-7-2-2-5-1",
+          "goal": "第一步：严防移项漏负号把 x³y = C 算成 y = Cx³，并用乘积求导一眼验真",
+          "plain": "别看 x dy + 3y dx = 0 长得只有几个字母，它专门专治各种“移项忘变号”！把 3y dx 搬到等号右边一定要带上负号 −3y dx，分离开变成 dy/y = −3dx/x 之后，对数前的 −3 才会化作分母三次方得到 x³y = C。做完不妨当场套乘积求导公式瞄一眼：(x³y)' = x³y' + 3x²y，把题目左端放大成 x² 倍正正好好就是它！",
+          "formula": "\\begin{gathered}x\\,dy+3y\\,dx=0\\\\[4pt]\\implies\\frac{dy}{y}=-3\\frac{dx}{x}\\\\[4pt]\\implies x^3y=C\\;(\\text{勿错成 }y=Cx^3)\\end{gathered}",
+          "detail": "顺手记明被除法略过的零因子：y ≡ 0（对应 C = 0）为全局常数解，x = 0 为微分形式竖直线；用 y = Cx³ 求导会得 xy' − 3y = 0，与原式正负号完全相反。",
+          "check": {
+            "prompt": "求解 x dy + 3y dx = 0 并验算结果与常解，下列完全正确的是哪一项？",
+            "choices": [
+              "两端积得 ln|y| = 3ln|x| + ln C₁，因此通解为 y = Cx³",
+              "分离为 dy/y = −3dx/x，但常数解 y ≡ 0 不能满足原方程",
+              "分离得 dy/y = −3dx/x（并记常解 y ≡ 0 入 C = 0、竖直线 x = 0），积分合为 x³y = C；可通过 (x³y)' = 0 即刻检验"
+            ],
+            "correct": 2,
+            "feedback": [
+              "恰恰漏了移项时的负号！把 y = Cx³ 代回原式得 x(3Cx²) + 3(Cx³) = 6Cx³ ≠ 0，正好差了一倍多符号完全不对。",
+              "把常函数 y ≡ 0 代回 x dy + 3y dx：dy = 0 且 y = 0，左边明显等于 0，它就是 C = 0 对应的合法常解。",
+              "找对了！既盯牢了移项负号导出正确乘积通解 x³y = C，又交代了零因子与乘积求导验算方法。"
+            ],
+            "prerequisite": "把 y = C/x³ 与 y = Cx³ 分别代入 x y' + 3y 测试哪一个等于 0。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-5-2",
+          "goal": "第二步：定出 C = 4 后由 x = 0 奇点发散确定唯一连通区间 (0, +∞)",
+          "plain": "代入 x = 1, y = 4 算出 C = 4 得到 x³y = 4（即 y = 4/x³）。千万别问完“通解是 x³y = 4”就完事——万一题面后续问这个初值问题在哪些 x 上合法存在，很多同学随手答一个“x ≠ 0”！其实错了：微分方程的初值特解必须在一条连通开区间上连续可导，y = 4/x³ 在 x = 0 猛冲向无穷把实轴炸成了两截，既然初值站脚点 x = 1 在原点右侧，特解就只属于 (0, +∞)！",
+          "formula": "\\begin{gathered}y(1)=4\\implies y=\\frac{4}{x^3}\\\\[4pt]\\lim_{x\\to 0^+}\\frac{4}{x^3}=+\\infty\\\\[4pt]\\text{最大存在区间: }(0,+\\infty)\\end{gathered}",
+          "detail": "负半轴 (−∞, 0) 上尽管 x³y = C₋ 对任意独立常数 C₋ 也满足微分方程，但它不可能由初值 x = 1 跨过奇点 x = 0 唯一决定，因此必须严格拆开。",
+          "check": {
+            "prompt": "对于初值特解 x³y = 4（即 y(1) = 4），该特解满足初值问题的最大存在区间应写为？",
+            "choices": [
+              "全体非零实数 (−∞, 0) ∪ (0, +∞)",
+              "包含初始点 x = 1 的连通右半轴 (0, +∞)",
+              "整条实轴 (−∞, +∞)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "初值特解的定义区间必须是单连通开区间：在 x < 0 侧完全可以重新取另一常数值 C₋（比如 −99）同样满足原方程而无需等于 4，故 x = 1 无法跨越奇点控制左半轴。",
+              "对！奇点 x = 0 把可积分区间一刀劈开，由初值 x = 1 所在的连通分量自然锁定最大存在区间 (0, +∞)。",
+              "当 x = 0 且 C = 4 时 0·y = 4 根本无解，且 4/x³ 在原点无定义。"
+            ],
+            "prerequisite": "根据常微分方程初值解的连通性定义与奇点 x → 0⁺ 发散极限判定唯一区间。"
+          }
+        },
+        {
+          "id": "jc935-7-2-2-5-3",
+          "goal": "第三步：改换系数为 2 在 (0, +∞) 迁移求值，彻底避开移项符号陷阱",
+          "plain": "换一个系数小改一笔自己稳稳做对：x dy + 2y dx = 0（就在已经帮你框好的最大存在区间 x > 0 上），初值 y(1) = 12。依然把 2y dx 带负号移到右边，积成 x²y = C（千万别写成二次抛物线 y = Cx²！），代进 (1, 12) 算出非零常数后再把 x = 2 代回去求 y(2)。",
+          "formula": "\\begin{gathered}x\\,dy+2y\\,dx=0,\\;x>0\\\\[4pt]\\frac{dy}{y}=-2\\frac{dx}{x}\\implies x^2y=C\\\\[4pt]y(1)=12\\implies C=12\\end{gathered}",
+          "detail": "因 x > 0 位于不含奇点 x = 0 的连通半轴 (0, +∞) 上，反比例平方解 y = 12/x² 在 x = 2 处平滑有限且单调递减。",
+          "transfer": {
+            "prompt": "迁移练习：在区间 (0, +∞) 上求解下列幂律型初值问题，并计算 x = 2 处的函数值：",
+            "promptFormula": "\\begin{gathered}x\\,dy+2y\\,dx=0\\\\[4pt]x\\in(0,+\\infty),\\quad y(1)=12\\\\[4pt]y(2)=?\\end{gathered}",
+            "answer": 3,
+            "signFeedback": "大小算对了，但符号必错！在连通区间 (0, +∞) 内 x 的平方严格大于零，初值点 y(1) = 12 > 0 也让常数 C 为正，因此特解函数值在整个右半轴上恒严为正。",
+            "remediation": "移项务必带负号化为 dy/y = −2dx/x（切勿漏负号算成正二次幂），积分整理成 x²y = C；代入 x = 1, y = 12 定出 C = 12，再把目标坐标代入反除分母的平方即可求得。",
+            "solution": "\\begin{gathered}\\frac{dy}{y}=-2\\frac{dx}{x}\\\\[4pt]\\ln|y|=-2\\ln x+\\ln C_1\\\\[4pt]x^2y=C\\\\[4pt]1^2\\cdot 12=12=C\\\\[4pt]y(2)=\\frac{12}{2^2}=3\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-2-2-6",
