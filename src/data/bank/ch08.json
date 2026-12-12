@@ -24090,7 +24090,101 @@
       "比较系数得 A=0，C=1，B=−1/4，D=0，故通解 y=C₁cos 3x+C₂sin 3x+xsin x−(1/4)cos x。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "product",
+      "diff-sin"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征根 ±3i 并确认右端 ±i 非共振（s = 0）",
+        "text": "方程常系数在 (-∞, +∞) 连续。特征方程 r² + 9 = 0 给出纯虚根 r₁,₂ = ±3i，齐次通解 Y = C₁cos 3x + C₂sin 3x；右端 8x sin x 对应 ±i（≠ ±3i），无须乘 x。",
+        "formula": "\\begin{gathered}r^{2}+9=0\\implies r=\\pm 3i\\\\\\pm i\\neq\\pm 3i\\;(s=0)\\\\Y=C_{1}\\cos 3x+C_{2}\\sin 3x\\end{gathered}"
+      },
+      {
+        "change": "按通用模板完整设出双一次多项式 (Ax + B)cos x + (Cx + D)sin x",
+        "text": "因 (x sin x)'' = 2 cos x - x sin x 会衍生余弦交叉项，即使右端无 cos x 且方程无 y' 项，通用模板仍须先设 y* = (Ax + B)cos x + (Cx + D)sin x，比较系数后自然消出零系数项。",
+        "formula": "\\begin{gathered}y^{*}=(Ax+B)\\cos x\\\\+(Cx+D)\\sin x\\end{gathered}"
+      },
+      {
+        "change": "代入化简对照四项系数并叠加齐次通解",
+        "text": "求二阶导代入 y*'' + 9y* = (8Ax + 8B + 2C)cos x + (8Cx + 8D - 2A)sin x = 8x sin x，依次解出 A = 0, C = 1, D = 0, B = -1/4，叠加得 ℝ 上通解。",
+        "formula": "\\begin{gathered}8C=8,\\;8B+2C=0\\\\A=D=0,\\;C=1,\\;B=-\\frac{1}{4}\\\\y=C_{1}\\cos 3x+C_{2}\\sin 3x\\\\+x\\sin x-\\frac{1}{4}\\cos x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握非共振“一次多项式乘正余弦”待定特解完整设法 (Ax+B)cos ωx + (Cx+D)sin ωx，理解即便无一阶导项 y'，(x sin ωx)'' 仍会衍生异名常数振荡项。",
+      "prerequisites": [
+        "纯虚特征根齐次通解",
+        "乘法高阶求导 (u sin ωx)'' 与完整三角一次模板"
+      ],
+      "strategy": "本题是在全实轴 (-∞, +∞) 连续的非共振一次多项式三角驱动模型。特征根为 ±3i 而右端 8x sin x 对应 ±i ≠ ±3i，故不乘额外共振因子 x（s = 0）。关键易错点在于认为方程既缺 y' 又缺 cos x 就能只设 y* = Cx sin x——实际上 (x sin x)'' = 2 cos x - x sin x 会冒出 2 cos x，因此起始待定模板仍应设满 (Ax + B)cos x + (Cx + D)sin x，再由比较系数算得 A = 0, D = 0, C = 1, B = -1/4。",
+      "solution": "\\begin{gathered}r=\\pm 3i\\\\(8Ax+8B+2C)\\cos x\\\\+(8Cx+8D-2A)\\sin x\\\\=8x\\sin x\\\\y=C_{1}\\cos 3x+C_{2}\\sin 3x\\\\+x\\sin x-\\frac{1}{4}\\cos x\\end{gathered}",
+      "solutionExplanation": "方程系数在 (-∞, +∞) 连续。特征方程 r² + 9 = 0（Δ = -36 < 0）有一对单共轭纯虚根 r₁,₂ = ±3i，齐次通解为 Y = C₁cos 3x + C₂sin 3x。右端 8x sin x 对应复特征值 0 ± i = ±i（并非特征根，重数 s = 0），多项式次数 m = 1。在通用待定模板下先设完整一次三角特解 y* = (Ax + B)cos x + (Cx + D)sin x。记 u = Ax + B, v = Cx + D（u'' = v'' = 0），求导得 y*' = (u' + v)cos x + (v' - u)sin x 与 y*'' = (2v' - u)cos x + (-2u' - v)sin x，故 y*'' + 9y* = (8u + 2v')cos x + (8v - 2u')sin x = (8Ax + 8B + 2C)cos x + (8Cx + 8D - 2A)sin x = 8x sin x。对照各组基函数系数：8A = 0 ⇒ A = 0；8C = 8 ⇒ C = 1；8D - 2A = 0 ⇒ D = 0；8B + 2C = 0 ⇒ B = -1/4。由叠加结构，ℝ 上通解为 y = C₁cos 3x + C₂sin 3x + x sin x - (1/4)cos x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-1-8-1",
+          "goal": "揭示 (x sin x)'' 产生 +2 cos x 的本质，说明为何需保留异名常数项 B cos x",
+          "formula": "\\begin{gathered}(x\\sin x)''\\\\=2\\cos x-x\\sin x\\\\(D^{2}+9)(x\\sin x)\\\\=8x\\sin x+2\\cos x\\end{gathered}",
+          "plain": "就算方程里没有 y'、右边也没有 cos x，对 x sin x 求二阶导照样会吐出 2 cos x！必须留着 B cos x 去把多出来的 2 cos x 抵消掉！",
+          "detail": "利用乘积高阶求导公式 (x sin x)'' = 2(x)'(sin x)' + x(sin x)'' = 2 cos x - x sin x：即便只看 C x sin x，代入 y'' + 9y 也会额外生出 2C cos x。因此在通用待定模板 y* = (Ax + B)cos x + (Cx + D)sin x 中先设全四个系数，比对时就会自然算出 A = D = 0 并留出必需的 B cos x 项。",
+          "check": {
+            "prompt": "求解 y'' + 9y = 8x sin x 的特解时，关于待定特解 y* 的形式判断正确的是？",
+            "choices": [
+              "因为方程不含 y' 且右端不含 cos x，在通用待定模板下仍应设 y* = (Ax + B)cos x + (Cx + D)sin x，否则 (x sin x)'' 产生的 2C cos x 无法消去",
+              "右端只有 sin x，所以只需要设单项 y* = Cx sin x 即可精确匹配",
+              "因为右端是 x sin x，所以必须比照 ±3i 共振再整体乘 x"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！一阶交叉导项 2(Cx)'(sin x)' = 2C cos x 必现，先按完整模板设 (Ax + B)cos x + (Cx + D)sin x 后比较系数即可算出 B = -1/4 而 A = D = 0。",
+              "若只设 Cx sin x，代入得 8Cx sin x + 2C cos x，左端多出非零余弦项 2C cos x，与右端矛盾。",
+              "特征根是 ±3i 而非 ±i，右端频率 1 ≠ 3，属于非共振（s = 0），不需要额外乘 x。"
+            ],
+            "prerequisite": "非共振 P(x)sin ωx 二阶求导交叉项抵消"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-8-2",
+          "goal": "核对含 x cos x 与 sin x 特解在初值点 x = 0 处的取值与导数贡献",
+          "formula": "\\begin{gathered}y^{*}=(Ax+B)\\cos x\\\\+(Cx+D)\\sin x\\\\y^{*}(0)=B\\\\(y^{*})'(0)=A+D\\end{gathered}",
+          "plain": "一旦求好特解，代初值 x = 0 时切记：一次正弦项 (Cx sin x)'|_{0} = 0 不贡献斜率，反而一次余弦项 (Ax cos x)'|_{0} = +A 会贡献进 y'(0)！",
+          "detail": "展开看更清楚：当 x = 0 时，sin 0 = 0 使 x cos x 与 sin x 在 y*(0) 处都为零，只剩 B cos 0 = B；而求一阶导 (Ax + B)(-sin x) + A cos x + (Cx + D)cos x + C sin x 在 x = 0 处保留的是 A + D！",
+          "check": {
+            "prompt": "设通解形式为 y = C₁cos 2x + C₂sin 2x + A x cos x + D sin x，则在 x = 0 处特解对 y(0) 与 y'(0) 的贡献分别是？",
+            "choices": [
+              "y*(0) = A, (y*)'(0) = D",
+              "y*(0) = 0, (y*)'(0) = A + D（因 (x cos x)'|_{0} = 1 且 (sin x)'|_{0} = 1）",
+              "y*(0) = 0, (y*)'(0) = D（因为 x = 0 时 x cos x 乘积为 0）"
+            ],
+            "correct": 1,
+            "feedback": [
+              "x = 0 时 A x cos x 的函数值为 0 而非 A。",
+              "对！先求导 (A x cos x)' = A cos x - A x sin x 再令 x = 0 得 +A，加上 (D sin x)'|_{0} = D，故 y'(0) = 2C₂ + A + D。",
+              "忽略了乘积法则对 x 求导后的项 A cos x|_{0} = A。"
+            ],
+            "prerequisite": "一次三角混合特解在初值点 x = 0 的求导展开"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-8-3",
+          "goal": "求解同类非共振 x cos x 方程初值问题并计算定点组合值",
+          "formula": "\\begin{gathered}y''+4y=9x\\cos x\\\\y(0)=-3,\\;y'(0)=17\\\\y\\Bigl(\\frac{\\pi}{2}\\Bigr)+y'(\\pi)=?\\end{gathered}",
+          "plain": "右端 ±i ≠ ±2i 非共振！先从 (Ax + B)cos x + (Cx + D)sin x 求出含 sin x 抵消项的特解，再由初值算齐次系数！",
+          "detail": "代入 y*'' + 4y* = (3Ax + 3B + 2C)cos x + (3Cx + 3D - 2A)sin x = 9x cos x 先定 A, B, C, D；算 y'(0) 时莫忘把 (A x cos x + D sin x)'|_{0} = A + D 计入 y'(0) 方程后再除 2 解 C₂！",
+          "transfer": {
+            "prompt": "求常系数非齐次线性微分方程 y'' + 4y = 9x cos x 在 (-∞, +∞) 上满足初值 y(0) = -3, y'(0) = 17 的特解，并计算 y(π/2) + y'(π) 的值。",
+            "promptFormula": "\\begin{gathered}y''+4y=9x\\cos x\\\\y(0)=-3,\\;y'(0)=17\\\\y\\Bigl(\\frac{\\pi}{2}\\Bigr)+y'(\\pi)=?\\end{gathered}",
+            "answer": 12,
+            "signFeedback": "请检查三处符号细节：一是 (x cos x)'' = -2 sin x - x cos x，抵消后得正向正弦校正项；二是在 y'(0) 方程中同时计入特解两项导数在 0 处的正贡献；三是在 x = π/2 与 x = π 处注意 cos π = -1 与 cos 2π = 1。",
+            "remediation": "确认 ±i 非 ±2i 特征根后，按通用模板 y* = (Ax + B)cos x + (Cx + D)sin x 代入原方程解出 A, B, C, D；再叠加齐次通解代入 y(0), y'(0) 求 C₁, C₂，最后求导并代值。",
+            "solution": "\\begin{gathered}3Ax+(3B+2C)=9x\\\\3Cx+(3D-2A)=0\\\\A=3,\\;B=C=0,\\;D=2\\\\y=C_{1}\\cos 2x+C_{2}\\sin 2x\\\\+3x\\cos x+2\\sin x\\\\y(0)=C_{1}=-3\\\\y'(0)=2C_{2}+5=17\\\\\\implies C_{2}=6\\\\y(\\pi/2)=3+2=5\\\\y'(\\pi)=12-3-2=7\\\\y(\\pi/2)+y'(\\pi)=12\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-1-9",
@@ -24116,7 +24210,101 @@
       "由叠加原理得通解 y=C₁cos 2x+C₂sin 2x+e^(−x)−xcos 2x。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-exp",
+      "diff-cos"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征根 ±2i 并按叠加原理拆分为两个独立的非齐次子问题",
+        "text": "方程在 (-∞, +∞) 连续。特征方程 r² + 4 = 0 得纯虚根 ±2i，齐次通解 Y = C₁cos 2x + C₂sin 2x。将右端拆为 y'' + 4y = 5e^{-x} 与 y'' + 4y = 4 sin 2x 逐项判共振。",
+        "formula": "\\begin{gathered}r=\\pm 2i\\\\Y=C_{1}\\cos 2x+C_{2}\\sin 2x\\\\f_{1}=5e^{-x},\\;f_{2}=4\\sin 2x\\end{gathered}"
+      },
+      {
+        "change": "对两项分别判定共振重数：e^{-x} 取 s₁ = 0，sin 2x 取 s₂ = 1",
+        "text": "子项 5e^{-x} 对应实数 λ = -1 ≠ ±2i（非共振，s₁ = 0），设 y₁* = A e^{-x} 得 5A = 5 ⇒ A = 1；子项 4 sin 2x 对应 ±2i（命中单虚根，s₂ = 1），依通用模板设 y₂* = x(B cos 2x + C sin 2x)（注意绝不给 e^{-x} 多乘 x！）。",
+        "formula": "\\begin{gathered}5A=5\\implies y_{1}^{*}=e^{-x}\\\\y_{2}^{*}=x(B\\cos 2x\\\\+C\\sin 2x)\\end{gathered}"
+      },
+      {
+        "change": "求得 y₂* = -x cos 2x 后叠加 Y + y₁* + y₂*",
+        "text": "利用 (D² + 4)(x cos 2x) = -4 sin 2x 与 (D² + 4)(x sin 2x) = 4 cos 2x，得 -4B = 4, 4C = 0 ⇒ B = -1, C = 0，故 y₂* = -x cos 2x，总通解 Y + y₁* + y₂*。",
+        "formula": "\\begin{gathered}-4B\\sin 2x+4C\\cos 2x\\\\=4\\sin 2x\\\\y_{2}^{*}=-x\\cos 2x\\\\y=C_{1}\\cos 2x+C_{2}\\sin 2x\\\\+e^{-x}-x\\cos 2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握线性非齐次叠加原理下“逐项独立判定共振”的核心原则：每一子项各自与特征根比对以确定自己的 s_k，切忌一项共振就把另一项也误乘 x。",
+      "prerequisites": [
+        "线性非齐次方程特解叠加原理",
+        "逐项共振重数判定（实指数 λ 与复频 λ + iω 分开检查）"
+      ],
+      "strategy": "本题是在 (-∞, +∞) 连续的叠加拆分示范题。右端包含两项性质迥异的驱动力：5e^{-x}（实指数 λ = -1）与 4 sin 2x（纯虚频率 ±2i）。对于 y'' + 4y，特征根是 ±2i——所以只有第二项 4 sin 2x 发生一重共振需要乘 x（y₂* = -x cos 2x），而第一项 5e^{-x} 完全不共振（y₁* = e^{-x}）。利用线性叠加原理拆成两个独立方程分别求解再相加，思路最清晰也最不易乱。",
+      "solution": "\\begin{gathered}r=\\pm 2i\\\\y_{1}^{*}=e^{-x}\\;(s_{1}=0)\\\\y_{2}^{*}=-x\\cos 2x\\;(s_{2}=1)\\\\y=C_{1}\\cos 2x+C_{2}\\sin 2x\\\\+e^{-x}-x\\cos 2x\\end{gathered}",
+      "solutionExplanation": "方程常系数在全实轴 (-∞, +∞) 连续。齐次方程 y'' + 4y = 0 的特征方程 r² + 4 = 0 有单共轭纯虚根 r₁,₂ = ±2i，故齐次通解 Y = C₁cos 2x + C₂sin 2x。依线性方程叠加原理，将原方程拆为两子问题分别求特解：\n1) y₁'' + 4y₁ = 5e^{-x}：对应实指数率 λ = -1 ≠ ±2i（P(-1) = 5 ≠ 0，s₁ = 0），设 y₁* = A e^{-x}，代入得 5A = 5 ⇒ A = 1，即 y₁* = e^{-x}；\n2) y₂'' + 4y₂ = 4 sin 2x：对应复特征数 ±2i 恰好为 1 重特征根（s₂ = 1），按通用共振模板设 y₂* = x(B cos 2x + C sin 2x)。由 (D² + 4)(x cos 2x) = -4 sin 2x 与 (D² + 4)(x sin 2x) = 4 cos 2x，代入得 -4B sin 2x + 4C cos 2x = 4 sin 2x ⇒ B = -1, C = 0，即 y₂* = -x cos 2x。\n最后叠加得 ℝ 上通解 y = C₁cos 2x + C₂sin 2x + e^{-x} - x cos 2x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-1-9-1",
+          "goal": "强调“逐项判共振、各自定 s_k”，严禁把一项的 x 乘到另一项上",
+          "formula": "\\begin{gathered}L[y_{1}^{*}]=f_{1}\\\\\\lambda=-1\\neq\\pm 2i\\;(s_{1}=0)\\\\L[y_{2}^{*}]=f_{2}\\\\\\pm 2i\\text{ 重数 }1\\;(s_{2}=1)\\\\y^{*}=y_{1}^{*}+y_{2}^{*}\\end{gathered}",
+          "plain": "右端有几个加项就拆成几道各自独立的小题！每项单独检查自己算不算特征根——sin 2x 共振只管它自己乘 x，e^{-x} 不共振绝不能跟着乘 x！",
+          "detail": "很多学生看到题目里有共振项，一时顺手给 5e^{-x} 也设为 A x e^{-x}，代入 (D² + 4)(Ax e^{-x}) = (-2A + 5Ax)e^{-x}，反而多出无法消去的常数项 -2Ae^{-x}！严格分开求解 y₁* 与 y₂* 并分别验证 L[y₁*] = f₁, L[y₂*] = f₂ 再相加即可。",
+          "check": {
+            "prompt": "解方程 y'' + 4y = 5e^{-x} + 4 sin 2x 时，关于两项各自特解 y₁* 与 y₂* 的正确设定是？",
+            "choices": [
+              "两项都没有 ±2i 或都需共用一个共振乘子 x，故设 y* = x(A e^{-x} + B cos 2x + C sin 2x)",
+              "只需把 4 sin 2x 设为 y₂* = B x sin 2x，不必包含 cos 2x",
+              "应按叠加原理拆开独立设：因 -1 ≠ ±2i 取 y₁* = A e^{-x}（s₁ = 0）；因 ±2i 为单根取 y₂* = x(B cos 2x + C sin 2x)（s₂ = 1）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "叠加原理要求每个子驱动项单独检验特征根重数 s_k；对非共振项 e^{-x} 多乘 x 反倒引入无法消除的冗余项。",
+              "(D² + 4)(x sin 2x) = 4 cos 2x，与右端 4 sin 2x 相位差 90°，正弦外力恰产生 x cos 2x 项。",
+              "对！5e^{-x}（s₁ = 0）与 4 sin 2x（s₂ = 1）各自匹配自身重数，求得之和即为完整特解。"
+            ],
+            "prerequisite": "叠加原理下各驱动子项的独立共振重数判定"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-9-2",
+          "goal": "核对多特解叠加后在初值点 x = 0 的导数总贡献",
+          "formula": "\\begin{gathered}y=Y+y_{1}^{*}+y_{2}^{*}\\\\y(0)=Y(0)+y_{1}^{*}(0)\\\\+y_{2}^{*}(0)\\\\y'(0)=Y'(0)\\\\+y_{1}^{*\\prime}(0)+y_{2}^{*\\prime}(0)\\end{gathered}",
+          "plain": "做初值题时，叠加原理同样管着 y(0) 和 y'(0)：每一个特解子项在 0 处的函数值和一阶导都要加总放进初值方程！",
+          "detail": "例如当 y* = K sin x + A x cos 3x 时，在 x = 0 处 y*(0) = 0 看似没影响，但在求一阶导 (K sin x + A x cos 3x)'|_{0} = K + A 时，非共振正弦项和共振余弦乘 x 项都会向 y'(0) 贡献常数斜率！",
+          "check": {
+            "prompt": "若某方程总通解为 y = C₁cos 3x + C₂sin 3x + K sin x + A x cos 3x，则在列初值方程 y(0) 与 y'(0) 时正确的是？",
+            "choices": [
+              "y(0) = C₁ 且 y'(0) = 3C₂ + K + A（两特解在 x = 0 为零，但在 0 处一阶导分别为 K 和 A）",
+              "y(0) = C₁ + K 且 y'(0) = 3C₂ + A",
+              "因为 y₁*(0) = y₂*(0) = 0，故 y'(0) = 3C₂"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！sin 0 = 0 使 y*(0) = 0，但 (K sin x)'|_{0} = K 与 (A x cos 3x)'|_{0} = A 必须一并加进 y'(0)。",
+              "在 x = 0 处 sin 0 = 0，故 K sin 0 = 0，K 应进入导数方程而非函数值方程。",
+              "x = 0 处值为 0 不代表导数为 0，两特解一阶导皆非零。"
+            ],
+            "prerequisite": "叠加多特解对初值函数与一阶导数的耦合"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-9-3",
+          "goal": "求解同构混杂“非共振与共振双三角驱动”初值问题",
+          "formula": "\\begin{gathered}y''+9y\\\\=32\\sin x-18\\sin 3x\\\\y(0)=0,\\;y'(0)=19\\\\y\\Bigl(\\frac{\\pi}{6}\\Bigr)=?\\end{gathered}",
+          "plain": "把 32 sin x（非共振，s₁ = 0）和 -18 sin 3x（单虚根共振，s₂ = 1）拆开单独求解后相加，别忘两特解在 0 处导数都要算进 y'(0)！",
+          "detail": "检查两项特征对照：32 sin x 对应 ±i ≠ ±3i 直接设 sin x 项；-18 sin 3x 命中 ±3i 须乘 x 并记 (D² + 9)(A x cos 3x) = -6A sin 3x 算对正符号；再将两个特解各自一阶导在 x = 0 处的值加进 y'(0) = 3C₂ + ... = 19 定出 C₂。",
+          "transfer": {
+            "prompt": "求常系数非齐次线性微分方程 y'' + 9y = 32 sin x - 18 sin 3x 在 (-∞, +∞) 上满足初值 y(0) = 0, y'(0) = 19 的特解，并计算 y(π/6) 的值。",
+            "promptFormula": "\\begin{gathered}y''+9y\\\\=32\\sin x-18\\sin 3x\\\\y(0)=0,\\;y'(0)=19\\\\y\\Bigl(\\frac{\\pi}{6}\\Bigr)=?\\end{gathered}",
+            "answer": 6,
+            "signFeedback": "请检查三处符号与系数：一是两驱动项共振重数不同（仅 sin 3x 项乘 x）；二是算共振特解系数时留心 (D² + 9)(x cos 3x) = -6 sin 3x 前的负号与右端 -18 负负得正；三是算 y'(0) 时两特解项导数均贡献正斜率。",
+            "remediation": "按叠加原理分别解 y'' + 9y = 32 sin x（不乘 x）与 y'' + 9y = -18 sin 3x（乘 x），合并齐次通解 C₁cos 3x + C₂sin 3x；代入 y(0) = 0 与 y'(0) = 19 解出 C₁, C₂ 后代回 x = π/6。",
+            "solution": "\\begin{gathered}8K=32\\implies y_{1}^{*}=4\\sin x\\\\-6A=-18\\implies A=3\\\\y_{2}^{*}=3x\\cos 3x\\\\y=C_{1}\\cos 3x+C_{2}\\sin 3x\\\\+4\\sin x+3x\\cos 3x\\\\y(0)=C_{1}=0\\\\y'(0)=3C_{2}+4+3=19\\\\\\implies C_{2}=4\\\\y(\\pi/6)=4\\cdot 1+4\\cdot\\frac{1}{2}+0=6\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-1-10",
@@ -24142,7 +24330,101 @@
       "通解为 y=C₁e^(2x)+C₂e^(−2x)−2−cos 2x。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-cos",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "先用二倍角降幂公式将 16 cos²x 化为线性三角标准形",
+        "text": "待定系数法仅适用于 P(x)e^{λx}cos(ωx) 或正弦的线性组合，不能直接设 cos²x。用恒等式 2 cos²x = 1 + cos 2x 将右端化为 8 + 8 cos 2x（方程在 (-∞, +∞) 连续）。",
+        "formula": "\\begin{gathered}16\\cos^{2}x=8(1+\\cos 2x)\\\\=8+8\\cos 2x\\end{gathered}"
+      },
+      {
+        "change": "求实特征根 ±2，确认 8（λ = 0）与 8 cos 2x（±2i）均不共振",
+        "text": "特征方程 r² - 4 = 0 有两互异实根 r₁,₂ = ±2，齐次通解 Y = C₁e^{2x} + C₂e^{-2x}。右端两项分别对应实数 0 与纯虚数 ±2i，均不是实特征根 ±2（s₁ = s₂ = 0），切勿混淆 ±2 与 ±2i。",
+        "formula": "\\begin{gathered}r=\\pm 2\\in\\mathbb{R}\\\\0\\neq\\pm 2,\\;\\pm 2i\\neq\\pm 2\\\\y^{*}=A+B\\cos 2x+C\\sin 2x\\end{gathered}"
+      },
+      {
+        "change": "按通用模板代入求解 y* = -2 - cos 2x 并叠加",
+        "text": "代入 y*'' - 4y* = -4A - 8B cos 2x - 8C sin 2x = 8 + 8 cos 2x，得 A = -2, B = -1, C = 0，故通解为 y = C₁e^{2x} + C₂e^{-2x} - 2 - cos 2x。",
+        "formula": "\\begin{gathered}-4A=8\\implies A=-2\\\\-8B=8\\implies B=-1,\\;C=0\\\\y=C_{1}e^{2x}+C_{2}e^{-2x}\\\\-2-\\cos 2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握当右端含三角高次幂（cos²x, sin²x）时先降幂化为标准线性激励再求特解的方法，并辨别实特征根 ±2 与纯虚频率 ±2i 互不共振。（注：当前公式卡未单独收录三角降幂恒等式）",
+      "prerequisites": [
+        "三角二倍角降幂公式 cos²x = (1 + cos 2x)/2",
+        "复数特征对照（区分实根 ±ω 与纯虚根 ±ωi）"
+      ],
+      "strategy": "本题是在全实轴 (-∞, +∞) 连续的“先预处理后待定”典型题。初学常在原式直接套特解（比如设 A cos²x 或把特征根 ±2 误当成 ±2i 给 cos 2x 乘 x）。其实只需两步：第一，用倍角降幂 16 cos²x = 8 + 8 cos 2x 化成常数 8（λ = 0）加余弦 8 cos 2x（λ + iω = ±2i）；第二，检查特征根 ±2 既不等于 0 也不等于 ±2i，因此按通用模板设 y* = A + B cos 2x + C sin 2x 一次求得 -2 - cos 2x（无一阶导项 y' 时比较系数令 C = 0）。",
+      "solution": "\\begin{gathered}16\\cos^{2}x=8+8\\cos 2x\\\\r=\\pm 2\\;(s_{1}=s_{2}=0)\\\\-4A=8\\implies A=-2\\\\-8B=8\\implies B=-1\\\\y=C_{1}e^{2x}+C_{2}e^{-2x}\\\\-2-\\cos 2x\\end{gathered}",
+      "solutionExplanation": "方程常系数在全实轴 (-∞, +∞) 连续。待定系数法针对 P_m(x)e^{λx}cos(ωx) 与正弦的线性组合设计，故须先利用二倍角降幂公式将右端线性化：16 cos²x = 8(1 + cos 2x) = 8 + 8 cos 2x。特征方程 r² - 4 = 0 解得两互异单实根 r₁ = 2, r₂ = -2，齐次通解 Y = C₁e^{2x} + C₂e^{-2x}。按叠加原理分判两组激励：\n1) 常数项 8 对应 λ = 0 ≠ ±2（s₁ = 0）；\n2) 余弦项 8 cos 2x 对应纯虚特征数 ±2i ≠ ±2（s₂ = 0；实根与虚根绝不会共振）。\n在通用待定模板下设 y* = A + B cos 2x + C sin 2x，求二阶导得 y*'' = -4B cos 2x - 4C sin 2x，代入左端 y*'' - 4y* = -4A - 8B cos 2x - 8C sin 2x = 8 + 8 cos 2x。比较系数解出 A = -2, B = -1, C = 0，即 y* = -2 - cos 2x。叠加即得 ℝ 上通解 y = C₁e^{2x} + C₂e^{-2x} - 2 - cos 2x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-1-10-1",
+          "goal": "说明为何先用降幂化简 cos²x 且 ±2 与 ±2i 互不共振",
+          "formula": "\\begin{gathered}\\cos^{2}x=\\frac{1+\\cos 2x}{2}\\\\\\sin^{2}x=\\frac{1-\\cos 2x}{2}\\\\\\pm 2\\in\\mathbb{R},\\;\\pm 2i\\notin\\mathbb{R}\\end{gathered}",
+          "plain": "看到 cos²x 既不要急着设 A cos²x，也别在 y'' - 4y 里因为看见“2”就当共振！降幂出来的 ±2i 在虚轴，特征根 ±2 在实轴，井水不犯河水！",
+          "detail": "(cos²x)'' = -2 cos 2x = 2 - 4 cos²x 会生成常数项而不能单独封闭成 cos²x 的倍数（须连同常数一起设才封闭），先用降幂公式可将 16 cos²x 化为标准的 8 + 8 cos 2x 并直接套用待定系数模板；同时务必把实特征根 ±2 与纯虚频率 ±2i（仅当特征方程是 r² + 4 = 0 时才共振！）区分开。",
+          "check": {
+            "prompt": "对于微分方程 y'' - 4y = 16 cos²x，下列预处理与共振判定完全正确的是？",
+            "choices": [
+              "直接设特解 y* = A cos²x 即可，因为方程只含二阶导数 y''",
+              "可先降幂为 8 + 8 cos 2x；因特征根 ±2 既非 0 也非纯虚数 ±2i，故常数与 cos 2x 两项均不共振（s = 0）",
+              "化出 8 cos 2x 后因特征根含数字 2（±2）而产生共振，须设 B x cos 2x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "(cos²x)'' = -2 cos 2x = 2 - 4 cos²x 会凭空冒出常数项，若只设 A cos²x 会丢掉常数特解 -2。",
+              "对！降幂得到线性激励 8 + 8 cos 2x 后，特征值 0 与 ±2i 均不在实特征根集合 {2, -2} 内，直接按非共振模板求解。",
+              "cos 2x 对应的复特征参数是 ±2i（虚部为 2），只有 r² + 4 = 0 才共振；这里 r² - 4 = 0 根在实轴 ±2。"
+            ],
+            "prerequisite": "三角降幂线性化及实虚特征根对照"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-10-2",
+          "goal": "看清降幂后常数特解 K 与余弦特解 B cos 2x 在 x = 0 处同时进入 y(0)",
+          "formula": "\\begin{gathered}y=Y+K+B\\cos 2x\\\\y(0)=Y(0)+K+B\\\\y'(0)=Y'(0)+0\\end{gathered}",
+          "plain": "算初值时别只盯着常数特解 K！降幂带出的纯余弦特解 B cos 2x 在 x = 0 等于 B ≠ 0（正号 1！），两个特解要一起算进 y(0)，而在 y'(0) 却双双归零！",
+          "detail": "检查 y* = K + B cos 2x：在 x = 0 处 y*(0) = K + B（余弦项必须计入 y(0)！）；而求导得 (y*)' = -2B sin 2x 在 x = 0 处恰等于 0，反倒完全不进入 y'(0) 方程。",
+          "check": {
+            "prompt": "对于通解 y = C₁cos x + C₂sin x + K + B cos 2x，在代入 x = 0 的初值 y(0) 与 y'(0) 时，特解 K + B cos 2x 的正确贡献是？",
+            "choices": [
+              "在 y(0) 只贡献 +K，而 y'(0) 贡献 -2B",
+              "在 y(0) 贡献 +K，同时在 y'(0) 贡献 +B",
+              "在 y(0) 同时贡献 +K + B，而在 y'(0) 处因常数和 cos 2x 的导数在 0 均为零而贡献 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "cos(2·0) = 1 必进 y(0)，而 (-2B sin(2·0)) = 0 不会进 y'(0)。",
+              "混淆了 (B cos 2x)(0) = B 与 (B cos 2x)'(0) = 0。",
+              "对！余弦函数值在 x = 0 为 1 而一阶导为 0，故两特解均加进 y(0) 且对 y'(0) 零贡献。"
+            ],
+            "prerequisite": "常数加余弦特解在 x = 0 处的初值分配"
+          }
+        },
+        {
+          "id": "jc935-7-8-1-10-3",
+          "goal": "迁移 sin²x 降幂预处理、非共振叠加特解与初值定常数求解",
+          "formula": "\\begin{gathered}y''+y=12\\sin^{2}x\\\\y(0)=11,\\;y'(0)=5\\\\y\\Bigl(\\frac{\\pi}{2}\\Bigr)+y(\\pi)=?\\end{gathered}",
+          "plain": "先用 2 sin²x = 1 - cos 2x（留心中间是减号！）降幂化为常数加余弦，检查特征根 ±i 是否撞上 0 或 ±2i，再用初值定系数！",
+          "detail": "留心两处符号：一是 sin²x = (1 - cos 2x)/2 含减号，且 D² + 1 作用在 cos 2x 上乘出 -4 + 1 = -3（又带一个负号！）；二是 y*(0) 同时含有常数特解和余弦特解振幅之和。",
+          "transfer": {
+            "prompt": "先将右端线性化，求常系数非齐次线性微分方程 y'' + y = 12 sin²x 在 (-∞, +∞) 上满足初值 y(0) = 11, y'(0) = 5 的特解，并计算 y(π/2) + y(π) 的值。",
+            "promptFormula": "\\begin{gathered}y''+y=12\\sin^{2}x\\\\y(0)=11,\\;y'(0)=5\\\\y\\Bigl(\\frac{\\pi}{2}\\Bigr)+y(\\pi)=?\\end{gathered}",
+            "answer": 14,
+            "signFeedback": "请检查三处符号细节：一是降幂恒等式 sin²x = (1 - cos 2x)/2 带负号，且代入 y'' + y 对 cos 2x 产生负系数 -3；二是代入 y(0) 时须一并扣除常数特解和 cos 2x 特解之和；三是在 x = π/2 与 x = π 处注意 cos 2x 分别取 -1 与 +1。",
+            "remediation": "先用 sin²x = (1 - cos 2x)/2 把右端改写为 6 - 6 cos 2x；确认 ±i 与 0, ±2i 均不重合后分别求出常数特解与余弦特解，再叠加 C₁cos x + C₂sin x 并代入 y(0), y'(0) 定常数后计算函数值和。",
+            "solution": "\\begin{gathered}12\\sin^{2}x=6-6\\cos 2x\\\\r=\\pm i\\;(s=0)\\\\y_{1}^{*}=6\\\\-3B=-6\\implies B=2\\\\y=C_{1}\\cos x+C_{2}\\sin x\\\\+6+2\\cos 2x\\\\y(0)=C_{1}+8=11\\\\\\implies C_{1}=3,\\;C_{2}=5\\\\y(\\pi/2)=5+6-2=9\\\\y(\\pi)=-3+6+2=5\\\\y(\\pi/2)+y(\\pi)=14\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-2-1",
@@ -24168,7 +24450,101 @@
       "代入 x=π 得 −C₁−1=2 与 −C₂=1，解得 C₁=−3，C₂=−1，特解 y=−3cos x−sin x−cos 2x。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-cos",
+      "diff-sin"
+    ],
+    "guidedHints": [
+      {
+        "change": "把非齐次项移至等号右端得 y'' + y = 3 cos 2x（别错看符号）",
+        "text": "方程常系数在 (-∞, +∞) 连续。先把左端 -3 cos 2x 移到右边改写为 y'' + y = 3 cos 2x；特征方程 r² + 1 = 0 给出纯虚根 ±i，齐次通解 Y = C₁cos x + C₂sin x。",
+        "formula": "\\begin{gathered}y''+y=3\\cos 2x\\\\r=\\pm i\\neq\\pm 2i\\\\Y=C_{1}\\cos x+C_{2}\\sin x\\end{gathered}"
+      },
+      {
+        "change": "求非共振余弦特解 y* = -cos 2x（通用模板 B cos 2x + C sin 2x 中 C = 0）",
+        "text": "因 ±2i 非特征根（s = 0），设 y* = B cos 2x + C sin 2x，代入 y*'' + y* = -3B cos 2x - 3C sin 2x = 3 cos 2x 得 B = -1, C = 0，故 y* = -cos 2x。",
+        "formula": "\\begin{gathered}-3B=3,\\;-3C=0\\\\y^{*}=-\\cos 2x\\\\y=C_{1}\\cos x+C_{2}\\sin x\\\\-\\cos 2x\\end{gathered}"
+      },
+      {
+        "change": "谨慎在非零点 x = π 代入通解及其一阶导 y' 定出 C₁, C₂",
+        "text": "求导 y' = -C₁sin x + C₂cos x + 2 sin 2x。令 x = π（留心 cos π = -1, cos 2π = +1！）得 -C₁ - 1 = 2 ⇒ C₁ = -3 与 -C₂ = 1 ⇒ C₂ = -1，即 y = -3 cos x - sin x - cos 2x。",
+        "formula": "\\begin{gathered}y(\\pi)=-C_{1}-1=2\\\\\\implies C_{1}=-3\\\\y'(\\pi)=-C_{2}=1\\\\\\implies C_{2}=-1\\\\y=-3\\cos x-\\sin x-\\cos 2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握非齐次项位于等号左端时的移项规范化，以及在非零初值点 x = π（而非 x = 0）处正确代入单倍角与二倍角三角取值求解定解常数的技巧。",
+      "prerequisites": [
+        "非齐次方程标准型（将已知强迫项移至右端）",
+        "任意非零初值点 x₀ = π 处的三角函数值与导数符号"
+      ],
+      "strategy": "本题在 (-∞, +∞) 连续，隐藏着两个经典考场陷阱：一是强迫项 -3 cos 2x 写在等号左边，必须先移项成 y'' + y = +3 cos 2x 再对系数；二是初值条件不在惯常的 x = 0 而设在 x = π！在 x = π 处，cos π = -1 使 C₁ 前带负号、cos 2π = +1 使特解 -cos 2π 依然取 -1（而非 +1！），而导数中 cos π = -1 也让 C₂ 前带负号。",
+      "solution": "\\begin{gathered}y''+y=3\\cos 2x\\\\y^{*}=-\\cos 2x\\\\y(\\pi)=-C_{1}-1=2\\\\\\implies C_{1}=-3\\\\y'(\\pi)=-C_{2}=1\\\\\\implies C_{2}=-1\\\\y=-3\\cos x-\\sin x-\\cos 2x\\end{gathered}",
+      "solutionExplanation": "方程系数在 (-∞, +∞) 连续。首先将已知强迫项移至右端改写为标准非齐次方程 y'' + y = 3 cos 2x。对应齐次方程特征方程 r² + 1 = 0 有纯虚根 r₁,₂ = ±i，齐次通解 Y = C₁cos x + C₂sin x。右端 3 cos 2x 对应纯虚特征数 ±2i ≠ ±i（非共振，s = 0）。按通用模板设 y* = B cos 2x + C sin 2x，代入得 (-4 + 1)(B cos 2x + C sin 2x) = 3 cos 2x ⇒ -3B = 3, -3C = 0 ⇒ y* = -cos 2x。于是通解 y = C₁cos x + C₂sin x - cos 2x，求导得 y' = -C₁sin x + C₂cos x + 2 sin 2x。代入 x = π 的初值（注意到 cos π = -1, sin π = 0, cos 2π = +1, sin 2π = 0）：\n  y(π) = C₁(-1) + C₂·0 - 1 = -C₁ - 1 = 2 ⇒ C₁ = -3；\n  y'(π) = -C₁·0 + C₂(-1) + 2·0 = -C₂ = 1 ⇒ C₂ = -1。\n故 ℝ 上唯一特解为 y = -3 cos x - sin x - cos 2x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-2-1-1",
+          "goal": "严格检查非零初值点 x = π 处 cos π = -1 与 cos(kπ) = (-1)^k 的符号差异",
+          "formula": "\\begin{gathered}\\cos\\pi=-1,\\;\\sin\\pi=0\\\\\\cos 2\\pi=+1\\\\\\cos 3\\pi=-1\\end{gathered}",
+          "plain": "一不留神就顺手按 x = 0 把 cos π 当成 +1！在 x = π 时，奇倍角（π, 3π）的余弦是 -1，偶倍角（2π）的余弦是 +1，齐次系数全部翻号！",
+          "detail": "比较 x = 0 与 x = π：在 x = 0 处所有 cos(kx) 都等于 +1；而在 x = π 处，cos π = -1 使 C₁cos x 取 -C₁、y' 中的 C₂cos x 取 -C₂，同时若特解含 cos(kx) 则依 k 奇偶取值 (-1)^k，代入前先各自写出具体数值最保险。",
+          "check": {
+            "prompt": "对于通解 y = C₁cos x + C₂sin x - cos 2x，将其及其导数 y' = -C₁sin x + C₂cos x + 2 sin 2x 代入初值条件 x = π（而非 x = 0）时，左端表达式分别是？",
+            "choices": [
+              "y(π) = -C₁ - 1 且 y'(π) = -C₂（因为 cos π = -1 且 cos 2π = +1）",
+              "y(π) = C₁ - 1 且 y'(π) = C₂",
+              "y(π) = -C₁ + 1 且 y'(π) = C₂ + 2"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！C₁cos π = -C₁、-cos 2π = -1、C₂cos π = -C₂ 且 sin π = sin 2π = 0。",
+              "把 cos π = -1 错算成了 cos 0 = +1。",
+              "错误地把 cos 2π 当作 -1，且把 sin 2π 当作 1。"
+            ],
+            "prerequisite": "x = π 初值点处单双倍角正余弦符号"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-1-2",
+          "goal": "规避强迫项放在方程左边时忘移项反号的低级失误",
+          "formula": "\\begin{gathered}y''+y+F(x)=0\\\\\\iff y''+y=-F(x)\\end{gathered}",
+          "plain": "强迫项要是赖在等号左边，第一件事就是把它一脚踢到等号右边并翻一次符号——先正形，再待定系数！",
+          "detail": "原题写的是 y'' + y - 3 cos 2x = 0（强迫项为 +3 cos 2x）；若题目写成 y'' + y + K cos(nx) = 0，移项后右端则是 -K cos(nx)，切不可看都不看直接照抄 +K 做待定系数！",
+          "check": {
+            "prompt": "求解形如 y'' + y + 8 cos 3x = 0 的方程时，关于求非齐次特解 y* 的第一步操作正确的是？",
+            "choices": [
+              "直接将 +8 cos 3x 当作右端驱动项，令 (-9 + 1)A = +8",
+              "特征根应先解 r² + r + 8 = 0 确定指数部分",
+              "先移项写成标准非齐次式 y'' + y = -8 cos 3x，再令 (-9 + 1)A = -8 求特解符号"
+            ],
+            "correct": 2,
+            "feedback": [
+              "忽略移项变号会导致特解系数差一个负号。",
+              "原方程缺 y' 且系数是常数函数 y 项的系数 1，8 cos 3x 是不含 y 的已知外力项，不进入特征方程。",
+              "对！已知强迫函数必须移至右端变号为 -8 cos 3x，再结合 (cos 3x)'' + cos 3x = -8 cos 3x 定正号特解。"
+            ],
+            "prerequisite": "非齐次强迫项移项标准型变换"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-1-3",
+          "goal": "求解左端含强迫项且初值设于 x = π 的同类受迫简谐问题",
+          "formula": "\\begin{gathered}y''+y+8\\cos 3x=0\\\\y(\\pi)=-5,\\;y'(\\pi)=-8\\\\y(0)+y\\Bigl(\\frac{\\pi}{2}\\Bigr)=?\\end{gathered}",
+          "plain": "先把 +8 cos 3x 移到右边变 -8 cos 3x 算特解，再到 x = π 处注意 cos π = -1, cos 3π = -1 定出 C₁, C₂！",
+          "detail": "在 x = π 处特解 cos 3π = -1（与 x = 0 处的 +1 恰相反！），且 C₁cos π = -C₁、C₂cos π = -C₂；定出通解后再算 x = 0 与 x = π/2 两点的和（留心 cos(3π/2) = 0！）。",
+          "transfer": {
+            "prompt": "求微分方程 y'' + y + 8 cos 3x = 0 在 (-∞, +∞) 上满足初值 y(π) = -5, y'(π) = -8 的特解，并计算 y(0) + y(π/2) 的值。",
+            "promptFormula": "\\begin{gathered}y''+y+8\\cos 3x=0\\\\y(\\pi)=-5,\\;y'(\\pi)=-8\\\\y(0)+y\\Bigl(\\frac{\\pi}{2}\\Bigr)=?\\end{gathered}",
+            "answer": 13,
+            "signFeedback": "请检查三处符号：一是先把左端 +8 cos 3x 移至右端变负号；二是在初值点 x = π 处 cos π = -1 与 cos 3π = -1 均取负号（包括 y'(π) 中的 C₂cos π = -C₂）；三是在 x = 0 处算回 cos 0 = +1 勿遗漏特解贡献。",
+            "remediation": "移项写为 y'' + y = -8 cos 3x 后求出非共振特解，叠加 C₁cos x + C₂sin x 并求导；在 x = π 处准确代入三角函数值解出 C₁, C₂，再计算 y(0) + y(π/2)。",
+            "solution": "\\begin{gathered}y''+y=-8\\cos 3x\\\\(-9+1)A=-8\\\\\\implies y^{*}=\\cos 3x\\\\y(\\pi)=-C_{1}-1=-5\\\\\\implies C_{1}=4\\\\y'(\\pi)=-C_{2}=-8\\\\\\implies C_{2}=8\\\\y=4\\cos x+8\\sin x+\\cos 3x\\\\y(0)=4+1=5\\\\y(\\pi/2)=8\\\\y(0)+y(\\pi/2)=13\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-2-2",
@@ -24194,7 +24570,101 @@
       "代入 x=0 得 C₁+C₂+2=5 与 C₁+4C₂=6，解得 C₁=2，C₂=1，故 y=2eˣ+e^(4x)+2。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-exp",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征单正根 r₁ = 1, r₂ = 4 并确认 λ = 0 非共振（s = 0）",
+        "text": "方程常系数在 (-∞, +∞) 连续。特征方程 r² - 5r + 4 = (r - 1)(r - 4) = 0 给出互异正实根 1 与 4；右端常数 8 对应 λ = 0 ∉ {1, 4}，无需乘 x。",
+        "formula": "\\begin{gathered}(r-1)(r-4)=0\\\\r_{1}=1,\\;r_{2}=4\\\\Y=C_{1}e^{x}+C_{2}e^{4x}\\end{gathered}"
+      },
+      {
+        "change": "直接求常特解 y* = 2 并叠加齐次通解",
+        "text": "设常特解 y* = A（y*' = y*'' = 0），代入方程得 4A = 8 ⇒ y* = 2，于是 ℝ 上通解为 y = C₁e^x + C₂e^{4x} + 2。",
+        "formula": "\\begin{gathered}4A=8\\implies y^{*}=2\\\\y=C_{1}e^{x}+C_{2}e^{4x}+2\\end{gathered}"
+      },
+      {
+        "change": "将 y* = 2 计入 y(0) 后联立解 C₁, C₂",
+        "text": "求导 y' = C₁e^x + 4C₂e^{4x}。代入 x = 0 得 C₁ + C₂ + 2 = 5（先扣除常特解 2 得 C₁ + C₂ = 3！）与 C₁ + 4C₂ = 6，相减得 3C₂ = 3 ⇒ C₂ = 1, C₁ = 2。",
+        "formula": "\\begin{gathered}C_{1}+C_{2}+2=5\\\\\\implies C_{1}+C_{2}=3\\\\C_{1}+4C_{2}=6\\\\\\implies C_{2}=1,\\;C_{1}=2\\\\y=2e^{x}+e^{4x}+2\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "熟练处理非零常数项特征方程下的纯常数激励初值问题：直接从平衡方程 qy* = K 得常特解，并牢记常特解仅进入 y(0) 而对 y'(0) 贡献为零。",
+      "prerequisites": [
+        "非零常数项方程稳态平衡常特解 y* = K/q",
+        "非齐次通解代初值（先减特解再用齐次初始斜率求解）"
+      ],
+      "strategy": "本题是在 (-∞, +∞) 连续的最简常数右端初值模型。因为方程含有非零 y 项（+4y），λ = 0 不是特征根，直接令导数全为 0 就得出“稳态常数特解” y* = 8/4 = 2。初学者最常见的错误有两个：一是用 C₁ + C₂ = 5 直接去解初值，忘了把 +2 放进 y(0)；二是相反地错把 +2 也减进了 y'(0)。牢记常数的导数是 0，所以 y* = 2 只改写 y(0) 方程！",
+      "solution": "\\begin{gathered}r_{1}=1,\\;r_{2}=4\\\\4A=8\\implies y^{*}=2\\\\C_{1}+C_{2}=3\\\\C_{1}+4C_{2}=6\\\\y=2e^{x}+e^{4x}+2\\end{gathered}",
+      "solutionExplanation": "方程系数在全实轴 (-∞, +∞) 连续。特征方程 r² - 5r + 4 = (r - 1)(r - 4) = 0（Δ = 9 > 0）有两互异单正实根 r₁ = 1, r₂ = 4，故齐次通解 Y = C₁e^x + C₂e^{4x}。因常数项系数 4 ≠ 0，λ = 0 非特征根（s = 0），故右端常数 8 对应常特解 y* = A（(y*)' = (y*)'' = 0），代入原方程得 4A = 8 ⇒ y* = 2。由叠加原理，通解为 y = C₁e^x + C₂e^{4x} + 2，求导得 y' = C₁e^x + 4C₂e^{4x}。代入初值 x = 0：y(0) = C₁ + C₂ + 2 = 5 ⇒ C₁ + C₂ = 3；y'(0) = C₁ + 4C₂ = 6（常特解导数为零）。两式相减得 3C₂ = 3 ⇒ C₂ = 1, C₁ = 2。于是 ℝ 上唯一特解为 y = 2e^x + e^{4x} + 2。",
+      "steps": [
+        {
+          "id": "jc935-7-8-2-2-1",
+          "goal": "区分常特解 K 对 y(0) 与 y'(0) 的不对称影响（先扣函数值，不扣导数）",
+          "formula": "\\begin{gathered}y=C_{1}e^{r_{1}x}+C_{2}e^{r_{2}x}+K\\\\y(0)-K=C_{1}+C_{2}\\\\y'(0)-0=r_{1}C_{1}+r_{2}C_{2}\\end{gathered}",
+          "plain": "叠加了一个常特解 +K，在 x = 0 处相当于把整体高度垫高了 K（必须从 y(0) 里先减去 K），但切线斜率丝毫不变（y'(0) 一点都不用减）！",
+          "detail": "很多学生习惯在非齐次初值方程里漏加特解值 K（直接写 C₁ + C₂ = y(0)），或是加错在 y'(0) 里（写成 r₁C₁ + r₂C₂ + K = y'(0)）。记住几何图像：平移常数 +K 只上下搬移图像，斜率全由指数齐次项提供。",
+          "check": {
+            "prompt": "对于含常数特解 K = 8/4 = 2 的通解 y = C₁e^x + C₂e^{4x} + 2 与初值 y(0) = 5, y'(0) = 6，正确的待定系数方程组是？",
+            "choices": [
+              "C₁ + C₂ = 5 且 C₁ + 4C₂ = 6（特解对两组初值均无影响）",
+              "C₁ + C₂ + 2 = 5 且 C₁ + 4C₂ = 6（常数特解进入 y(0) 而其导数为 0 不进入 y'(0)）",
+              "C₁ + C₂ + 2 = 5 且 C₁ + 4C₂ + 2 = 6"
+            ],
+            "correct": 1,
+            "feedback": [
+              "忽略了 y*(0) = 2 对函数值 y(0) 的直接贡献，错算 C₁ + C₂ = 5。",
+              "对！先令 y(0) = C₁ + C₂ + 2 = 5 得 C₁ + C₂ = 3，而常数导数为零使 y'(0) = C₁ + 4C₂ = 6。",
+              "常数函数 y* ≡ 2 的一阶导数恒为零，不应把 2 加到 y'(0) 中。"
+            ],
+            "prerequisite": "常特解仅偏移函数初值不偏移导数初值"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-2-2",
+          "goal": "借常数右端方程揭示为何求解全特解不能先拿初值定 Y 再叠加 y*",
+          "formula": "\\begin{gathered}Y(0)\\neq y(0)\\\\(Y+y^{*})(0)=y(0)\\end{gathered}",
+          "plain": "千万不能先拿 y(0), y'(0) 去定齐次通解再后面加上特解 +2——特解一加上去，x = 0 处的初始值立刻多出 +2 破坏初值！必须先叠加总通解，再一起代初值！",
+          "detail": "这是因为微分方程定解要求的是总函数 y = Y + y* 同时满足 y(0) = y₀, y'(0) = v₀；除非恰好特解满足齐次初值 y*(0) = (y*)'(0) = 0（如 7-8-1-6 二重共振），否则一律先合成总通解 Y + y* 再联立定常数。",
+          "check": {
+            "prompt": "为什么在求非齐次初值问题（如 y'' - 4y' + 3y = 12, y(0) = 9, y'(0) = 11）时，不能先用初值定出齐次解系数再叠加常特解 y* = 4？",
+            "choices": [
+              "如果先令 Y(0) = 9 再加上常特解 y* = 4，总和 (Y + y*)(0) 将变成 13 ≠ 9，破坏了给定初值条件",
+              "因为常特解 y* = 4 的二阶导数不等于零",
+              "因为叠加原理只适用于求通解，不能用于求满足初值的特解"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！初值条件约束的是总解 y = Y + y*，因此必须先写出完全通解 Y + y* 再代入 x = 0（或等价地令 Y 满足扣减特解后的修正初值 y(0) - y*(0)）。",
+              "(4)'' = 0；出错原因完全在于错用了定解顺序破坏初值。",
+              "非齐次通解叠加结构完全支持解初值问题，只要在“先加 y*”之后再去代初值即可。"
+            ],
+            "prerequisite": "先叠加通解后代初值的线性定解顺序"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-2-3",
+          "goal": "迁移常数非齐次初值定解与自然对数点指数求值",
+          "formula": "\\begin{gathered}y''-4y'+3y=12\\\\y(0)=9,\\;y'(0)=11\\\\y(\\ln 2)=?\\end{gathered}",
+          "plain": "用特征方程算出两正根并得常特解，先写进总通解里再去解 y(0), y'(0)（只从 y(0) 减常特解！），最后代入 e^{r ln 2} = 2^r 求值！",
+          "detail": "分解 (r - 1)(r - 3) = 0 后由 3A = 12 定常特解 A；切记先把 A 加进通解再写 y(0) = C₁ + C₂ + A = 9，而 y'(0) = C₁ + 3C₂ = 11（不含 A）；算 y(ln 2) 时利用 e^{3 ln 2} = 2³ = 8。",
+          "transfer": {
+            "prompt": "求常系数非齐次线性微分方程 y'' - 4y' + 3y = 12 在 (-∞, +∞) 上满足初值 y(0) = 9, y'(0) = 11 的特解，并计算 y(ln 2) 的值。",
+            "promptFormula": "\\begin{gathered}y''-4y'+3y=12\\\\y(0)=9,\\;y'(0)=11\\\\y(\\ln 2)=?\\end{gathered}",
+            "answer": 32,
+            "signFeedback": "请检查两处常见失误：一是先求出常特解并与齐次通解叠加后再代入初值，其中常特解仅参与 y(0) 方程（须从 9 减去，不进入 y'(0)）；二是在 x = ln 2 处算 e^{r ln 2} = 2^r 时注意更高正根的立方幂。",
+            "remediation": "解特征方程 r² - 4r + 3 = 0 写出齐次通解，令常特解 y* = A 代入 3A = 12 求出 y*，合成完整通解 y = C₁e^x + C₂e^{3x} + A 后联立 y(0) = 9, y'(0) = 11 解出 C₁, C₂ 并计算 y(ln 2)。",
+            "solution": "\\begin{gathered}(r-1)(r-3)=0\\\\3A=12\\implies y^{*}=4\\\\C_{1}+C_{2}+4=9\\\\\\implies C_{1}+C_{2}=5\\\\C_{1}+3C_{2}=11\\\\\\implies C_{2}=3,\\;C_{1}=2\\\\y(\\ln 2)=2(2)+3(8)+4\\\\=32\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-2-3",
@@ -24220,7 +24690,101 @@
       "代入 x=0 得 C₁+C₂−1=2 与 C₁+6C₂−2=11，解得 C₁=1，C₂=2，特解 y=eˣ+2e^(6x)−e^(2x)。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-exp",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征单正根 r₁ = 1, r₂ = 6 并算特征多项式 P(2) = -4 < 0",
+        "text": "方程常系数在 (-∞, +∞) 连续。分解 r² - 7r + 6 = (r - 1)(r - 6) = 0 得两正实根 1 与 6；右端 4e^{2x} 对应 λ = 2 ∈ (1, 6)，非特征根（s = 0）且位于两根之间使 P(2) = -4 < 0。",
+        "formula": "\\begin{gathered}(r-1)(r-6)=0\\\\r_{1}=1,\\;r_{2}=6\\\\P(2)=4-14+6=-4<0\\end{gathered}"
+      },
+      {
+        "change": "求得带负号的非共振特解 y* = -e^{2x} 并合并通解",
+        "text": "设 y* = A e^{2x}，代入得 -4A = 4 ⇒ A = -1，即 y* = -e^{2x}；通解 y = C₁e^x + C₂e^{6x} - e^{2x}。",
+        "formula": "\\begin{gathered}-4A=4\\implies A=-1\\\\y=C_{1}e^{x}+C_{2}e^{6x}-e^{2x}\\end{gathered}"
+      },
+      {
+        "change": "在 x = 0 处同时计入 -e^{2x} 的值 (-1) 与导数 (-2) 解初值",
+        "text": "求导 y' = C₁e^x + 6C₂e^{6x} - 2e^{2x}。在 x = 0 得 C₁ + C₂ - 1 = 2（即 C₁ + C₂ = 3）与 C₁ + 6C₂ - 2 = 11（即 C₁ + 6C₂ = 13），解得 C₂ = 2, C₁ = 1。",
+        "formula": "\\begin{gathered}C_{1}+C_{2}=3\\\\C_{1}+6C_{2}=13\\\\C_{2}=2,\\;C_{1}=1\\\\y=e^{x}+2e^{6x}-e^{2x}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握非共振指数右端（尤其 λ 落在两特征实根之间导致 P(λ) < 0 时特解带负号）的完整初值求解流程，准确将 A e^{λx} 及其导数 λA 分别并入 y(0) 与 y'(0)。",
+      "prerequisites": [
+        "二次特征多项式符号判定（开口向上抛物线在两根之间为负）",
+        "指数特解 A e^{λx} 在 x = 0 处的双初值贡献（A 与 λA）"
+      ],
+      "strategy": "本题在 (-∞, +∞) 连续，重点盯防两个负号位置：其一，特征根是 1 和 6，右端指数 λ = 2 夹在两根中间，故特征值 P(2) = (2 - 1)(2 - 6) = -4 < 0（记住这能一秒心算并验出 A = -1 < 0！）；其二，把 y* = -e^{2x} 代回初值时，它既往 y(0) 里送了一个 -1，又往 y'(0) 里送了一个导数 (-1)·2 = -2，移项到右边分别变成 +1 和 +2。",
+      "solution": "\\begin{gathered}(r-1)(r-6)=0\\\\P(2)=-4\\implies A=-1\\\\C_{1}+C_{2}=3\\\\C_{1}+6C_{2}=13\\\\y=e^{x}+2e^{6x}-e^{2x}\\end{gathered}",
+      "solutionExplanation": "方程系数在 (-∞, +∞) 连续。特征方程 r² - 7r + 6 = (r - 1)(r - 6) = 0 给出互异单正实根 r₁ = 1, r₂ = 6，齐次通解 Y = C₁e^x + C₂e^{6x}。右端 4e^{2x} 对应实指数率 λ = 2，不等于 1 或 6（s = 0）。设特解 y* = A e^{2x}，代入得 P(2)A e^{2x} = 4e^{2x}，因 P(2) = (2 - 1)(2 - 6) = -4 ≠ 0，解得 A = -1，即 y* = -e^{2x}。于是通解为 y = C₁e^x + C₂e^{6x} - e^{2x}，求导得 y' = C₁e^x + 6C₂e^{6x} - 2e^{2x}。代入初值 x = 0：y(0) = C₁ + C₂ - 1 = 2 ⇒ C₁ + C₂ = 3；y'(0) = C₁ + 6C₂ - 2 = 11 ⇒ C₁ + 6C₂ = 13。两式相减得 5C₂ = 10 ⇒ C₂ = 2, C₁ = 1。故 ℝ 上唯一特解为 y = e^x + 2e^{6x} - e^{2x}。",
+      "steps": [
+        {
+          "id": "jc935-7-8-2-3-1",
+          "goal": "用因式分解 P(λ) = (λ - r₁)(λ - r₂) 一眼验算非共振特解分母与正负号",
+          "formula": "\\begin{gathered}P(\\lambda)=(\\lambda-r_{1})(\\lambda-r_{2})\\\\r_{1}<\\lambda<r_{2}\\\\\\implies P(\\lambda)<0\\end{gathered}",
+          "plain": "算特解系数 A = K / P(λ) 时不用重算一遍 r² + pr + q！直接把 λ 代进刚刚分解好的括号 (λ - r₁)(λ - r₂)，括号一正一负立即确认 P(λ) 是负数！",
+          "detail": "例如 P(r) = (r - 1)(r - 6)，当 λ = 2 ∈ (1, 6) 时，P(2) = (1)(-4) = -4 < 0！不仅比展开 2² - 14 + 6 快得多，还天然从一正一负看出 A 必带负号，彻底避免加减算错。",
+          "check": {
+            "prompt": "对于首一常系数方程 y'' + py' + qy = K e^{λx}（K > 0），已知特征方程分解为 (r - r₁)(r - r₂) = 0 且实根满足 r₁ < λ < r₂，关于非共振特解 y* = A e^{λx} 的判断正确的是？",
+            "choices": [
+              "只要方程首项系数为正，K > 0 必得 A > 0",
+              "因为 λ 既不是 r₁ 也不是 r₂，无需检查 P(λ) 的正负号",
+              "因 λ 夹在两实根之间，P(λ) = (λ - r₁)(λ - r₂) 一正一负严格小于 0，故必得负系数特解 A = K/P(λ) < 0"
+            ],
+            "correct": 2,
+            "feedback": [
+              "A 的分母是特征多项式在 λ 处的值 P(λ)，当 λ 落入两根区间 (r₁, r₂) 时开口向上的二次函数取负值！",
+              "P(λ) 的正负直接决定特解 A 的正负号，必须算准。",
+              "对！因式乘积 (λ - r₁)(λ - r₂) < 0 与 K > 0 相除必得 A < 0，用因式直接口算最快最稳。"
+            ],
+            "prerequisite": "分解特征因式直求 P(λ) 的符号与特解系数"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-3-2",
+          "goal": "严格计入非零指数特解 A e^{λx} 在 x = 0 对 y(0)（加 A）与 y'(0)（加 λA）的双重影响",
+          "formula": "\\begin{gathered}y^{*}=Ae^{\\lambda x}\\\\y^{*}(0)=A\\\\(y^{*})'(0)=\\lambda A\\\\C_{1}+C_{2}=y(0)-A\\\\r_{1}C_{1}+r_{2}C_{2}=y'(0)-\\lambda A\\end{gathered}",
+          "plain": "指数特解 A e^{λx} 跟常数不一样，它在 x = 0 一阶导数是 λA 不是零！求 C₁, C₂ 前别忘同时从 y(0) 扣 A、从 y'(0) 扣 λA！",
+          "detail": "特别是当 A < 0 且 λ > 0 时，y*(0) = A < 0 移项到方程右侧变成 +|A|，而 (y*)'(0) = λA < 0 移项到右侧变成 +|λA|；必须先完整写出 (Y + y*)' 再代 x = 0，切勿口算漏乘指数因子 λ。",
+          "check": {
+            "prompt": "设通解为 y = C₁e^{3x} + C₂e^{-x} + A e^{x}（λ = 1），在 x = 0 处代入初值 y(0) 与 y'(0) 联立求解 C₁, C₂ 时正确的是？",
+            "choices": [
+              "C₁ + C₂ + A = y(0) 且 3C₁ - C₂ = y'(0)",
+              "C₁ + C₂ + A = y(0) 且 3C₁ - C₂ + A = y'(0)（注意 -x 求导得 -C₂，且 (A e^x)'|_{0} = +A）",
+              "C₁ + C₂ = y(0) 且 3C₁ + C₂ + A = y'(0)"
+            ],
+            "correct": 1,
+            "feedback": [
+              "漏掉了特解一阶导 (A e^x)'|_{0} = A 对 y'(0) 的贡献。",
+              "对！C₂e^{-x} 的负指数求导产生 -C₂，而特解 A e^x 对 y(0) 与 y'(0)（因为 λ = 1）分别贡献 A 与 1·A。",
+              "既漏了 y(0) 中的 +A，又漏了 (-x)' = -1 带来的负号。"
+            ],
+            "prerequisite": "指数特解对 y(0) 与 y'(0) 方程的耦合贡献"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-3-3",
+          "goal": "求解同构“夹根负特解指数驱动”初值问题（含正负特征根）并求值",
+          "formula": "\\begin{gathered}y''-2y'-3y=12e^{x}\\\\y(0)=4,\\;y'(0)=2\\\\y(\\ln 2)=?\\end{gathered}",
+          "plain": "先因式分解求出互异特征根（注意其中一个是负根！）与 P(1) 算出负特解，再把特解值和导数全扣入初值算 C₁, C₂！",
+          "detail": "分解 (r - 3)(r + 1) = 0 得负根 r₂ = -1（算 y'(0) 时有负号 -C₂，算 y(ln 2) 时有 2⁻¹ = 1/2！）；由 P(1) < 0 得负系数 A，再同时代入 y(0) 与 y'(0) 解 C₁, C₂ 后计算 y(ln 2)。",
+          "transfer": {
+            "prompt": "求常系数非齐次线性微分方程 y'' - 2y' - 3y = 12e^x 在 (-∞, +∞) 上满足初值 y(0) = 4, y'(0) = 2 的特解，并计算 y(ln 2) 的值。",
+            "promptFormula": "\\begin{gathered}y''-2y'-3y=12e^{x}\\\\y(0)=4,\\;y'(0)=2\\\\y(\\ln 2)=?\\end{gathered}",
+            "answer": 20,
+            "signFeedback": "请检查三处符号细节：一是 λ = 1 落在负根与正根之间使 P(1) < 0（特解系数为负）；二是负特征根对应项 e^{-x} 在 y'(0) 处产生 -C₂ 且在 x = ln 2 处变为 1/2；三是勿忘把特解值及其导数同时计入初值方程。",
+            "remediation": "分解特征方程 r² - 2r - 3 = 0 写出齐次通解，求非共振特解 y* = A e^x 并叠加；连同特解及其导数代入 y(0) = 4, y'(0) = 2 解出 C₁, C₂ 后计算 y(ln 2)。",
+            "solution": "\\begin{gathered}(r-3)(r+1)=0\\\\P(1)=-4\\implies y^{*}=-3e^{x}\\\\C_{1}+C_{2}-3=4\\\\\\implies C_{1}+C_{2}=7\\\\3C_{1}-C_{2}-3=2\\\\\\implies 3C_{1}-C_{2}=5\\\\4C_{1}=12\\implies C_{1}=3,\\;C_{2}=4\\\\y(\\ln 2)=3(8)+4\\cdot\\frac{1}{2}-3(2)\\\\=24+2-6=20\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-2-4",
@@ -24246,7 +24810,101 @@
       "代入 x=0 得 C₁+C₂=1 与 2C₁−2C₂−1=5，解得 C₁=2，C₂=−1，特解 y=(2x²−x+2)e^(2x)−e^(−2x)。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "product",
+      "diff-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征单根 ±2，判定 λ = 2 为 1 重共振并设 x(Ax + B)e^{2x}",
+        "text": "方程常系数在 (-∞, +∞) 连续。特征方程 r² - 4 = 0 解得单实根 r = ±2，齐次通解 Y = C₁e^{2x} + C₂e^{-2x}；右端 16x e^{2x} 对应 λ = 2（1 重特征根，s = 1），故设完整共振特解 y* = x(Ax + B)e^{2x}。",
+        "formula": "\\begin{gathered}r=\\pm 2,\\;\\lambda=2\\;(s=1)\\\\y^{*}=(Ax^{2}+Bx)e^{2x}\\end{gathered}"
+      },
+      {
+        "change": "用指数移位 u'' + 4u' = 16x 求得 y* = (2x² - x)e^{2x}",
+        "text": "令 y* = u e^{2x}，由 P(2) = 0, P'(2) = 4 得 u'' + 4u' = 16x，即 8Ax + (2A + 4B) = 16x ⇒ A = 2, B = -1，于是 y* = (2x² - x)e^{2x}（不可漏掉 -x e^{2x}）。",
+        "formula": "\\begin{gathered}u''+4u'=16x\\\\8Ax+(2A+4B)=16x\\\\A=2,\\;B=-1\\\\y^{*}=(2x^{2}-x)e^{2x}\\end{gathered}"
+      },
+      {
+        "change": "合并通解并注意 (y*)'(0) = B = -1 解出 C₁ = 2, C₂ = -1",
+        "text": "在 x = 0 处 y*(0) = 0 而 (y*)'(0) = -1，代入初值 y(0) = C₁ + C₂ = 1 与 y'(0) = 2C₁ - 2C₂ - 1 = 5（故 C₁ - C₂ = 3），解得 C₁ = 2, C₂ = -1。",
+        "formula": "\\begin{gathered}C_{1}+C_{2}=1\\\\2C_{1}-2C_{2}-1=5\\\\C_{1}=2,\\;C_{2}=-1\\\\y=(2x^{2}-x+2)e^{2x}-e^{-2x}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "打通“一重共振特解（需保留低次项 Bx e^{λx}）+ 初值求解（莫忘 (Bx e^{λx})'|_{0} = B 进入 y'(0)）”全流程，防止只顾算特解而在代初值时忘掉一阶项导数。",
+      "prerequisites": [
+        "一重特征根乘 x 设完全共振特解 (Ax² + Bx)e^{λx}",
+        "共振特解在 x = 0 处函数值为 0 但导数为 B"
+      ],
+      "strategy": "本题是在 (-∞, +∞) 连续的“一重共振 + 初值”综合检验题。这里 λ = 2 是 r² - 4 = 0 的单根（s = 1），用指数移位 u'' + P'(2)u' = u'' + 4u' = 16x 算出 A = 2, B = -1 后，第二道关口就在初值 x = 0：很多考生以为特解带了因子 x 在 0 处就完全没贡献，结果在 y'(0) 方程里丢掉了 (-x e^{2x})'|_{0} = -1！切记只有乘 x²（二重共振）才让一阶导在 0 也归零，乘 x¹ 的一重共振必定往 y'(0) 贡献 B。",
+      "solution": "\\begin{gathered}r=\\pm 2,\\;s=1\\\\u''+4u'=16x\\\\\\implies A=2,\\;B=-1\\\\C_{1}+C_{2}=1\\\\C_{1}-C_{2}=3\\\\y=(2x^{2}-x+2)e^{2x}\\\\-e^{-2x}\\end{gathered}",
+      "solutionExplanation": "方程系数在全实轴 (-∞, +∞) 连续。特征方程 r² - 4 = 0 解得互异单实根 r₁ = 2, r₂ = -2，齐次通解 Y = C₁e^{2x} + C₂e^{-2x}。右端 16x e^{2x} 的指数参数 λ = 2 恰好是 1 重特征根（s = 1），故设完整共振特解 y* = x(Ax + B)e^{2x} = u(x)e^{2x}（u = Ax² + Bx）。利用指数移位 P(2) = 0, P'(2) = 4，原方程化为 u'' + 4u' = 16x，即 2A + 4(2Ax + B) = 8Ax + (2A + 4B) = 16x ⇒ A = 2, 4 + 4B = 0 ⇒ B = -1，从而 y* = (2x² - x)e^{2x}。于是通解 y = (C₁ + 2x² - x)e^{2x} + C₂e^{-2x}。代入 x = 0：y*(0) = 0 ⇒ y(0) = C₁ + C₂ = 1；对特解求导得 (y*)' = (4x - 1 + 4x² - 2x)e^{2x} 在 x = 0 处等于 -1，故 y'(0) = 2C₁ - 2C₂ - 1 = 5 ⇒ C₁ - C₂ = 3。联立解得 C₁ = 2, C₂ = -1，即 ℝ 上唯一特解为 y = (2x² - x + 2)e^{2x} - e^{-2x}。",
+      "steps": [
+        {
+          "id": "jc935-7-8-2-4-1",
+          "goal": "盯住一重共振特解 (Ax² + Bx)e^{λx} 在 x = 0 处 y*(0) = 0 但 (y*)'(0) = B ≠ 0",
+          "formula": "\\begin{gathered}y^{*}=(Ax^{2}+Bx)e^{\\lambda x}\\\\y^{*}(0)=0\\\\(y^{*})'(0)=B\\end{gathered}",
+          "plain": "一重共振特解只乘了一个 x，所以在 x = 0 处函数值是 0（不进 y(0)），但一阶导数是 B ≠ 0（一定会进 y'(0)）！",
+          "detail": "比较两种共振在 x = 0 的表现：二重共振乘 x² 使 y*(0) = (y*)'(0) = 0；而一重共振只乘 x¹，于是 [(Ax² + Bx)e^{λx}]' = (2Ax + B)e^{λx} + λ(Ax² + Bx)e^{λx}，令 x = 0 后第一项留下常数 B！",
+          "check": {
+            "prompt": "对于一重共振通解 y = C₁e^{λx} + C₂e^{-λx} + (Ax² + Bx)e^{λx}，在代入 x = 0 初值方程时，共振特解对 y(0) 与 y'(0) 的贡献分别是？",
+            "choices": [
+              "y*(0) = 0 且 (y*)'(0) = B（必须在 y'(0) 方程中计入 +B 后再解 C₁, C₂）",
+              "y*(0) = B 且 (y*)'(0) = A",
+              "y*(0) = 0 且 (y*)'(0) = 0（只要带 x 因子就对初值均无贡献）"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！[(Ax² + Bx)e^{λx}]'|_{0} = (2A·0 + B)·1 + 0 = B，B 项直接参与决定导数初值。",
+              "代入 x = 0 时 x² 与 x 都为 0，故 y*(0) = 0 而非 B。",
+              "只有乘 x²（二重根共振）才使一阶导在 x = 0 也为 0；乘 x¹ 时 B 必进 y'(0)。"
+            ],
+            "prerequisite": "一重共振特解在 x = 0 处的非零导数贡献 B"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-4-2",
+          "goal": "借指数移位 P'(λ) = 2λ + p 直接锁定一重共振特解方程 u'' + P'(λ)u' = R(x)",
+          "formula": "\\begin{gathered}y''-y=4xe^{-x}\\\\P(-1)=0,\\;P'(-1)=-2\\\\u''-2u'=4x\\end{gathered}",
+          "plain": "做负特征根 λ = -1 的移位时切记：P'(λ) = 2λ = -2 带着负号！不要直接写 u'' + u' 甚至忘算 2λ！",
+          "detail": "对于首一方程 y'' + py' + qy = Kx e^{λx}，特征根处 P'(λ) = 2λ + p：当 λ = 2, p = 0 时为 +4u'；当 λ = -1, p = 0 时为 -2u'。写完 u'' + (2λ + p)u' = Kx 再对照一次项与常数项，几乎不可能算错号。",
+          "check": {
+            "prompt": "解一重共振方程 y'' - y = 4x e^{-x}（λ = -1）时，设特解 y* = u(x)e^{-x}（u = Ax² + Bx）代入消去 e^{-x} 后得到关于 u(x) 的方程是？",
+            "choices": [
+              "u'' + 2u' = 4x",
+              "u'' - 2u' = 4x（因特征多项式导数 P'(-1) = 2(-1) = -2）",
+              "u'' = 4x"
+            ],
+            "correct": 1,
+            "feedback": [
+              "把 P'(-1) = 2(-1) = -2 的负号漏掉了（+2u' 对应的是 λ = +1 共振）。",
+              "对！(u e^{-x})'' - (u e^{-x}) = (u'' - 2u' + u - u)e^{-x} = (u'' - 2u')e^{-x}。",
+              "r² - 1 = 0 的根 ±1 皆为单根（并非重根），因此一阶导 -2u' 必存在。"
+            ],
+            "prerequisite": "指数移位中导特征值 P'(λ) 的正负号"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-4-3",
+          "goal": "求解同构负特征根一重共振初值问题并计算定点值",
+          "formula": "\\begin{gathered}y''-y=4xe^{-x}\\\\y(0)=17,\\;y'(0)=-18\\\\e^{2}y(2)=?\\end{gathered}",
+          "plain": "用移位 u'' - 2u' = 4x 算出 A, B 后，切记把 (y*)'(0) = B（带负号！）放进 y'(0) 方程再解齐次系数！",
+          "detail": "对比 2A - 2(2Ax + B) = -4Ax + (2A - 2B) = 4x 得 A = -1, B = -1；再写 y(0) = C₁ + C₂ = 17 与 y'(0) = C₁ - C₂ + B = -18，消元若使正指数 e^x 系数恰好归零则算 y(2) 极其干净！",
+          "transfer": {
+            "prompt": "求常系数非齐次线性微分方程 y'' - y = 4x e^{-x} 在 (-∞, +∞) 上满足初值 y(0) = 17, y'(0) = -18 的特解，并计算 e² y(2) 的值。",
+            "promptFormula": "\\begin{gathered}y''-y=4xe^{-x}\\\\y(0)=17,\\;y'(0)=-18\\\\e^{2}y(2)=?\\end{gathered}",
+            "answer": 11,
+            "signFeedback": "请检查两处符号细节：一是 λ = -1 时移位算子为 u'' - 2u' = 4x（带负号使 A 与 B 皆负）；二是在代入 y'(0) 方程时莫忘加进一重共振特解一次项的导数贡献 B（同样为负）。",
+            "remediation": "识别 λ = -1 为单特征根，设 y* = (Ax² + Bx)e^{-x} 并由 u'' - 2u' = 4x 定出 A, B；再叠加齐次通解 C₁e^x + C₂e^{-x} 并联立 y(0) = 17, y'(0) = -18 求解 C₁, C₂ 后计算 e² y(2)。",
+            "solution": "\\begin{gathered}y^{*}=(Ax^{2}+Bx)e^{-x}\\\\u''-2u'=4x\\\\\\implies A=-1,\\;B=-1\\\\y=C_{1}e^{x}\\\\+(C_{2}-x^{2}-x)e^{-x}\\\\y(0)=C_{1}+C_{2}=17\\\\y'(0)=C_{1}-C_{2}-1=-18\\\\\\implies C_{1}=0,\\;C_{2}=17\\\\y=(17-x^{2}-x)e^{-x}\\\\e^{2}y(2)=17-4-2=11\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-2-5",
@@ -24272,7 +24930,101 @@
       "由 y'(0)=−3C₂+2=−1 得 C₂=1，再由 y(0)=C₁+1=3 得 C₁=2，特解 y=2+e^(−3x)+2x。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "diff-exp",
+      "chain"
+    ],
+    "guidedHints": [
+      {
+        "change": "求特征根 r₁ = 0, r₂ = -3（缺 y 项特征方程必带零根）",
+        "text": "方程常系数在 (-∞, +∞) 连续。特征方程 r² + 3r = r(r + 3) = 0 给出单零根 r₁ = 0 与单负根 r₂ = -3，齐次通解 Y = C₁ + C₂e^{-3x}。",
+        "formula": "\\begin{gathered}r(r+3)=0\\\\r_{1}=0,\\;r_{2}=-3\\\\Y=C_{1}+C_{2}e^{-3x}\\end{gathered}"
+      },
+      {
+        "change": "右端常数 6 对应 λ = 0（单特征根 s = 1），设线性特解 y* = Ax",
+        "text": "因方程缺 y 项使 λ = 0 命中单特征根，常特解 A 求导归零无法配出 6！必须乘 x 设 y* = Ax（等价一阶方程 p' + 3p = 6 得 p* = 2），代入得 3A = 6 ⇒ y* = 2x。",
+        "formula": "\\begin{gathered}\\lambda=0\\text{ 为单根}\\;(s=1)\\\\y^{*}=Ax\\implies 3A=6\\\\y^{*}=2x\\end{gathered}"
+      },
+      {
+        "change": "先用 y'(0) 消去 C₁ 定出 C₂，再由 y(0) 求 C₁",
+        "text": "通解 y = C₁ + C₂e^{-3x} + 2x，求导得 y' = -3C₂e^{-3x} + 2（常数 C₁ 消失！）。先代 y'(0) = -3C₂ + 2 = -1 ⇒ C₂ = 1；再代 y(0) = C₁ + 1 = 3 ⇒ C₁ = 2。",
+        "formula": "\\begin{gathered}y'(0)=-3C_{2}+2=-1\\\\\\implies C_{2}=1\\\\y(0)=C_{1}+1=3\\implies C_{1}=2\\\\y=2+e^{-3x}+2x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握缺 y 项非齐次常数激励方程（y'' + ky' = K）因 λ = 0 为单特征根必须设线性特解 y* = Ax（物理对应有阻尼匀速终端速度响应），以及先由 y'(0) 定 C₂ 的解耦次序。",
+      "prerequisites": [
+        "缺 y 项特征根 r = 0 导致常数右端升幂为 Ax",
+        "从导数初值 y'(0) 先求衰减项系数 C₂ 的解耦步骤"
+      ],
+      "strategy": "本题是在 (-∞, +∞) 连续的“零根 + 常数共振”典型模型（物理上等同恒力推有线性阻尼的物体达到终端速度 A = 6/3 = 2）。因为缺少 y 项，特征根必含 0，若盲设 y* = A 则 y*'' + 3y*' ≡ 0 永远凑不出 6，必须乘 x 设 y* = Ax 算出斜率 y* = 2x。另外定初值时不要把 y(0), y'(0) 当普通二元方程硬消元——常数 C₁ 求导直接不见了，因此先解 y'(0) 就立即得 C₂！",
+      "solution": "\\begin{gathered}r_{1}=0,\\;r_{2}=-3\\\\y^{*}=Ax\\implies y^{*}=2x\\\\y'(0)=-3C_{2}+2=-1\\\\\\implies C_{2}=1\\\\y(0)=C_{1}+1=3\\implies C_{1}=2\\\\y=2+e^{-3x}+2x\\end{gathered}",
+      "solutionExplanation": "方程常系数在 (-∞, +∞) 连续。特征方程 r² + 3r = r(r + 3) = 0 给出单零根 r₁ = 0 与单负根 r₂ = -3，齐次通解 Y = C₁ + C₂e^{-3x}。右端常数 6 = 6e^{0·x} 对应 λ = 0，恰好是 1 重特征根（s = 1），因此特解须乘 x 设为 y* = Ax（亦可先视作关于 p = y' 的一阶方程 p' + 3p = 6 求出稳态速度 p* = 2，再积分得 y* = 2x）。代入 y*'' + 3y*' = 3A = 6 ⇒ A = 2。于是通解 y = C₁ + C₂e^{-3x} + 2x，求导得 y' = -3C₂e^{-3x} + 2（不含 C₁）。代入初值：由 y'(0) = -3C₂ + 2 = -1 得 C₂ = 1；再由 y(0) = C₁ + 1 = 3 得 C₁ = 2。故 ℝ 上唯一特解为 y = 2 + e^{-3x} + 2x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-2-5-1",
+          "goal": "说明缺 y 项为何常右端 K 必出线性斜坡特解 Ax（对应物理终端速度）",
+          "formula": "\\begin{gathered}y''+ky'=K\\\\(A)''+k(A)'=0\\neq K\\\\y^{*}=Ax,\\;A=\\frac{K}{k}\\end{gathered}",
+          "plain": "方程没有 y 只有导数 y'' 和 y'！常数求导直接变成零，想让左端剩下一个非零常数 K，特解只能是一次函数 y* = (K/k)x！",
+          "detail": "物理上可类比单位质量物体受恒力 F 与线性阻力 -bv（方程 y'' + by' = F）：特解 y_p = Ax 满足 A = F/b，当 t → +∞ 时指数瞬态 e^{-bt} 消散，速度趋于终端稳态速度 A = F/b，位移沿斜渐近线 y ≈ At + C₁ 匀速增长。",
+          "check": {
+            "prompt": "对于缺 y 项常系数方程 y'' + ky' = K（k ≠ 0, K ≠ 0），关于非齐次特解及斜渐近行为的说法正确的是？",
+            "choices": [
+              "只要右端是常数 K，就可以直接设常特解 y* = K/k",
+              "因为缺少 y 项（λ = 0），只能设 y* = Ax² 才会产生常数",
+              "因 λ = 0 是单特征根（s = 1），须设一次特解 y* = (K/k)x（与 p = y' 趋于终端速度 K/k 一致）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "常数的导数为零，代入 y'' + ky' 左端直接变成 0，无法等于非零常数 K。",
+              "(Ax²)'' + k(Ax²)' = 2A + 2kAx 会冒出一次项 x，与右端纯常数矛盾；乘一次 x（Ax）已足够。",
+              "对！缺少 y 项等价于 r = 0 为单特征根（k ≠ 0），y* = (K/k)x 使 k(Ax)' = K。"
+            ],
+            "prerequisite": "缺 y 项常数右端一重零根特解与稳态速度解释"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-5-2",
+          "goal": "把握先从 y'(0) 方程直接单解 C₂ 并识别 x → +∞ 时的精确斜渐近线",
+          "formula": "\\begin{gathered}y=C_{1}+C_{2}e^{-kx}+Ax\\\\y'(0)=-kC_{2}+A\\\\y(x)-(Ax+C_{1})\\to 0\\end{gathered}",
+          "plain": "定解与渐近线全靠两句话：y'(0) 里没有 C₁（先算 C₂，但要扣掉特解斜率 +A！）；算渐近线截距时，别忘了 C₁ 是扣过 C₂ 之后的剩余常数！",
+          "detail": "很多人在求 x → +∞ 的斜渐近线 kx + b 时误以为 b = y(0)！其实通解在 x = 0 是 C₁ + C₂ = y(0)，当 x → +∞ 时衰减指数项 C₂e^{-kx} → 0 消失，真正留下当截距的是 C₁ = y(0) - C₂！",
+          "check": {
+            "prompt": "对于特解 y(x) = C₁ + C₂e^{-4x} + 3x（满足初值 y(0) = 7, y'(0) = -5），当 x → +∞ 时其斜渐近线 y = kx + b 中的截距 b 等于？",
+            "choices": [
+              "b = C₁ = y(0) - C₂（需先由 y'(0) = -4C₂ + 3 = -5 求出 C₂，再扣减得到稳态截距 C₁）",
+              "b = y(0) = 7（因为在 x = 0 处曲线值为 7）",
+              "b = C₂"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！当 x → +∞ 时瞬态指数项 2e^{-4x} → 0，余下的渐近直线正是 3x + C₁，其中 C₁ 必须由 y(0) 减去初始瞬态偏置 C₂ 得出。",
+              "x = 0 处包含瞬态项 C₂e⁰ = C₂，它在 x → +∞ 时衰减消失，并非渐近线截距。",
+              "C₂ 是 e^{-4x} 的衰减振幅，随着 x → +∞ 趋于 0。"
+            ],
+            "prerequisite": "解耦初值求 C₂ 与斜渐近线稳态截距识别"
+          }
+        },
+        {
+          "id": "jc935-7-8-2-5-3",
+          "goal": "求解同构缺 y 项初值问题并计算 x → +∞ 斜渐近线参数之和",
+          "formula": "\\begin{gathered}y''+4y'=12\\\\y(0)=7,\\;y'(0)=-5\\\\y\\sim kx+b\\;(x\\to+\\infty)\\\\k+b=?\\end{gathered}",
+          "plain": "先设一次特解 y* = Ax 定斜率 k = A，再由 y'(0) = -4C₂ + A 定出 C₂，最后用 C₁ = y(0) - C₂ 定出渐近线截距 b！",
+          "detail": "确认当 x → +∞ 时负数指数项 C₂e^{-4x} 趋于零，因此 lim_{x→+∞}[y(x) - (kx + b)] = 0 精确锁定 k = A 与 b = C₁；解 y'(0) 时莫把特解导数 +A 的正号算反！",
+          "transfer": {
+            "prompt": "求微分方程 y'' + 4y' = 12 在 (-∞, +∞) 上满足初值 y(0) = 7, y'(0) = -5 的特解 y(x)；已知当 x → +∞ 时 y(x) 有斜渐近线 y = kx + b（即 lim_{x→+∞}[y(x) - (kx + b)] = 0），求 k + b 的值。",
+            "promptFormula": "\\begin{gathered}y''+4y'=12\\\\y(0)=7,\\;y'(0)=-5\\\\y-(kx+b)\\to 0\\;(x\\to+\\infty)\\\\k+b=?\\end{gathered}",
+            "answer": 8,
+            "signFeedback": "请检查两处步骤：一是缺 y 项须设一次特解 y* = Ax（斜率 k = A）；二是在 y'(0) = -4C₂ + A 中先算 C₂ 后须从 y(0) 减去 C₂ 才得 x → +∞ 时的渐近截距 b = C₁（莫直接取 y(0)）。",
+            "remediation": "写出齐次通解 C₁ + C₂e^{-4x} 与一次特解 y* = Ax；先代入 y'(0) = -5 解出 C₂，再代入 y(0) = 7 求 C₁，最后利用 x → +∞ 时 e^{-4x} → 0 读出斜渐近线斜率 k 与截距 b 并相加。",
+            "solution": "\\begin{gathered}r(r+4)=0\\\\Y=C_{1}+C_{2}e^{-4x}\\\\y^{*}=Ax,\\;4A=12\\implies A=3\\\\y'(0)=-4C_{2}+3=-5\\\\\\implies C_{2}=2\\\\y(0)=C_{1}+2=7\\implies C_{1}=5\\\\y=3x+5+2e^{-4x}\\\\k=3,\\;b=5\\implies k+b=8\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-3",
@@ -24298,7 +25050,101 @@
       "代入 y(0)=1 得 C₁=1，代入 y'(0)=−2C₁+C₂+1=3 得 C₂=4，故特解 y=(1+4x)e^(−2x)+x。"
     ],
     "errorLabel": "二阶常系数齐次线性微分方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "product",
+      "diff-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "由通解 (C₁ + C₂x)e^{-2x} 识别二重实根 r₀ = -2 并反推 p, q",
+        "text": "通解结构 (C₁ + C₂x)e^{r₀x} 表明特征方程有唯一二重根 r₁ = r₂ = -2（不可误写 r₀ = +2！）。故特征方程必为 (r + 2)² = r² + 4r + 4 = 0，直接读出 p = 4, q = 4。",
+        "formula": "\\begin{gathered}(C_{1}+C_{2}x)e^{-2x}\\\\\\implies r_{1,2}=-2\\\\(r+2)^{2}=r^{2}+4r+4=0\\\\p=4,\\;q=4\\end{gathered}"
+      },
+      {
+        "change": "对非共振一次右端 4x + 4 设 y* = Ax + B 解得 y* = x",
+        "text": "确定方程 y'' + 4y' + 4y = 4x + 4 在 (-∞, +∞) 连续，且 λ = 0 ≠ -2（s = 0）。设一次模板 y* = Ax + B，代入得 4Ax + (4A + 4B) = 4x + 4 ⇒ A = 1, B = 0（y* = x）。",
+        "formula": "\\begin{gathered}\\lambda=0\\neq -2\\\\y^{*}=Ax+B\\\\4Ax+(4A+4B)=4x+4\\\\A=1,\\;B=0\\implies y^{*}=x\\end{gathered}"
+      },
+      {
+        "change": "叠加特解并计入 (y*)'(0) = 1 联立求初值常数",
+        "text": "通解 y = (C₁ + C₂x)e^{-2x} + x，求导 y' = [C₂ - 2(C₁ + C₂x)]e^{-2x} + 1。代入 x = 0 得 C₁ = 1 与 C₂ - 2(1) + 1 = 3 ⇒ C₂ = 4，故 y = (1 + 4x)e^{-2x} + x。",
+        "formula": "\\begin{gathered}y(0)=C_{1}=1\\\\y'(0)=C_{2}-2C_{1}+1=3\\\\\\implies C_{2}=4\\\\y=(1+4x)e^{-2x}+x\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握“由齐次通解反推微分方程系数 + 重根方程非共振多项式特解 + 含线性特解初值确定”的三步逆向与正向组合推理。",
+      "prerequisites": [
+        "由齐次重根通解 (C₁ + C₂x)e^{r₀x} 反构特征方程 (r - r₀)² = 0",
+        "非共振一次多项式特解（留意导数对 B 与 y'(0) 的贡献）"
+      ],
+      "strategy": "本题是在全实轴 (-∞, +∞) 连续的“反推方程 + 初值定解”经典题。第一步最容易因为符号粗心反错 p：看到 e^{-2x} 应先写“重根 r₀ = -2”，再套 (r - r₀)² = (r + 2)² = r² + 4r + 4 = 0，因此 p = -2r₀ = +4（若见 e^{+3x} 则 r₀ = +3，得 p = -6 < 0！）。第二步算出一次特解后（有时凑巧 B = 0，有时 B ≠ 0），务必把特解值和斜率全部代进 y(0) 与 y'(0)。",
+      "solution": "\\begin{gathered}r_{1,2}=-2\\implies(r+2)^{2}=0\\\\p=4,\\;q=4\\\\y^{*}=x\\;(\\lambda=0\\neq -2)\\\\y(0)=C_{1}=1\\\\y'(0)=C_{2}-2+1=3\\\\\\implies C_{2}=4\\\\y=(1+4x)e^{-2x}+x\\end{gathered}",
+      "solutionExplanation": "首先，因首一二阶常系数齐次方程 y'' + py' + qy = 0 的通解在 ℝ 上为 (C₁ + C₂x)e^{-2x}，其特征方程 r² + pr + q = 0 必以 r₁ = r₂ = -2 为二重根（两个特征根唯一确定二次首一多项式）。展开 (r - (-2))² = (r + 2)² = r² + 4r + 4 = 0，对比系数得 p = 4, q = 4。其次，解全实轴 (-∞, +∞) 上的非齐次方程 y'' + 4y' + 4y = 4x + 4：右端一次多项式对应 λ = 0 ≠ -2（s = 0），故按通用模板设一次特解 y* = Ax + B。代入方程得 0 + 4A + 4(Ax + B) = 4Ax + (4A + 4B) = 4x + 4 ⇒ 4A = 4, 4 + 4B = 4 ⇒ A = 1, B = 0，即 y* = x。最后在通解 y = (C₁ + C₂x)e^{-2x} + x 中代入初值：y(0) = C₁ = 1；由乘积求导得 y' = (C₂ - 2C₁ - 2C₂x)e^{-2x} + 1，故 y'(0) = C₂ - 2(1) + 1 = 3 ⇒ C₂ = 4。综上 p = 4, q = 4，唯一特解为 y = (1 + 4x)e^{-2x} + x。",
+      "steps": [
+        {
+          "id": "jc935-7-8-3-1",
+          "goal": "借韦达关系 p = -2r₀, q = r₀² 杜绝由通解 e^{r₀x} 反推 p 时的负号失误",
+          "formula": "\\begin{gathered}y_{h}=(C_{1}+C_{2}x)e^{r_{0}x}\\\\\\iff(r-r_{0})^{2}=0\\\\p=-2r_{0},\\;q=r_{0}^{2}\\end{gathered}",
+          "plain": "反推首一方程系数记住公式 (r - r₀)² = r² - 2r₀ r + r₀²：指数上是正 r₀（如 e^{+3x}），一次项系数 p = -2r₀ 反而是负数！",
+          "detail": "常见失误是看着 e^{-2x} 直接把 -2 抄成 p = -4（写成了 (r - 2)²），或者看着 e^{3x} 抄成 p = +6。务必多写一步括号因式 (r - r₀)² = 0 再展开（r₀ = -2 时为 (r + 2)²，r₀ = 3 时为 (r - 3)²），正负号一次锁定。",
+          "check": {
+            "prompt": "已知首二阶齐次方程 y'' + py' + qy = 0 在 (-∞, +∞) 上的通解为 y = (C₁ + C₂x)e^{3x}，则常数 p 与 q 分别为？",
+            "choices": [
+              "p = 6, q = 9",
+              "p = -6, q = 9（因二重根 r₀ = 3 对应特征方程 (r - 3)² = r² - 6r + 9 = 0）",
+              "p = -3, q = 9"
+            ],
+            "correct": 1,
+            "feedback": [
+              "这对应于特征方程 (r + 3)² = 0 与通解 (C₁ + C₂x)e^{-3x}，把指数符号搞反了。",
+              "对！通解 (C₁ + C₂x)e^{3x} 唯一决定二重根 r₁ = r₂ = 3，展开 (r - 3)² = r² - 6r + 9 即得 p = -6, q = 9。",
+              "展开 (r - 3)² 时的交叉项是 -2·3r = -6r 而非 -3r。"
+            ],
+            "prerequisite": "重根通解与韦达定理反构特征方程"
+          }
+        },
+        {
+          "id": "jc935-7-8-3-2",
+          "goal": "严格把重根求导贡献 r₀C₁ 与一次特解截距/斜率全部代进初值方程",
+          "formula": "\\begin{gathered}y=(a+bx)e^{r_{0}x}+cx+d\\\\y(0)=a+d\\\\y'(0)=b+r_{0}a+c\\end{gathered}",
+          "plain": "算出一次特解 cx + d 后代入 x = 0：y(0) 要算上截距 d，而对 (a + bx)e^{r₀x} + cx + d 求导在 0 处同时出现 b、r₀a 和斜率 c——三项一个都不能丢！",
+          "detail": "对 (a + bx)e^{r₀x} 用乘积法则求导得 [b + r₀(a + bx)]e^{r₀x}，令 x = 0 为 b + r₀a；再加上特解斜率 c，总初值方程为 a + d = y(0) 与 b + r₀a + c = y'(0)。利用 {e^{r₀x}, xe^{r₀x}, x, 1} 线性无关，(p, q, a, b, c, d) 皆唯一确定。",
+          "check": {
+            "prompt": "求得通解结构 y(x) = (a + bx)e^{3x} + cx + d 后，由初值 y(0) 与 y'(0) 确定常数 a, b 的正确关系式是？",
+            "choices": [
+              "a = y(0) 且 b = y'(0)",
+              "a + d = y(0) 且 b - 3a + c = y'(0)",
+              "a + d = y(0) 且 b + 3a + c = y'(0)（因 [(a + bx)e^{3x}]'|_{0} = b + 3a 且特解导数为 c）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "既漏了 (a e^{3x})'|_{0} = 3a，又漏了特解 cx + d 在 0 处的截距 d 与斜率 c。",
+              "e^{3x} 的指数率是 +3 而非 -3，故交叉项应为 +3a。",
+              "对！先由 a = y(0) - d 定出 a，再代入 b = y'(0) - 3a - c 定出 b。"
+            ],
+            "prerequisite": "重根通解乘积求导与一次特解初值联立"
+          }
+        },
+        {
+          "id": "jc935-7-8-3-3",
+          "goal": "综合反推重根方程系数 p, q、求一次特解并定解求系数组合和",
+          "formula": "\\begin{gathered}y_{h}=(C_{1}+C_{2}x)e^{3x}\\\\y''+py'+qy=9x+12\\\\y(0)=6,\\;y'(0)=21\\\\y=(a+bx)e^{3x}+cx+d\\\\p+q+a+b+c+d=?\\end{gathered}",
+          "plain": "一步步锁稳负号：先由 e^{3x} 反写 (r - 3)² = 0 得负的 p 与正的 q，求一次特解 cx + d 后联立初值算 a 与 b！",
+          "detail": "检查每一符号：由 r₀ = 3 得 p = -6 < 0, q = 9；一次特解 cx + d 的方程中别忘交叉项 p·c = -6c 会进入常数方程 9d - 6c = 12；最后用线性无关性确定唯一数组并求和。",
+          "transfer": {
+            "prompt": "已知二阶常系数齐次方程 y'' + py' + qy = 0 在 (-∞, +∞) 上的通解为 y_h = (C₁ + C₂x)e^{3x}，据此确定实常数 p, q，并求对应非齐次方程 y'' + py' + qy = 9x + 12 满足初值 y(0) = 6, y'(0) = 21 的特解；将其唯一写作 y(x) = (a + bx)e^{3x} + cx + d（a, b, c, d ∈ ℝ，由 {e^{3x}, xe^{3x}, x, 1} 线性无关唯一确定），求 p + q + a + b + c + d 的值。",
+            "promptFormula": "\\begin{gathered}y_{h}=(C_{1}+C_{2}x)e^{3x}\\\\y''+py'+qy=9x+12\\\\y(0)=6,\\;y'(0)=21\\\\p+q+a+b+c+d=?\\end{gathered}",
+            "answer": 18,
+            "signFeedback": "请检查三处符号与耦合：一是由重根通解反推特征方程 (r - 3)² = 0 时一次项系数 p 为负；二是在求一次特解 cx + d 时将 pc 计入常数项方程 qd + pc = 12；三是在 y'(0) 方程中同时计入 +3a 与特解斜率 c。",
+            "remediation": "由 (C₁ + C₂x)e^{3x} 锁定二重根 r₀ = 3 并展开 (r - 3)² = 0 求 p, q；设特解 y* = cx + d 代入非齐次方程定 c, d；叠加后代入 y(0), y'(0) 求 a, b，最后六数相加。",
+            "solution": "\\begin{gathered}(r-3)^{2}=r^{2}-6r+9=0\\\\p=-6,\\;q=9\\\\9cx+(9d-6c)=9x+12\\\\c=1,\\;9d-6=12\\implies d=2\\\\y(0)=a+2=6\\implies a=4\\\\y'(0)=b+12+1=21\\\\\\implies b=8\\\\p+q+a+b+c+d=18\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-4",
@@ -24324,7 +25170,99 @@
       "代入 y(0)=h₀、y'(0)=v₀sin θ 得 C₄=h₀、C₃=v₀sin θ，故轨迹为所给参数方程。"
     ],
     "errorLabel": "微分方程、阶数与初值",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-power",
+      "integral-family"
+    ],
+    "guidedHints": [
+      {
+        "change": "分别两次直接积分 x'' = 0 与 y'' = -g 得含待定常数轨迹族",
+        "text": "在平坦地面、匀强重力场（g > 0）、忽略空气阻力模型下，对 x'' = 0 与 y'' = -g 分别积分两次，得 x'(t) = A₁, x(t) = A₁t + A₂；y'(t) = -gt + B₁, y(t) = -gt²/2 + B₁t + B₂。",
+        "formula": "\\begin{gathered}x(t)=A_{1}t+A_{2}\\\\y(t)=-\\frac{1}{2}gt^{2}+B_{1}t+B_{2}\\end{gathered}"
+      },
+      {
+        "change": "代入 t = 0 初速度与初位置定出四个积分常数",
+        "text": "由 x'(0) = v₀cos θ ⇒ A₁ = v₀cos θ，x(0) = 0 ⇒ A₂ = 0；由 y'(0) = v₀sin θ ⇒ B₁ = v₀sin θ，y(0) = h₀ ⇒ B₂ = h₀。",
+        "formula": "\\begin{gathered}A_{1}=v_{0}\\cos\\theta,\\;A_{2}=0\\\\B_{1}=v_{0}\\sin\\theta,\\;B_{2}=h_{0}\\end{gathered}"
+      },
+      {
+        "change": "写出斜抛运动学方程并注明物理时间区间与轨道消参条件",
+        "text": "解得 x(t) = v₀ t cos θ 与 y(t) = h₀ + v₀ t sin θ - (1/2)gt²。代数上对一切 t ∈ ℝ 成立，物理有效时间为 0 ≤ t ≤ T_land（落地正根 y(T_land) = 0）；仅当 cos θ ≠ 0 时可消去 t 得 y(x) 抛物线。",
+        "formula": "\\begin{gathered}x(t)=v_{0}t\\cos\\theta\\\\y(t)=h_{0}+v_{0}t\\sin\\theta\\\\-\\frac{1}{2}gt^{2}\\\\(0\\le t\\le T_{\\text{land}})\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "将最简二阶常微分方程组 x'' = 0, y'' = -g 与初值问题联系起来（兼具“直接逐次积分”与“二重零特征根”视角），掌握斜抛轨迹建模、物理有效时间截断与消参条件。",
+      "prerequisites": [
+        "幂函数与常数两次不定积分及初值定常数",
+        "物理初值投影分解（水平 v₀ cos θ，竖直 v₀ sin θ）与正根着地时刻"
+      ],
+      "strategy": "本题是用微分方程重写经典抛体运动：方程 x'' = 0 与 y'' = -g 已把变量彻底解耦（各自只对时间 t 二次积分即可，也对应特征根 r² = 0 的二重零根通解 C₁ + C₂t 与常数右端 s = 2 特解 -gt²/2）。教学要点有二：一是把仰角初速度拆成 x'(0) = v₀ cos θ、y'(0) = v₀ sin θ 别写反；二是区分数学全域 t ∈ ℝ 与物理有效时间区间 0 ≤ t ≤ T_land（落地时刻须满足 y(T_land) = 0 且 T_land > 0），且消去 t 化作函数图像 y(x) 必须要求水平速度 v₀ cos θ ≠ 0。",
+      "solution": "\\begin{gathered}x(t)=v_{0}t\\cos\\theta\\\\y(t)=h_{0}+v_{0}t\\sin\\theta\\\\-\\frac{1}{2}gt^{2}\\\\(0\\le t\\le T_{\\text{land}})\\end{gathered}",
+      "solutionExplanation": "在平坦水平地面（y = 0）、匀强重力加速度 g > 0（竖直向下）与忽略空气阻力的假设下，质点（测风仪）水平与竖直坐标方程各自独立：\n1) 水平方向：x'' = 0 积分两次得 x'(t) = A₁，x(t) = A₁t + A₂；代入初值 x'(0) = v₀ cos θ 与 x(0) = 0 得 x(t) = v₀ t cos θ；\n2) 竖直方向：y'' = -g 积分两次得 y'(t) = -gt + B₁，y(t) = -(1/2)gt² + B₁t + B₂（从常系数二阶方程看，特征方程 r² = 0 有二重零根，常数右端 -g 为 s = 2 共振得二次特解 -gt²/2）；代入 y'(0) = v₀ sin θ 与 y(0) = h₀ 得 y(t) = h₀ + v₀ t sin θ - (1/2)gt²。\n数学表达对一切实数 t 有定义；物理运动仅在落地前 0 ≤ t ≤ T_land 成立（其中 T_land = [v₀ sin θ + √(v₀² sin²θ + 2gh₀)]/g > 0 为 y(t) = 0 唯一正根，假设 h₀ ≥ 0, v₀ > 0）。若需写出轨迹显函数 y(x)，须要求水平分量 v₀ cos θ ≠ 0（θ ≠ ±π/2）方可解出 t = x/(v₀ cos θ)；若垂直上抛（cos θ = 0），则轨迹为竖直线段 x ≡ 0。",
+      "steps": [
+        {
+          "id": "jc935-7-8-4-1",
+          "goal": "区分数学解析延拓域 ℝ 与抛体物理有效域 0 ≤ t ≤ T_land（及 cos θ = 0 退化）",
+          "formula": "\\begin{gathered}y(T)=0,\\;T>0\\\\t\\in[0,T_{\\text{land}}]\\\\\\cos\\theta\\neq 0\\implies t=\\frac{x}{v_{0}\\cos\\theta}\\end{gathered}",
+          "plain": "二次函数 y(t) = h₀ + v₀ t sin θ - (1/2)gt² 在数学上可以倒回 t < 0 或地下 y < 0，但物理上只从抛出的 t = 0 算到落地的唯一正根 T_land > 0！",
+          "detail": "当 h₀ > 0 时，二次方程 y(t) = 0 必有一正一负两个实根：负根对应往 t < 0 反推的虚拟“起飞地下点”，必须舍去；若垂直上抛（cos θ = 0），则水平坐标恒为 x ≡ 0，不能再除 v₀ cos θ 去消去参数 t。",
+          "check": {
+            "prompt": "在忽略空气阻力、匀强重力 g > 0 的高空抛射模型（h₀ > 0, v₀ > 0）中，求解轨迹与落地水平距离时下列说法正确的是？",
+            "choices": [
+              "只对 0 ≤ t ≤ T_land 有物理意义（T_land > 0 为 y(t) = 0 唯一正根，舍去负根）；且仅当 cos θ ≠ 0 时才可消参写成函数 y(x)",
+              "因解析式是全局多项式，t < 0 及落地后公式继续给出真实质点轨迹",
+              "不论仰角 θ 取何值（包括竖直上抛 θ = π/2），都可直接写出 y = h₀ + x tan θ - gx²/(2v₀²cos²θ)"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！h₀ > 0 时方程 h₀ + v₀ t sin θ - (1/2)gt² = 0 的负根物理无效，运动截止于 T_land > 0；竖直上抛 cos θ = 0 时水平坐标恒零不能作分母。",
+              "物理上质点在 t = 0 被释放且在 t = T_land 触地停止，两端之外不遵循同一自由落体段。",
+              "当 θ = π/2 时 cos θ = 0，表达式中分母与 tan θ 无定义，此时轨道是竖直线段 x ≡ 0。"
+            ],
+            "prerequisite": "抛体微分方程物理定义域与消参边界"
+          }
+        },
+        {
+          "id": "jc935-7-8-4-2",
+          "goal": "借物理常数代入核对正负号（重力减半乘 1/2、仰角余正弦分拆）",
+          "formula": "\\begin{gathered}y''=-g\\\\y'|_{0}=v_{0}\\sin\\theta\\\\y=h_{0}+v_{0}t\\sin\\theta\\\\-\\frac{1}{2}gt^{2}\\end{gathered}",
+          "plain": "积分两次千万别漏两件事：二次项系数是 -g/2（必须除以 2！），而且仰角 θ 下的竖直初速度是 v₀ sin θ、水平初速度是 v₀ cos θ！",
+          "detail": "很多学生在求竖直高度与水平落距时常错两处：一是忘记二次积分的 1/2 因子——竖直常加速度 y'' = -g 积分一次得竖直速度 y'(t) = v₀ sin θ - gt，再积分一次才给高度贡献 -(g/2)t²（而非 -gt²）；二是算落地方程 y(t) = 0 解出正负两根后错用负根，或写反 x'(0) = v₀ cos θ 与 y'(0) = v₀ sin θ。",
+          "check": {
+            "prompt": "质点从高度 h₀ = 50 m 处以初速度 v₀、仰角 θ 抛出（已知 sin θ = 3/5, cos θ = 4/5），取重力加速度 g = 10 m/s²（不计阻力），则竖直高度方程 y(t)（单位：m）为？",
+            "choices": [
+              "y(t) = 50 + v₀(4/5)t - 10t²",
+              "y(t) = 50 + v₀(3/5)t - 5t²（积分两次得 -(g/2)t² = -5t²，且竖直初速用 sin θ）",
+              "y(t) = 50 - v₀(3/5)t - 5t²"
+            ],
+            "correct": 1,
+            "feedback": [
+              "一是对 -10 连续积分两次应为 -5t² 而非 -10t²；二是竖直初速度分量应当用 sin θ（4/5 是水平的 cos θ）。",
+              "对！y'' = -10 积分两次得 -5t² + B₁t + B₂，其中 B₁ = v₀ sin θ = (3/5)v₀，B₂ = h₀ = 50。",
+              "题目所给为向上“仰角 θ”，故竖直初速度分量为正（+v₀ sin θ），不是负号。"
+            ],
+            "prerequisite": "重力加速度二次积分 1/2 因子与速度分量分解"
+          }
+        },
+        {
+          "id": "jc935-7-8-4-3",
+          "goal": "求解具体抛射测风仪微方程初值并计算落地水平射程",
+          "formula": "\\begin{gathered}h_{0}=50,\\;v_{0}=25,\\;g=10\\\\\\sin\\theta=\\frac{3}{5},\\;\\cos\\theta=\\frac{4}{5}\\\\x(T_{\\text{land}})=?\\end{gathered}",
+          "plain": "先积分写出 x(t) 与 y(t)，再令 y(T) = 0 选出 T > 0 的着地正根并代回 x(T)！",
+          "detail": "算 y(T) = 0 时消去公因数 5 化简成极简一元二次方程，一定要舍去负数时间根而只保留物理落地时刻 T > 0；然后用水平速度 v₀ cos θ 乘以正时刻 T 即得水平射程。",
+          "transfer": {
+            "prompt": "在平坦水平地面（y = 0）、匀强重力加速度 g = 10 m/s² 且忽略空气阻力的假设下，某测风仪从高度 h₀ = 50 m 处以初速度 v₀ = 25 m/s、仰角 θ（sin θ = 3/5, cos θ = 4/5）抛出。建立并求解 t ≥ 0 上位置方程 x(t), y(t)，求测风仪落到地面（y = 0）时的唯一正时刻 T 对应的水平距离 x(T)（单位：m）。",
+            "promptFormula": "\\begin{gathered}x''=0,\\;y''=-10\\\\h_{0}=50,\\;v_{0}=25\\\\\\sin\\theta=\\frac{3}{5},\\;\\cos\\theta=\\frac{4}{5}\\\\y(T)=0\\;(T>0)\\\\\\implies x(T)=?\\end{gathered}",
+            "answer": 100,
+            "signFeedback": "请检查三处要点：一是 y'' = -10 二次积分得二次项系数 -5（带负号且有 1/2 因子）；二是仰角对应的水平分速度用 cos θ 而竖直向上分速度用 sin θ；三是二次方程着地时刻须舍去负根而取唯一正根。",
+            "remediation": "先列出 x'' = 0 与 y'' = -10 的初值（注意 x'(0) = v₀ cos θ 与 y'(0) = v₀ sin θ），分别两次积分求出 x(t) 与 y(t)；令 y(T) = 0 解出唯一正落地时间 T > 0，代入 x(T)。",
+            "solution": "\\begin{gathered}x'(0)=25\\cdot\\frac{4}{5}=20\\\\\\implies x(t)=20t\\\\y'(0)=25\\cdot\\frac{3}{5}=15\\\\\\implies y(t)=50+15t-5t^{2}\\\\5(T-5)(T+2)=0\\;\\text{且}\\;T>0\\\\\\implies T=5\\\\x(5)=20\\times 5=100\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-5",
@@ -24350,7 +25288,101 @@
       "求导得 u_C'=2.4×10⁴e^(−10³t)sin 10³t，乘以 C=2.5×10^(−6) 得 i=6×10^(−2)e^(−10³t)sin(10³t) A。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "ode-superposition",
+      "ode-characteristic",
+      "product",
+      "diff-exp"
+    ],
+    "guidedHints": [
+      {
+        "change": "代参数化为标准首一欠阻尼充电方程（t ≥ 0）",
+        "text": "t ≥ 0 闭合后，除以 LC = 0.2×2.5×10⁻⁶ = 5×10⁻⁷ > 0，化为首一标准型 u_C'' + 2000 u_C' + 2×10⁶ u_C = 2.4×10⁷；因 R = 400 Ω < 2√(L/C) ≈ 565.7 Ω，电路处于欠阻尼状态。",
+        "formula": "\\begin{gathered}\\frac{R}{L}=2000\\\\\\frac{1}{LC}=2\\times 10^{6}\\\\u_{C}''+2000u_{C}'\\\\+2\\times 10^{6}u_{C}=2.4\\times 10^{7}\\end{gathered}"
+      },
+      {
+        "change": "求共轭复根 -1000 ± 1000i 与稳态常特解 u_C* = 12 V",
+        "text": "配方 (r + 1000)² + 10⁶ = 0 得 r = -1000 ± 1000i，齐次通解 e^{-1000t}(C₁cos 1000t + C₂sin 1000t)；右端常激励对应 λ = 0 非根，常特解 u_C* = E = 12 V。",
+        "formula": "\\begin{gathered}(r+1000)^{2}+10^{6}=0\\\\r=-1000\\pm 1000i\\\\u_{C}^{*}=E=12\\text{ V}\\end{gathered}"
+      },
+      {
+        "change": "由电容电压与电感电流连续初值定 C₁ = C₂ = -12 并求 i(t) = C u_C'(t)",
+        "text": "无源冲激时电容电压 u_C(0⁺) = 0 且电感电流（磁链 Li）连续给出 i(0⁺) = 0 ⇒ u_C'(0⁺) = 0；由 C₁ + 12 = 0 得 C₁ = -12，再由 -1000C₁ + 1000C₂ = 0 得 C₂ = -12，最后乘 C 算充电电流。",
+        "formula": "\\begin{gathered}C_{1}+12=0\\implies C_{1}=-12\\\\-1000C_{1}+1000C_{2}=0\\\\\\implies C_{2}=-12\\\\u_{C}=12\\bigl[1-e^{-10^{3}t}\\\\\\cdot(\\cos 10^{3}t+\\sin 10^{3}t)\\bigr]\\\\i=0.06e^{-10^{3}t}\\\\\\cdot\\sin(10^{3}t)\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握含直流源 RLC 串联电路零状态欠阻尼充电响应的建模、电学初值确定（无冲激下 u_C 与 i 连续）、负实部复根零导数条件 (-αC₁ + βC₂ = 0) 及关联充电电流符号规律。",
+      "prerequisites": [
+        "RLC 串联含源 KVL 方程与标准欠阻尼特征根 r = -α ± iβ",
+        "直流稳态常特解 u_C* = E 与无冲激换路初值连续性"
+      ],
+      "strategy": "本题物理时间 t ≥ 0。把全部已知常数先除掉 LC 化作首一标准方程，就会惊奇发现右端常数恰好给出纯直流稳态特解 u_C* = E = 12 V（电容最终充满到电源电压！）。最关键的两个防错点：第一，由 u_C(0⁺) = 0 与电感电流/磁链连续保证 u_C'(0⁺) = 0，在一般欠阻尼根 -α ± iβ 下有 u_C'(0) = -αC₁ + βC₂ = 0 ⇒ C₂ = (α/β)C₁（千万别当成 sin 0 = 0 就错以为 C₂ = 0！）；第二，欠阻尼充电会发生“电压过冲”（u_C 超过 12 V）且按关联充电参考方向 i = C u_C' 随后也会短暂倒流（i < 0），若改取相反参考方向则电流取 -i。",
+      "solution": "\\begin{gathered}r=-10^{3}\\pm 10^{3}i,\\;u_{C}^{*}=12\\\\C_{1}=-12,\\;C_{2}=-12\\\\u_{C}=12\\bigl[1-e^{-10^{3}t}\\\\\\cdot(\\cos 10^{3}t\\\\+\\sin 10^{3}t)\\bigr]\\text{ V}\\\\i=0.06e^{-10^{3}t}\\\\\\cdot\\sin(10^{3}t)\\,\\text{A}\\end{gathered}",
+      "solutionExplanation": "当 t ≥ 0 闭合开关时，设电流参考方向沿回路流向电容正极板（关联充电方向 i = C du_C/dt；若选相反参考方向则电流为 -i）。由 KVL 有 L i' + R i + u_C = E，即 LCu_C'' + RCu_C' + u_C = E。代入 R = 400 Ω, L = 0.2 H, C = 2.5×10⁻⁶ F, E = 12 V（LC = 5×10⁻⁷ > 0）并标准化得 u_C'' + 2000 u_C' + 2×10⁶ u_C = 2.4×10⁷。特征方程 (r + 1000)² + 10⁶ = 0 解得欠阻尼共轭复根 r = -1000 ± 1000i（α = β = 1000）；常数右端 λ = 0 非根，常特解 u_C* = E = 12 V。于是一般通解为 u_C(t) = 12 + e^{-1000t}(C₁cos 1000t + C₂sin 1000t)。在理想无冲激电压/电流换路下，电容电压连续且初值为零得 u_C(0⁺) = 0，电感电压有界使电流（常 L 下即磁链 Li）连续得 i(0⁺) = 0 ⇒ u_C'(0⁺) = 0。代入初值：\n  u_C(0) = 12 + C₁ = 0 ⇒ C₁ = -12；\n  u_C'(0) = -1000C₁ + 1000C₂ = 0 ⇒ C₂ = (1000/1000)C₁ = -12。\n故 u_C(t) = 12[1 - e^{-1000t}(cos 1000t + sin 1000t)] V。再由 i = C u_C'，求导利用余弦与正弦交叉相消得 u_C'(t) = 24000 e^{-1000t} sin(1000t)，乘 C = 2.5×10⁻⁶ F 即得 i(t) = 0.06 e^{-1000t} sin(1000t) A（t ≥ 0；例如在 βt = π 处 u_C 过冲达 12(1 + e^{-π}) > 12 V，此后出现反向放电 i < 0）。",
+      "steps": [
+        {
+          "id": "jc935-7-8-5-1",
+          "goal": "破除“u_C'(0) = 0 就让 C₂ = 0”的误区，给出精确比例 C₂ = (α/β)C₁",
+          "formula": "\\begin{gathered}u_{C}=E+e^{-\\alpha t}(C_{1}\\cos\\beta t\\\\+C_{2}\\sin\\beta t)\\\\u_{C}'(0)=-\\alpha C_{1}+\\beta C_{2}=0\\\\\\implies C_{2}=\\frac{\\alpha}{\\beta}C_{1}\\neq 0\\end{gathered}",
+          "plain": "只有无阻尼（α = 0）且初速度 0 才会让 sin 系数 C₂ = 0！有阻尼时 e^{-αt} 求导掉出 -αC₁，为了把初导数凑回 0，正弦项必须配出 C₂ = (α/β)C₁（同样带负号）！",
+          "detail": "对 e^{-αt}(C₁cos βt + C₂sin βt) 用乘积法则求导在 t = 0 处算得 -αC₁ + βC₂；且注意到只有当 C₂ = (α/β)C₁ 时，u_C'(t) 里的 cos(βt) 项才会神奇互消，留下纯单正弦电流 i(t) = I₀ e^{-αt} sin(βt) 完美满足 i(0⁺) = 0！",
+          "check": {
+            "prompt": "对于零状态欠阻尼 RLC 串联充电问题 u_C(t) = E + e^{-αt}(C₁cos βt + C₂sin βt)（α, β > 0）满足 u_C(0⁺) = 0 且 i(0⁺) = 0（即 u_C'(0⁺) = 0），则系数 C₁ 与 C₂ 的关系必定是？",
+            "choices": [
+              "C₁ = -E 且 C₂ = 0（因为 u_C'(0⁺) = 0 消去了正弦分量）",
+              "C₁ = E 且 C₂ = -(α/β)E",
+              "C₁ = -E 且 C₂ = -(α/β)E（因 -αC₁ + βC₂ = 0 使电流中的余弦项恰好抵消，保证 i(0⁺) = 0）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "当 α > 0 时，若 C₂ = 0 则 u_C'(0⁺) = -αC₁ = αE ≠ 0，这会破坏电感电流不能突变的连续条件！",
+              "由 u_C(0⁺) = E + C₁ = 0 可得 C₁ = -E（负号），而后 C₂ = (α/β)C₁ = -(α/β)E。",
+              "对！代入 u_C'(0⁺) = -α(-E) + β(-(α/β)E) = 0，此时 u_C'(t) 中的 cos βt 彻底消净，仅剩单正弦型充电电流。"
+            ],
+            "prerequisite": "含阻尼复根指数乘积在 t = 0 处的零导数配比"
+          }
+        },
+        {
+          "id": "jc935-7-8-5-2",
+          "goal": "看懂欠阻尼充电时的电容电压过冲（> E）与随后正弦反向电流的物理机制",
+          "formula": "\\begin{gathered}u_{C}\\Bigl(\\frac{\\pi}{\\beta}\\Bigr)=E(1+e^{-\\alpha\\pi/\\beta})\\\\>E\\\\i(t)=C\\frac{\\alpha^{2}+\\beta^{2}}{\\beta}E\\\\\\cdot e^{-\\alpha t}\\sin(\\beta t)\\end{gathered}",
+          "plain": "欠阻尼充电不是平滑爬到 12 V 就停！因为电流达到 12 V 时电感里正充着大量磁场能量，惯性把电压一直冲过 12 V，随后电流变负再退回来回振荡收敛！",
+          "detail": "检查电流式 i(t) ∝ e^{-αt} sin(βt)：前半周期 (0, π/β) 内电流为正（电源向电容充电），在到达半周期时刻 t = π/β 时 i(π/β) = 0 而电容电压达到最高过冲峰值 E(1 + e^{-απ/β}) > E（此处 α = β = 1000 时约为 12.52 V），之后区间 (π/β, 2π/β) 内电流变负说明电容反过来向电感和电阻回放电荷。",
+          "check": {
+            "prompt": "对于含源 RLC 串联欠阻尼零状态充电响应 u_C(t) = 12[1 - e^{-1000t}(cos 1000t + sin 1000t)] V 与 i(t) = 0.06 e^{-1000t} sin(1000t) A（按电容充电参考方向，t ≥ 0），下列物理判断正确的是？",
+            "choices": [
+              "充电过程电压先在 t = π/1000 s 时过冲至 12(1 + e^{-π}) V > 12 V，随后电感磁能释放与耗散使电压与电流围绕稳态 (12 V, 0 A) 衰减振荡",
+              "电容电压 u_C(t) 始终严格单调递增且永远不超过电源电动势 12 V",
+              "因为电源直流 E = 12 V 恒定，电流 i(t) 在 t > 0 上始终为正，绝不会变号"
+            ],
+            "correct": 0,
+            "feedback": [
+              "对！电感储能惯性导致电压首次越过稳态 12 V 产生过冲，在半周期处达到过冲极值后电流反向放电，最终衰减趋于稳态 12 V。",
+              "只有过阻尼或临界阻尼充电才单调不超调；欠阻尼情形（R < 2√(L/C)）必然越过 12 V 产生欠阻尼过冲振荡。",
+              "按关联充电方向，当 t ∈ (π/1000, 2π/1000) 时 sin(1000t) < 0，电流确实短暂反流回电源与回路消耗。"
+            ],
+            "prerequisite": "RLC 欠阻尼充电电压过冲与电感惯性物理图景"
+          }
+        },
+        {
+          "id": "jc935-7-8-5-3",
+          "goal": "在一般 α ≠ β 的含源欠阻尼 RLC 充电回路中求解精确电容响应",
+          "formula": "\\begin{gathered}R=300\\;\\Omega,\\;L=0.5\\text{ H}\\\\C=8\\;\\mu\\text{F},\\;E=20\\text{ V}\\\\e^{3\\pi/8}\\bigl[E\\\\-u_{C}\\bigl(\\frac{\\pi}{800}\\bigr)\\bigr]=?\\end{gathered}",
+          "plain": "这里特征根 α = 300 不等于 β = 400！算完常特解 u_C* = E 与 C₁ = -E 后，千万用准 C₂ = (α/β)C₁（比值 3/4！）而不是照抄 C₁！",
+          "detail": "先把微法换算成 8×10⁻⁶ F 算出 R/L 与 1/(LC)，配方得出 α = 300, β = 400；在 t = π/800 处 βt = π/2 使余弦项为零只留正弦项 -C₂ e^{-3π/8}，而 αt = 3π/8 恰与题前 e^{3π/8} 约掉！",
+          "transfer": {
+            "prompt": "在含源 RLC 串联电路中，R = 300 Ω，L = 0.5 H，C = 8 μF，恒定电源 E = 20 V 对初始未充电电容充电（t ≥ 0，u_C(0⁺) = 0, i(0⁺) = 0 ⇒ u_C'(0⁺) = 0，按关联充电方向 i = C du_C/dt）。求响应 u_C(t) 并计算 e^{3π/8}[E - u_C(π/800)] 的值（单位：V）。",
+            "promptFormula": "\\begin{gathered}R=300\\;\\Omega,\\;L=0.5\\text{ H}\\\\C=8\\;\\mu\\text{F},\\;E=20\\text{ V}\\\\e^{3\\pi/8}\\bigl[E\\\\-u_{C}\\bigl(\\frac{\\pi}{800}\\bigr)\\bigr]=?\\end{gathered}",
+            "answer": 15,
+            "signFeedback": "请检查两处系数与符号细节：一是单位换算 C = 8×10⁻⁶ F 保证 1/(LC) = 2.5×10⁵ 且特征根实部 α 与虚部 β 不相等；二是在 u_C'(0⁺) = -αC₁ + βC₂ = 0 中，须用比例 C₂ = (α/β)C₁（不能直接令 C₂ = C₁ 或 C₂ = 0）。",
+            "remediation": "代入元件参数化简 u_C'' + (R/L)u_C' + (1/(LC))u_C = E/(LC) 并求共轭复根 -α ± iβ 与稳态特解 E；由 u_C(0⁺) = 0 与 u_C'(0⁺) = 0 解出 C₁, C₂ 后代入 t = π/800 计算。",
+            "solution": "\\begin{gathered}\\frac{R}{L}=600\\\\\\frac{1}{LC}=2.5\\times 10^{5}\\\\(r+300)^{2}+400^{2}=0\\\\u_{C}^{*}=20,\\;C_{1}=-20\\\\-300(-20)+400C_{2}=0\\\\\\implies C_{2}=-15\\\\u_{C}\\Bigl(\\frac{\\pi}{800}\\Bigr)\\\\=20-15e^{-3\\pi/8}\\\\e^{3\\pi/8}\\bigl[20\\\\-u_{C}\\bigl(\\frac{\\pi}{800}\\bigr)\\bigr]=15\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-8-6",
@@ -24376,7 +25408,101 @@
       "代入 φ(0)=5 与 φ'(0)=−5 得 C₁=4、C₂=−2，故 φ(x)=4cos 2x−2sin 2x+e^(−x)。"
     ],
     "errorLabel": "二阶常系数非齐次方程",
-    "chapter": 8
+    "chapter": 8,
+    "formulaIds": [
+      "integral-derivative",
+      "ode-superposition",
+      "ode-characteristic",
+      "product"
+    ],
+    "guidedHints": [
+      {
+        "change": "先令 x = 0 得 φ(0) = 5，并注意连续性自举保证 φ 二阶可导",
+        "text": "因 φ(x) 在 ℝ 上连续，右端含连续函数与变上限积分从而一阶可导，故 φ ∈ C¹(ℝ)；进一步导数右端也连续可导，故 φ ∈ C²(ℝ)。代入 x = 0 得所有 ∫_0^0 项为零，故 φ(0) = 5。",
+        "formula": "\\begin{gathered}\\varphi\\in C(\\mathbb{R})\\implies\\varphi\\in C^{2}(\\mathbb{R})\\\\\\varphi(0)=5e^{0}-0+0=5\\end{gathered}"
+      },
+      {
+        "change": "求一阶导消去 ±4xφ(x) 并代 x = 0 得 φ'(0) = -5",
+        "text": "对等式两边求导（变上限积分别用乘积法则与微积分基本定理）：-4x ∫_0^x φ(t)dt 求导产出 -4∫_0^x φ(t)dt - 4xφ(x)，恰好与 +4xφ(x) 严格抵消！余下 φ'(x) = -5e^{-x} - 4∫_0^x φ(t)dt，令 x = 0 得 φ'(0) = -5。",
+        "formula": "\\begin{gathered}(-4x\\!\\int_{0}^{x}\\!\\varphi)'\\\\=-4\\!\\int_{0}^{x}\\!\\varphi-4x\\varphi(x)\\\\\\varphi'(x)=-5e^{-x}\\\\-4\\!\\int_{0}^{x}\\!\\varphi(t)dt\\\\\\varphi'(0)=-5\\end{gathered}"
+      },
+      {
+        "change": "二次求导得 φ'' + 4φ = 5e^{-x}，验证双向等价并求解初值",
+        "text": "再求导得 φ'' + 4φ = 5e^{-x}（反向由 R'' ≡ 0 与 R'(0) = R(0) = 0 可证两问题完全等价）。特征根 ±2i，非共振特解 φ* = e^{-x}，代入 φ(0) = 5, φ'(0) = -5 得 C₁ = 4, C₂ = -2。",
+        "formula": "\\begin{gathered}\\varphi''+4\\varphi=5e^{-x}\\\\r=\\pm 2i,\\;\\varphi^{*}=e^{-x}\\\\C_{1}+1=5\\implies C_{1}=4\\\\2C_{2}-1=-5\\implies C_{2}=-2\\\\\\varphi(x)=4\\cos 2x-2\\sin 2x\\\\+e^{-x}\\end{gathered}"
+      }
+    ],
+    "teaching": {
+      "target": "掌握含乘积型变上限积分方程的两次求导降消转换法：每次求导前先取 x = 0 提取隐含初值，利用乘积求导与微积分基本定理（±kxφ(x) 精确抵消）化为常系数初值问题并证明等价性。",
+      "prerequisites": [
+        "变上限积分求导（含先提外变量 x 的乘积法则）",
+        "初值等价性闭环验证与二阶常系数非齐次求解"
+      ],
+      "strategy": "本题是在全实轴 (-∞, +∞) 连续函数空间上的积分方程转化经典题，核心秘诀是“先代 x = 0，再求导，再代 x = 0，再求导！”：\n- 刚看到方程先设 x = 0，变上限积分全归零立刻白捡 φ(0) = 5；\n- 求一阶导时牢记 t 是积分哑元而 x 是外变量（不能把 x 当常数留进被积函数，必须用乘积法则把 x 提出来！），-4xφ(x) 与 +4xφ(x) 刚好互消；\n- 在未丢失积分之前再设 x = 0，白捡第二个隐含初值 φ'(0) = -5；\n- 最后再求导彻底消去 ∫_0^x 得到标准常系数 ODE 并证明残差恒零。",
+      "solution": "\\begin{gathered}\\varphi(0)=5,\\;\\varphi'(0)=-5\\\\\\varphi''+4\\varphi=5e^{-x}\\\\\\varphi^{*}=e^{-x}\\\\C_{1}=4,\\;C_{2}=-2\\\\\\varphi(x)=4\\cos 2x-2\\sin 2x\\\\+e^{-x}\\end{gathered}",
+      "solutionExplanation": "先确认正则性：因 φ 在 ℝ 上连续，右端 5e^{-x} 及两项变上限积分均在 ℝ 上连续可导，故 φ ∈ C¹(ℝ)；由此一阶导 φ'(x) 仍为连续函数的线性组合与变上限积分，故 φ ∈ C²(ℝ)。逐步转化如下：\n1) 令 x = 0：两定积分 ∫_0^0 为零，故 φ(0) = 5e⁰ = 5；\n2) 两边对 x 求一阶导（用乘积法则与变上限积分求导公式）：\n  φ'(x) = -5e^{-x} - 4∫_0^x φ(t)dt - 4xφ(x) + 4xφ(x) = -5e^{-x} - 4∫_0^x φ(t)dt。\n令 x = 0 得第二个初值 φ'(0) = -5；\n3) 再求二阶导并移项得常系数非齐次方程 φ'' + 4φ = 5e^{-x}。\n双向等价证明：对残差函数 R(x) = φ(x) - 5e^{-x} + 4x∫_0^x φ(t)dt - 4∫_0^x tφ(t)dt，由微分方程有 R''(x) = φ''(x) - 5e^{-x} + 4φ(x) ≡ 0，结合 R'(0) = φ'(0) + 5 = 0 推得 R'(x) ≡ 0，再结合 R(0) = φ(0) - 5 = 0 推得 ℝ 上恒有 R(x) ≡ 0，故微分初值问题与原积分方程完全等价。\n解该初值问题：特征根 r = ±2i；因 λ = -1 ≠ ±2i（s = 0），设 φ* = A e^{-x} 得 5A = 5 ⇒ φ* = e^{-x}；合并通解 φ = C₁cos 2x + C₂sin 2x + e^{-x}，代入 φ(0) = C₁ + 1 = 5 ⇒ C₁ = 4 与 φ'(0) = 2C₂ - 1 = -5 ⇒ C₂ = -2，即 φ(x) = 4 cos 2x - 2 sin 2x + e^{-x}。",
+      "steps": [
+        {
+          "id": "jc935-7-8-6-1",
+          "goal": "辨别乘积型积分 -kx ∫_0^x φ(t)dt 求导时的外变量法则并验证双向等价",
+          "formula": "\\begin{gathered}\\Bigl(x\\int_{0}^{x}\\varphi(t)\\,dt\\Bigr)'\\\\=\\int_{0}^{x}\\varphi(t)\\,dt+x\\varphi(x)\\\\R''\\equiv 0,\\;R'(0)=R(0)=0\\\\\\implies R\\equiv 0\\end{gathered}",
+          "plain": "积分外面的 x 是自变量，求导必须用乘积法则拆出 ∫φ(t)dt + xφ(x)！只有这样，-kxφ(x) 才会正好跟另一项的 +kxφ(x) 对消掉！",
+          "detail": "还要看懂“求导一次为何必须先提取 φ(0) 与 φ'(0)”：因为每求一次导都会降掉一个常数/条件；唯有记下 φ(0) 与 φ'(0) 后再验证残差 R(x) 满足 R'' ≡ 0 且 R'(0) = R(0) = 0，才能严格反推回原积分方程在全实轴完全等价！",
+          "check": {
+            "prompt": "将积分方程 φ(x) = f(x) - k x ∫_0^x φ(t)dt + k ∫_0^x tφ(t)dt（k > 0, f ∈ C²(ℝ)）两边求导两次化为二阶 ODE 时，哪一项解释最严密准确？",
+            "choices": [
+              "对 x ∫_0^x φ(t)dt 求导直接得 x φ(x)，无需用乘积法则加上 ∫_0^x φ(t)dt",
+              "两边求导只得到必要条件 φ'' + kφ = f''(x)，需先由原式及一阶导各自取 x = 0 得 φ(0) = f(0), φ'(0) = f'(0) 后才构成双向等价初值问题",
+              "求导得到的微分方程在任意初值下都自动满足原积分方程"
+            ],
+            "correct": 1,
+            "feedback": [
+              "因为前因子 x 同样依赖自变量 x，漏掉乘积法则第一项 ∫_0^x φ(t)dt 会直接导致丢掉二阶方程中的 +kφ 项！",
+              "对！残差函数 R(x) 满足 R'' ≡ 0 时只代表 R 为一次函数，唯有补齐 R'(0) = 0 与 R(0) = 0 两个初始等式才能保证 R(x) ≡ 0 全程成立。",
+              "每求一次导数就会增加一个自由积分常数，如果不锁死 φ(0) 与 φ'(0)，通解将无法还原原积分方程中的确定常项与线性项。"
+            ],
+            "prerequisite": "含参变上限积分乘法求导与残差双向等价"
+          }
+        },
+        {
+          "id": "jc935-7-8-6-2",
+          "goal": "对比正反向加权积分符号对化成 φ'' + kφ 还是 φ'' - kφ 的影响",
+          "formula": "\\begin{gathered}\\text{若 }-k x\\int_{0}^{x}\\varphi+k\\int_{0}^{x}t\\varphi\\\\\\implies\\varphi''+k\\varphi=f''\\\\\\text{若 }+k x\\int_{0}^{x}\\varphi-k\\int_{0}^{x}t\\varphi\\\\\\implies\\varphi''-k\\varphi=f''\\end{gathered}",
+          "plain": "化出来的 ODE 到底是 +kφ（简谐三角根）还是 -kφ（实指数双曲根），完全取决于一阶导留下的 -k∫φ(t)dt 移项到左边后的正负号！",
+          "detail": "原方程是 -k x ∫_0^x φ(t)dt + k ∫_0^x tφ(t)dt = -k ∫_0^x (x - t)φ(t)dt，求两次导得右边余下 -kφ(x)，移到左边变 +kφ(x)（正号特征根 ±i√k）；写完二阶导别直接按习惯照抄，再盯一眼 ∫_0^x φ 前的符号。",
+          "check": {
+            "prompt": "对于积分方程 φ(x) = 18x² + 15x + 8 - 9x ∫_0^x φ(t)dt + 9 ∫_0^x tφ(t)dt，严格求导两次后所得的微分方程及其初始条件是？",
+            "choices": [
+              "φ'' - 9φ = 36，且 φ(0) = 8, φ'(0) = 15",
+              "φ'' + 9φ = 18x² + 15x + 8，且 φ(0) = 8, φ'(0) = 15",
+              "φ'' + 9φ = 36，且 φ(0) = 8, φ'(0) = 15（因 (-9x∫φ)' 留 -9∫φ，再求导移项为 +9φ 且 (18x² + 15x + 8)'' = 36）"
+            ],
+            "correct": 2,
+            "feedback": [
+              "右端留出的是 -9∫_0^x φ(t)dt，二次求导在右端变为 -9φ(x)，移至等号左端应当变号为 +9φ(x)。",
+              "忘了右端已知多项式 18x² + 15x + 8 同样必须随着积分方程两边一起求两次导，变为常数 36！",
+              "对！原式取 0 得 8，一阶导 -9∫φ + 36x + 15 取 0 得 15，二阶导化出 φ'' + 9φ = 36。"
+            ],
+            "prerequisite": "积分方程双重求导右端函数伴随求导与符号"
+          }
+        },
+        {
+          "id": "jc935-7-8-6-3",
+          "goal": "转化带二次多项式驱动的乘积型积分方程并计算复合点函数值",
+          "formula": "\\begin{gathered}\\varphi(x)=18x^{2}+15x+8\\\\-9x\\!\\int_{0}^{x}\\!\\varphi(t)dt\\\\+9\\!\\int_{0}^{x}\\!t\\varphi(t)dt\\\\\\varphi\\Bigl(\\frac{\\pi}{6}\\Bigr)+\\varphi\\Bigl(\\frac{\\pi}{3}\\Bigr)=?\\end{gathered}",
+          "plain": "一边记住把已知多项式 18x² + 15x + 8 也求导两次，另一边在每个积分清零的时刻记下 φ(0) 与 φ'(0)，转化为简谐非齐次初值秒解！",
+          "detail": "千万别忘两处易错：一是 (18x² + 15x + 8)'|_{0} = 15（斜率进 φ'(0)），而二阶导才给 36；二是算出常特解 φ* 之后，一定把 φ*(0) 从 φ(0) 里面先扣掉再去定余弦振幅 C₁！",
+          "transfer": {
+            "prompt": "设连续函数 φ(x) 在 (-∞, +∞) 上满足积分方程 φ(x) = 18x² + 15x + 8 - 9x ∫_0^x φ(t)dt + 9 ∫_0^x tφ(t)dt，将其等价转化为二阶微分方程初值问题并求 φ(x)，最后计算 φ(π/6) + φ(π/3) 的值。",
+            "promptFormula": "\\begin{gathered}\\varphi(x)=18x^{2}+15x+8\\\\-9x\\!\\int_{0}^{x}\\!\\varphi(t)dt\\\\+9\\!\\int_{0}^{x}\\!t\\varphi(t)dt\\\\\\varphi\\Bigl(\\frac{\\pi}{6}\\Bigr)+\\varphi\\Bigl(\\frac{\\pi}{3}\\Bigr)=?\\end{gathered}",
+            "answer": 9,
+            "signFeedback": "请检查三处步骤与符号：一是对负乘积积分项 -kx ∫_0^x φ(t)dt 用乘积求导并消去交叉项后，余下的负积分项再求导移至左边应带正号；二是右端已知二次多项式须连续求两次导化为常驱动项（切勿保留 x）；三是在 φ(0) 方程中先扣除常特解再定余弦振幅 C₁。",
+            "remediation": "先取 x = 0 得 φ(0)，对原积分方程两边求导一次（乘积积分所产生的交叉导数项恰好互相抵消）并取 x = 0 得 φ'(0)；再求导一次化为常系数非齐次方程求常特解并定齐次常数，最后算 φ(π/6) + φ(π/3)。",
+            "solution": "\\begin{gathered}\\varphi(0)=8,\\;\\varphi'(0)=15\\\\\\varphi''+9\\varphi=36\\implies\\varphi^{*}=4\\\\\\varphi=C_{1}\\cos 3x+C_{2}\\sin 3x+4\\\\C_{1}+4=8\\implies C_{1}=4\\\\3C_{2}=15\\implies C_{2}=5\\\\\\varphi(\\pi/6)=5+4=9\\\\\\varphi(\\pi/3)=-4+4=0\\\\\\varphi(\\pi/6)+\\varphi(\\pi/3)=9\\end{gathered}"
+          }
+        }
+      ]
+    }
   },
   {
     "id": "jc935-7-9-1",
