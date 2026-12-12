@@ -1,4 +1,4 @@
-import { problemIndex } from "../../data/bank";
+import { useDaily } from "./daily";
 import { Link } from "react-router-dom";
 import {
   chapters,
@@ -21,16 +21,16 @@ import ChapterPainting from "../../components/ChapterPainting";
 export default function Dashboard() {
   const { state } = useLearning();
   const { store } = useFormulas();
+  const { problem, done } = useDaily(state);
   const lesson = lessons.find((l) => l.id === state.lastLesson) || lessons[0];
   const chapter = chapters.find((c) => c.id === lesson.chapter)!;
   const hasProgress =
     state.completed.length > 0 ||
     state.attempts.length > 0 ||
     state.lastLesson !== firstLessonId;
-  const mastery = computeMastery(state.attempts);
+  const mastery = computeMastery(state.attempts, state.questionResults);
   const counts = counters(store);
-  const latest = new Map(state.attempts.map((a) => [a.problemId, a.correct]));
-  const pending = problemIndex.filter((p) => latest.get(p.id) === false).length;
+  const pending = mastery.chapters.reduce((sum, item) => sum + item.pending, 0);
   return (
     <div className="home-scene" data-chapter={lesson.chapter}>
       <ChapterPainting key={lesson.chapter} chapter={lesson.chapter} background />
@@ -60,6 +60,9 @@ export default function Dashboard() {
                 {hasProgress ? "继续学习" : "开始学习"} →
               </ActionLink>
               <Link to="/curriculum">查看全部课程</Link>
+              <ActionLink to={`/practice?problem=${problem.id}`}>
+                每日一题 · {done ? "已练习 · " : ""}{problem.title} →
+              </ActionLink>
             </div>
           </div>
         </Card>

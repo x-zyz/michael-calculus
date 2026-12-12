@@ -39,8 +39,8 @@ for (const problem of [...batch, ...problems.filter(({ id, chapter, teaching }) 
   const lesson = focusedPracticeLesson(problem)!;
   const batchTag = problem.chapter >= 4 ? ` @ch0${problem.chapter}` : "";
   test(problem.id + " completes the four-state flow" + batchTag, async ({ page, isMobile }) => {
-    const desktopChapterThree = !isMobile && Object.hasOwn(chapterThree, problem.id);
-    await page.setViewportSize(desktopChapterThree ? { width: 1280, height: 860 } : { width: 360, height: 740 });
+    const desktopLayout = !isMobile && (problem.chapter >= 6 || Object.hasOwn(chapterThree, problem.id));
+    await page.setViewportSize(desktopLayout ? { width: 1280, height: 860 } : { width: 360, height: 740 });
     if (problem.chapter >= 6) {
       await page.goto("/#/practice?ui=classic&problem=" + problem.id);
       const hints = page.getByRole("list", { name: "已展开的提示" });

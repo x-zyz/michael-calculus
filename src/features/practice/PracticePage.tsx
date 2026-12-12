@@ -1,7 +1,7 @@
 import { useRef, useState, type TouchEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronLeft, ChevronRight, List } from "lucide-react";
-import { chapters, practiceDifficultyLabels, writtenProblemKinds, type PracticeDifficulty, type WrittenProblem } from "../../data/learning";
+import { latestResults, chapters, practiceDifficultyLabels, writtenProblemKinds, type PracticeDifficulty, type WrittenProblem } from "../../data/learning";
 import { useLearning } from "../../db/learning";
 import { Button, Tabs, EmptyState, ActionLink } from "../../components/ui";
 import StudyHeading from "../../components/StudyHeading";
@@ -30,7 +30,7 @@ export default function PracticePage() {
 function PracticeOverview({ showMistakes, filterKey }: { showMistakes: boolean; filterKey: string }) {
   const navigate = useNavigate();
   const { state } = useLearning();
-  const latest = new Map(state.attempts.map(({ problemId, correct }) => [problemId, correct]));
+  const latest = latestResults(state);
   const wrong = problemIndex.filter(({ id }) => latest.get(id) === false).length;
 
   return (
@@ -77,8 +77,7 @@ function PracticeQuestions({ compact = false }: { compact?: boolean }) {
     const status = query.get("attempts");
     return status === "attempted" || status === "unattempted" ? status : "all";
   });
-  const latest = new Map(Object.entries(state.questionResults ?? {}));
-  for (const { problemId, correct } of state.attempts) latest.set(problemId, correct);
+  const latest = latestResults(state);
   const [defaultId, setDefaultId] = useState<string>();
   const id = query.get("problem") ?? defaultId;
   const scope = searchProblemIndex(filters).filter(

@@ -345,11 +345,21 @@ export const errorTags = Array.from(
     }),
   ).values(),
 );
+export function latestResults({ attempts, questionResults }: {
+  attempts: { problemId: string; correct: boolean }[];
+  questionResults?: Record<string, boolean>;
+}) {
+  const results = new Map(Object.entries(questionResults ?? {}));
+  for (const a of attempts) results.set(a.problemId, a.correct);
+  return results;
+}
+
 export function computeMastery(
   attempts: { problemId: string; correct: boolean }[],
+  questionResults?: Record<string, boolean>,
 ) {
-  const latest = new Map<string, boolean>();
-  for (const a of attempts) latest.set(a.problemId, a.correct);
+  const latest = latestResults({ attempts, questionResults });
+
   const summarize = (list: readonly ProblemIndexEntry[]) => {
     const attempted = list.filter((p) => latest.has(p.id)).length;
     const mastered = list.filter((p) => latest.get(p.id) === true).length;

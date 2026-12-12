@@ -7,7 +7,7 @@ export default function MasterySummary({
   onTag?: (tag: string) => void;
 }) {
   const { state } = useLearning();
-  const m = computeMastery(state.attempts);
+  const m = computeMastery(state.attempts, state.questionResults);
   return (
     <Card data-testid="review-mastery">
       <h2>章节与考点掌握度诊断</h2>

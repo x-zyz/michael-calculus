@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import {
   chapters,
-  computeMastery,
+  computeMastery, latestResults,
 } from "../../data/learning";
 import { useLearning } from "../../db/learning";
 import {
@@ -21,12 +21,9 @@ export default function ReviewPage() {
   const { state } = useLearning();
   const [chapter, setChapter] = useState(0);
   const [tag, setTag] = useState("");
-  const mastery = computeMastery(state.attempts);
-  const wrong = problemIndex.filter(
-    (p) =>
-      state.attempts.filter((a) => a.problemId === p.id).at(-1)?.correct ===
-      false,
-  );
+  const mastery = computeMastery(state.attempts, state.questionResults);
+  const latest = latestResults(state);
+  const wrong = problemIndex.filter(p => latest.get(p.id) === false);
   const filtered = wrong.filter(
     (p) =>
       (!chapter ||

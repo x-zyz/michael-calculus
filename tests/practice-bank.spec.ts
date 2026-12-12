@@ -41,7 +41,8 @@ test("chapter navigation supports arrows and swipes and remembers submitted ques
   try {
     await swipe(-10, -95);
     await expect(page).toHaveURL(/[?&]problem=p8(?:&|$)/);
-    await heading.scrollIntoViewIfNeeded();
+    // Let the vertical fling settle and ensure the sticky header no longer covers the swipe target.
+    await heading.click({ trial: true });
     await swipe(-140, -2);
   } finally {
     await session.detach();
