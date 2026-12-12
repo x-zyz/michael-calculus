@@ -5,7 +5,7 @@ import { lessons } from "../data/learning";
 
 import { focusedPracticeLesson } from "../features/practice/focusedPracticeRollout";
 
-const bank = new Map(problems.map((problem) => [problem.id, problem]));
+const chapters = [...new Set(problems.map(problem => problem.chapter))];
 
 it("registers all 797 exercises across chapters one, two, and three", () => {
   const scope = new Set(lessons.filter(({ chapter }) => chapter <= 3).map(({ id }) => id));
@@ -36,11 +36,12 @@ it("registers all 797 exercises across chapters one, two, and three", () => {
   }
 });
 
-it("gives each new exercise a valid understanding check and a renderable worked transfer", () => {
-  for (const [id, lesson] of Object.entries(expandedTeaching)) {
-    const problem = bank.get(id);
-    expect(problem, id).toBeDefined();
-    if (id !== "p8" && problem && "answer" in problem) expect(lesson.referenceAnswer, id).toBe(problem.answer);
+it.each(chapters)("chapter %i has a valid understanding check and a renderable worked transfer for every exercise", chapter => {
+  for (const problem of problems.filter(item => item.chapter === chapter)) {
+    const { id } = problem;
+    const lesson = expandedTeaching[id];
+    expect(lesson, id).toBeDefined();
+    if (id !== "p8" && "answer" in problem) expect(lesson.referenceAnswer, id).toBe(problem.answer);
     expect(lesson.steps.length, id).toBeGreaterThan(0);
     expect(new Set(lesson.steps.map((step) => step.id)).size, id).toBe(lesson.steps.length);
     const checks = lesson.steps.flatMap(({ check }) => check ? [check] : []);
