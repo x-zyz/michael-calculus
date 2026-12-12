@@ -84,7 +84,7 @@ test("a registered wrong understanding check offers remediation and returns to t
   await expect(page.getByRole("textbox")).toHaveValue("7");
 });
 
-test("a Rolle condition mistake, a non-3.1 MVT check, and an untaught integral stay outside chain-rule remediation", async ({ page }) => {
+test("a Rolle condition mistake, a non-3.1 MVT check, and a definite integral stay outside chain-rule remediation", async ({ page }) => {
   await page.goto("/#/practice?problem=p20");
   await page.getByRole("button", { name: "一步一步教我" }).click();
   const check = chapterThreeSec1MvtTeaching.p20.steps[0].check!;
@@ -96,8 +96,11 @@ test("a Rolle condition mistake, a non-3.1 MVT check, and an untaught integral s
   await page.getByRole("button", { name: sec8Check.choices[(sec8Check.correct + 1) % sec8Check.choices.length], exact: true }).click();
   await expect(page.getByRole("button", { name: entryLabel })).toHaveCount(0);
   await page.goto("/#/practice?problem=jc935-5-1-1");
-  await expect(page.locator(".practice-question")).toBeVisible();
-  await expect(page.getByRole("button", { name: "一步一步教我" })).toHaveCount(0);
+  await page.getByRole("button", { name: "一步一步教我" }).click();
+  const integral = teachingByProblem["jc935-5-1-1"]!.steps[0].check!;
+  const wrong = (integral.correct + 1) % integral.choices.length;
+  await page.getByRole("button", { name: integral.choices[wrong], exact: true }).click();
+  await expect(page.getByText(integral.feedback[wrong], { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: entryLabel })).toHaveCount(0);
 });
 

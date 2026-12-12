@@ -162,7 +162,7 @@ test('chapter six connects textbook sections, practice, and formula review', asy
   await expect(page.getByRole('heading', { name: /求沿向量/ })).toBeVisible();
   await page.getByLabel('请输入数值或分数').fill('-3');
   await page.getByRole('button', { name: '检查答案' }).click();
-  await expect(page.getByRole('status')).toContainText('✓ 回答正确');
+  await expect(page.getByRole('status')).toHaveText('回答正确。');
 });
 
 test('chapters seven and eight connect the textbook outline to worked practice', async ({ page }) => {
@@ -182,7 +182,7 @@ test('chapters seven and eight connect the textbook outline to worked practice',
   await expect(page.getByRole('heading', { name: /sin x 的 x³ 项系数/ })).toBeVisible();
   await page.getByLabel('请输入数值或分数').fill('-1/6');
   await page.getByRole('button', { name: '检查答案' }).click();
-  await expect(page.getByRole('status')).toContainText('✓ 回答正确');
+  await expect(page.getByRole('status')).toHaveText('回答正确。');
 
   await page.goto('/#/curriculum');
   await outline.getByRole('button', { name: /常微分方程及差分方程/ }).click();
@@ -192,7 +192,7 @@ test('chapters seven and eight connect the textbook outline to worked practice',
   await expect(page.getByRole('heading', { name: '求市场的均衡价格' })).toBeVisible();
   await page.getByLabel('请输入数值或分数').fill('5');
   await page.getByRole('button', { name: '检查答案' }).click();
-  await expect(page.getByRole('status')).toContainText('✓ 回答正确');
+  await expect(page.getByRole('status')).toHaveText('回答正确。');
 });
 
 test('data written by 0.2.0 is kept after an upgrade', async ({ page }) => {
