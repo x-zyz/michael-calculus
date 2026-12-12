@@ -24,5 +24,7 @@ jobs:
       - run: npm run check:css
       - run: npm test
       - run: npm run test:signing
-      - run: npx playwright install chromium
-      - run: npm run test:e2e
+  browser-tests:
+    uses: ./.github/workflows/browser-tests.yml
+    with:
+      revision: ${{ github.sha }}

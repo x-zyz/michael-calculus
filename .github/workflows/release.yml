@@ -18,7 +18,15 @@ permissions:
   contents: write
 
 jobs:
+  browser-tests:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/browser-tests.yml
+    with:
+      revision: ${{ inputs.release_tag || github.ref }}
+
   build-and-release:
+    needs: browser-tests
     runs-on: ubuntu-24.04
     env:
       RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
@@ -65,8 +73,6 @@ jobs:
           npm run test:signing
           npm run lint
           npm run check:css
-          npx playwright install chromium
-          npm run test:e2e
           npm run android:sync
       - name: Build signed release APK and run Android lint
         env:
@@ -91,7 +97,12 @@ jobs:
           tag_name: ${{ env.RELEASE_TAG }}
           generate_release_notes: true
           body: |
-            App Hub 登录使用系统浏览器的自定义标签页，支持登录后返回应用。
+            [打开 Michael Calculus 网页应用](https://x-zyz.github.io/michael-calculus/)
+
+            - 八章 1,693 道题均可查看分步提示、通俗讲解和迁移练习。
+            - 首页新增「每日一题」，优先复习错题，其次推荐当前课时未做题。按设备本地日期更新。
+            - 优化错题统计，保留超出近期作答列表的题目记录。
+
             离线 PWA 网页版：支持添加到 iOS / Android / 桌面主屏幕并完整离线使用（亦可下载 `Michael-calculus-*-pwa.zip` 自建静态托管）。
             固定签名正式包：已核对仓库中锁定的唯一证书、包名和版本，后续正式版本使用同一签名覆盖更新。
             历史 v0.5/v0.6 随机调试签名与此证书不同，不能直接覆盖；请先保留旧版，按 docs/android-signing.md 只读备份并导入数据，不要在备份验证前卸载。
