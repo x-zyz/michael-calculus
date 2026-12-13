@@ -59,7 +59,15 @@ export default function CoursePage() {
     return chapters.map((c) => (
       <Accordion
         key={c.id}
-        title={lesson ? c.title : <><ChapterPainting chapter={c.id} /><span>{c.title}</span></>}
+        title={lesson ? c.title : (
+          <>
+            <ChapterPainting chapter={c.id} />
+            <span>
+              {c.title}
+              <small aria-hidden="true">{textbookSections[c.id].length} 个小节</small>
+            </span>
+          </>
+        )}
         defaultOpen={lesson?.chapter === c.id}
       >
         {textbookSections[c.id].map((section) => (

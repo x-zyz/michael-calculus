@@ -46,5 +46,5 @@ export function useDaily(state: LearningState) {
     };
   }, [day, problem.id]);
   const done = state.attempts.some(a => a.problemId === problem.id && localDay(new Date(a.at)) === day);
-  return { problem, done };
+  return { problem, done, day };
 }

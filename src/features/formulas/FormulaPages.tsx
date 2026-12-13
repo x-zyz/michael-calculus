@@ -1,3 +1,4 @@
+import ChapterPainting from "../../components/ChapterPainting";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { chapters } from "../../data/learning";
@@ -100,10 +101,12 @@ export default function FormulaPages() {
       ) : (
         <>
           <Card className="formula-daily">
+            <ChapterPainting chapter={8} />
             <h2>今天要复习 {counts.due} 张</h2>
             <p>
-              今日新学 {counts.newToday} 个 · 薄弱 {counts.weak} 个 ·
-              每天最多新学 {store.settings.newPerDay} 个
+              <span>今日新学 {counts.newToday} 个</span>
+              <span>薄弱 {counts.weak} 个</span>
+              <span>每日上限 {store.settings.newPerDay} 个新公式</span>
             </p>
             <div className="learning-actions">
               <Button variant="primary" onClick={() => start()}>

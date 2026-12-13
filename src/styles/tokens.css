@@ -134,3 +134,26 @@
 :root[data-theme="dark"] [data-chapter="6"] { --home-ink: #beb8f2; --pigment: #beb8f2; --pigment-2: #a4b8e0; --pigment-bloom: #e4c4d0; --nav: rgba(190, 184, 242, 0.18); --nav-text: #dcd8fa; }
 :root[data-theme="dark"] [data-chapter="7"] { --home-ink: #8ec0ec; --pigment: #8ec0ec; --pigment-2: #88cad2; --pigment-bloom: #c8c0b4; --nav: rgba(142, 192, 236, 0.18); --nav-text: #bcddf7; }
 :root[data-theme="dark"] [data-chapter="8"] { --home-ink: #d4b0dc; --pigment: #d4b0dc; --pigment-2: #8fb4d8; --pigment-bloom: #e6b07a; --nav: rgba(212, 176, 220, 0.18); --nav-text: #ebd0f0; }
+
+/* Pigments shared by the painted surfaces in both themes. */
+:root {
+  --studio-painting: url("/art/16564.jpg");
+  --studio-deep: #162f39;
+  --studio-ivory: #fffbee;
+  --studio-mist: #dce9e7;
+  --studio-gold: #ffe2a4;
+  --studio-rim: rgb(255 255 255 / 20%);
+  --studio-rail: linear-gradient(180deg, #183843 0%, #1d4149 58%, rgb(18 47 57 / 70%));
+  --studio-cover: linear-gradient(95deg, rgb(12 37 47 / 91%), rgb(12 40 50 / 70%) 44%, transparent 96%);
+  --studio-mobile: linear-gradient(65deg, rgb(13 36 46 / 96%), rgb(13 39 51 / 69%) 63%, rgb(13 39 51 / 10%));
+  --studio-label: rgb(15 39 46 / 78%);
+  --studio-daily: linear-gradient(125deg, #fff9ee 5%, #f8e5c5 100%);
+  --studio-copper: #864622;
+  --studio-wash: linear-gradient(90deg, var(--surface), transparent 76%);
+  --studio-canvas: color-mix(in srgb, var(--bg) 48%, transparent);
+}
+:root[data-theme="dark"] {
+  --studio-rail: linear-gradient(180deg, #101c2b 0%, #132536 58%, rgb(14 29 49 / 79%));
+  --studio-daily: linear-gradient(125deg, #352e30, #42352c);
+  --studio-copper: #ffcc98;
+}

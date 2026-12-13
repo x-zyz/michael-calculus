@@ -21,3 +21,23 @@ test("每日一题优先复习，刷新不换题，跨日轮换", async ({ page 
   await expect(daily).not.toHaveAttribute("href", "#/practice?problem=p1");
   await expect(daily).toHaveAttribute("href", /practice\?problem=.+/);
 });
+
+test("手机首页的学习入口和首题提交按钮避开底栏", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Mobile navigation only");
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/#/");
+  const navigation = page.getByRole("navigation", { name: "移动导航", exact: true });
+  await expect(navigation).toBeVisible();
+  const top = (await navigation.boundingBox())!.y;
+  for (const name of [/开始学习/, /每日一题/]) {
+    const link = page.getByRole("link", { name });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    const bounds = (await link.boundingBox())!;
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(top);
+  }
+  await navigation.getByRole("link", { name: "练习", exact: true }).click();
+  const submit = page.getByRole("button", { name: "检查答案" });
+  await expect(submit).toBeVisible();
+  const bounds = (await submit.boundingBox())!;
+  expect(bounds.y + bounds.height).toBeLessThanOrEqual(top);
+});
